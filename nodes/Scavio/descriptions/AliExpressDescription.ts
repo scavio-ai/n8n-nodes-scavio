@@ -14,7 +14,7 @@ export const aliexpressOperations: INodeProperties[] = [
 				action: 'Get aliexpress category products',
 				description:
 					'Products within an AliExpress category, with the same product shape and filters as search. Sort by orders for the category best sellers.',
-				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/category' } },
+				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/category', timeout: 90000 } },
 			},
 			{
 				name: 'Get Product',
@@ -22,7 +22,7 @@ export const aliexpressOperations: INodeProperties[] = [
 				action: 'Get an aliexpress product',
 				description:
 					'Full details for one AliExpress product: title, current and original price, discount, rating, review count, every SKU variant group with its options, the full image gallery, free-shipping flag, and the seller. Typically responds in 20-60 seconds.',
-				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/product' } },
+				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/product', timeout: 240000 } },
 			},
 			{
 				name: 'Get Reviews',
@@ -30,7 +30,7 @@ export const aliexpressOperations: INodeProperties[] = [
 				action: 'Get aliexpress product reviews',
 				description:
 					'Customer reviews for an AliExpress product: text with English translation, star rating, buyer country, per-SKU variant, photos, votes and the full rating breakdown. Up to 50 reviews per call.',
-				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/reviews' } },
+				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/reviews', timeout: 90000 } },
 			},
 			{
 				name: 'Get Seller',
@@ -38,7 +38,7 @@ export const aliexpressOperations: INodeProperties[] = [
 				action: 'Get an aliexpress seller profile',
 				description:
 					'A storefront profile: name, store ID and follower count, plus rating, opening date and catalogue size when AliExpress publishes them. Typically responds in 20-60 seconds.',
-				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/seller' } },
+				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/seller', timeout: 240000 } },
 			},
 			{
 				name: 'Get Seller Products',
@@ -46,7 +46,7 @@ export const aliexpressOperations: INodeProperties[] = [
 				action: 'Get aliexpress seller products',
 				description:
 					'A seller catalogue, 30 items per page: per item the ID, title, price, list price, currency, rating, order count and image. Typically responds in 20-60 seconds.',
-				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/seller-products' } },
+				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/seller-products', timeout: 240000 } },
 			},
 			{
 				name: 'Search Products',
@@ -54,7 +54,7 @@ export const aliexpressOperations: INodeProperties[] = [
 				action: 'Search aliexpress products',
 				description:
 					'Search AliExpress products: prices with discounts, ratings, units sold, delivery estimates, ship-from country and images, plus related search terms',
-				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/search' } },
+				routing: { request: { method: 'POST', url: '/api/v1/aliexpress/search', timeout: 90000 } },
 			},
 		],
 		default: 'search',
