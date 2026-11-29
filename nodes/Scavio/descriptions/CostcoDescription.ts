@@ -540,6 +540,15 @@ export const costcoFields: INodeProperties[] = [
 				'Where online stock is checked for: a 5-digit US ZIP, or a Canadian postal code with Site set to Canada. Only with Include Online Stock. Defaults to 98101 (US) or M5V 2T6 (Canada).',
 			routing: { request: { body: { zip: '={{ $value }}' } } },
 		},
+		{
+			displayName: 'Include Storefront Status',
+			name: 'include_storefront_status',
+			type: 'boolean',
+			default: true,
+			description:
+				"Whether to add if each item's costco.com / costco.ca product page can be shopped right now: open, waiting_room, event_ended, page_unavailable or unknown (United States and Canada only). Online stock is distribution-center stock, so a limited drop can be in stock while its page is closed. Costs 2 credits per item.",
+			routing: { request: { body: { include_storefront_status: '={{ $value }}' } } },
+		},
 	]),
 	additionalOptions(['prices', 'availability', 'autocomplete'], [countryOption(false)]),
 	additionalOptions(
