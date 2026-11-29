@@ -4,9 +4,9 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 	show: { resource: ['msc'], operation, ...extra },
 });
 
-// MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor), 5 operations, 1 credit each;
-// credits_used is the truth. United States, USD. Search, category and product pages are slow (30 to 120 s, up to about
-// 240 s) and carry a 300s timeout; clearance and locations take 5 to 40 s and carry 180s.
+// MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor), 5 operations, 5 credits each;
+// credits_used is the truth. United States, USD. Calls usually take 4 to 30 s (up to about 120 s); search, category
+// and product carry a 300s timeout, clearance and locations 180s.
 const request = (url: string, timeout: number, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout, ...(emptyBody ? { body: {} } : {}) },
 });
@@ -16,7 +16,7 @@ const PAGE_MS = 180000;
 const SITE =
 	'MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor), United States, prices in USD: the Web Price MSC shows to a visitor who is not signed in (account pricing may differ)';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 5 credits (credits_used says what was charged).';
 const ORDER =
 	'price (the Web Price as MSC shows it), price_text, price_unit (ea. or per 100), price_per_quantity (1 or 100), unit_price (price / price_per_quantity, computed by Scavio), order_unit, minimum_order_quantity, order_multiple';
 const LIST = `24 products per page, up to page 400. Returns page, page_size, sort, total, total_pages, has_more, count, items (msc_number for Get Product, name, subtitle, brand, mfr_number, URL, image, ${ORDER}, minimum_order_price, availability, in_stock, rating, review_count, alternative_msc_numbers), categories (name, navid for Get Category Products, count), brands, brand_count, filters (in stock, made in USA, clearance, new additions, eco-friendly item counts), ratings, attributes and note.`;

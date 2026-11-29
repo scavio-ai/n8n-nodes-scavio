@@ -370,7 +370,7 @@ Every Global Industrial operation costs 1 credit; credits_used says what was cha
 - **Get Locations**: MSC's distribution, inventory, office and affiliate locations with their business phone numbers, by type, state and country. These are not pickup stores, and MSC publishes no per-branch stock (captured 2026-11-28: 63 locations).
 - Not available: review text, account pricing, delivery estimates.
 
-Every MSC operation costs 1 credit; credits_used says what was charged. Search Products, Get Category Products and Get Product carry a 300-second request timeout (MSC pages usually take 30 to 120 seconds); Get Clearance and Get Locations 180 seconds. Failed calls and refused inputs are not charged; a not-found is charged.
+Every MSC operation costs 5 credits; credits_used says what was charged. Search Products, Get Category Products and Get Product carry a 300-second request timeout (calls usually take 4 to 30 seconds); Get Clearance and Get Locations 180 seconds. Failed calls and refused inputs are not charged; a not-found is charged.
 
 **New resource: Zoro, 6 operations.** Zoro (zoro.com, the US online industrial and business supply store, part of Grainger), United States, prices in USD: the unit price, the selling unit and pack size, and the order-multiple price, labelled.
 
