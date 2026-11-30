@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 213 resources and 1,700 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 216 resources and 1,717 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -32,6 +32,9 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Publix](https://scavio.dev/docs/publix-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Weekly Ad, Get Extra Savings, Get Coupons, Search Savings, Get Order Ahead Menu, Find Stores, Get Search Suggestions |
 | [Meijer (US)](https://scavio.dev/docs/meijer-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Deals, Find Stores, Get Store, Get Weekly Ad, Get Coupons, Get Reviews |
 | [AliExpress](https://scavio.dev/aliexpress-api?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product, Get Reviews, Get Seller, Get Seller Products |
+| [METRO / Makro](https://scavio.dev/docs/metro-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Deals, Get Stores, Get Store, Get Recommendations |
+| [Ankorstore](https://scavio.dev/docs/ankorstore-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products and Get Category Products 5 | Search Products, Get Product, Get Brand, Get Categories, Get Category Products |
+| [Veepee Marketplace (France)](https://scavio.dev/docs/veepee-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category Products, Get Categories, Get Product, Get Brand Products |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -246,6 +249,16 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
+
+## What changed in 0.114.0
+
+**Three new resources: METRO / Makro (8 operations), Ankorstore (5) and Veepee Marketplace (France) (4).** No existing operation changed.
+
+- **METRO / Makro** (METRO AG's cash-and-carry wholesale online shops across Europe), 1 credit each, one national shop per call (Market, 19 countries): **Search Products**, **Get Category Products** and **Get Deals** at the store you pick, 24 a page, with net and gross price, VAT, quantity tiers, promotions and the stock status (no unit counts); **Get Product** with every pack, EANs, ingredients, allergens and nutrition; **Get Categories**; **Get Stores** and **Get Store** with hours and business contacts; **Get Recommendations** (frequently bought together). Prices are shown to visitors in nl, es, bg, hu, kz, md, pl, ro, rs and ua; fr shows non-food prices only; de, at, hr, cz, it, pt, sk and tr return the catalog with every price null (prices for registered business customers only). Prices are per store: Makro Spain was 7.03 EUR gross at store 00001 (Madrid) and 6.79 at 00006 (Tenerife, 0% VAT) on 2026-11-30. Not covered: reviews (the shops have none), search suggestions, leaflets, the METRO Markets marketplace.
+- **Ankorstore** (the European wholesale marketplace where independent shops buy from brands), English, French, German, Spanish or Italian: **Search Products** and **Get Category Products** for a visitor country (GB, FR, DE, ES, IT), 5 credits, typically 20-45 seconds; **Get Product**, **Get Brand** (minimum order, lead time, rating, the countries it ships to) and **Get Categories**, 1 credit. The retail price (MSRP), the retail-to-wholesale margin band and the order multiple are returned; wholesale prices are not (signed-in retailers only).
+- **Veepee Marketplace (France)** (Veepee's public marketplace catalogue on veepee.fr: home, leisure and beauty products from partner sellers; EUR), 1 credit each: **Get Category Products** with brand, colour, gender, product type and price filters, **Get Brand Products**, **Get Product** (variants, seller, delivery estimate, datasheet) and **Get Categories**. The struck-through price comes back as the page labels it: the 30-day lowest price or a comparison price. Flash sales and keyword search are for signed-in members and are not covered.
+
+Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.112.0
 
