@@ -9,7 +9,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // lookups (each store's price, a store's details when not yet known, the item: 25 new stores 11).
 // credits_used is the truth. US only, so no operation sends a country. Search, Get Product, Get
 // Category Products, Get Brand Products and Get Deals need a store number or a ZIP (Price For).
-// Store prices chain up to 51 lookups and calls can queue behind the backend's upstream limit,
+// Store prices chain up to 51 lookups and calls can queue behind the backend's concurrency limit,
 // so every operation carries a 240s timeout, like Ace Hardware.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -23,7 +23,7 @@ const ITEM =
 	'items with item_number (for Get Product, Get Store Prices, Get Store Stock, Get Fulfillment and Get Promotions), part_number, name, brand, URL, image, price, price_min, price_max, was_price, on_sale, clearance, discount_percent, unit_price, badge, rating, review_count, availability, pickup and delivery flags';
 const LIST =
 	'plus priced_for, total, page, page_size, total_pages, breadcrumbs and facets (each value carries the filter Filters takes).';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
 const STORE_HINT = 'A Tractor Supply store number (e.g. 1933, Glendive MT). Find Stores lists them near a ZIP.';
 const ITEM_HINT = 'A 7-digit Tractor Supply item number (item_number from a list, e.g. 2340147)';

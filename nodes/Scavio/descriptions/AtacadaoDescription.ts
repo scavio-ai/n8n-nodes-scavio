@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	'Atacadao (atacadao.com.br, the Brazilian cash-and-carry wholesale chain of Grupo Carrefour Brasil), Brazil only, Portuguese text, prices in BRL';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const STORE_NOTE =
 	"Prices are the online prices of the store chosen in Store ID; without one, the site's default store (atacadaobr60, Vila Maria, Sao Paulo).";
 const GRID =

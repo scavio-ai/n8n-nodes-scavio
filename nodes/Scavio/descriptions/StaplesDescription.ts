@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // operations, 1 credit each; credits_used is the truth. Country us (www.staples.com, USD) or ca
 // (www.staples.ca, Staples Canada, CAD) and language en or fr (Canada only) on Search Products and
 // Get Product only; every other operation is US only and sends no country. Calls can queue behind
-// the backend's upstream limit, so every operation carries a 240s timeout, like Michaels.
+// the backend's concurrency limit, so every operation carries a 240s timeout, like Michaels.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -22,7 +22,7 @@ const ITEM =
 const LIST =
 	'plus market, total, page, page_size (40), total_pages and facets (each values[].filter is what Filters takes).';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
 const ITEM_HINT = 'A Staples item number (item_id from a list, the number after product_ in a staples.com link, e.g. 122374)';
 const ARRAY = '={{ $value ? (typeof $value === "string" ? JSON.parse($value) : $value) : undefined }}';
 const SPLIT = '={{ $value ? String($value).split(",").map(s => s.trim()).filter(Boolean) : undefined }}';

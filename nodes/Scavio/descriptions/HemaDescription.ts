@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Webshops: Netherlands (default), Belgium (Dutch or French), France and Germany. HEMA also has
 // stores in Luxembourg and Austria: only Get Store Stock, Find Stores and Get Store serve them.
 // Get Sale serves the Netherlands, Belgium and Germany; Get Weekly Offers the Netherlands and
-// Belgium. Reviews take 15 to 70 s and calls can queue behind the backend's upstream limit, so
+// Belgium. Reviews take 15 to 70 s and calls can queue behind the backend's concurrency limit, so
 // every operation carries a 240s timeout, like Action.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -28,7 +28,7 @@ const LIST =
 	'plus redirected_to, list_type, total, total_pages, has_more, count and facets (each facet key and value is what Filters takes).';
 const STOCK =
 	"per store the sellable units HEMA's store service reports and the stock level (full, regular or limited), shelf locations, address, hours and distance. Stock as HEMA reports it, not a promise that the shelf has it.";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const COST = 'Costs 1 credit.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 

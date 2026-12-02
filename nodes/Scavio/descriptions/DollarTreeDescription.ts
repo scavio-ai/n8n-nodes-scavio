@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Dollar Tree (dollartree.com, the US and Canada discount variety store chain), 10 operations,
 // 1 credit each except Find Stores (5); credits_used is the truth. Every operation is US only and
 // sends no country, except Get Store, which also takes Canada (Dollar Tree Canada store pages,
-// English, no prices). Calls can queue behind the backend's upstream limit, so every operation
+// English, no prices). Calls can queue behind the backend's concurrency limit, so every operation
 // carries a 240s timeout, and Get Store Stock, Find Stores and Get Reviews (slow pages, up to
 // about 2.5 minutes) 300s.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
@@ -24,7 +24,7 @@ const ITEM =
 const LIST =
 	'plus market, total, page, page_size (48 by default), total_pages and facets (each values[].id is what Filters takes).';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
 const SLOW = 'Slow: usually 10-35 s, up to about 2.5 minutes.';
 const ITEM_HINT =
 	'A Dollar Tree item number (item_id from a list, the number at the end of a dollartree.com product link, e.g. 221159) or a dollartree.com product link. UPCs are not item numbers.';
@@ -205,7 +205,7 @@ export const dollartreeOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find dollar tree stores near a zip code',
-				description: `The ${NAME} stores near a US ZIP or city, as Dollar Tree's store locator lists them (20 per response): store_number, name, address, phone, coordinates, distance_miles, hours, holiday_hours, accepts_ebt, frozen_foods, more_choices, payment options, slug and URL, plus total. ${SLOW} Costs 5 credits (credits_used says what was charged); failed upstream calls and refused inputs are not charged.`,
+				description: `The ${NAME} stores near a US ZIP or city, as Dollar Tree's store locator lists them (20 per response): store_number, name, address, phone, coordinates, distance_miles, hours, holiday_hours, accepts_ebt, frozen_foods, more_choices, payment options, slug and URL, plus total. ${SLOW} Costs 5 credits (credits_used says what was charged); failed calls and refused inputs are not charged.`,
 				routing: request('/api/v1/dollartree/stores', false, SLOW_TIMEOUT),
 			},
 			{

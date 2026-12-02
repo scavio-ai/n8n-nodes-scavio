@@ -12,7 +12,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // South Africa), the European countries without a Nintendo site of their own (the English
 // European catalog with that country's own prices) and Japan. Get Prices also serves South Korea,
 // Hong Kong, Taiwan and Israel. Americas searches take about 8 to 13 seconds and some operations
-// make several upstream requests, so every operation carries a 120s timeout.
+// make several fetches, so every operation carries a 120s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
 });
@@ -27,7 +27,7 @@ const IDS =
 	'Item IDs (nsuid) are per eShop region: Americas, Europe (EU / EFTA, UK, Australia, New Zealand, South Africa, Israel), Japan, Korea, and Hong Kong + Taiwan. An ID from one region is not_found in another and there is no cross-region title mapping: look the game up in that region, then call Get Prices for any country of the region.';
 const ITEM =
 	'items with nsuid, slug (Americas), URL, title, platform (switch / switch_2), release_date, publisher, price, regular_price, sale_price, discount_percent, sale_start, sale_end, currency, sales_status, image, type and age_rating';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const CATALOG_MARKETS: Array<{ name: string; value: string }> = [

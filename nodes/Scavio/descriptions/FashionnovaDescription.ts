@@ -24,7 +24,7 @@ const ITEM =
 	'items with product_id, handle, color, color_slug, title, URL, price, compare_at, percent_off, on_sale, currency, price_with_code, code_lowers_price, final_sale, badge, in_stock, sizes_in_stock, sizes (size, quantity, available, low_stock), image and colors';
 const LIST =
 	"plus total, total_pages (approximate), has_more, count and facets (the filter inputs the list offers). A facet the list does not offer matches nothing and is listed in unrecognized_filters.";
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const MARKETS: Array<{ name: string; value: string }> = [
 	{ name: 'Aland Islands (EUR)', value: 'ax' },

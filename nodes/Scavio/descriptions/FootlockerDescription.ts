@@ -38,7 +38,7 @@ const COUNTRY_OPTIONS = [
 const GRID =
 	'48 items per page, each with ID (the SKU, for Get Product), base_product, title, brand, URL, image, price, list_price, percent_off, lowest_price_30d (European storefronts: the lowest price of the last 30 days), on_sale, is_new, is_launch, member_only_sale, rating, review_count, color_count and colors (SKU, color, price, list_price per colorway). Also returns total, page, page_size, total_pages, the sort applied, applied_filters, every facet (ID, label, values with value, label, count; any of them works in Other Filters), country, language, currency and data_as_of: listings can be a few hours old, data_as_of says when this one was built.';
 
-const NOT_FOUND = 'Failed upstream calls are not charged; a not-found is charged.';
+const NOT_FOUND = 'Failed calls are not charged; a not-found is charged.';
 
 const SLOW =
 	'Slow: usually 25-90 s, up to about 3-4 minutes when a call is retried; failed calls are not charged. A product without an online page is a charged error. US only.';

@@ -6,7 +6,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // Goodreads (goodreads.com, Amazon's book community; one global English site), 14 operations, 1 credit
 // each; credits_used is the truth. Sorted, filtered or multi-page Get Reviews views take 15-60 s and up to
-// about 2 minutes, and calls can queue behind the backend's upstream limit, so every operation carries a
+// about 2 minutes, and calls can queue behind the backend's concurrency limit, so every operation carries a
 // 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -14,7 +14,7 @@ const request = (url: string) => ({
 
 const NAME = 'Goodreads';
 const FIRST = "Goodreads (goodreads.com, Amazon's book community)";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
 const NO_PII =
 	'Reviewer names, avatars and profile links are never returned (profile links are cut out of review text).';

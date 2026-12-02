@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // NJ and NY), 15 operations, 1 credit each; credits_used is the truth. US only: no operation sends a
 // country. Prices, stock and promotions are per store, so Search Tires by Size, Get Tires for Vehicle,
 // Get Product, Get Model, Get Wheels and Browse Tire Models send a store code or a ZIP (Price At).
-// Calls can queue behind the backend's upstream limit, so every operation carries a 240s timeout.
+// Calls can queue behind the backend's concurrency limit, so every operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -25,7 +25,7 @@ const ITEM =
 const LIST =
 	'plus market, store, total, page, page_size (20 by default), total_pages and facets (each values[].filter is what Filters takes).';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
 const NOT_AVAILABLE =
 	'Not available: the deals page text, road hazard and certificate prices, financing, installation and fee amounts, the Treadwell chat, fleet accounts, Tire Rack, price history, checkout and booking';
 const ITEM_HINT =

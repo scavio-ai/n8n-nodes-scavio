@@ -11,7 +11,7 @@ const request = (url: string) => ({
 });
 
 const TWO =
-	'A not-found is charged; failed upstream calls and refused inputs are not. Costs 2 credits (credits_used says what was charged).';
+	'A not-found is charged; failed calls and refused inputs are not. Costs 2 credits (credits_used says what was charged).';
 
 const ITEM =
 	"position, product_id (what Get Product and Get Reviews take), name, brand, URL, image, rating, review_count, price and price_max (current), compare_at, regular_price, percent_off, savings_text, price_type (regular, sale or outlet), sale, clearance, outlet, members_only (REI's Just for Members badge), available, online_only, badges, flair (dated promo text as given, e.g. Sale Ends Dec 1), attributes, colors and sizes (with the sku_id Get Store Stock takes)";

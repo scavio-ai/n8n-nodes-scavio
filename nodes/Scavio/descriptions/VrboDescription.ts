@@ -14,7 +14,7 @@ const request = (url: string) => ({
 
 const NAME = 'Vrbo';
 const FIRST = "Vrbo (vrbo.com, Expedia Group's vacation rental site)";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const HEAD = 'market, language and currency';
 
 const byName = (a: INodeProperties, b: INodeProperties) =>

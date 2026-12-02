@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // (ashleyfurniture.com) and Ashley's licensed storefronts in Canada, Mexico, the Philippines,
 // Saudi Arabia and Turkey: 2 credits on the United States and Mexico, 1 credit on the rest.
 // Get Category Products, Get Deal Event Products, Find Stores and Get Store are United States
-// only at 2 credits, so they show no Country. A call can retry once upstream, so every
+// only at 2 credits, so they show no Country. A call can retry once, so every
 // operation carries a 120s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
@@ -23,7 +23,7 @@ const REGION =
 	'Ashley prices vary by region and there is no ZIP input: every United States answer returns priced_for (zipcode, price_zone), the ZIP and price zone Ashley priced that answer for, so two calls can come back priced for different zones.';
 const GRID =
 	'30 products per page: priced_for, count, total, page, total_pages, sort, facets and items with sku, name, brand, UPC, category, URL, image, price, regular_price, discount_percent, color, badges (sale, clearance, doorbuster, hot_buy ...), promotion, rating, review_count, stock_text and delivery_method.';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 export const ashleyOperations: INodeProperties[] = [
 	{

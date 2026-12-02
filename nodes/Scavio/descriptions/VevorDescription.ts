@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // 1 credit each except Get Prices Across Storefronts (3); credits_used is the truth. Country (13
 // storefronts) + Language (default the storefront's first) on every operation except Get Prices
 // Across Storefronts, which sends the SKU only. Get Shipping needs State on the US storefront and
-// Province on the Canadian one. Calls can queue behind the backend's upstream limit, so every
+// Province on the Canadian one. Calls can queue behind the backend's concurrency limit, so every
 // operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -23,7 +23,7 @@ const ITEM =
 	"items with sku (for Get Product, Get Shipping, Get Reviews, Get Questions and Get Prices Across Storefronts), name, URL, image, price, was_price, currency, stock_units, in_stock, deal_ends (ISO 8601 UTC, as VEVOR gives it), deal_progress (VEVOR's text), labels, rating and review_count";
 const LIST =
 	'plus market, page, page_size (60), total (exact up to 100, then "100+" as VEVOR gives it, with total_is_lower_bound) and has_more.';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NOT_AVAILABLE =
 	"Not available: coupon codes (VEVOR shows them only after a claim), the pickup store, Pro or bulk prices, financing, the ships-from warehouse, VEVOR's listings on other marketplaces, price history, checkout.";

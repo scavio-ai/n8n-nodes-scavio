@@ -19,9 +19,9 @@ const WHERE = 'Every answer carries brand, brand_name, market, currency, languag
 const NATIONAL =
 	"Prices are the brand's online prices in the market's currency, the same at every ZIP code and store.";
 const ONE =
-	'A not-found is charged; failed upstream calls and refused inputs are not. Costs 1 credit (credits_used says what was charged).';
+	'A not-found is charged; failed calls and refused inputs are not. Costs 1 credit (credits_used says what was charged).';
 const FIVE =
-	'A not-found is charged; failed upstream calls and refused inputs are not. Costs 5 credits (credits_used says what was charged).';
+	'A not-found is charged; failed calls and refused inputs are not. Costs 5 credits (credits_used says what was charged).';
 const LISTING =
 	"page (1), page_size, total, count, items (position, product_id for Get Product, name, URL, leader_sku, image, price_min, price_max, regular and sale price ranges, price_type: regular, limited_time_offer or set_savings, max_discount_percent, flags, more_swatches), facets, sort_options and related_searches. Page 1 (20 products) as the site lists it.";
 

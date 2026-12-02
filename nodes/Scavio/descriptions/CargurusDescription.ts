@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // 8 operations, 1 credit each; credits_used is the truth. Markets us (default), us-es, ca, ca-fr, uk;
 // Find Dealers takes us / us-es, Get Price Trends and Get Expert Reviews us / ca / uk, Get Research
 // Page the US site only. Pages can take up to two minutes and calls can queue behind the backend's
-// upstream limit, so every operation carries a 240s timeout.
+// source limit, so every operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -17,7 +17,7 @@ const request = (url: string, emptyBody = false) => ({
 const FIRST =
 	'CarGurus (cargurus.com, the car marketplace run by CarGurus, Inc., in the US, Canada and the UK)';
 const NAME = 'CarGurus';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit, also when a make or model name is resolved with a first page (credits_used says what was charged)`;
 const DEAL =
 	"deal_rating (GREAT_PRICE, GOOD_PRICE, FAIR_PRICE, POOR_PRICE, OVERPRICED, OUTLIER, NA) with deal_rating_label and deal_score, and expected_price with expected_price_difference (expected minus asking), are CarGurus' own price analysis as CarGurus labels it.";

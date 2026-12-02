@@ -13,7 +13,7 @@ const request = (url: string) => ({
 
 const SITE = 'U-Haul (uhaul.com, the US and Canada truck rental and self-storage company)';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const MARKET = 'The market (US: USD and miles, or Canada: CAD and km) follows the place.';
 
 const byName = (a: INodeProperties, b: INodeProperties) =>

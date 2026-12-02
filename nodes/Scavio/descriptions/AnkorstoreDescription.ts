@@ -21,7 +21,7 @@ const ROW =
 const LISTING = `market (language, country and currency as the page states them), total (capped by Ankorstore at 10,000), total_pages, has_more, count and products (${ROW})`;
 const BRAND =
 	'name, founding year, on Ankorstore since, minimum first order and reorder, lead time in days, location (city, region, country; no street or coordinates), the countries it ships to, made in, main category, product count and holiday mode';
-const BILL = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 
 const LANGUAGES = [
 	{ name: 'English', value: 'en' },

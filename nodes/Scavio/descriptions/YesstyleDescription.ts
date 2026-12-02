@@ -20,7 +20,7 @@ const FIRST =
 	'YesStyle (yesstyle.com, the Hong Kong-based online store for Asian beauty and fashion, shipping to 150+ countries)';
 const NAME = 'YesStyle';
 const CHARGE =
-	'Failed upstream calls, a page that came back for another country, and refused inputs are not charged; a not-found is charged.';
+	'Failed calls, a page that came back for another country, and refused inputs are not charged; a not-found is charged.';
 const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const MARKET =

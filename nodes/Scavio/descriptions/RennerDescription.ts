@@ -16,7 +16,7 @@ const FAST_MS = 240000;
 const SITE =
 	'Lojas Renner (lojasrenner.com.br, the Brazilian fashion retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID = `48 per page, pages 1 to 200, in the site's sorts, filtered by refinement IDs: category, sold by (Lojas Renner or its partner stores), brand, size, colour, gender and the states with stock. Returns page, page_size, total, total_pages, has_more, count, items (product_id for Get Product, name, brand, URL, image, color, default_sku, price, list_price, discount_percent, on_sale, installment, stock_level as the unit count the site lists for the product, stock_status, sold_last_15_days, marketplace, seller as Lojas Renner or a partner store, gender, categories, colors, sizes), refinements (name, label, multi_select, values with label, count and the filter ID), applied, search_terms, sort, filters_applied and notes.`;
 const INSTALLMENTS =
 	'installments (store_card as the Cartao Renner plan, credit_card as the plan for other cards)';

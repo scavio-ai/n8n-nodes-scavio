@@ -11,7 +11,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Stock and Find Stores by ZIP 4 (coordinates or the directory 2); Get Deals 4. United States on
 // every operation; Mexico (O'Reilly's Mexican store directory, in Spanish) on Find Stores and Get
 // Store only, which are the only operations that send a country. Lists are 24 a page, pages 1-20.
-// Cross-reference chains up to 3 lookups and calls can queue behind the backend's upstream limit,
+// Cross-reference chains up to 3 lookups and calls can queue behind the backend's concurrency limit,
 // so every operation carries a 240s timeout, like AutoZone.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -25,7 +25,7 @@ const ITEM =
 	"items with line_code and part_number (for Get Product, Get Compatibility and Get Store Stock), name, brand, URL, image, category, price, regular_price, sale_price, discount_percent, core_charge, warranty, fit_notes for the vehicle, availability per fulfilment option (store pickup with O'Reilly's pickup time, ship to home), deals and attributes (no rating on list items)";
 const LIST =
 	"plus priced_for, vehicle (as O'Reilly applied it), total (as O'Reilly reports it), page, page_size (24), total_pages and facets (each facet param and value is what Filters takes). O'Reilly serves 20 pages of 24.";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 
 const pageOption: INodeProperties = {
 	displayName: 'Page',
@@ -164,7 +164,7 @@ export const oreillyOperations: INodeProperties[] = [
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get oreilly deals',
-				description: `${NAME}'s coupons, offers and promotions page plus its deals menu: offers (section, title, the promo code the offer names, validity text, details, URL), highlights and deals by category. Titles, details and validity are O'Reilly's free text. Failed upstream calls are not charged. Costs 4 credits.`,
+				description: `${NAME}'s coupons, offers and promotions page plus its deals menu: offers (section, title, the promo code the offer names, validity text, details, URL), highlights and deals by category. Titles, details and validity are O'Reilly's free text. Failed calls are not charged. Costs 4 credits.`,
 				routing: request('/api/v1/oreilly/deals', true),
 			},
 			{

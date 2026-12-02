@@ -16,7 +16,7 @@ const FAST_TIMEOUT = 120000;
 const SITE =
 	'Magazine Luiza (magazineluiza.com.br, Magalu, the Brazilian retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const TWO =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 2 credits (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits (credits_used says what was charged).';
 const PRICES =
 	"price is the card price, list_price the regular price when a lower one applies, pix_price and pix_discount_percent the price paid by Pix (Brazil's instant payment).";
 const GRID =
@@ -192,7 +192,7 @@ export const magaluOperations: INodeProperties[] = [
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get magalu search suggestions',
-				description: `The ${SITE} search suggestions for the start of a search: query, count and suggestions (position, term), up to 10 as the site gives them (it can answer none). Failed upstream calls and refused inputs are not charged. Costs 2 credits (credits_used says what was charged).`,
+				description: `The ${SITE} search suggestions for the start of a search: query, count and suggestions (position, term), up to 10 as the site gives them (it can answer none). Failed calls and refused inputs are not charged. Costs 2 credits (credits_used says what was charged).`,
 				routing: request('/api/v1/magalu/suggestions', FAST_TIMEOUT),
 			},
 			{

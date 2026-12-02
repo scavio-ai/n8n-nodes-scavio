@@ -15,7 +15,7 @@ const PAGE_MS = 180000;
 const SITE =
 	'Global Industrial (globalindustrial.com, the US industrial-equipment and MRO supplier; Global Industrial Canada at globalindustrial.ca with Market Canada), prices as shown to a visitor who is not signed in, in USD or CAD';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	"price is one selling unit (a pack or case where package_quantity is above 1) and unit_price the price per piece; quantity_breaks are the site's volume prices, counted in selling units. A MAP-priced item shows 'See price in cart' on the site, so its price fields are null and map_pricing is true. msrp is a list price the site does not show on the page and can sit below the price.";
 const ITEM =

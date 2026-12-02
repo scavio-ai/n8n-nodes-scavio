@@ -22,7 +22,7 @@ const PRICES =
 const ITEM =
 	'sku, name, brand (ID, name), URL, image, price, sale_price, was_price, price_label, discount_percent, per_item_price, prices, badge, rating, review_count, stock_status, stock_text, open_box_price, option_counts and sponsored';
 const GRID = `count, total (approximate), page, page_size, total_pages, sort, applied_filters, facets and items with ${ITEM}.`;
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 export const wayfairOperations: INodeProperties[] = [
 	{

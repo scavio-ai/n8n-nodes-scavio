@@ -7,14 +7,14 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Compass (compass.com, the US real estate brokerage), 3 operations, 2 credits each; credits_used
 // is the truth. US only, USD, English. Compass does not apply a minimum price, a maximum bedroom
 // count, year built or lot size (the backend refuses them), so they are not offered. Calls can queue
-// behind the backend's upstream limit, so every operation carries a 240s timeout.
+// behind the backend's concurrency limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
 const FIRST = 'Compass (compass.com, the US real estate brokerage)';
 const NAME = 'Compass';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
 const NO_PII =
 	"No agent names, emails, phones, license numbers or photos are returned; the listing brand (Compass, Corcoran, Coldwell Banker, Sotheby's International Realty) is.";

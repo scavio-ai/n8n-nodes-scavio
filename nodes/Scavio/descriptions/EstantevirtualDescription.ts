@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	"Estante Virtual (estantevirtual.com.br, Brazil's used and new book marketplace of sebos and booksellers, part of Magalu), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const BOOK =
 	'A book (kind book, book_id ending -BK) is every copy of one ISBN; a one-copy listing without an ISBN group is kind listing with a copy_id.';
 const CARD =

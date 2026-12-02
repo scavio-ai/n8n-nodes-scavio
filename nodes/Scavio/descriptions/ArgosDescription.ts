@@ -5,7 +5,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 });
 
 // Argos, 10 operations, 2 credits each. One store: argos.co.uk (UK, GBP), so there is no Country
-// (Argos Ireland closed in 2023). Calls can queue behind the backend's upstream limit, so every
+// (Argos Ireland closed in 2023). Calls can queue behind the backend's concurrency limit, so every
 // operation carries a 240s timeout, like Fashion Nova.
 // emptyBody: a base body {} so Get Categories (no inputs) still posts JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -20,7 +20,7 @@ const ITEM =
 	'items with product_id, URL, name, brand, price, was_price, save, offer_text, clearance, badges, rating, review_count, seller, deliverable, reservable, free_delivery, delivery_cost and image';
 const LIST =
 	'plus total, total_capped (Argos stops counting at 10,000: true means 10,000 or more), total_pages, has_more, count, tu_clothing_excluded (Tu Clothing items Argos lists but sells on its own site: left out) and facets (the filter inputs the list offers).';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const pageOption = (max: number, description: string): INodeProperties => ({
 	displayName: 'Page',

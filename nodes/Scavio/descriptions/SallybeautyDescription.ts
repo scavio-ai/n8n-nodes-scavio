@@ -16,7 +16,7 @@ const SITE =
 const PRICES =
 	'Sally Beauty prices in USD or CAD as shown to a visitor who is not signed in; CosmoProf sells to licensed professionals, so its prices and stock are null.';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const LIST =
 	"24 per page. Returns page, total, total_pages, has_more, count, items (product_id for Get Product, name, brand, category, URL, image, price, list_price, price_min, price_max, currency, on_sale, clearance, promotions, rating, review_count, variation_count), facets (attribute_id and values for Facet Filters) and price_ranges.";
 

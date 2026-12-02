@@ -65,7 +65,7 @@ const PRIVACY =
 	'A seller name is returned only for business sellers (business_name); private sellers come as an ID only. No phone numbers, emails, last-seen times, profile photos or map positions are returned, and phone numbers and emails in ad text are replaced with [phone removed] / [email removed].';
 
 const NOTE =
-	"Titles, parameters and labels come back in the site's language (Polish on Poland; Russian by default on Kazakhstan and Uzbekistan). Failed upstream calls are not charged (they are retried automatically); a not-found is charged. Costs 1 credit.";
+	"Titles, parameters and labels come back in the site's language (Polish on Poland; Russian by default on Kazakhstan and Uzbekistan). Failed calls are not charged (they are retried automatically); a not-found is charged. Costs 1 credit.";
 
 const GRID_OPTIONS: INodeProperties[] = [
 	{

@@ -15,7 +15,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const FIRST = 'Carvana (carvana.com, the US online used-car retailer)';
 const NAME = 'Carvana';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const TILE =
 	"items with vehicle_id (what Get Vehicle takes), stock_number, URL, year, make, model, model_variant, trim, kbb_trim, colours, body_style, mileage, mpg, fuel_type, seats, horsepower, price, kbb_value (the Kelley Blue Book value Carvana shows next to the price), msrp, market_adjustment, previous_price, price_updated_at, shipping_cost (0 = free), tags (Carvana's labels such as Great Deal and New Price), purchase_pending, purchase_type, offering, remaining warranty and image";

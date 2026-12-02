@@ -10,7 +10,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // 6); Find Nearest Stores with details 1 lookup per store (25 stores 6). An occasional call costs
 // 2 instead of 1 (credits_used is the truth). US only, so no operation sends a country. Nearby
 // stock and stores with details chain up to 27 lookups and calls can queue behind the backend's
-// upstream limit, so every operation carries a 240s timeout, like O'Reilly.
+// source limit, so every operation carries a 240s timeout, like O'Reilly.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -25,7 +25,7 @@ const LIST =
 	'plus title, total, page, page_size, total_pages, facets (each value carries the filter Filters takes) and subcategories.';
 const STORE_HINT =
 	'A 5-digit Ace store number (e.g. 18250 or 03085), shown in every Ace store page link (acehardware.com/store-details/NUMBER). There is no store search by ZIP or city.';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (occasionally 2; credits_used says what was charged).`;
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 

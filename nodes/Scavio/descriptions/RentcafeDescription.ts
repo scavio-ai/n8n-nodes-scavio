@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // RentCafe (rentcafe.com, Yardi's US and Canada rental listing site): US (USD) and Canada (CAD), English or French.
 // 6 operations, 1 credit each; credits_used is the truth. RentCafe filters ONE of beds, rent specials, short-term,
 // furnished, utilities included or an amenity per search (price, pet-friendly and sort combine with any); a second
-// one is refused with a 400 (not charged). Rent Trends is US only. Calls can queue behind the backend's upstream
+// one is refused with a 400 (not charged). Rent Trends is US only. Calls can queue behind the backend's concurrency
 // limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -15,7 +15,7 @@ const request = (url: string) => ({
 
 const FIRST = "RentCafe (rentcafe.com, Yardi's US and Canada rental listing site)";
 const NAME = 'RentCafe';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const LISTING =
 	'listings with ID (the Property ID of Get Reviews and Get Floor Plan Units), name, URL (what Get Property takes), address, city, state, ZIP, coordinates, beds, baths, rent_min and rent_max, currency, rent by bedroom count, rating, review count, pets allowed, rent specials, units available, tags, badges, the management company and image';

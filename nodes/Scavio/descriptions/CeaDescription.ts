@@ -16,7 +16,7 @@ const FAST_MS = 180000;
 const SITE =
 	'C&A Brasil (cea.com.br, the Brazilian arm of the C&A fashion chain), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const SIZES =
 	"sizes (sku, size, color, available, available_quantity as the site's capped online figure: a round 100, 10000 or 99999 means plenty, 0 none, not a store's units; price, list_price, discount_percent, pix_price)";
 const GRID = `Returns page, page_size, total, total_pages (the site pages at most 50 pages deep), has_more, count, sort, items (product_id for Get Product, name, brand, labels as the site's Marcas values, reference, URL, image, available, price as the lowest price among the sizes in stock, list_price, discount_percent, pix_price as the Pix price (Pix is Brazil's instant payment), best_installment, colors, ${SIZES}, categories, collection_ids as the promotion collections the product is in, release_date) and notes. No results is an empty answer.`;

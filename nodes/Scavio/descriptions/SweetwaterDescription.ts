@@ -13,7 +13,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const SITE = 'Sweetwater (sweetwater.com, the US online music instrument and pro audio retailer), US only, prices in USD';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const MARKET = 'Every answer carries store, host, country (us), currency (USD) and language (en).';
 const HIT =
 	'position, item_id for Get Product, name, brand, type, category, URL, image, condition, price (the price now), retail_price, base_price, has_price_drop, instant_rebate, mail_in_rebate, bundle_savings, special_offer, in_stock, on_hand (units on hand), available (units available to sell; can be negative when more are sold than on hand), on_order (units on order), pre_order, special_order, free_shipping, open_box (Demo units with item_id and price), rating, review_count';

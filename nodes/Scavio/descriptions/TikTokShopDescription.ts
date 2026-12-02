@@ -21,7 +21,7 @@ export const tiktokShopOperations: INodeProperties[] = [
 				value: 'categoryProducts',
 				action: 'Get tiktok shop category products',
 				description:
-					'Get products listed under a category ID, with exact prices. Page size is inconsistent upstream (15 to 20), so always paginate with the returned next_cursor. Listings are shallow: has_more turning false after a few pages is the end of the listing, not an error.',
+					'Get products listed under a category ID, with exact prices. Page size is inconsistent on the source site (15 to 20), so always paginate with the returned next_cursor. Listings are shallow: has_more turning false after a few pages is the end of the listing, not an error.',
 				routing: { request: { method: 'POST', url: '/api/v1/tiktok-shop/category/products' } },
 			},
 			{
@@ -187,7 +187,7 @@ export const tiktokShopFields: INodeProperties[] = [
 		],
 		routing: { request: { body: { region: '={{ $value }}' } } },
 		description:
-			'Marketplace region. Category listings are served for US and GB only, and GB coverage is intermittent upstream.',
+			'Marketplace region. Category listings are served for US and GB only, and GB coverage is intermittent on the source site.',
 	},
 
 	// ── Additional Options: cursor-only (search, categoryProducts, shopProducts) ──
@@ -230,7 +230,7 @@ export const tiktokShopFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description:
-					'Whether to return only reviews carrying a photo or video. Has Media and Verified Only share one upstream filter slot: if both are set, Has Media wins and the response reports which filters were really applied.',
+					'Whether to return only reviews carrying a photo or video. Has Media and Verified Only share one source filter slot: if both are set, Has Media wins and the response reports which filters were really applied.',
 				routing: { request: { body: { has_media: '={{ $value }}' } } },
 			},
 			{

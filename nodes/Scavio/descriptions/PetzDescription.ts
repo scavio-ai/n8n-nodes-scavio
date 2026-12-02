@@ -15,7 +15,7 @@ const SLOW_MS = 300000;
 const SITE =
 	'Petz (petz.com.br, the Brazilian pet store of Grupo Petz Cobasi), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID =
 	'20 products per page, pages 1 to 50; a search counts at most 1,000 products (total_capped). Returns page, page_size, sort, total, total_capped, total_pages, has_more, count and items (product_id for Get Product, sku, EAN, name, URL, image, brand, sub_brand, categories, price, list_price as the regular price when a deal price applies, discount_percent, subscription_price as the Assinatura Petz repeat-delivery price rounded to cents, subscription_discount_percent, clubz with the price Petz shows for Clubz loyalty members, available, availability, stock_units capped at 100, stock_capped when 100 or more, has_variations, variations with their own prices).';
 const NOT_BUILT =

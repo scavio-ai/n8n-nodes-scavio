@@ -18,7 +18,7 @@ const ITEM =
 	'item_code, base_product_id, title, brand, size, description, image, URL, category_path, aisle, on_sale, price, price_unit, bundle, starting_price, regular_price, price_text, regular_price_text, promo (type single, bogo or multi; message, conditions, savings, valid_from, valid_through), has_coupon and is_order_ahead';
 const GRID = `total, page, page_size (48), total_pages, count, sort, applied_filters, facets and items with ${ITEM}.`;
 const CHARGE =
-	'Failed upstream calls are not charged (they are retried automatically); a not-found is charged.';
+	'Failed calls are not charged (they are retried automatically); a not-found is charged.';
 
 const STORE_ID_DESCRIPTION =
 	'A Publix store number from Find Stores (stores[].store_id), e.g. 1614 (Miami) or 1825 (Atlanta)';

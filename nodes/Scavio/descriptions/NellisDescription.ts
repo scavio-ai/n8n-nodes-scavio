@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Vegas, Phoenix, Houston, Philadelphia, Denver and Dallas), 4 operations, 1 credit each;
 // credits_used is the truth. Shopping Location (6, default Las Vegas) on Search Lots and Get
 // Categories; Get Locations takes it optionally (all 13 warehouses without it). Calls can queue
-// behind the backend's upstream limit, so every operation carries a 240s timeout.
+// behind the backend's concurrency limit, so every operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -23,7 +23,7 @@ const FEES =
 	'Fees as Nellis\'s FAQ and terms state them: a buyer\'s premium added to the winning bid ("typically 15% but may vary based on the auction event"; each item carries buyer_premium_percent), plus sales tax. Pickup only, no shipping.';
 const ITEM =
 	"items with ID (what Get Lot takes), title, URL, current_bid, bid_count, retail_price, buyer_premium_percent, opens, closes, extended, market_status, condition (Nellis's 1-5 star grade and inspection answers), inspection_notes, pickup_location and photos";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NOT_AVAILABLE =
 	'Not available: closed or sold lots in search (read them by ID with Get Lot), search suggestions, shipping (pickup only), UPC or model numbers, buy-now, reserve prices, live bid updates, bidding, watchlists, checkout.';

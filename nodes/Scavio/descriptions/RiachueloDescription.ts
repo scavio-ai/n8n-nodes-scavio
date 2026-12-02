@@ -16,7 +16,7 @@ const PAGE_MS = 180000;
 const SITE =
 	'Riachuelo (riachuelo.com.br, the Brazilian fashion retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID =
 	"24 per page, pages 1 to 500, in the site's sorts, filtered by the listing's own filters in Filters (JSON). Returns page, page_size, total (sold-out products included), total_pages, has_more, count, items (sku for Get Product, name, brand, URL, image, price, list_price, discount_percent, on_sale, price_varies, promo_tag with the coupon or campaign banner the listing shows and its campaign path for Get Deals, seller, colors, categories, sold_out, sizes_in_stock, variations with color, size, sku, the site's sold-out flag and the units it lists per size), filters (ID, label, multi_select, options with label, value and count), price_range, sort, filters_applied and notes.";
 

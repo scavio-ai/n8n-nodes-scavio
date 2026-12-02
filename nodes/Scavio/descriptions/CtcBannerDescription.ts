@@ -35,7 +35,7 @@ export interface CtcBannerConfig {
 }
 
 const SLOW = 'Answers take about 10-90 seconds: allow up to 2 minutes.';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const FOOTNOTE = 'Was price reflects the last national regular price this product was sold for.';
 const PAIR =

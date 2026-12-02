@@ -17,7 +17,7 @@ const request = (url: string, emptyBody = false) => ({
 const trimmed = '={{ String($value).trim() || undefined }}';
 
 const FIRST = 'RockAuto (rockauto.com, the online auto parts catalog based in Madison, Wisconsin)';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const PRICES =
 	"Prices are RockAuto's, in the requested currency as RockAuto converts them for display; shipping is not included (RockAuto prices it per warehouse in its cart).";

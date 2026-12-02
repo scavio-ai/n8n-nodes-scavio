@@ -136,7 +136,7 @@ export const capterraFields: INodeProperties[] = [
 			{ name: 'Reviews URL', value: 'url' },
 		],
 		description:
-			'Whether to identify the product by its Capterra ID or by its reviews URL. Passing back the reviews_url returned by Get Product is the reliable way to page, because the slug that goes with a product ID is case-sensitive upstream.',
+			'Whether to identify the product by its Capterra ID or by its reviews URL. Passing back the reviews_url returned by Get Product is the reliable way to page, because the slug that goes with a product ID is case-sensitive on the source site.',
 	},
 	{
 		displayName: 'Reviews URL',
@@ -214,7 +214,7 @@ export const capterraFields: INodeProperties[] = [
 				default: '',
 				placeholder: 'Notion',
 				description:
-					'Product slug as returned by Search Products or Get Product. It is load-bearing on this operation, unlike on Get Product: it is case-sensitive upstream and a wrong one silently serves page one under a billed 200.',
+					'Product slug as returned by Search Products or Get Product. It is load-bearing on this operation, unlike on Get Product: it is case-sensitive on the source site and a wrong one silently serves page one under a billed 200.',
 				routing: { request: { body: { slug: '={{ $value }}' } } },
 			},
 		],

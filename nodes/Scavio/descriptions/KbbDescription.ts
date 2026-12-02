@@ -15,7 +15,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const FIRST = "Kelley Blue Book (kbb.com, Cox Automotive's car value and research site)";
 const NAME = 'Kelley Blue Book';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_VIN = 'No VIN or stock number is returned.';
 const PRIVATE =

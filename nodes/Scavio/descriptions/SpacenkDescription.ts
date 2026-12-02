@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // operations. Credits: 1 per call; Search Products, Get Category Products and Get Brand Products
 // with Fill All Products up to 5 (one extra call per product filled); credits_used is the truth.
 // Markets uk (default), ie, nl, au; Get Stores is UK only, Get Offers uk or ie. Calls can queue
-// behind the backend's upstream limit, so every operation carries a 240s timeout.
+// behind the backend's concurrency limit, so every operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -21,7 +21,7 @@ const trimmed = '={{ String($value).trim() || undefined }}';
 
 const FIRST =
 	'Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty)';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const TILE =
 	'items with product_id, sku (the shade or size the tile shows), name, brand, URL, image, price, list_price (struck-through price), currency, on_sale, discount_badge, promo_badges, badges, rating, review_count, in_stock, availability and stock_count (online stock of the shade or size shown)';

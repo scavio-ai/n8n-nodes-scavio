@@ -31,7 +31,7 @@ const ALL_OPS = [
 
 const FIRST =
 	'Douglas (douglas.de, the Dusseldorf-based beauty retailer with about 1,960 stores in Europe), on 15 storefronts in 13 countries';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const CREDIT = 'Costs 1 credit (2 on Italy).';
 const SLOW = 'Slow: a listing page takes 5 to 210 seconds.';
 const TILE =

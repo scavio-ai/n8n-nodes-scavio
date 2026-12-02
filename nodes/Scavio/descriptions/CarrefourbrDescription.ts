@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	'Carrefour Brasil (carrefour.com.br: the Mercado grocery site and the www marketplace), Brazil only, Portuguese text, prices in BRL';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const REGION =
 	"On Mercado, CEP or Store (a store_id from Get Stores) gives that region's prices and assortment (region, price_scope regional); without them the site's default prices (price_scope national). www prices are national.";
 const GRID =

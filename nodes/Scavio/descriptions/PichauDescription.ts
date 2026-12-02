@@ -16,7 +16,7 @@ const FAST_MS = 120000;
 const SITE =
 	"Pichau (pichau.com.br, Brazil's PC-parts store), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const ITEM =
 	"items (product_id, sku, url_key for Get Product, URL, name, brand, brand_slug, category, category_path, image, price as the card price, pix_price as the Pix price (Pix is Brazil's instant payment), list_price, discount_percent, pix_discount_percent, installment, available, stock_status, only_x_left, on_promotion, offer with the campaign, ends_at, promo_price, units_left and units_sold, open_box, open_box_state, pre_order, free_shipping, labels, EAN, warranty, product_type, rating, rating_percent, review_count)";
 const GRID = `36 per page, in the site's order, by price or by name, filtered by the listing's own facets in Filters (JSON). Returns URL, page, page_size, sort, total, total_pages, has_more, count, ${ITEM}, facets (key, label, values with value, label and count) and filters_applied.`;

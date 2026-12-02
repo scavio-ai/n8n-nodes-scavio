@@ -49,7 +49,7 @@ const IDS =
 const ITEM =
 	'items with product_id, reference, display_reference, title, URL, seo_slug, section, price, old_price, discount_percent, currency, availability, colors, tags and image, plus total, page and has_more';
 const CHARGE =
-	'Failed upstream calls are not charged; a not-found is charged. China costs 1 credit per call.';
+	'Failed calls are not charged; a not-found is charged. China costs 1 credit per call.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const MARKETS: Array<{ name: string; value: string }> = [

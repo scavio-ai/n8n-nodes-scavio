@@ -13,7 +13,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const SITE = 'Bed Bath & Beyond (bedbathandbeyond.com, the US online home goods store), US only, prices in USD';
 const BILL =
-	'Credits_used says what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+	'Credits_used says what was charged. Failed calls and refused inputs are not charged; a not-found is charged.';
 const NO_STORE = 'Bed Bath & Beyond publishes online stock only: no store stock and no store prices.';
 const LIST =
 	"total, page, total_pages, has_more, sort_applied, count, items (organic) and sponsored_items (the site's sponsored tiles, kept apart) with position, product_id for Get Product, name, URL, image, price, price_max (a range across options), price_text, price_type, base_price, compare_price, compare_type (msrp, was, compare_at), discount_percent, discount_amount, on_sale, sale_ends, promo (the promo badge the page shows, e.g. a code), label (e.g. Best Seller), rating, review_count, option_count, fast_delivery, club_o_rewards; plus facets (ID, name, values with ID, count and URL) and related_searches. Page size varies (about 48 to 81 products); the site serves at most 84 pages of any list.";

@@ -22,7 +22,7 @@ const ITEM =
 	'UPC, name, brand, URL, image, price, list_price, promo_price with promo_ends_at, price_display, unit_price_display, n-for deals, size, in_stock (null when the store has no stock record), stock_level, SNAP eligibility, dietary info, category and rating (average, count, star distribution; no review text)';
 const GRID = `banner, store, total, count and products with ${ITEM}. Only the first page (up to 24 products) is available, with no sort.`;
 const CHARGE =
-	'Failed upstream calls are not charged (they are retried automatically); a not-found is charged.';
+	'Failed calls are not charged (they are retried automatically); a not-found is charged.';
 
 const STORE_ID_DESCRIPTION =
 	"A store's 8-digit location_id from Find Stores, e.g. 70500847. QFC IDs start with 705, Fred Meyer IDs with 701; 024 IDs are Jay C Food Stores or Kroger stores, told apart by the store's own record.";

@@ -13,7 +13,7 @@ const request = (url: string) => ({
 const SITE =
 	'B-Stock (bstock.com, the liquidation marketplace where retailers and brands sell customer returns and overstock by the pallet or truckload), as a visitor who is not signed in sees it';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const MONEY =
 	"Amounts are in each listing's currency (USD for most lots; EUR or GBP for Amazon Europe lots). Bids move live: current_bid, bids and end_time are as of the fetch. retail_value is the seller's stated total retail of the lot. No bidder identities are returned.";
 

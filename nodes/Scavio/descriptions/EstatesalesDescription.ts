@@ -6,7 +6,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // EstateSales.net (estatesales.net, the US estate sale directory run by Vintage Software), 6 operations,
 // 1 credit each; credits_used is the truth. US only, USD, the 50 states and DC. Get Company and Search can
-// take 10 to 50 seconds and calls can queue behind the backend's upstream limit, so every operation carries
+// take 10 to 50 seconds and calls can queue behind the backend's concurrency limit, so every operation carries
 // a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -14,7 +14,7 @@ const request = (url: string) => ({
 
 const FIRST = 'EstateSales.net (estatesales.net, the US estate sale directory run by Vintage Software)';
 const NAME = 'EstateSales.net';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
 const PRIVATE =
 	"Private sellers are never identified: a private sale gives its city, state and ZIP only (no name, phone, street address or coordinates). A company's name, phones, website and address are its public business contact.";

@@ -12,7 +12,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const SITE = 'ThriftBooks (thriftbooks.com, the US online used-book seller), prices in USD';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	"Prices are ThriftBooks' own in USD as shown to a visitor who is not signed in (no member or cart prices).";
 const QTY = 'A New copy quantity of 500 is the most ThriftBooks shows: 500 means 500 or more.';

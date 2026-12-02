@@ -14,7 +14,7 @@ const request = (url: string) => ({
 const SITE =
 	"Buscape and Zoom (buscape.com.br and zoom.com.br, Brazil's price comparison sites; one catalog with the same IDs), Portuguese text, prices in BRL";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const NO_LINKS = 'Store links are not returned.';
 const GRID =
 	'page, page_size, sort, total (capped at 10000: total_capped), total_pages, has_more, count, items (position, type product or offer, product_id for Get Product and Get Offers, offer_id, name, URL, image, category, price as the lowest cash price, installments, store_count, stores, best_offer, price_drop_percent, competitiveness_index, rating, review_count, marketplace, stamps), facets (key, values with counts; send back in Filters), categories, price_range and filters_applied.';

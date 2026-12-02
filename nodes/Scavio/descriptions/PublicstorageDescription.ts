@@ -6,7 +6,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // Public Storage (publicstorage.com, the largest US self-storage operator, now also in Canada),
 // 3 operations, 1 credit each; credits_used is the truth. US (USD, miles) and Canada (CAD, km,
-// English or French). Calls can queue behind the backend's upstream limit, so every operation
+// English or French). Calls can queue behind the backend's concurrency limit, so every operation
 // carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -14,7 +14,7 @@ const request = (url: string) => ({
 
 const FIRST = 'Public Storage (publicstorage.com, the largest US self-storage operator, now also in Canada)';
 const NAME = 'Public Storage';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const UNITS =
 	"units with name, size class, size, dimension, vehicle flag, features, In-Store Rent, Online price, first month rent, first and second month after the promotion, move-in cost, admin fee, lock charge, the promotion (name, label, reward type, amount, length in months) and units left (only where the page says so)";

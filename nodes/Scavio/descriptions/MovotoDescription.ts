@@ -6,14 +6,14 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // Movoto (movoto.com, the US home search site owned by Lower), 5 operations, 1 credit each;
 // credits_used is the truth. US only, USD (no country). Calls can queue behind the backend's
-// upstream limit, so every operation carries a 240s timeout.
+// source limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
 const FIRST = 'Movoto (movoto.com, the US home search site owned by Lower)';
 const NAME = 'Movoto';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_PII =
 	"No listing-agent names, phones, emails or license numbers are returned; brokerage company names are (a brokerage label that is a person's name is null).";

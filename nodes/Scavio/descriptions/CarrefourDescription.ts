@@ -31,7 +31,7 @@ const SCOPE =
 	"Prices: without Store Ref, carrefour.fr's national online price; with Store Ref, that store's shelf price and assortment (they differ by store: Nutella 400 g was 3.99 national, 3.69 at two stores and 4.61 at another). The response says which (store, price_scope). Titles and labels come in French on France, as the site writes them.";
 
 const CHARGE =
-	'Failed upstream calls are not charged (they are retried automatically); a not-found is charged.';
+	'Failed calls are not charged (they are retried automatically); a not-found is charged.';
 const C1 = CHARGE + ' Costs 1 credit.';
 const CM = CHARGE + ' Costs 1 credit (2 on Belgium).';
 

@@ -17,7 +17,7 @@ const PRODUCT_MS = 180000;
 const SITE =
 	'Ferguson (ferguson.com, the US plumbing, HVAC and waterworks distributor), US only, prices in USD as ferguson.com shows them to a visitor who is not signed in (never Pro or account pricing)';
 const BILL =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged (2 credits). credits_used says what was charged.';
+	'Failed calls and refused inputs are not charged; a not-found is charged (2 credits). credits_used says what was charged.';
 const GRID =
 	'Returns total, page, total_pages, has_more, count and items (item for Get Product, name, brand, collection, URL, part_number, manufacturer_part_number, rating, unit_of_measure, price_shown, availability shipping flags). Results carry no prices: Get Product has the price. Store pickup counts are not returned.';
 

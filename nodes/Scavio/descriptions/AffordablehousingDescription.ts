@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // AffordableHousing.com (affordablehousing.com, the US affordable and Section 8 rental site run by
 // Affordable Housing Network), 6 operations. Search Listings and Get Suggestions 2 credits, the other
 // operations 1; credits_used is the truth. US only, USD, English. Pages can take over a minute and
-// calls can queue behind the backend's upstream limit, so every operation carries a 240s timeout.
+// calls can queue behind the backend's concurrency limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
@@ -15,7 +15,7 @@ const request = (url: string) => ({
 const FIRST =
 	'AffordableHousing.com (affordablehousing.com, the US affordable and Section 8 rental site run by Affordable Housing Network)';
 const NAME = 'AffordableHousing.com';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
 const NO_PII =

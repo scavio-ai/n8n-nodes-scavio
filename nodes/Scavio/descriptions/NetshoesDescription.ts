@@ -16,7 +16,7 @@ const FAST_MS = 180000;
 const SITE =
 	"Netshoes (netshoes.com.br, Brazil's sporting-goods store, part of Magalu), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID = (size: number, pages: number) =>
 	`${size} per page, pages 1 to ${pages}, in the site's 7 sorts, filtered by Brand, Gender, Size, Seller, a BRL price range and any facet in Filters (JSON). Returns page, page_size, total (the site caps it at 10000: total_capped), total_pages, has_more, count, title, items (product_id as the colour code for Get Product, product_code, name, brand, department, product_type, URL, image, available, price, list_price, discount_percent, installment_count, rating, review_count, badges, colors, flavors, sizes, other_colors), facets (key, name, values with value, label and count), quick_filters, sort, filters_applied and notes.`;
 const BUYBOX =

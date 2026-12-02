@@ -17,7 +17,7 @@ const request = (url: string) => ({
 const NAME = 'Expedia';
 const FIRST = "Expedia (expedia.com, Expedia Group's travel booking site)";
 const CHARGE =
-	"Failed upstream calls, another market's page and refused inputs are not charged; a not-found is charged.";
+	"Failed calls, another market's page and refused inputs are not charged; a not-found is charged.";
 const COST = `${CHARGE} Costs 2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages (credits_used says what was charged).`;
 const HEAD = 'market, language and currency';
 const LANG = "Labels and texts are in the market's language, as Expedia writes them; field names are English.";

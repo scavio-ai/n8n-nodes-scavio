@@ -16,7 +16,7 @@ const MENU_MS = 180000;
 const SITE =
 	'SupplyHouse.com (supplyhouse.com, the US online plumbing, HVAC and electrical supply store), United States, prices in USD as supplyhouse.com shows them to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	'unit_price is the price of one piece (each), box_price the price of one box of box_quantity pieces; price_tiers are the quantity-break prices; price_hidden true when SupplyHouse does not show the price on the page (no price returned).';
 const LIST =

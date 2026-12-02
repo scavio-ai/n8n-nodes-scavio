@@ -13,7 +13,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const SITE = 'L.L.Bean (llbean.com, the US outdoor apparel and gear retailer)';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	'Prices are as L.L.Bean shows them to a visitor who is not signed in; member and card prices (L.L.Bean Rewards, L.L.Bean Mastercard) are never returned. Prices are national: the same in every store and online.';
 const GRID =

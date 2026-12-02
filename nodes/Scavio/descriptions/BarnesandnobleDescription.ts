@@ -13,7 +13,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const SITE = 'Barnes & Noble (barnesandnoble.com, the US bookseller), US only, prices in USD';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICE =
 	'Price is what Barnes & Noble charges a visitor now, original_price the struck-through price when the page shows one. Member prices are not shown to visitors and are not returned.';
 const GRID =

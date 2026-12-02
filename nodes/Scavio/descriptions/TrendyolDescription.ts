@@ -12,7 +12,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // en), Romania (RON; ro or en), Serbia (RSD; sr or en), Ukraine (UAH; uk or en), Moldova (MDL; ro
 // or en), UAE (AED; en or ar), Saudi Arabia (SAR; ar or en), Qatar, Kuwait, Oman, Bahrain (ar or
 // en) and Azerbaijan (AZN; Turkish). Get Deals and Get Coupons are Turkey only; Get Rankings is not
-// on the 15 English-language EU storefronts. Some operations make two upstream requests, so every
+// on the 15 English-language EU storefronts. Some operations make two fetches, so every
 // operation carries a 120s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
@@ -37,7 +37,7 @@ const PRICES =
 	"Prices are in the market's currency. Each international storefront has its own price list, not a currency conversion of the Turkish price; items there are sold by Trendyol itself or by other sellers (see buy_box and other_sellers on Get Product). original_price is the crossed-out price; lowest_price_badge is the site's 'lowest price of the last N days' tag (a day count only). Trendyol publishes no numeric 30-day lowest price and no price history.";
 const GRID =
 	"36 items per page (at most 138 pages): count (organic), sponsored_count, total (capped at 100000: total_capped), page, total_pages, sort and items with content_id, listing_id, name, brand, category, URL, images, price, original_price, discount_percent, rrp, plus_price, lowest_price_badge, badges, rating, review_count, favourites and orders (the site's rounded text), seller (ID) and sponsored (flagged, kept, repeating across pages).";
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const MARKETS: Array<{ name: string; value: string }> = [

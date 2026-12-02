@@ -901,7 +901,7 @@ export const googleFields: INodeProperties[] = [
 				type: 'boolean',
 				default: true,
 				description:
-					'Whether to make the follow-up call and inline the full AI Overview when Google defers it. Enabled by default; turn off to skip that extra upstream request.',
+					'Whether to make the follow-up call and inline the full AI Overview when Google defers it. Enabled by default; turn off to skip that extra fetch.',
 				routing: { request: { body: { resolve_ai_overview: '={{ $value }}' } } },
 			},
 			{

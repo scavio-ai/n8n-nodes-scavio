@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	"Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site), Portuguese text as published";
 const ONE =
-	'Refused inputs and upstream failures are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Refused inputs and failed calls are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PII =
 	"Consumer names, emails, IPs, user IDs, phones and cities are never returned (the consumer's state is); a consumer's name in a company's greeting is replaced with [nome].";
 const ITEM =
@@ -76,7 +76,7 @@ export const reclameaquiOperations: INodeProperties[] = [
 				name: 'Get Company Complaints',
 				value: 'complaints',
 				action: 'Get reclameaqui company complaints',
-				description: `One company's complaints on ${SITE}, newest first, with the site's tabs (status), category, product and problem filters, Black Friday purchases and a keyword inside the company; 5 or 10 a page, up to 51 pages of 10 per filter combination, with the exact total: total, total_pages, reachable_pages, ${ITEM}, filters (categories, products, problems with IDs and counts) and note. ${PII} Captured 2026-11-27: Nubank had 164495 resolved complaints. Costs 1 credit by Company ID, 2 by Shortname (3 when the search misses it); credits_used says what was charged. Refused inputs and upstream failures are not charged; a not-found is charged.`,
+				description: `One company's complaints on ${SITE}, newest first, with the site's tabs (status), category, product and problem filters, Black Friday purchases and a keyword inside the company; 5 or 10 a page, up to 51 pages of 10 per filter combination, with the exact total: total, total_pages, reachable_pages, ${ITEM}, filters (categories, products, problems with IDs and counts) and note. ${PII} Captured 2026-11-27: Nubank had 164495 resolved complaints. Costs 1 credit by Company ID, 2 by Shortname (3 when the search misses it); credits_used says what was charged. Refused inputs and failed calls are not charged; a not-found is charged.`,
 				routing: request('/api/v1/reclameaqui/complaints'),
 			},
 			{

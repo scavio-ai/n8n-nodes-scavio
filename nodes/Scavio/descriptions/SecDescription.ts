@@ -138,7 +138,7 @@ export const secFields: INodeProperties[] = [
 		displayOptions: { show: { resource: ['sec'], operation: ['concept'] } },
 		routing: { request: { body: { concept: '={{ $value }}' } } },
 		description:
-			'XBRL concept tag, CASE-SENSITIVE: netincomeloss is a 404 upstream, not a match. Run Get XBRL Facts Index first to list what this filer actually reports.',
+			'XBRL concept tag, CASE-SENSITIVE: netincomeloss is a 404 on the source site, not a match. Run Get XBRL Facts Index first to list what this filer actually reports.',
 	},
 
 	// -- Search Filings Full Text --

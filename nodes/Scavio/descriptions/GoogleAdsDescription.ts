@@ -79,7 +79,7 @@ export const googleAdsFields: INodeProperties[] = [
 		},
 		routing: { request: { body: { advertiser_id: '={{ $value }}' } } },
 		description:
-			'Advertiser ID as returned by Find Advertisers. Its shape is checked before any upstream request, so a typo costs no credits.',
+			'Advertiser ID as returned by Find Advertisers. Its shape is checked before any fetch, so a typo costs no credits.',
 	},
 	{
 		displayName: 'Domain',
@@ -217,7 +217,7 @@ export const googleAdsFields: INodeProperties[] = [
 				default: 40,
 				typeOptions: { minValue: 1, maxValue: 100 },
 				description:
-					'Rows per page, 1 to 100. 100 is a hard upstream ceiling rather than a Scavio policy: Google answers a larger request with zero rows instead of an error.',
+					'Rows per page, 1 to 100. 100 is a hard ceiling on the source site rather than a Scavio policy: Google answers a larger request with zero rows instead of an error.',
 				routing: { request: { body: { limit: '={{ $value }}' } } },
 			},
 			{

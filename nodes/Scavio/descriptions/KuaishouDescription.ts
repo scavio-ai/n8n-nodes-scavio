@@ -347,7 +347,7 @@ export const kuaishouFields: INodeProperties[] = [
 				default: 20,
 				typeOptions: { minValue: 1, maxValue: 50 },
 				description:
-					'How many replies to return per call, 1 to 50. Leave this off to take whatever the upstream returns.',
+					'How many replies to return per call, 1 to 50. Leave this off to take whatever the source site returns.',
 				routing: { request: { body: { count: '={{ $value }}' } } },
 			},
 			{

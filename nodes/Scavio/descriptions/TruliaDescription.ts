@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Trulia (trulia.com, Zillow Group's home and neighborhood site), 5 operations, 1 credit each;
 // credits_used is the truth. US only, USD (no country). Spanish (language es) exists only where Trulia
 // publishes Spanish pages: rental searches, buildings and neighborhoods. Get Neighborhood with the market
-// snapshot reads a second page and can take longer, and calls can queue behind the backend's upstream
+// snapshot reads a second page and can take longer, and calls can queue behind the backend's concurrency
 // limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -15,7 +15,7 @@ const request = (url: string) => ({
 
 const FIRST = "Trulia (trulia.com, Zillow Group's home and neighborhood site)";
 const NAME = 'Trulia';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_PII =
 	'No listing-agent names, phones, emails or license numbers and no reviewer names are returned; brokerage company names are.';

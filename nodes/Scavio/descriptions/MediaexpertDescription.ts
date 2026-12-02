@@ -6,7 +6,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // Media Expert, 13 operations, billed on actual cost: 1 to 3 credits per call (credits_used in
 // each response). One store: mediaexpert.pl (Poland, PLN), so there is no Country. Calls can
-// queue behind the backend's upstream limit, so every operation carries a 240s timeout, like
+// queue behind the backend's concurrency limit, so every operation carries a 240s timeout, like
 // Argos.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -20,7 +20,7 @@ const ITEM =
 const LIST =
 	'plus total (Media Expert stops counting at 5,000: total_capped), total_pages (up to 100), has_more, count and facets (each value carries the filter to send back in Filters).';
 const LIST_CREDITS = 'Costs 1 credit unsorted, 3 credits with a sort or when Media Expert loads the list lazily (one more lookup for the rest of the page).';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const pageOption: INodeProperties = {
 	displayName: 'Page',

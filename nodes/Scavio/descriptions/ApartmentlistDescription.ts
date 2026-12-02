@@ -13,7 +13,7 @@ const request = (url: string) => ({
 
 const FIRST = 'Apartment List (apartmentlist.com, the US rental search site)';
 const NAME = 'Apartment List';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_PII = 'No reviewer names are returned.';
 const SUMMARY =

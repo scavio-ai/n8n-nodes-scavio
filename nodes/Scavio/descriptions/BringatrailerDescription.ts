@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Bring a Trailer (bringatrailer.com, the online collector-car auction site owned by Hearst),
 // 8 operations, 1 credit each; credits_used is the truth. One site (no country); amounts in each
 // lot's own currency. Get Live Auctions reads every live lot in one call (20 seconds to 3
-// minutes) and calls can queue behind the backend's upstream limit, so every operation carries
+// minutes) and calls can queue behind the backend's concurrency limit, so every operation carries
 // a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -17,7 +17,7 @@ const request = (url: string, emptyBody = false) => ({
 const FIRST =
 	'Bring a Trailer (bringatrailer.com, the online collector-car auction site owned by Hearst)';
 const NAME = 'Bring a Trailer';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const CUR = "Amounts are in each lot's own currency (USD, EUR, GBP and others, as the site shows it).";
 const PRIV = 'No usernames, member profile links, chassis numbers / VINs or seller ZIP codes are returned.';

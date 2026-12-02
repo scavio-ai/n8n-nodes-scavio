@@ -16,9 +16,9 @@ const FAST_MS = 120000;
 const SITE =
 	'O Boticario or Eudora (boticario.com.br, eudora.com.br, the beauty brands of Grupo Boticario; Brand picks the storefront), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const PAGE =
-	"Costs 1 credit, 2 when the page needs a second route (credits_used says what was charged). Pages come from the site's own cache: prices can be up to about 15 minutes old. Failed upstream calls and refused inputs are not charged; a not-found is charged.";
+	"Costs 1 credit, 2 when the page needs a second route (credits_used says what was charged). Pages come from the site's own cache: prices can be up to about 15 minutes old. Failed calls and refused inputs are not charged; a not-found is charged.";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID =
 	"36 per page in 7 sorts, filtered by product brand, line, category, rating, price and any other facet: page, page_size, total, total_pages, has_more, count, sort, title, redirected_to, items (position, SKU for Get Product, Get Prices and Get Delivery and Pickup, name, product_brand, URL, slug, image, price (card price), pix_price (Pix is Brazil's instant payment), was_price, discount_percent, installments, badges, available, free_shipping, deal_ends_at, rating, review_count), facets (key, name, values; send back in Facets), price_ranges, filters_applied and notes.";
 
@@ -226,7 +226,7 @@ export const boticarioOperations: INodeProperties[] = [
 				name: 'Get Prices',
 				value: 'prices',
 				action: 'Get boticario prices',
-				description: `Current prices of up to 10 SKUs on ${SITE}, one SKU lookup per SKU: requested, count, found and items (SKU, found, name, slug, URL, product_brand, department, price, was_price, discount_percent, pix_price, installments, shade, presentation, image, seller). Unknown SKUs come back found false; if none is found, a charged not-found. Costs 1 credit per 5 SKUs (credits_used says what was charged); failed upstream calls and refused inputs are not charged. Captured 2026-11-27: 3 SKUs all found for 1 credit, B01863 at 59.90 BRL (was 99.90).`,
+				description: `Current prices of up to 10 SKUs on ${SITE}, one SKU lookup per SKU: requested, count, found and items (SKU, found, name, slug, URL, product_brand, department, price, was_price, discount_percent, pix_price, installments, shade, presentation, image, seller). Unknown SKUs come back found false; if none is found, a charged not-found. Costs 1 credit per 5 SKUs (credits_used says what was charged); failed calls and refused inputs are not charged. Captured 2026-11-27: 3 SKUs all found for 1 credit, B01863 at 59.90 BRL (was 99.90).`,
 				routing: request('/api/v1/boticario/prices', FAST_MS),
 			},
 			{

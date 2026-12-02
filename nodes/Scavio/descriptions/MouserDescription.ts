@@ -14,7 +14,7 @@ const request = (url: string) => ({
 const SITE =
 	'Mouser Electronics (mouser.com, the electronic component distributor), prices as the storefront shows them to a visitor who is not signed in, per piece; stock as the page shows it when fetched';
 const BILL =
-	'Costs 2 credits. Failed upstream calls and refused inputs are not charged; a not-found is charged. credits_used says what was charged.';
+	'Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged. credits_used says what was charged.';
 
 const market = (name: string, operation: string): INodeProperties => ({
 	displayName: 'Market',

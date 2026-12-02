@@ -16,7 +16,7 @@ const FAST_MS = 120000;
 const SITE =
 	"Enjoei (enjoei.com.br, Brazil's second-hand fashion marketplace), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRIVACY = 'Seller names, avatars and cities are never returned: the seller is its @handle.';
 const LIST =
 	"page, total (Enjoei's count stops at 10000: total_capped), count, has_more, next_cursor (send it back in Cursor for the next page), items (id for Get Product, URL, title, brand, price, original_price before the seller's discount, discount_percent, condition new or used, size, sizes, shipping free and type, department, category, subcategory, image, tags, bundle_allowed, seller_handle for the shop operations), page_size, facets (brands with counts, departments, subcategories, sizes and store kinds, with the slugs the options take) and notes.";

@@ -16,7 +16,7 @@ const FAST_MS = 180000;
 const SITE =
 	'Dafiti (dafiti.com.br, the Brazilian fashion marketplace), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID = `48 results per page plus the site's sponsored slots, in the site's 5 sorts. Returns title, page, page_size, total, total_pages, has_more, count, sponsored_count, sort, items (sku for Get Sizes and Stock and Get Product, product_id, name, brand, color, URL, image, price as the Pix price where pix_price is set, list_price, discount_percent, pix_price (Pix is Brazil's instant payment), card_price, max_installments, categories, sponsored, marketplace when a partner store sells it) and notes.`;
 const SIZES =
 	"sizes (size, sku, in_stock, units exact from 0 to 10, more_than_10 when the site gives more than 10 rather than a count, stock_message, delivery_type as proprio for Dafiti's own stock, fulfillment for a partner store's stock delivered by Dafiti or drop_shipping for one sent by the partner store, sold_by_dafiti, delivered_by_dafiti, store_name)";

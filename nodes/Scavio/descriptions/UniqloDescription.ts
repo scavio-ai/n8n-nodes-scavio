@@ -39,7 +39,7 @@ const ITEM =
 	'items with product_id, price_group, title, URL, gender, price, promo_price, currency, discount_percent, on_sale, limited_offer, price_flags, colors, sizes, lengths, rating, review_count and image, plus total, page, has_more and facets';
 const FULL =
 	'United States, Japan and South Korea only; other countries answer 400 before anything is charged.';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const FULL_MARKETS = [
 	{ name: 'Japan', value: 'jp' },

@@ -13,7 +13,7 @@ const request = (url: string) => ({
 
 const FIRST = 'Autotrader (autotrader.com, the US car marketplace run by Cox Automotive)';
 const NAME = 'Autotrader';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
 const DEAL =
 	"deal_label is Autotrader's own label (Great, Good) as Autotrader gives it, based on the Kelley Blue Book Fair Purchase Price range: kbb_fair_purchase_price (amount, low, high, delta: that price minus the listing price, negative = above it), as given.";

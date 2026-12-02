@@ -14,7 +14,7 @@ const request = (url: string, body?: Record<string, unknown>) => ({
 const SITE =
 	"QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group; QVC markets us (USD), uk (GBP), de and it (EUR) and jp (JPY), HSN US only, in each storefront's language and currency";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const QVC_PRICE =
 	"price is the current selling price; qvc_price is QVC's own everyday price; special_price names QVC's price code as given (TSV = Today's Special Value, SPB = Black Friday Sale) with its window when given; easy_pay lists Easy Pay instalments as given.";
 const HSN_PRICE =

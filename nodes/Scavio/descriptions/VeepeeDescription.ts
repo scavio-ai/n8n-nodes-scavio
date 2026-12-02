@@ -17,7 +17,7 @@ const SCOPE = "Veepee's flash sales and keyword search are reserved for signed-i
 const PRICE =
 	'price, price_from (a from-price), lowest_price_30_days or comparison_price (the struck-through price under the name of the page\'s own note on it), reference_price_note and discount_percent';
 const CARD = `item_id, name, brand, color, seller_id, category_path, URL, image, ${PRICE}`;
-const BILL = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 
 const SORT: INodeProperties['options'] = [
 	{ name: 'Price, Highest First', value: 'price_desc' },

@@ -14,7 +14,7 @@ const request = (url: string) => ({
 const SITE =
 	'Drogasil and Droga Raia (drogasil.com.br and drogaraia.com.br, the pharmacy chains of RD Saude), Brazil only, Portuguese text';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	"Prices in BRL are the site's default online price (a reference price, not a per-store price).";
 const GRID =

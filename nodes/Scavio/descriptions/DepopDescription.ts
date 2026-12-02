@@ -29,7 +29,7 @@ const MARKET_PRICE =
 	"buyer_market_price is true when the listing is priced in the market's currency; false means another currency, which Depop shows unconverted with the listing's own price block (Get Product too). List items carry no seller country: Get Product has seller.country.";
 const TEXT =
 	"Depop's interface is English in every storefront; titles and descriptions are what sellers wrote (often German, French or Italian on de, fr, it).";
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const listOptions = (withBrandIds: boolean) => {
 	const options: INodeProperties[] = [

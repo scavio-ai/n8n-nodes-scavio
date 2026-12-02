@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // CarMax (carmax.com, the largest US used-car retailer, with 263 stores in 42 states and
 // no-haggle prices), 12 operations, 1 credit each; credits_used is the truth. US only, USD (no
 // country). Search Cars and Get Store Inventory need a US ZIP (CarMax prices shipping to it).
-// 100 cars a page can take CarMax 80 seconds and calls can queue behind the backend's upstream
+// 100 cars a page can take CarMax 80 seconds and calls can queue behind the backend's concurrency
 // limit, so every operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -17,7 +17,7 @@ const request = (url: string, emptyBody = false) => ({
 const FIRST =
 	'CarMax (carmax.com, the largest US used-car retailer, with 263 stores in 42 states and no-haggle prices)';
 const NAME = 'CarMax';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_VIN = 'No VIN is returned.';
 const LIST =

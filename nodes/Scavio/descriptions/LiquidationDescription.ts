@@ -14,7 +14,7 @@ const request = (url: string) => ({
 const SITE =
 	'Liquidation.com (liquidation.com, the US online liquidation auction site of Liquidity Services), as a visitor who is not signed in sees it';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const MONEY =
 	"Amounts in USD, or CAD for lots in Canadian warehouses (Brampton, ON); the buyer's premium, shipping and sales tax come on top of a bid. est_retail is the seller's stated retail value. Seller handles are as the site shows them; bidder identities are not returned.";
 

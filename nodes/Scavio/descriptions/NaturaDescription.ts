@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	"Natura (the Brazilian beauty brand of Natura &Co) on its own storefronts in Brazil, Argentina, Chile, Colombia, Mexico and Peru, text in the market's language, prices in its currency";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	'Prices are as Natura shows them to a visitor who is not signed in: no consultant prices, no regional prices by CEP / postal code.';
 const GRID =

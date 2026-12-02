@@ -16,7 +16,7 @@ const PAGE_MS = 180000;
 const SITE =
 	'MSC Industrial Supply (mscdirect.com, the US metalworking and MRO distributor), United States, prices in USD: the Web Price MSC shows to a visitor who is not signed in (account pricing may differ)';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 5 credits (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 5 credits (credits_used says what was charged).';
 const ORDER =
 	'price (the Web Price as MSC shows it), price_text, price_unit (ea. or per 100), price_per_quantity (1 or 100), unit_price (price / price_per_quantity, computed by Scavio), order_unit, minimum_order_quantity, order_multiple';
 const LIST = `24 products per page, up to page 400. Returns page, page_size, sort, total, total_pages, has_more, count, items (msc_number for Get Product, name, subtitle, brand, mfr_number, URL, image, ${ORDER}, minimum_order_price, availability, in_stock, rating, review_count, alternative_msc_numbers), categories (name, navid for Get Category Products, count), brands, brand_count, filters (in stock, made in USA, clearance, new additions, eco-friendly item counts), ratings, attributes and note.`;

@@ -39,7 +39,7 @@ const SOLD_CAP =
 	"Sold listings stop at 10 pages = 480 per query and filter combination (Poshmark's own limit): narrow with filters or split by price range to reach more.";
 const GLOBAL =
 	"Listing IDs and closets are global: they open from either market, in the listing's own currency (no conversion).";
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const DEPARTMENTS = ['Women', 'Men', 'Kids', 'Home', 'Pets', 'Electronics'];
 const departmentOptions = DEPARTMENTS.map((d) => ({ name: d, value: d }));

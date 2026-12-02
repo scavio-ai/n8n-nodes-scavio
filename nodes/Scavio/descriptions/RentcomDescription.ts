@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Rent.com (rent.com) and Apartment Guide (apartmentguide.com, the same rentals), the US rental
 // listing sites run by Redfin, 6 operations, 1 credit each; credits_used is the truth. US only, USD
 // (no country). Apartment Guide takes city and state (with one beds value) or a ZIP, and page; every
-// other search filter is Rent.com only. Calls can queue behind the backend's upstream limit, so every
+// other search filter is Rent.com only. Calls can queue behind the backend's concurrency limit, so every
 // operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -16,7 +16,7 @@ const request = (url: string) => ({
 const FIRST =
 	'Rent.com (rent.com) and Apartment Guide (apartmentguide.com, the same rentals), the US rental listing sites run by Redfin';
 const NAME = 'Rent.com';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_CONTACT =
 	'No phone number, email or agent or landlord name is returned; the management company is given only for listings a property manager pays to list.';

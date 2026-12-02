@@ -13,7 +13,7 @@ const request = (url: string) => ({
 
 const NAME = 'Academy Sports + Outdoors';
 const ONE =
-	'A not-found is charged; failed upstream calls and refused inputs are not. Costs 1 credit (credits_used says what was charged).';
+	'A not-found is charged; failed calls and refused inputs are not. Costs 1 credit (credits_used says what was charged).';
 
 const ITEM =
 	"position, ID, part_number (what Get Store Availability takes), name, brand, slug and URL (what Get Product takes), image, price and price_max (current), was_price, saving and percent_off (the tile's default variant, as Academy lists them), price_in_cart (Academy shows the lowest price only in the cart), promotion (message, promo_price), rating, review_count, badges (Academy's deal tags: Hot Deal, Clearance, New...), color_count, ecom_code (Academy's selling code as given), special_order, ships_to_store, same_day_delivery, free_shipping and default_variant";

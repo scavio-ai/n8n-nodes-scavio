@@ -26,7 +26,7 @@ const IDS =
 	'Item, category, brand and seller IDs are per market: an ID from the US is not valid on Japan.';
 const DEPTH =
 	'US 50 per page up to page 20 (later pages can repeat earlier items: dedupe by item_id), Japan 120 per page up to page 91. total stops at 10,000 on US and 15,000 on Japan (that many or more).';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const statusOption = {
 	displayName: 'Status',

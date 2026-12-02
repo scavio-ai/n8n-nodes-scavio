@@ -42,7 +42,7 @@ const OMNIBUS =
 	'lowest_price_30d is the EU price disclosure Allegro shows next to a discount: the lowest price in the 30 days before the discount. It is null without a discount and is not a price history: to track prices, poll and store your own.';
 
 const NOTE =
-	"Titles, parameters and labels come back in the site's language (Polish on Poland). sk and hu calls can take up to about a minute. Failed upstream calls are not charged (they are retried automatically); a not-found is charged. Costs 2 credits.";
+	"Titles, parameters and labels come back in the site's language (Polish on Poland). sk and hu calls can take up to about a minute. Failed calls are not charged (they are retried automatically); a not-found is charged. Costs 2 credits.";
 
 const SORT_OPTIONS = [
 	{ name: 'Ending Soonest (Auctions)', value: 'ending_soonest' },

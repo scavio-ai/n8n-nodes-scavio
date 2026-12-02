@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	'Casas Bahia (casasbahia.com.br, the Brazilian retailer of Grupo Casas Bahia, with its Extra and Ponto stores), Brazil only, Portuguese text, prices in BRL';
 const TWO =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 2 credits (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits (credits_used says what was charged).';
 const NO_PRICES =
 	"List items carry no prices: run Get Product with an item's SKU for its price, Pix price, installments and sellers.";
 const GRID =

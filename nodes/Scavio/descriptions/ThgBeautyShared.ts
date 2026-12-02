@@ -4,7 +4,7 @@ import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 // (CultbeautyDescription.ts) resources: both sites run on one backend route builder
 // (backend/src/routes/thg-beauty.ts), 7 operations, 1 credit each; credits_used is the truth.
 // Market (each site's own list) on every operation, and a Currency select for each market whose
-// currency selector offers more than one currency. Calls can queue behind the backend's upstream
+// currency selector offers more than one currency. Calls can queue behind the backend's concurrency
 // limit, so every operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -51,7 +51,7 @@ export interface ThgBeautyConfig {
 	examples: { query: string; sku: string; suggest: string; letter: string };
 }
 
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 const ALL_OPS = ['search', 'list', 'product', 'suggestions', 'offers', 'brands', 'categories'];

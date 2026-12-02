@@ -16,7 +16,7 @@ const SEARCH_MS = 300000;
 const SITE =
 	'McMaster-Carr (mcmaster.com, the US industrial-supply catalog), United States, prices in USD as the site shows them to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const CATALOG =
 	'McMaster-Carr sells under its own part numbers: no manufacturer part numbers, UPCs, reviews, stores or deals.';
 

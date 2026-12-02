@@ -9,7 +9,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // answer); Search Across Stores 3 for up to 5 stores, 4 for 6 to 10. United States on every
 // operation; Canada (instacart.ca, CAD, a postal code as ZIP) on every operation except Search
 // Across Stores and Get Reviews, which are US only and send no country. Language French is
-// Canada only and not offered on Get Suggestions. Calls can queue behind the backend's upstream
+// Canada only and not offered on Get Suggestions. Calls can queue behind the backend's concurrency
 // limit, so every operation carries a 240s timeout, like AutoZone.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -23,7 +23,7 @@ const ITEM =
 const LIST = 'plus priced_for, total, total_pages, has_more and count.';
 const NOT_AVAILABLE =
 	'Not available: delivery and service fees or order minimums as numbers (Instacart shows them at checkout), coupons, Instacart+ member prices, account, order or cart data.';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const COST = 'Costs 1 credit.';
 
 const ZIP_OPS = [

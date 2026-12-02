@@ -6,14 +6,14 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // HotPads (hotpads.com, Zillow Group's rental search site), 5 operations, 1 credit each;
 // credits_used is the truth. US only (incl. DC and Puerto Rico), USD; HotPads Canada is refused.
-// Calls can queue behind the backend's upstream limit, so every operation carries a 240s timeout.
+// Calls can queue behind the backend's concurrency limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
 const FIRST = "HotPads (hotpads.com, Zillow Group's rental search site)";
 const NAME = 'HotPads';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_PII =
 	'Landlord and agent names, phones and emails are not returned; the company name is given for property-managed listings.';

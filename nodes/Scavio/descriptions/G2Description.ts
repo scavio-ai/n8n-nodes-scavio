@@ -113,7 +113,7 @@ export const g2Fields: INodeProperties[] = [
 		},
 		routing: { request: { body: { product_id: '={{ $value }}' } } },
 		description:
-			'G2 product slug such as notion, or the numeric G2 ID such as 82623 passed as a string. Both resolve on the same upstream path, and Search Products returns both on every row.',
+			'G2 product slug such as notion, or the numeric G2 ID such as 82623 passed as a string. Both resolve on the same source page, and Search Products returns both on every row.',
 	},
 	{
 		displayName: 'Product URL',

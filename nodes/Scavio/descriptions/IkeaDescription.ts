@@ -95,7 +95,7 @@ const ITEM =
 	'item_no, name, type_name, design, measure_text, URL, image, price, previous_price, discount_percent, price_tag (family_price, new_lower_price, time_restricted_offer (a limited-time reduced price), lower_price_in_store, new_product, discontinued or none), lowest_price, rating, rating_count (per market as shown; many markets share one pool, some show none), badge, colors, variants, last_chance, category_path and availability (with a store ID)';
 const GRID = `total, page, page_size, total_pages, count, sort, applied_filters, facets and items with ${ITEM}.`;
 const CHARGE =
-	'Failed upstream calls are not charged (they are retried automatically); a not-found is charged.';
+	'Failed calls are not charged (they are retried automatically); a not-found is charged.';
 
 const countryField = (
 	markets: Array<{ name: string; value: string }>,

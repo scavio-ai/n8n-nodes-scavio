@@ -16,7 +16,7 @@ const FAST_MS = 120000;
 const SITE =
 	"Terabyteshop (terabyteshop.com.br, Brazil's PC-parts store), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const ITEM =
 	'items (product_id for Get Product, name, URL, image, brand, category, GTIN, MPN, price as the card price, pix_price as the Pix price, list_price, discount_percent, installment, available, open_box, free_shipping, on_promotion, offer with the campaign and its end, units_sold, best_seller_rank, rating, review_count, coupon, labels)';
 const GRID = `30 per page, in the site's order or by price, filtered by Subcategory and spec Filters (JSON). Returns category, URL, page, page_size, sort, total, total_pages, has_more, count, ${ITEM} (listing cards carry the Pix price, list price and installments; the card total is on Get Product), facets (price range, subcategories, brands with brand_id, spec attributes with their keys and values), filters_applied and notes.`;

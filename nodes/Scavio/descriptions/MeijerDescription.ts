@@ -18,7 +18,7 @@ const STORE =
 const ITEM =
 	'meijer_id, upc, ean13, name, URL, image, price, regular_price, clearance_price, pricing_unit, price_per_sold_by_unit, price_text, multi_buy, on_sale, on_clearance, savings_text, stock_status, promotions, mperks, wic_eligible, pickup and delivery flags and sponsored';
 const LIST = `total, page, max_page, count, has_more, items (${ITEM}) and facets with counts (brand, price, promotions, ways to save, EBT-SNAP and WIC, fulfillment, sold by)`;
-const BILL = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 
 const STORE_ID_DESCRIPTION = 'A Meijer store number from Find Stores (stores[].store_id), e.g. 295 (Franklin, IN)';
 const STORE_PRICED_OPS = ['search', 'product', 'category', 'deals'];

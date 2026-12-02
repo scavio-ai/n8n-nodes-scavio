@@ -15,7 +15,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const RK = 'Rakuten (rakuten.com, the cashback site, formerly Ebates)';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const LINKS =
 	"Rakuten's shopping-trip links are never returned: page_path is the store's Rakuten page path as a plain identifier.";
 const NO_DATES =
@@ -122,7 +122,7 @@ export const rakutenOperations: INodeProperties[] = [
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get rakuten search suggestions',
-				description: 'The rakuten.com search box suggestions (US): stores (total and items with store_id, name, slug, page_path, rate_text, amount, type, up_to, in_store_text, logo) and product terms with their categories. Failed upstream calls and refused inputs are not charged. Costs 1 credit (credits_used says what was charged).',
+				description: 'The rakuten.com search box suggestions (US): stores (total and items with store_id, name, slug, page_path, rate_text, amount, type, up_to, in_store_text, logo) and product terms with their categories. Failed calls and refused inputs are not charged. Costs 1 credit (credits_used says what was charged).',
 				routing: request('/api/v1/rakuten/suggestions'),
 			},
 			{

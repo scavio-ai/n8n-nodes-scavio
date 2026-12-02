@@ -14,7 +14,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	'Abercrombie & Fitch Co. (abercrombie.com: Abercrombie & Fitch, abercrombie kids, YPB; hollisterco.com: Hollister, Gilly Hicks), chosen with Brand';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICE =
 	"Price (text, current, original, was, discount_text, flag) is as the storefront shows it; member_price (text, value, label) is the member price the site shows to every visitor, with the site's own label such as Black Friday Price.";
 const WD =
@@ -209,7 +209,7 @@ export const abercrombieOperations: INodeProperties[] = [
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get abercrombie and fitch reviews',
-				description: `The 8 newest reviews of one ${SITE} product as its product page shows them (storefronts us, ca, uk, eu and eu_de): total, count, summary (average, count, distribution, recommended_count, not_recommended_count, fit_average) and reviews (ID, rating, title, text, submitted_at, recommended, incentivized, syndicated, language, fit_rating, ratings, helpful votes, brand_responses). No reviewer names; no deeper pages, sorts or star filters. Takes 15 to 60 seconds. Captured 2026-11-27: the Baggy Jean had 3676 reviews averaging 4.81, fit average 3.09. Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit with the product URL, 2 without it (credits_used says what was charged).`,
+				description: `The 8 newest reviews of one ${SITE} product as its product page shows them (storefronts us, ca, uk, eu and eu_de): total, count, summary (average, count, distribution, recommended_count, not_recommended_count, fit_average) and reviews (ID, rating, title, text, submitted_at, recommended, incentivized, syndicated, language, fit_rating, ratings, helpful votes, brand_responses). No reviewer names; no deeper pages, sorts or star filters. Takes 15 to 60 seconds. Captured 2026-11-27: the Baggy Jean had 3676 reviews averaging 4.81, fit average 3.09. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit with the product URL, 2 without it (credits_used says what was charged).`,
 				routing: request('/api/v1/abercrombie/reviews'),
 			},
 			{

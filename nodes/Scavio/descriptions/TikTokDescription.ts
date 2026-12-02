@@ -59,7 +59,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getMusicVideos',
 				action: 'Get tiktok sound videos',
 				description:
-					'Videos that use a TikTok sound, about 14 per page (Count is ignored upstream). Costs 1 credit.',
+					'Videos that use a TikTok sound, about 14 per page (Count is ignored by the source site). Costs 1 credit.',
 				routing: { request: { method: 'POST', url: '/api/v1/tiktok/music/videos' } },
 			},
 			{
@@ -861,7 +861,7 @@ export const tiktokFields: INodeProperties[] = [
 				type: 'number',
 				default: 10,
 				typeOptions: { minValue: 1, maxValue: 30 },
-				description: 'Videos per page (1-30). Ignored upstream; pages hold about 14.',
+				description: 'Videos per page (1-30). Ignored by the source site; pages hold about 14.',
 				routing: { request: { body: { count: '={{ $value }}' } } },
 			},
 		],

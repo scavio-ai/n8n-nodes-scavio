@@ -19,7 +19,7 @@ const ALL_OPS = ['product', 'store-stock', 'stores', 'store'];
 const FIRST =
 	'Boots (boots.com, the UK health and beauty retailer with over 1,800 stores, and boots.ie in Ireland)';
 const CHARGE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups).';
 const NOT_AVAILABLE =
 	'Boots search is not available yet: start from a Boots product link or its 8-digit product ID. Not available: category, brand and deal lists, reviews, ratings, type-ahead, stock counts, price history (poll and store the answers).';
 

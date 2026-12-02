@@ -10,7 +10,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Vehicles, Find Stores, Get Store and Get Categories; Mexico on Get Vehicles, Find Stores, Get
 // Store and Get Categories only. Get Category Products, Get Brand Products, Get Reviews, Get
 // Clearance and Get Rebates are US only and send no country. Lists are the first 24 results
-// only (no paging). Brazil pages are slow and calls can queue behind the backend's upstream
+// only (no paging). Brazil pages are slow and calls can queue behind the backend's concurrency
 // limit, so every operation carries a 240s timeout, like HEMA.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -24,7 +24,7 @@ const ITEM =
 	'items with id (for Get Product and Get Reviews), part_number, name, brand, part_type, URL, image, location, fitment (type and vehicle_fit), oem_part_number, oem_brand, price, was_price, deal_price, discount_percent, core_charge, warranty, clearance and availability per fulfilment option (no rating on list items)';
 const LIST =
 	"plus priced_for, total (as AutoZone reports it), count and facets (each facet key and value is what Filters takes). AutoZone's pages list the first 24 results only: narrow with one filter, a price range or a sort.";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const COST = 'Costs 1 credit.';
 const BR_COST = 'Costs 1 credit in the US, 2 in Brazil.';
 

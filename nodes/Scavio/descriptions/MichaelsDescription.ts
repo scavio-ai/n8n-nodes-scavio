@@ -9,7 +9,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // more call finds its code path). credits_used is the truth. Country us (www.michaels.com, USD)
 // or ca (canada.michaels.com, CAD), language en or fr (Canada only); Find Stores, Get Categories
 // and Get Search Suggestions are US only and send no country. Calls can queue behind the
-// backend's upstream limit, so every operation carries a 240s timeout, like Tractor Supply.
+// backend's concurrency limit, so every operation carries a 240s timeout, like Tractor Supply.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -22,7 +22,7 @@ const ITEM =
 	'items with sku (for Get Product, Get Store Stock and Get Store Inventory), name, URL, image, price, was_price, price_text, was_price_text, on_sale, discount_percent, unit_price, rating, review_count, seller_type (Michaels, Marketplace or Pro items mixed in the list), pickup and delivery flags, colors and promotions with Michaels\'s own start and end dates';
 const LIST =
 	'plus market, total, page, page_size, total_pages and facets (each key and value is what Filters takes).';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
 const CAT_COST = `${CHARGE} Costs 2 credits with a category code path, 4 with a /shop/ link or path (credits_used says what was charged)`;
 const STORE_HINT = 'A Michaels store number (e.g. 1040 Chicago IL, 4936 Toronto ON). Get Store Stock and Find Stores list them.';

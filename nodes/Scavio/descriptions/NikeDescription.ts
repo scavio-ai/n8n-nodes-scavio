@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // truth). Country (62 storefronts in 42 countries, cn is www.nike.com.cn) + Language where a
 // country has several (default its primary language). Get Releases and Get Release are not
 // offered on vn, cn or jp in English; Get Reviews not on cn. Calls can queue behind the backend's
-// upstream limit, so every operation carries a 240s timeout, like Michaels.
+// source limit, so every operation carries a 240s timeout, like Michaels.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -23,7 +23,7 @@ const LIST =
 	"plus market, total and total_pages (as Nike gives them), facets (each option's filter is what Filter Tokens takes) and categories (each path is what Get Category Products takes). First page only: the 24 product groups Nike's page shows first.";
 const LAUNCH =
 	'per launch item style_color, name, price, full_price, currency, release_start, method (LINE or DRAW, as Nike labels it), entry_start, entry_end, launch_status, thread (slug, title, URL) and sizes with size, GTIN, level (HIGH, MEDIUM, LOW or OOS as Nike gives it) and available';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 const IS_STYLE = '/^[a-z0-9]{5,10}-[a-z0-9]{3}$/i.test(String($value).trim())';

@@ -20,7 +20,7 @@ const ITEM =
 	'article_id, variant_number, name, brand, own_brand, food, image, URL, categories, availability and bundles (each pack with its EAN, stock status available / limited / unavailable and price: net, gross, VAT, list and strike-through price, unit price, deposit, price per unit, quantity tiers, promotions, labels)';
 const LIST = `total, total_pages, has_more, count, items (${ITEM}), facets (brands with counts, diet types, certificates, promotion and own-brand counts) and result_categories`;
 const NOT_COVERED = 'The shops have no reviews and no search suggestions; stock is a status, not units; leaflets and the METRO Markets marketplace are not covered.';
-const BILL = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 
 const ALL_OPS = ['search', 'product', 'category', 'categories', 'deals', 'stores', 'store', 'recommendations'];
 const STORE_OPTIONAL_OPS = ['search', 'product', 'category', 'categories', 'deals', 'recommendations'];

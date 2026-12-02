@@ -34,7 +34,7 @@ const GRID =
 	"Items with ID (for Get Product and Get Reviews), title, brand, URL, image, price (current), regular_price, sale_price, clearance_price, with_code_price and code_percent_off (the price with the site's current promo code, when it applies), price_label (none, coupon or clearance; coupon means coupon-eligible, a null with_code_price means the code does not apply), percent_off, top_seller, customizable, ready_to_ship, ship_by, est_delivery, urgency signals and is_sponsored. Also returns total (the US site counts at most 9000: total_capped is true when the real number is 9000 or more), page, page_size, total_pages, the sort, every facet (ID, label, values with label, filter, value and count: any of them works in Other Filters), country, language, currency, site and data_as_of (when Fanatics built the page; listings can be a few minutes old).";
 
 const CHARGE =
-	'Failed upstream calls are not charged (they are retried automatically); a not-found is charged. Costs 1 credit.';
+	'Failed calls are not charged (they are retried automatically); a not-found is charged. Costs 1 credit.';
 
 const idOption = (
 	displayName: string,

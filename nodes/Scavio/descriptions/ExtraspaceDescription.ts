@@ -13,7 +13,7 @@ const request = (url: string) => ({
 
 const FIRST = 'Extra Space Storage (extraspace.com, the US self-storage REIT)';
 const NAME = 'Extra Space';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
 const PRICES =
 	'Prices are monthly USD and labelled as the facility pages label them: in_store_price (IN STORE) and web_rate (WEB RATE); a price Extra Space does not give is null.';

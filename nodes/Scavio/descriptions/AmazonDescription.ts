@@ -11,7 +11,7 @@ import type { INodeProperties } from 'n8n-workflow';
 //   deprecated alias, but new workflows should not learn it).
 // - min_price / max_price: these were never in the API request schema, so the
 //   backend silently dropped them. They only ever looked like they worked.
-// - domain: replaced by Country, which is what upstream actually wants (an ISO
+// - domain: replaced by Country, which is what the site actually wants (an ISO
 //   3166-1 alpha-2 marketplace code, not an amazon.<suffix> string).
 
 export const amazonOperations: INodeProperties[] = [
@@ -27,7 +27,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'offers',
 				action: 'Get amazon offers',
 				description:
-					'Get every seller offer for an ASIN: price, seller name and ID, condition, shipping, discount and which offer holds the buy box. Page 1 only: the response reports has_more_pages, but there is no verified upstream param to request a later page.',
+					'Get every seller offer for an ASIN: price, seller name and ID, condition, shipping, discount and which offer holds the buy box. Page 1 only: the response reports has_more_pages, but there is no verified source-site param to request a later page.',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/offers' } },
 			},
 			{

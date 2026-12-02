@@ -19,7 +19,7 @@ const request = (url: string, emptyBody = false) => ({
 const FIRST =
 	'Notino (notino.com, the Brno-based online perfume and cosmetics store with 27 country shops)';
 const NAME = 'Notino';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit, 2 on the United Kingdom storefront (credits_used says what was charged)`;
 const PAGED = `${CHARGE} Page 1, unsorted and unfiltered: 1 credit (2 on the United Kingdom storefront); any other page, sort or filter: 3 credits (4 on the United Kingdom storefront), because Notino's page 1 is read for the list's own IDs first (credits_used says what was charged)`;
 const LANG = "Names, labels and review texts are in the storefront's language, as Notino writes them.";

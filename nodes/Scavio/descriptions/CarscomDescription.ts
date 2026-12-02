@@ -19,7 +19,7 @@ const trimmed = '={{ String($value).trim() || undefined }}';
 const isUrl = '/^https?:/i.test(String($value).trim())';
 
 const FIRST = 'Cars.com (cars.com, the US car marketplace run by Cars Commerce)';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const PRIVATE =
 	"No VINs, stock numbers, private-seller names or contact details, reviewer names or towns, or dealer employee names are returned; the dealer's business name, address, phone, website and hours are kept. US only, asking prices in USD as the seller lists them.";

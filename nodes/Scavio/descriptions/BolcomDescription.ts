@@ -33,7 +33,7 @@ const IDS =
 	'Product, EAN, category, seller and offer IDs are the same on every storefront; prices, offers and stock can differ between the Netherlands and Belgium.';
 const BEFR =
 	"On Belgium in French, bol's own texts are French, some partner titles stay Dutch, review_topics (topic and summary) come back in Dutch as bol serves them, and review texts are bol's translation (is_translated).";
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const searchSort = {
 	displayName: 'Sort',

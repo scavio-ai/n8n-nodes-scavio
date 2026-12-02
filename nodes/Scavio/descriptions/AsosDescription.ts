@@ -34,7 +34,7 @@ const IDS =
 	"Product and category IDs are the same on every ASOS store; titles come back in the store's language.";
 const ITEM =
 	'items with product_id, product_type, group_id, title, brand, color, URL, the prices, currency, selling_fast, restocking_soon, is_new, color_product_ids and image, plus total, page, has_more and facets';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 const SPLIT_OR_UNDEFINED =
 	'={{ $value ? String($value).split(",").map(s => s.trim()).filter(Boolean) : undefined }}';

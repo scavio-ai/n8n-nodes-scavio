@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // TrueCar (truecar.com, the US car-buying marketplace), 9 operations, 1 credit each;
 // credits_used is the truth. US only, USD (no country). Search Vehicles needs a US ZIP. The VIN
 // is an input of Get Listing only: it is never returned, so Search Vehicles cannot feed Get
-// Listing. Calls can queue behind the backend's upstream limit, so every operation carries a
+// Listing. Calls can queue behind the backend's concurrency limit, so every operation carries a
 // 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -16,7 +16,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const FIRST = 'TrueCar (truecar.com, the US car-buying marketplace)';
 const NAME = 'TrueCar';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NO_VIN =
 	"No VIN, stock number, listing link or dealer photo is returned (TrueCar's listing links and photos carry the VIN), so results cannot be passed to Get Listing.";

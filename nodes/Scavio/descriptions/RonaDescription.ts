@@ -22,7 +22,7 @@ const isUrl = '/^https?:/i.test(String($value).trim())';
 
 const FIRST =
 	'RONA (rona.ca, the Canadian home improvement retailer: RONA+ and RONA stores, about 425 corporate and affiliated dealer stores per RONA inc.)';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const STORE =
 	"Without a Store ID the prices and units are for the store RONA's site picks for the visit (store.requested false); with a Store ID every item is priced at that store.";
 const UNITS = 'units are exact store units; null means RONA showed no count, not zero.';

@@ -12,7 +12,7 @@ const request = (url: string, emptyBody = false) => ({
 
 const SITE = 'Belk (belk.com, the US Southern department store), US only, prices in USD';
 const TAIL =
-	'credits_used says what was charged. Failed upstream calls and refused inputs are not charged; a not-found is charged what it spent.';
+	'credits_used says what was charged. Failed calls and refused inputs are not charged; a not-found is charged what it spent.';
 const TWO = `Costs 2 credits (${TAIL})`;
 const PRICES =
 	"Prices are as belk.com shows them to visitors who are not signed in: original_price and sale_price (min, max), on_sale, belk_rewards_tier_prices (Belk's Belk Rewards+ insider, premier and elite prices as shown there, when Belk lists them), coupons (code, discount_percent, promo_price: Belk's own price with the code as given, ends as Belk writes it, requirement) and promotions.";

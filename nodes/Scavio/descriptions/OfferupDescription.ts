@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // OfferUp (offerup.com, the US local marketplace for buying and selling used items, cars and
 // trucks), 5 operations, 1 credit each; Get Listing is 1, or 2 when the listing needs a second,
 // costlier fetch; credits_used is the truth. US only (no country). Search Listings and Get
-// Category Listings need a US ZIP. Calls can queue behind the backend's upstream limit, so every
+// Category Listings need a US ZIP. Calls can queue behind the backend's concurrency limit, so every
 // operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -17,7 +17,7 @@ const request = (url: string, emptyBody = false) => ({
 const FIRST =
 	'OfferUp (offerup.com, the US local marketplace for buying and selling used items, cars and trucks)';
 const NAME = 'OfferUp';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const PRIVATE =
 	'Private sellers: no seller names (a dealer or business account\'s name only), usernames, avatars, phone numbers, emails, street addresses, coordinates or VINs are returned; phone numbers, emails and VIN-like codes inside titles and descriptions read "[removed]". Locations are city and state. Prices are asking prices in USD, not sold prices.';

@@ -4,7 +4,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 	show: { resource: ['nordstrom'], operation, ...extra },
 });
 
-// The upstream page can take ~15 s and is retried once, so every route carries a 120s timeout.
+// The source page can take ~15 s and is retried once, so every route carries a 120s timeout.
 // Get Reviews takes 20-60 s, up to about 100 s at 200 reviews, so it carries 150s.
 const request = (url: string, timeout = 120000) => ({
 	request: { method: 'POST' as const, url, timeout },

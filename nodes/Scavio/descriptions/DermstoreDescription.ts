@@ -6,7 +6,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // Dermstore (dermstore.com, the US skincare and beauty retailer, shipping to the US and Canada),
 // 7 operations, 1 credit each; credits_used is the truth. Country (us default, or ca in Dermstore's
-// own CAD prices) on every operation. Calls can queue behind the backend's upstream limit, so every
+// own CAD prices) on every operation. Calls can queue behind the backend's concurrency limit, so every
 // operation carries a 240s timeout.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
@@ -22,7 +22,7 @@ const ITEM =
 	'items with sku (what Get Product takes), name, brand, URL, image, price, rrp, discount_percent, price_from (the lowest variant price when below price), currency, in_stock, rating, review_count, offer (title, description, free_gift, URL), variants_count and options';
 const LIST =
 	'plus market, total, total_pages, page, page_size, has_more, filters_applied and, with Include Facets, facets (Dermstore\'s filter counts).';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const NOT_AVAILABLE =
 	'Not available: a full review feed or review paging (Get Product returns the 10 latest reviews only), Q&A, member (VIP) prices, cart or checkout prices, price history, offer start dates. For the same product at Sephora, Ulta or Amazon use those resources (match on UPC, or brand + name + size).';

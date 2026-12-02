@@ -8,7 +8,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Luxembourg, the Netherlands, Germany, Spain, Italy, Portugal (EUR) and Switzerland (French,
 // German or Italian; CHF). Find Stores, Get Store and Get Store Stock serve every market but the
 // Netherlands and Luxembourg; Get Seller and the seller filters serve the marketplace markets
-// France, Germany, Spain and Italy. Some operations make two upstream requests, so every
+// France, Germany, Spain and Italy. Some operations make two fetches, so every
 // operation carries a 120s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
@@ -23,7 +23,7 @@ const PRICES =
 	"Prices are in the market's currency, never converted, and can differ by market: measured on 2026-11-14 on about 170 discounted sofas, Belgium differed from France on 19 while the other euro markets matched, and Switzerland is priced separately in CHF. Read each market you report. was_price is the crossed-out price shown next to a discount. Maisons du Monde shows no 30-day lowest price and no price history.";
 const GRID =
 	'40 items per page: count, sponsored_count, total (exact), page, total_pages, sort, facets and items with ID, name, collection, brand, URL, image, price, was_price, discount_percent, eco_participation (France), badges, rating, review_count, sold_by (mdm or marketplace), sponsored and condition.';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const BELGIUM = { name: 'Belgium', value: 'be' };

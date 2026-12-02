@@ -14,9 +14,9 @@ const request = (url: string, body?: Record<string, string>) => ({
 
 const SITE = 'Leroy Merlin (the home improvement retailer of the ADEO group)';
 const BILL =
-	'Billed on what the request spent in its market (credits_used says what was charged): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and upstream failures are not charged; a not-found is charged.';
+	'Billed on what the request spent in its market (credits_used says what was charged): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are not charged; a not-found is charged.';
 const BR_ONE =
-	'Brazil only. Refused inputs and upstream failures are not charged. Costs 1 credit (credits_used says what was charged).';
+	'Brazil only. Refused inputs and failed calls are not charged. Costs 1 credit (credits_used says what was charged).';
 const EU_LIST =
 	"page, page_size (48), total, total_pages, products (ID for Get Product, name, brand, URL, image, price, price_excluding_vat, original_price, discount_percent, currency, unit_price and price_validity as given, promotion, rating, review_count, seller, offer_count, sponsored, delivery), other_products (Leroy Merlin's page carries full details for the first products of each page only: 18 of 48 in most markets, all 48 in Romania; the others come as IDs for Get Product), sorts, applied_filters and filters_available (send back in Filters)";
 const BR_LIST =
@@ -148,7 +148,7 @@ export const leroymerlinOperations: INodeProperties[] = [
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get leroymerlin offers',
-				description: `Leroy Merlin Italia's offers page (offerte) as a product list, sorted, filtered and paged: ${EU_LIST}. Captured 2026-11-27: 923 products over 20 pages. Refused inputs and upstream failures are not charged. Costs 1 credit (credits_used says what was charged).`,
+				description: `Leroy Merlin Italia's offers page (offerte) as a product list, sorted, filtered and paged: ${EU_LIST}. Captured 2026-11-27: 923 products over 20 pages. Refused inputs and failed calls are not charged. Costs 1 credit (credits_used says what was charged).`,
 				routing: request('/api/v1/leroymerlin/offers', { country: 'it' }),
 			},
 			{

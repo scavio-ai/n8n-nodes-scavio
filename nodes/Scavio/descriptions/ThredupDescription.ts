@@ -17,7 +17,7 @@ const ITEM =
 	"items with item_number, URL, title, brand, category, department, size, condition, price, estimated_retail (the estimated original retail: thredUP's estimate, or the seller's on Direct Listing items), percent_off (computed from the price and the estimated retail), promo, clearance, final_sale, seller_type (thredup, direct_listing, dropship), status (available, reserved, sold), colors, materials and pictures";
 const LIST =
 	"sort (the order applied), total (thredUP's approximate count; it caps at 10,000: total_capped true means 10,000+), has_more and count. 119 items per page, pages 1 to 21 (about 2,500 items per query and filter combination).";
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 
 const DEPARTMENTS: Array<[string, string]> = [
 	['Accessories', 'accessories'],

@@ -15,7 +15,7 @@ const request = (url: string) => ({
 const SITE =
 	'DigiKey (digikey.com, the electronic component distributor), prices as DigiKey lists them to a visitor who is not signed in, with price breaks per packaging; stock is one number for every market, as the page shows it when fetched';
 const BILL =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged what it spent. credits_used says what was charged.';
+	'Failed calls and refused inputs are not charged; a not-found is charged what it spent. credits_used says what was charged.';
 
 const market = (name: string, operation: string, withCanada: boolean): INodeProperties => ({
 	displayName: 'Market',

@@ -9,7 +9,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // (Dutch or French) and Switzerland (German, French or Italian). Get Reviews serves the
 // Netherlands, Germany, France and Poland only; Search Webshop and Get Webshop Product serve the
 // webshop (shop.action.com) in the Netherlands and Belgium only. Calls can queue behind the
-// backend's upstream limit, so every operation carries a 240s timeout, like Media Expert.
+// backend's concurrency limit, so every operation carries a 240s timeout, like Media Expert.
 // emptyBody: a base body {} so operations with only optional inputs still post JSON.
 const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
@@ -40,7 +40,7 @@ const ITEM =
 const LIST =
 	'plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes).';
 const NO_STOCK = 'Action does not publish store stock.';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const COST = 'Costs 1 credit.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 

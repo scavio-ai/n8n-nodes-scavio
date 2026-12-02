@@ -16,7 +16,7 @@ const FAST_MS = 120000;
 const SITE =
 	'Cobasi (cobasi.com.br, the Brazilian pet store of Grupo Petz Cobasi), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID =
 	'20 products per page; Cobasi stops paging at page 50 (1,000 products). Returns page, page_size, sort, total, total_pages, has_more, count, items (product_id for Get Product, name, URL, image, brand, price, list_price as the regular price when a lower price applies, discount_percent, available, rating, skus with the sku_id Get Pickup and Delivery takes) and note.';
 const NOT_BUILT = 'Pix prices, per-store prices or units and marketplace sellers are not returned.';

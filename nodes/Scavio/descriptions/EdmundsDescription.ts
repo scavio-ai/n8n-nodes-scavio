@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Edmunds (edmunds.com, the US car research and shopping site owned by CarMax), 8 operations,
 // 2 credits each; credits_used is the truth. US only, USD (no country). Search Listings takes a
 // US city and state (Edmunds places a search by its own city pages; a ZIP is refused). VINs are
-// input only (Get Listing): never returned. Calls can queue behind the backend's upstream limit,
+// input only (Get Listing): never returned. Calls can queue behind the backend's concurrency limit,
 // so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
@@ -15,7 +15,7 @@ const request = (url: string) => ({
 
 const FIRST = 'Edmunds (edmunds.com, the US car research and shopping site owned by CarMax)';
 const NAME = 'Edmunds';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
 const PRIVATE =
 	'VINs are input only and never returned (listing photos are not returned: every Edmunds photo link carries the VIN); no stock numbers; private sellers city and state only; no reviewer names.';

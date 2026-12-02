@@ -24,7 +24,7 @@ const CODES =
 	'Article codes are global: the same 10-digit code in every country, so one code compares a price across countries with one call per country.';
 const ITEM =
 	'items with article_code, product_code, title, URL, the prices, currency, colors, sizes with online stock, in_stock, new_arrival, category (H&M\'s category ID) and image, plus count, total, page, total_pages, facets, on_sale_count and price_range';
-const CHARGE = 'Failed upstream calls are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ $value ? String($value).split(",").map(s => s.trim()).filter(Boolean) : undefined }}';
 
 const MARKETS: Array<{ name: string; value: string }> = [

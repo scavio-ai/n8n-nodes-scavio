@@ -16,7 +16,7 @@ const FAST_MS = 150000;
 const SITE =
 	'Centauro (centauro.com.br, the sporting-goods retailer of Grupo SBF), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const GRID =
 	"36 per page, pages 1 to 278, in the site's 4 sorts, filtered by any facet value (brand, size, gender, product type, price band, sport, colour, discount band, promotion, a physical store's range, sold-by): page, page_size, total (the site caps it at 10000: total_capped), total_pages, has_more, count, items (position, product_id for Get Product, model, color_code, name, brand, URL, image, available, price, list_price, discount_percent, pix_price (Pix is Brazil's instant payment), installment, has_different_prices, seller, categories, badges, rating, review_count, color_count, size_count, size_skus for Get Freight and Pickup, variants), facets (name, key, values with filter and count; send back in Filters), breadcrumbs, sort, filters_applied and notes.";
 

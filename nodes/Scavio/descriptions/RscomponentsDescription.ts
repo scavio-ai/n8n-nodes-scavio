@@ -15,7 +15,7 @@ const request = (url: string) => ({
 const SITE =
 	"RS Components (rs-online.com, RS Group's electronic and industrial component distributor), prices excluding VAT as shown to a visitor who is not signed in; stock is the market's own, as the page shows it when fetched";
 const BILL =
-	'Costs 2 credits. Failed upstream calls and refused inputs are not charged; a not-found is charged. credits_used says what was charged.';
+	'Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged. credits_used says what was charged.';
 const GRID =
 	"20 a page with stock number, title, MPN, brand, unit price and pack price labelled, pack size, stock status, lifecycle and key specs; facets are the site's filters listed with counts (not applicable as filters). No sort.";
 

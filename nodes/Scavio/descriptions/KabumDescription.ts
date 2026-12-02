@@ -13,7 +13,7 @@ const request = (url: string, emptyBody = false) => ({
 const SITE =
 	'KaBuM! (kabum.com.br, the Brazilian computer and electronics retailer, part of Magalu), Brazil only, Portuguese text, prices in BRL';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const PRICES =
 	'Prices are as KaBuM! shows them to a visitor who is not signed in, never a Prime-member price: price is the card price, cash_price the Pix (Brazil\'s instant payment) / boleto price, list_price the regular price when a lower one applies.';
 const GRID =

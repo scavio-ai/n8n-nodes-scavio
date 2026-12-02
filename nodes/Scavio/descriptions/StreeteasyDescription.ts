@@ -7,7 +7,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // StreetEasy (streeteasy.com, Zillow Group's New York City real estate site): NYC's five boroughs and North New
 // Jersey, USD (no country). 5 operations, 1 credit each; credits_used is the truth. Get Listing by ID needs a listing
 // type (sale or rent); Get Market Data covers New York City only. Search pages can take StreetEasy up to about 40
-// seconds and calls can queue behind the backend's upstream limit, so every operation carries a 240s timeout.
+// seconds and calls can queue behind the backend's concurrency limit, so every operation carries a 240s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
@@ -15,7 +15,7 @@ const request = (url: string) => ({
 const FIRST =
 	"StreetEasy (streeteasy.com, Zillow Group's New York City real estate site, covering NYC's five boroughs and North New Jersey)";
 const NAME = 'StreetEasy';
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const PEOPLE =
 	'No agent or private landlord names, emails, phones or photos are returned; the brokerage is.';

@@ -24,7 +24,7 @@ const isUrl = '/^https?:/i.test(String($value).trim())';
 
 const FIRST =
 	"PC Express (Loblaw's online grocery for Real Canadian Superstore, No Frills, Loblaws, Zehrs, Fortinos, Valu-mart, Your Independent Grocer, Wholesale Club, Provigo and Maxi; Loblaw operates 2,504 stores per its 2025 annual report)";
-const CHARGE = 'Failed upstream calls and refused inputs are not charged; a not-found is charged.';
+const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
 const STORE =
 	"Prices are for the banner's default online store; choosing a store is not offered. The store field (store_id, banner, requested false) says which store priced the answer. The same product code is priced per banner: captured 2026-11-26, No Name Large Size Eggs 12 Pack (20812144001_EA) was 3.93 CAD at Real Canadian Superstore's default store 1033 and 4.17 at Maxi's default store 8976.";
 const DEAL =

@@ -222,7 +222,7 @@ export const bookingFields: INodeProperties[] = [
 					{ name: '9 and Up', value: '9' },
 				],
 				description:
-					'Keep only properties at or above this guest review score. Booking accepts these four thresholds only, any other number is silently dropped upstream.',
+					'Keep only properties at or above this guest review score. Booking accepts these four thresholds only, any other number is silently dropped by the site.',
 				routing: { request: { body: { min_review_score: '={{ $value }}' } } },
 			},
 			{

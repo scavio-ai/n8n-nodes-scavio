@@ -16,7 +16,7 @@ const SLOW_MS = 240000;
 const SITE =
 	'Zoro (zoro.com, the US online industrial and business supply store, part of Grainger), United States only, prices in USD as zoro.com lists them to a visitor who is not signed in';
 const ONE =
-	'Failed upstream calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
+	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
 const RETRY = 'A failed call is not charged and can be retried.';
 const PRICES =
 	'unit_price is the price of one selling unit (price_unit EA each, PK pack, PR pair ...; package_qty pieces in it); order_multiple is the number of selling units Zoro sells the item in multiples of, and order_multiple_price the price of one such multiple (order_multiple_price_source says whether the page gives it or it is unit_price x order_multiple).';
