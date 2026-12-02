@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 216 resources and 1,717 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 219 resources and 1,738 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -35,6 +35,9 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [METRO / Makro](https://scavio.dev/docs/metro-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Deals, Get Stores, Get Store, Get Recommendations |
 | [Ankorstore](https://scavio.dev/docs/ankorstore-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products and Get Category Products 5 | Search Products, Get Product, Get Brand, Get Categories, Get Category Products |
 | [Veepee Marketplace (France)](https://scavio.dev/docs/veepee-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category Products, Get Categories, Get Product, Get Brand Products |
+| [Alibaba.com](https://scavio.dev/docs/alibaba-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Search Suppliers, Get Supplier, Get Supplier Products, Get Category Products, Get Search Suggestions |
+| [1688.com](https://scavio.dev/docs/1688-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Product Reviews |
+| [Mercato](https://scavio.dev/docs/mercato-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Stores, Get Store, Get Store Products, Get Deals, Get Product, Get Product Across Stores, Get Categories, Get Store Reviews, Get Store Info, Get Delivery Slots |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -249,6 +252,16 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
+
+## What changed in 0.115.0
+
+**Three new resources: Alibaba.com (7 operations), 1688.com (3) and Mercato (11), 1 credit each.** No existing operation changed.
+
+- **Alibaba.com** (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers), one global catalogue in 16 display languages and 10 display currencies: **Search Products** (48 a page; supplier country, Trade Assurance, Verified Supplier, price, MOQ, supplier rating and sample filters), **Get Product** with quantity price tiers, MOQ, lead time per quantity band, sample price, variants with stock and ships-from, and the supplier's business metrics, **Search Suppliers**, **Get Supplier** (company profile and 12-month performance against the industry average), **Get Supplier Products**, **Get Category Products** (USD only) and **Get Search Suggestions**. Review text, top-ranking and deals pages, and image search are not covered. Every operation carries a 180-second request timeout.
+- **1688.com** (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY): **Search Products**, 60 offers a page, in the domestic view (CNY) or the site's overseas language views (English, Japanese, Russian, Traditional Chinese and more; machine-translated titles, USD prices); **Get Product** in Chinese with CNY price breaks by quantity, MOQ and the SKU table with stock; **Get Product Reviews**, the reviews the offer page shows (first page only, no star rating per review: use the summary's average) with the supplier's business card, typically 12-21 seconds. When 1688.com asks for a verification step, the call fails and is not charged. Shop pages, full review history, Taobao, search suggestions and the category tree are not covered. The resource value is `alibaba1688` (an identifier cannot start with a digit); the API path stays `/api/v1/1688/`.
+- **Mercato** (the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; USD), prices set per store: **Search Products** across the stores near a ZIP, **Get Stores**, **Get Store**, **Get Store Products**, **Get Deals**, **Get Product** (nutrition and ingredients), **Get Product Across Stores**, **Get Categories**, **Get Store Reviews** (no reviewer names), **Get Store Info** and **Get Delivery Slots** (nothing is booked). A ZIP is required for Search Products, Get Stores, Get Product Across Stores and Get Delivery Slots. Mercato shows no UPC or SKU.
+
+Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.114.0
 
