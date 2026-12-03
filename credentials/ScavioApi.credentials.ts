@@ -11,7 +11,7 @@ export class ScavioApi implements ICredentialType {
 
 	displayName = 'Scavio API';
 
-	icon: Icon = 'file:scavio.svg';
+	icon: Icon = { light: 'file:scavio.svg', dark: 'file:scavio.dark.svg' };
 
 	documentationUrl = 'https://scavio.dev/docs/quickstart?utm_source=n8n-node&utm_medium=package&utm_campaign=readme';
 

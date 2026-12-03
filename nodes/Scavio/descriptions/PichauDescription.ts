@@ -86,7 +86,7 @@ const URL_KEY_BODY = {
 };
 const URL_KEY_HELP =
 	"The product's url_key (url_key of a listing; the part after www.pichau.com.br/ in a product link) or a product link on www.pichau.com.br";
-const SAMPLE_KEY = 'placa-de-video-inno3d-geforce-rtx-5060-twin-x2-8gb-gddr7-128-bit-n50602-08d7-195071n-nac';
+const SAMPLE_URL_KEY = 'placa-de-video-inno3d-geforce-rtx-5060-twin-x2-8gb-gddr7-128-bit-n50602-08d7-195071n-nac';
 
 const productField = (name: string, operations: string[]): INodeProperties => ({
 	displayName: 'URL Key or URL',
@@ -94,7 +94,7 @@ const productField = (name: string, operations: string[]): INodeProperties => ({
 	type: 'string',
 	required: true,
 	default: '',
-	placeholder: SAMPLE_KEY,
+	placeholder: SAMPLE_URL_KEY,
 	displayOptions: show(operations),
 	routing: { request: { body: URL_KEY_BODY } },
 	description: URL_KEY_HELP,
@@ -356,7 +356,7 @@ export const pichauFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: SAMPLE_KEY,
+		placeholder: SAMPLE_URL_KEY,
 		displayOptions: show(['installments'], { pichauInstallmentsBy: ['url_key'] }),
 		routing: { request: { body: URL_KEY_BODY } },
 		description: `${URL_KEY_HELP}; the product page is read first for its ID and price`,

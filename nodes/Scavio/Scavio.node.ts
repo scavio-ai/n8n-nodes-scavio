@@ -251,7 +251,7 @@ export class Scavio implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'Scavio',
 		name: 'scavio',
-		icon: 'file:scavio.svg',
+		icon: { light: 'file:scavio.svg', dark: 'file:scavio.dark.svg' },
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
