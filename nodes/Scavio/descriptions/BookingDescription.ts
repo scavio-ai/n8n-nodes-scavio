@@ -1,5 +1,65 @@
 import type { INodeProperties } from 'n8n-workflow';
 
+// Visitor countries Booking can price for. Booking can show different rates, and shows
+// taxes differently, by visitor country; us lists VAT and city tax apart in excluded_charges.
+const MARKET_OPTIONS = [
+	{ name: 'Argentina', value: 'ar' },
+	{ name: 'Australia', value: 'au' },
+	{ name: 'Austria', value: 'at' },
+	{ name: 'Belgium', value: 'be' },
+	{ name: 'Brazil', value: 'br' },
+	{ name: 'Canada', value: 'ca' },
+	{ name: 'Chile', value: 'cl' },
+	{ name: 'Costa Rica', value: 'cr' },
+	{ name: 'Croatia', value: 'hr' },
+	{ name: 'Cyprus', value: 'cy' },
+	{ name: 'Czech Republic', value: 'cz' },
+	{ name: 'Denmark', value: 'dk' },
+	{ name: 'Estonia', value: 'ee' },
+	{ name: 'Finland', value: 'fi' },
+	{ name: 'France', value: 'fr' },
+	{ name: 'Germany', value: 'de' },
+	{ name: 'Greece', value: 'gr' },
+	{ name: 'Hungary', value: 'hu' },
+	{ name: 'India', value: 'in' },
+	{ name: 'Indonesia', value: 'id' },
+	{ name: 'Ireland', value: 'ie' },
+	{ name: 'Italy', value: 'it' },
+	{ name: 'Japan', value: 'jp' },
+	{ name: 'Latvia', value: 'lv' },
+	{ name: 'Lithuania', value: 'lt' },
+	{ name: 'Malta', value: 'mt' },
+	{ name: 'Mexico', value: 'mx' },
+	{ name: 'Netherlands', value: 'nl' },
+	{ name: 'Norway', value: 'no' },
+	{ name: 'Poland', value: 'pl' },
+	{ name: 'Portugal', value: 'pt' },
+	{ name: 'Romania', value: 'ro' },
+	{ name: 'Serbia', value: 'rs' },
+	{ name: 'Singapore', value: 'sg' },
+	{ name: 'Slovakia', value: 'sk' },
+	{ name: 'Slovenia', value: 'si' },
+	{ name: 'South Africa', value: 'za' },
+	{ name: 'Spain', value: 'es' },
+	{ name: 'Sweden', value: 'se' },
+	{ name: 'Switzerland', value: 'ch' },
+	{ name: 'Thailand', value: 'th' },
+	{ name: 'Turkey', value: 'tr' },
+	{ name: 'United Kingdom', value: 'gb' },
+	{ name: 'United States', value: 'us' },
+];
+
+const marketOption: INodeProperties = {
+	displayName: 'Market',
+	name: 'market',
+	type: 'options',
+	default: 'us',
+	options: MARKET_OPTIONS,
+	description:
+		'Visitor country Booking prices for. Booking can show different rates, and shows taxes differently, by visitor country: France returns what a visitor in France sees. United States (the default) lists VAT and city tax separately in excluded_charges; price_with_charges is all-in either way.',
+	routing: { request: { body: { market: '={{ $value }}' } } },
+};
+
 export const bookingOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -192,6 +252,7 @@ export const bookingFields: INodeProperties[] = [
 				description: 'Whether to keep only properties offering free cancellation',
 				routing: { request: { body: { free_cancellation: '={{ $value }}' } } },
 			},
+			marketOption,
 			{
 				displayName: 'Max Price',
 				name: 'max_price',
@@ -380,6 +441,7 @@ export const bookingFields: INodeProperties[] = [
 					'ISO 4217 currency the prices come back in. Without one Booking picks a currency itself and two identical requests can disagree, so the transport sends USD.',
 				routing: { request: { body: { currency: '={{ $value }}' } } },
 			},
+			marketOption,
 			{
 				displayName: 'Rooms',
 				name: 'rooms',
