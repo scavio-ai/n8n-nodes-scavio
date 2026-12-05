@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 239 resources and 1,911 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 240 resources and 1,917 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -58,6 +58,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [El Corte Ingles](https://scavio.dev/docs/elcorteingles-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Find Stores, Get Brand Products, Get Categories, Get Category Products, Get Deals, Get Product, Get Reviews, Get Search Suggestions, Get Store Stock, Search Products |
 | [Big W](https://scavio.dev/docs/bigw-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Get Product 2; Get Store Stock 2, 3 with a delivery postcode and no suburb | Find Stores, Get Brand Products, Get Categories, Get Category Products, Get Deals, Get Prices, Get Product, Get Search Suggestions, Get Store Stock, Search Products |
 | [GOAT](https://scavio.dev/docs/goat-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Get Product 2; Get Countries 0 | Get Brands, Get Categories, Get Countries, Get Prices, Get Product, Get Recent Sales, Get Related Products, Search Products |
+| [StockX](https://scavio.dev/docs/stockx-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Get Market by Size 4 with a URL key alone (2 with a style ID; +2 for a second page of sizes) | Get Brand Products, Get Category Products, Get Filters, Get Market by Size, Get Product, Search Products |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -275,9 +276,10 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 
 ## What changed in 0.120.0
 
-**One new resource: GOAT (8 operations).** No existing operation changed.
+**Two new resources: GOAT (8 operations) and StockX (6).** No existing operation changed.
 
 - **GOAT** (goat.com, the sneaker and apparel marketplace; one global catalogue, product text in English, prices in the market currency chosen with Country and Currency, 14 currencies), 1 credit each, Get Product 2, Get Countries 0: **Search Products** by keywords or style code with GOAT's sorts and condition, brand, category, gender, color, year, size and price filters, **Get Product** (catalogue details plus one price row per size, shoe condition and box condition), **Get Prices** (lowest ask, instant-ship lowest, last sale and stock status), **Get Recent Sales** (20 a page, in US dollars in every market, no buyer data), **Get Brands**, **Get Categories**, **Get Related Products** and **Get Countries**. Prices are as shown by GOAT, in GOAT's own condition and stock codes; Scavio computes none.
+- **StockX** (stockx.com, the resale marketplace for sneakers, apparel, collectibles, trading cards and electronics; US market only, US dollars), 2 credits each, Get Market by Size 4 with a URL key alone (2 with a style ID; a second page of sizes +2): **Search Products** by keywords or style ID with StockX's sorts and category, brand, gender, condition, color, price and size filters, **Get Product** (catalogue details, traits, retail price and every size with its conversions and codes), **Get Market by Size** (per-size lowest ask, highest bid, last sale, ask counts per shipping speed, price with processing fee, annual and 90-day figures), **Get Category Products**, **Get Brand Products** and **Get Filters**. Market numbers are as shown by StockX; listing rows are product-level across all sizes, so a highest bid can be above the lowest ask. Scavio computes none.
 
 Every new operation carries a 180-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
