@@ -243,6 +243,18 @@ import { tescoOperations, tescoFields } from './descriptions/TescoDescription';
 import { sainsburysOperations, sainsburysFields } from './descriptions/SainsburysDescription';
 import { asdaOperations, asdaFields } from './descriptions/AsdaDescription';
 import { marktplaatsOperations, marktplaatsFields } from './descriptions/MarktplaatsDescription';
+import { cdiscountOperations, cdiscountFields } from './descriptions/CdiscountDescription';
+import { ottoOperations, ottoFields } from './descriptions/OttoDescription';
+import { mediamarktOperations, mediamarktFields } from './descriptions/MediamarktDescription';
+import { fnacOperations, fnacFields } from './descriptions/FnacDescription';
+import { dartyOperations, dartyFields } from './descriptions/DartyDescription';
+import { currysOperations, currysFields } from './descriptions/CurrysDescription';
+import { pccomponentesOperations, pccomponentesFields } from './descriptions/PccomponentesDescription';
+import { albertheijnOperations, albertheijnFields } from './descriptions/AlbertHeijnDescription';
+import { jumboOperations, jumboFields } from './descriptions/JumboDescription';
+import { jbhifiOperations, jbhifiFields } from './descriptions/JbhifiDescription';
+import { elcorteinglesOperations, elcorteinglesFields } from './descriptions/ElCorteInglesDescription';
+import { bigwOperations, bigwFields } from './descriptions/BigwDescription';
 import { douyinOperations, douyinFields } from './descriptions/DouyinDescription';
 import { etsyOperations, etsyFields } from './descriptions/EtsyDescription';
 import { facebookOperations, facebookFields } from './descriptions/FacebookDescription';
@@ -263,7 +275,7 @@ export class Scavio implements INodeType {
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
 		description:
-			'Real-time structured data from Google, ChatGPT, Gemini, Amazon, Walmart, eBay, Target, Home Depot, Costco, HEB, Kroger, Publix, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Williams-Sonoma, Pottery Barn, West Elm, Decathlon, Spec\'s, Lowe\'s, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Sam\'s Club, BJ\'s Wholesale Club, Canadian Tire, SportChek, Mark\'s, RONA, Dollar General, Dollar Tree, Discount Tire, Vevor, Nellis Auction, EstateSales.net, Bring a Trailer, Sephora, Ulta Beauty, Dermstore, Bath & Body Works, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O\'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy, Newegg, TCGplayer, Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Gap, Old Navy, Banana Republic, Athleta, Zappos, 6pm, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy\'s, Saks Fifth Avenue, Kohl\'s, JCPenney, Dick\'s Sporting Goods, Foot Locker, Fanatics, Academy Sports + Outdoors, REI, Argos, Media Expert, Action, HEMA, Carrefour, Allegro, bol.com, OLX, Trendyol, Mercado Libre, Rakuten, QVC, HSN, Barnes & Noble, ThriftBooks, Belk, Abercrombie & Fitch, Hollister, L.L.Bean, Sweetwater, Bed Bath & Beyond, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Reclame Aqui, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, Meijer, METRO / Makro, Ankorstore, Veepee, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury\'s, Asda, Marktplaats, 2dehands, 2ememain, YouTube, Reddit, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Threads, Kuaishou, Douyin, Weibo, Twitch, GitHub, Etsy, AliExpress, Zillow, Redfin, Realtor.com, Rightmove, Rent.com, Trulia, StreetEasy, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Airbnb, Vrbo, Expedia, Tripadvisor, Yelp, Indeed, Glassdoor, the App Store, Google Play, SEC EDGAR, Companies House, Legistar, company websites (contact and owner enrichment), G2, Capterra, Trustpilot, Goodreads, ad libraries, and any URL',
+			'Real-time structured data from Google, ChatGPT, Gemini, Amazon, Walmart, eBay, Target, Home Depot, Costco, HEB, Kroger, Publix, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Williams-Sonoma, Pottery Barn, West Elm, Decathlon, Spec\'s, Lowe\'s, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Sam\'s Club, BJ\'s Wholesale Club, Canadian Tire, SportChek, Mark\'s, RONA, Dollar General, Dollar Tree, Discount Tire, Vevor, Nellis Auction, EstateSales.net, Bring a Trailer, Sephora, Ulta Beauty, Dermstore, Bath & Body Works, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O\'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy, Newegg, TCGplayer, Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Gap, Old Navy, Banana Republic, Athleta, Zappos, 6pm, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy\'s, Saks Fifth Avenue, Kohl\'s, JCPenney, Dick\'s Sporting Goods, Foot Locker, Fanatics, Academy Sports + Outdoors, REI, Argos, Media Expert, Action, HEMA, Carrefour, Allegro, bol.com, OLX, Trendyol, Mercado Libre, Rakuten, QVC, HSN, Barnes & Noble, ThriftBooks, Belk, Abercrombie & Fitch, Hollister, L.L.Bean, Sweetwater, Bed Bath & Beyond, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Reclame Aqui, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, Meijer, METRO / Makro, Ankorstore, Veepee, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury\'s, Asda, Marktplaats, 2dehands, 2ememain, Cdiscount, OTTO, MediaMarkt, Saturn, MediaWorld, Fnac, Darty, Currys, PcComponentes, Albert Heijn, Jumbo Supermarkten, JB Hi-Fi, El Corte Ingles, Big W, YouTube, Reddit, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Threads, Kuaishou, Douyin, Weibo, Twitch, GitHub, Etsy, AliExpress, Zillow, Redfin, Realtor.com, Rightmove, Rent.com, Trulia, StreetEasy, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Airbnb, Vrbo, Expedia, Tripadvisor, Yelp, Indeed, Glassdoor, the App Store, Google Play, SEC EDGAR, Companies House, Legistar, company websites (contact and owner enrichment), G2, Capterra, Trustpilot, Goodreads, ad libraries, and any URL',
 		defaults: { name: 'Scavio' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
@@ -298,6 +310,7 @@ export class Scavio implements INodeType {
 					{ name: 'Ads Intel (Cross-Platform)', value: 'adsIntel' },
 					{ name: 'AffordableHousing.com', value: 'affordablehousing' },
 					{ name: 'Airbnb', value: 'airbnb' },
+					{ name: 'Albert Heijn', value: 'albertheijn' },
 					{ name: 'ALDI', value: 'aldi' },
 					{ name: 'Alibaba.com', value: 'alibaba' },
 					{ name: 'AliExpress', value: 'aliexpress' },
@@ -319,6 +332,7 @@ export class Scavio implements INodeType {
 					{ name: 'Bed Bath & Beyond', value: 'bedbathbeyond' },
 					{ name: 'Belk', value: 'belk' },
 					{ name: 'Best Buy', value: 'bestBuy' },
+					{ name: 'Big W', value: 'bigw' },
 					{ name: "BJ's Wholesale Club", value: 'bjs' },
 					{ name: 'bol.com', value: 'bolcom' },
 					{ name: 'Booking.com', value: 'booking' },
@@ -336,6 +350,7 @@ export class Scavio implements INodeType {
 					{ name: 'Cars.com', value: 'carscom' },
 					{ name: 'Carvana', value: 'carvana' },
 					{ name: 'Casas Bahia', value: 'casasbahia' },
+					{ name: 'Cdiscount', value: 'cdiscount' },
 					{ name: 'Centauro', value: 'centauro' },
 					{ name: 'ChatGPT', value: 'chatgpt' },
 					{ name: 'Chewy', value: 'chewy' },
@@ -346,8 +361,10 @@ export class Scavio implements INodeType {
 					{ name: 'Compass', value: 'compass' },
 					{ name: 'Costco', value: 'costco' },
 					{ name: 'Cult Beauty', value: 'cultbeauty' },
+					{ name: 'Currys', value: 'currys' },
 					{ name: 'CVS', value: 'cvs' },
 					{ name: 'Dafiti', value: 'dafiti' },
+					{ name: 'Darty', value: 'darty' },
 					{ name: 'Decathlon', value: 'decathlon' },
 					{ name: 'Depop', value: 'depop' },
 					{ name: 'Dermstore', value: 'dermstore' },
@@ -361,6 +378,7 @@ export class Scavio implements INodeType {
 					{ name: 'Drogasil + Droga Raia', value: 'rdsaude' },
 					{ name: 'eBay', value: 'ebay' },
 					{ name: 'Edmunds', value: 'edmunds' },
+					{ name: 'El Corte Ingles', value: 'elcorteingles' },
 					{ name: 'Enjoei', value: 'enjoei' },
 					{ name: 'Estante Virtual', value: 'estantevirtual' },
 					{ name: 'EstateSales.net', value: 'estatesales' },
@@ -372,6 +390,7 @@ export class Scavio implements INodeType {
 					{ name: 'Fanatics', value: 'fanatics' },
 					{ name: 'Fashion Nova', value: 'fashionnova' },
 					{ name: 'Ferguson', value: 'ferguson' },
+					{ name: 'Fnac', value: 'fnac' },
 					{ name: 'Foot Locker', value: 'footlocker' },
 					{ name: 'G2 (Software Reviews)', value: 'g2' },
 					{ name: 'Gap Inc.', value: 'gap' },
@@ -394,7 +413,9 @@ export class Scavio implements INodeType {
 					{ name: 'Indeed', value: 'indeed' },
 					{ name: 'Instacart', value: 'instacart' },
 					{ name: 'Instagram', value: 'instagram' },
+					{ name: 'JB Hi-Fi', value: 'jbhifi' },
 					{ name: 'JCPenney', value: 'jcpenney' },
+					{ name: 'Jumbo Supermarkten', value: 'jumbo' },
 					{ name: 'KaBuM!', value: 'kabum' },
 					{ name: 'Kelley Blue Book', value: 'kbb' },
 					{ name: "Kohl's", value: 'kohls' },
@@ -423,6 +444,7 @@ export class Scavio implements INodeType {
 					{ name: 'Marktplaats', value: 'marktplaats' },
 					{ name: 'McMaster-Carr', value: 'mcmaster' },
 					{ name: 'Media Expert', value: 'mediaexpert' },
+					{ name: 'MediaMarkt', value: 'mediamarkt' },
 					{ name: 'Meijer', value: 'meijer' },
 					// Menards is the retailer's brand name, not a plural noun, and `menards` is
 					// frozen once saved in user workflows.
@@ -450,7 +472,9 @@ export class Scavio implements INodeType {
 					{ name: "O'Reilly Auto Parts", value: 'oreilly' },
 					{ name: 'OfferUp', value: 'offerup' },
 					{ name: 'OLX', value: 'olx' },
+					{ name: 'OTTO', value: 'otto' },
 					{ name: 'PC Express', value: 'pcexpress' },
+					{ name: 'PcComponentes', value: 'pccomponentes' },
 					{ name: 'Petco', value: 'petco' },
 					{ name: 'PetSmart', value: 'petsmart' },
 					{ name: 'Petz', value: 'petz' },
@@ -968,6 +992,30 @@ export class Scavio implements INodeType {
 			...asdaFields,
 			...marktplaatsOperations,
 			...marktplaatsFields,
+			...cdiscountOperations,
+			...cdiscountFields,
+			...ottoOperations,
+			...ottoFields,
+			...mediamarktOperations,
+			...mediamarktFields,
+			...fnacOperations,
+			...fnacFields,
+			...dartyOperations,
+			...dartyFields,
+			...currysOperations,
+			...currysFields,
+			...pccomponentesOperations,
+			...pccomponentesFields,
+			...albertheijnOperations,
+			...albertheijnFields,
+			...jumboOperations,
+			...jumboFields,
+			...jbhifiOperations,
+			...jbhifiFields,
+			...elcorteinglesOperations,
+			...elcorteinglesFields,
+			...bigwOperations,
+			...bigwFields,
 			...douyinOperations,
 			...douyinFields,
 			...etsyOperations,
