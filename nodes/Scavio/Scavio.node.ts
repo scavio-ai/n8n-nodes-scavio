@@ -236,6 +236,13 @@ import { veepeeOperations, veepeeFields } from './descriptions/VeepeeDescription
 import { alibabaOperations, alibabaFields } from './descriptions/AlibabaDescription';
 import { alibaba1688Operations, alibaba1688Fields } from './descriptions/Alibaba1688Description';
 import { mercatoOperations, mercatoFields } from './descriptions/MercatoDescription';
+import { colesOperations, colesFields } from './descriptions/ColesDescription';
+import { woolworthsOperations, woolworthsFields } from './descriptions/WoolworthsDescription';
+import { bunningsOperations, bunningsFields } from './descriptions/BunningsDescription';
+import { tescoOperations, tescoFields } from './descriptions/TescoDescription';
+import { sainsburysOperations, sainsburysFields } from './descriptions/SainsburysDescription';
+import { asdaOperations, asdaFields } from './descriptions/AsdaDescription';
+import { marktplaatsOperations, marktplaatsFields } from './descriptions/MarktplaatsDescription';
 import { douyinOperations, douyinFields } from './descriptions/DouyinDescription';
 import { etsyOperations, etsyFields } from './descriptions/EtsyDescription';
 import { facebookOperations, facebookFields } from './descriptions/FacebookDescription';
@@ -256,7 +263,7 @@ export class Scavio implements INodeType {
 		version: 1,
 		subtitle: '={{ $parameter["operation"] + ": " + $parameter["resource"] }}',
 		description:
-			'Real-time structured data from Google, ChatGPT, Gemini, Amazon, Walmart, eBay, Target, Home Depot, Costco, HEB, Kroger, Publix, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Williams-Sonoma, Pottery Barn, West Elm, Decathlon, Spec\'s, Lowe\'s, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Sam\'s Club, BJ\'s Wholesale Club, Canadian Tire, SportChek, Mark\'s, RONA, Dollar General, Dollar Tree, Discount Tire, Vevor, Nellis Auction, EstateSales.net, Bring a Trailer, Sephora, Ulta Beauty, Dermstore, Bath & Body Works, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O\'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy, Newegg, TCGplayer, Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Gap, Old Navy, Banana Republic, Athleta, Zappos, 6pm, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy\'s, Saks Fifth Avenue, Kohl\'s, JCPenney, Dick\'s Sporting Goods, Foot Locker, Fanatics, Academy Sports + Outdoors, REI, Argos, Media Expert, Action, HEMA, Carrefour, Allegro, bol.com, OLX, Trendyol, Mercado Libre, Rakuten, QVC, HSN, Barnes & Noble, ThriftBooks, Belk, Abercrombie & Fitch, Hollister, L.L.Bean, Sweetwater, Bed Bath & Beyond, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Reclame Aqui, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, Meijer, METRO / Makro, Ankorstore, Veepee, Alibaba.com, 1688.com, Mercato, YouTube, Reddit, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Threads, Kuaishou, Douyin, Weibo, Twitch, GitHub, Etsy, AliExpress, Zillow, Redfin, Realtor.com, Rightmove, Rent.com, Trulia, StreetEasy, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Airbnb, Vrbo, Expedia, Tripadvisor, Yelp, Indeed, Glassdoor, the App Store, Google Play, SEC EDGAR, Companies House, Legistar, company websites (contact and owner enrichment), G2, Capterra, Trustpilot, Goodreads, ad libraries, and any URL',
+			'Real-time structured data from Google, ChatGPT, Gemini, Amazon, Walmart, eBay, Target, Home Depot, Costco, HEB, Kroger, Publix, IKEA, Wayfair, Ashley Furniture, Maisons du Monde, Williams-Sonoma, Pottery Barn, West Elm, Decathlon, Spec\'s, Lowe\'s, Ace Hardware, Tractor Supply, Michaels, Nike, Staples, Sam\'s Club, BJ\'s Wholesale Club, Canadian Tire, SportChek, Mark\'s, RONA, Dollar General, Dollar Tree, Discount Tire, Vevor, Nellis Auction, EstateSales.net, Bring a Trailer, Sephora, Ulta Beauty, Dermstore, Bath & Body Works, Space NK, Lookfantastic, Cult Beauty, YesStyle, Notino, Douglas, Boots, ALDI, Micro Center, Walgreens, CVS, Whole Foods Market, Harbor Freight, AutoZone, O\'Reilly Auto Parts, RockAuto, Cars.com, Autotrader, CarGurus, CarMax, Carvana, TrueCar, Edmunds, Kelley Blue Book, Instacart, PC Express, PetSmart, Petco, iHerb, Chewy, Menards, Nordstrom, Nordstrom Rack, Best Buy, Newegg, TCGplayer, Nintendo eShop, H&M, Zara, Uniqlo, ASOS, Fashion Nova, Gap, Old Navy, Banana Republic, Athleta, Zappos, 6pm, Vinted, Mercari, Depop, Poshmark, OfferUp, thredUP, Macy\'s, Saks Fifth Avenue, Kohl\'s, JCPenney, Dick\'s Sporting Goods, Foot Locker, Fanatics, Academy Sports + Outdoors, REI, Argos, Media Expert, Action, HEMA, Carrefour, Allegro, bol.com, OLX, Trendyol, Mercado Libre, Rakuten, QVC, HSN, Barnes & Noble, ThriftBooks, Belk, Abercrombie & Fitch, Hollister, L.L.Bean, Sweetwater, Bed Bath & Beyond, KaBuM!, Magazine Luiza, Casas Bahia, Extra, Ponto, Buscape, Zoom, Drogasil, Droga Raia, Reclame Aqui, Leroy Merlin, Natura, O Boticario, Eudora, Centauro, Enjoei, Atacadao, Carrefour Brasil, Terabyteshop, Cobasi, Netshoes, Estante Virtual, C&A Brasil, Lojas Renner, Pichau, Dafiti, Riachuelo, Petz, Global Industrial, MSC Industrial Supply, Zoro, B-Stock, McMaster-Carr, Sally Beauty, CosmoProf, Liquidation.com, Ferguson, SupplyHouse.com, DigiKey, Mouser Electronics, RS Components, Meijer, METRO / Makro, Ankorstore, Veepee, Alibaba.com, 1688.com, Mercato, Coles, Woolworths Australia, Bunnings, Tesco, Sainsbury\'s, Asda, Marktplaats, 2dehands, 2ememain, YouTube, Reddit, TikTok, Instagram, X, LinkedIn, Facebook, Pinterest, Threads, Kuaishou, Douyin, Weibo, Twitch, GitHub, Etsy, AliExpress, Zillow, Redfin, Realtor.com, Rightmove, Rent.com, Trulia, StreetEasy, RentCafe, Movoto, HotPads, Apartment List, Compass, AffordableHousing.com, Lennar, Extra Space Storage, Public Storage, U-Haul, Booking.com, Airbnb, Vrbo, Expedia, Tripadvisor, Yelp, Indeed, Glassdoor, the App Store, Google Play, SEC EDGAR, Companies House, Legistar, company websites (contact and owner enrichment), G2, Capterra, Trustpilot, Goodreads, ad libraries, and any URL',
 		defaults: { name: 'Scavio' },
 		inputs: [NodeConnectionTypes.Main],
 		outputs: [NodeConnectionTypes.Main],
@@ -300,6 +307,7 @@ export class Scavio implements INodeType {
 					{ name: 'Apartment List', value: 'apartmentlist' },
 					{ name: 'Apple App Store', value: 'appStore' },
 					{ name: 'Argos', value: 'argos' },
+					{ name: 'Asda', value: 'asda' },
 					{ name: 'Ashley Furniture', value: 'ashley' },
 					{ name: 'ASOS', value: 'asos' },
 					{ name: 'Atacadao', value: 'atacadao' },
@@ -316,6 +324,7 @@ export class Scavio implements INodeType {
 					{ name: 'Booking.com', value: 'booking' },
 					{ name: 'Boots', value: 'boots' },
 					{ name: 'Bring a Trailer', value: 'bringatrailer' },
+					{ name: 'Bunnings', value: 'bunnings' },
 					{ name: 'Buscape + Zoom', value: 'buscape' },
 					{ name: 'C&A Brasil', value: 'cea' },
 					{ name: 'Canadian Tire', value: 'canadianTire' },
@@ -331,6 +340,7 @@ export class Scavio implements INodeType {
 					{ name: 'ChatGPT', value: 'chatgpt' },
 					{ name: 'Chewy', value: 'chewy' },
 					{ name: 'Cobasi', value: 'cobasi' },
+					{ name: 'Coles', value: 'coles' },
 					{ name: 'Companies House (UK)', value: 'companiesHouse' },
 					{ name: 'Company (Enrich)', value: 'company' },
 					{ name: 'Compass', value: 'compass' },
@@ -410,6 +420,7 @@ export class Scavio implements INodeType {
 					{ name: 'Maisons du Monde', value: 'maisonsDuMonde' },
 					// Mark's is the retailer's brand name; `marks` is frozen once saved in user workflows.
 					{ name: "Mark's", value: 'marks' },
+					{ name: 'Marktplaats', value: 'marktplaats' },
 					{ name: 'McMaster-Carr', value: 'mcmaster' },
 					{ name: 'Media Expert', value: 'mediaexpert' },
 					{ name: 'Meijer', value: 'meijer' },
@@ -462,6 +473,7 @@ export class Scavio implements INodeType {
 					{ name: 'RockAuto', value: 'rockauto' },
 					{ name: 'RONA', value: 'rona' },
 					{ name: 'RS Components', value: 'rscomponents' },
+					{ name: "Sainsbury's", value: 'sainsburys' },
 					{ name: 'Saks Fifth Avenue', value: 'saks' },
 					{ name: 'Sally Beauty', value: 'sallybeauty' },
 					{ name: "Sam's Club", value: 'samsClub' },
@@ -481,6 +493,7 @@ export class Scavio implements INodeType {
 					{ name: 'Target', value: 'target' },
 					{ name: 'TCGplayer', value: 'tcgplayer' },
 					{ name: 'Terabyteshop', value: 'terabyte' },
+					{ name: 'Tesco', value: 'tesco' },
 					// Threads is Meta's brand name, not a plural noun. Singularizing it to
 					// "Thread" would misname the product, and the `threads` value is frozen
 					// because it is saved inside user workflows.
@@ -511,6 +524,7 @@ export class Scavio implements INodeType {
 					// `wholeFoods` is frozen once saved in user workflows.
 					{ name: 'Whole Foods Market', value: 'wholeFoods' },
 					{ name: 'Williams-Sonoma', value: 'williamssonoma' },
+					{ name: 'Woolworths Australia', value: 'woolworths' },
 					{ name: 'X', value: 'x' },
 					{ name: 'Yelp', value: 'yelp' },
 					{ name: 'YesStyle', value: 'yesstyle' },
@@ -940,6 +954,20 @@ export class Scavio implements INodeType {
 			...alibaba1688Fields,
 			...mercatoOperations,
 			...mercatoFields,
+			...colesOperations,
+			...colesFields,
+			...woolworthsOperations,
+			...woolworthsFields,
+			...bunningsOperations,
+			...bunningsFields,
+			...tescoOperations,
+			...tescoFields,
+			...sainsburysOperations,
+			...sainsburysFields,
+			...asdaOperations,
+			...asdaFields,
+			...marktplaatsOperations,
+			...marktplaatsFields,
 			...douyinOperations,
 			...douyinFields,
 			...etsyOperations,
