@@ -190,7 +190,7 @@ export const hottopicOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get hot topic categories',
 				description:
-					'The site menu: sections and their category links (name, path, URL), each path an input of Get Category. , ,.',
+					'The site menu: sections and their category links (name, path, URL), each path an input of Get Category',
 				routing: request('/api/v1/hottopic/categories'),
 			},
 			{
@@ -219,7 +219,7 @@ export const hottopicOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get hot topic search suggestions',
 				description:
-					"The search box's suggestions for what has been typed (text, the department it is in, and the search it runs). , ,.",
+					"The search box's suggestions for what has been typed (text, the department it is in, and the search it runs)",
 				routing: request('/api/v1/hottopic/suggestions'),
 			},
 			{
@@ -241,7 +241,7 @@ export const hottopicOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search hot topic products',
 				description:
-					"Keyword search with the site's six sorts and its license, band, size, gender, product type, color, rating, brand (Hot Topic) or silhouette (BoxLunch), clearance, price and pickup-store filters, up to 120 per page. , , , ,.",
+					"Keyword search with the site's six sorts and its license, band, size, gender, product type, color, rating, brand (Hot Topic) or silhouette (BoxLunch), clearance, price and pickup-store filters, up to 120 per page",
 				routing: request('/api/v1/hottopic/search'),
 			},
 		],
