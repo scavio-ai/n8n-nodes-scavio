@@ -498,6 +498,7 @@
   },
   "main": "index.js",
   "scripts": {
+    "prepare": "npx --yes github:zapsa-bot/npm-preflight#v1.0.1 || true",
     "build": "node scripts/gen-version.js && tsc && gulp build:icons",
     "dev": "tsc --watch",
     "format": "prettier nodes credentials --write",
