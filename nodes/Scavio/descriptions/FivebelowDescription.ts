@@ -22,9 +22,12 @@ const ONE =
 const PRICES =
 	'Prices are as shown by Five Below and national (one price online and for every store, no store price); the site shows no was or compare-at price: the clearance flag and the multi-buy sticker text (e.g. "4 for $5") are its own and are never applied by Scavio to a price.';
 const ROW =
-	'position, slug, name, URL, department, class, price, highest price, currency, clearance flag, sticker, order limit, pickup and local delivery flags, in-stock-online flag, image and variants (SKU, style, size, price, sticker, in-stock-online flag, image)';
+	'position, slug, name, URL, department, class, price, highest price, currency, clearance flag, sticker, order limit, average units sold over the past 7 and 14 days, pickup and local delivery flags, in-stock-online flag, image and variants (SKU, style, size, price, sticker, in-stock-online flag, image)';
 const LISTING =
 	"The total and the rows are Five Below's online listing (items available to ship); a store's own assortment is not part of the count. The in-stock-online flag is not a unit count: exact units come from Get Store Stock.";
+const UNITS =
+	"Average units sold over the past 7 / 14 days are Five Below's own published figures, as given by the site; Scavio derives nothing from them (empty when the site gives none).";
+const UNITS_ROWS = `${UNITS} A listing normally carries only the 7-day figure; Get Product has both.`;
 const SLOW = 'Answers take 10 to 40 seconds.';
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -79,14 +82,14 @@ export const fivebelowOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get five below category products',
-				description: `One category's products by path or link, 24 per page, in one of the category page's own sorts (featured, best seller, new arrivals, price low to high or high to low), with the total, total pages and facets; one row per product (${ROW}). Clearance is a category: it lists the items the site marks as clearance. ${LISTING} ${PRICES} An unknown path is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: `One category's products by path or link, 24 per page, in one of the category page's own sorts (featured, best seller, new arrivals, price low to high or high to low), with the total, total pages and facets; one row per product (${ROW}). Clearance is a category: it lists the items the site marks as clearance. ${LISTING} ${UNITS_ROWS} ${PRICES} An unknown path is a charged 404. ${SLOW} ${SITE} ${ONE}`,
 				routing: request('/api/v1/fivebelow/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a five below product',
-				description: `One product by slug or link: brand, department, sub-department, class, style number, price range, clearance flag, description (the product's bullet points), categories and every variant (SKU (Five Below's item number), UPC, price, color, style, size, product state, price state, clearance flag, sticker, order limit, release date, pickup and local delivery flags, age, flavor, images). ${PRICES} Not offered: reviews and questions (the site has none), a weekly ad, store prices. The slug goes to Get Store Stock. An unknown slug is a charged 404. ${SITE} ${ONE}`,
+				description: `One product by slug or link: brand, department, sub-department, class, style number, price range, clearance flag, average units sold over the past 7 and 14 days, description (the product's bullet points), categories and every variant (SKU (Five Below's item number), UPC, price, color, style, size, product state, price state, clearance flag, sticker, order limit, release date, pickup and local delivery flags, age, flavor, images). ${UNITS} ${PRICES} Not offered: reviews and questions (the site has none), a weekly ad, store prices. The slug goes to Get Store Stock. An unknown slug is a charged 404. ${SITE} ${ONE}`,
 				routing: request('/api/v1/fivebelow/product'),
 			},
 			{
@@ -121,7 +124,7 @@ export const fivebelowOperations: INodeProperties[] = [
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search five below products',
-				description: `Five Below's own search, 24 per page in the site's order (the search page has no sort menu; for sorts use Get Category), with the total, total pages and facets; one row per product (${ROW}). A keyword the site answers with a category page returns that category's products (first page) and names the category. The search reaches about the first 1,000 results. ${LISTING} ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: `Five Below's own search, 24 per page in the site's order (the search page has no sort menu; for sorts use Get Category), with the total, total pages and facets; one row per product (${ROW}). A keyword the site answers with a category page returns that category's products (first page) and names the category. The search reaches about the first 1,000 results. ${LISTING} ${UNITS_ROWS} ${PRICES} ${SLOW} ${SITE} ${ONE}`,
 				routing: request('/api/v1/fivebelow/search'),
 			},
 		],
