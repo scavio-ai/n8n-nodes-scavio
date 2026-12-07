@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 279 resources and 2,223 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 280 resources and 2,228 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -98,6 +98,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [YETI](https://scavio.dev/docs/yeti-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product, Get Reviews, Get Search Suggestions, Get Stores, Get Variant, Search Products |
 | [SharkNinja](https://scavio.dev/docs/sharkninja-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product, Get Reviews, Get Search Suggestions, Get Variant, Search Products |
 | [Titleist](https://scavio.dev/docs/titleist-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Fitters, Get Product, Get Search Suggestions, Get Variant, Search Products |
+| [TaylorMade](https://scavio.dev/docs/taylormade-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product, Get Reviews, Get Search Suggestions, Search Products |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -312,6 +313,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
+
+## What changed in 0.121.0
+
+**One new resource: TaylorMade (5 operations).** No existing operation changed.
+
+- **TaylorMade** (TaylorMade's own online store, taylormadegolf.com and taylormadegolf.co.uk; Search Products, Get Category and Get Product in the United States in US dollars and the United Kingdom in pounds, chosen with Country; Get Reviews and Get Search Suggestions US only), 1 credit each: **Search Products** (keywords, 24 items a page with the site's total, price low to high or high to low, a price band and its own filters as a JSON object of facet IDs and one value or a list of values each from an earlier answer, up to 6; some words, such as tp5, lead to one of TaylorMade's own pages, whose items are returned with its landing URL, and with a sort, filter, price band or later page such a search is a charged 404 naming the page to send to Get Category), **Get Category** (one category page by path, such as /drivers/, or link, with the same sorts, filters and price band), **Get Product** (one product by ID or link: price, struck price, the site's stock text, the hand, shaft, flex, loft, color and size choices, the custom-build choices with the upcharge the site shows for each, such as +$420.00, never added into a price, badges, loyalty points and the rating; the custom-build list can be empty), **Get Reviews** (the first 8 reviews with the site's own totals, rating distribution and recommendation counts; never reviewer names) and **Get Search Suggestions** (up to 3 products and the searches the box proposes for at least 3 typed characters, no prices). Unit counts, stock per variant and store stock are not returned. An item whose price the store does not show on the page carries no price and a price-hidden flag, and member prices are never returned. Prices are as shown by TaylorMade, and Scavio computes no saving.
+
+Every new operation usually answers in 5 to 70 seconds and carries a 180-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.120.0
 
