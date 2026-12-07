@@ -5,7 +5,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 });
 
 // On (www.on.com, the On running brand's own store). 4 operations, 1 credit each on every market. credits_used is the
-// truth. Search Products and Get Category can take 16 to 66 s, so they carry a 180s timeout; Get Product and Get Stores
+// truth. Search Products and Get Category can take 15 to 80 s, so they carry a 180s timeout; Get Product and Get Stores
 // answer in a few seconds and carry 60s. Country is offered on Get Product only (7 stores) and sent only when it is not
 // the United States; the store's own language is the default, so Language is not offered. Search Products, Get
 // Category and Get Stores are US only. Get Product needs exactly one of Product Path or Product URL; Get Category takes
@@ -24,7 +24,7 @@ const PRICES =
 const ROW =
 	"product ID, style ID, name, color, short description, gender, product type and subtype, label, tags, members-only flag, URL, product path, image, currency, price, was price, discount percentage, can-be-purchased flag, color count and its colors (product ID, color, purchasable flag, product path, URL, image)";
 const SLOW =
-	'Slow: measured 16 to 66 seconds, occasionally more, so allow up to 180 seconds; a failed attempt is retried once, then answers a 502 that is not charged.';
+	'Slow: usually 15 to 80 seconds, so allow up to 180 seconds; a failed attempt is retried once, then answers a 502 that is not charged.';
 
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
