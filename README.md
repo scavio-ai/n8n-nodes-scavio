@@ -260,6 +260,10 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
 
+## What changed in 0.119.0
+
+**Google: Custom Search (CSE Format) has a Resolve Result URLs option.** Google serves many result links as `google.com/goto` redirects. With the option on, `items[].link` holds the real page URL: the request takes about 2 minutes, at most about 4, and costs 1 more credit per link resolved. Off by default.
+
 ## What changed in 0.118.0
 
 **Seven new resources: Coles (8 operations), Woolworths Australia (10), Bunnings (11), Tesco (7), Sainsbury's (9), Asda (8) and Marktplaats (8).** No existing operation changed.

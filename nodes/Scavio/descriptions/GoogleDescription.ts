@@ -789,6 +789,16 @@ export const googleFields: INodeProperties[] = [
 				routing: { request: { body: { orTerms: '={{ $value }}' } } },
 			},
 			{
+				displayName: 'Resolve Result URLs',
+				name: 'resolve_goto',
+				type: 'boolean',
+				default: false,
+				description:
+					"Whether to replace each result's google.com/goto redirect with the real page URL. The request waits about 2 minutes, at most about 4, and costs 1 credit per link resolved on top of the search.",
+				// Adding the option raises this request's timeout to 300 s.
+				routing: { request: { body: { resolve_goto: '={{ $value }}' }, timeout: 300000 } },
+			},
+			{
 				displayName: 'SafeSearch',
 				name: 'safe',
 				type: 'options',
