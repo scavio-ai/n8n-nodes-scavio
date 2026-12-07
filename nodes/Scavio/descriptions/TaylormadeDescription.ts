@@ -51,8 +51,8 @@ const gridOptions = (prefix: string): INodeProperties['options'] => [
 		type: 'number',
 		default: 0,
 		typeOptions: { minValue: 0, maxValue: 100000000 },
-		description: "Highest price in the store's currency",
-		routing: { request: { body: { max_price: '={{ $value }}' } } },
+		description: "Highest price in the store's currency, or 0 for no limit",
+		routing: { request: { body: { max_price: '={{ $value || undefined }}' } } },
 	},
 	{
 		displayName: 'Min Price',
