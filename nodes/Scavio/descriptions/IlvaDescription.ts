@@ -7,15 +7,15 @@ const show = (operation: string[]) => ({
 // ILVA, the Danish furniture retailer (ilva.dk in DKK, ilva.se in SEK). 1 operation, Get Product, 1 credit. credits_used
 // is the truth. Answers usually take 2 to 10 s, an article-number lookup up to about 18 s; the request carries a 180s
 // timeout. Get Product needs exactly one of Product URL or Article Number; Country (dk, se) is sent only when not dk and,
-// with a URL, must match the link's store. The backend checks these (refused inputs: 400, not charged). Not-founds and
-// failed calls are not charged either.
+// with a URL, must match the link's store. The backend checks these (refused inputs: 400, not charged). Failed calls
+// are not charged either; a not-found is charged.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
 const SITE =
 	'ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK).';
-const CREDITS = 'Not-founds, failed calls and refused inputs are not charged. Costs 1 credit.';
+const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
 const TIME = 'Usually 2 to 10 seconds, an article-number lookup up to about 18 seconds; allow up to 180 seconds.';
 
 const TEXT = '={{ String($value).trim() || undefined }}';
