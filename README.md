@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 286 resources and 2,253 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 287 resources and 2,254 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -105,6 +105,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Supreme](https://scavio.dev/docs/supreme-catalog?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Catalog, Get Product, Get Stores |
 | [Hershey's Store](https://scavio.dev/docs/hersheys-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product, Get Reviews, Get Search Suggestions, Search Products |
 | [ASICS](https://scavio.dev/docs/asics-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Get Categories, Get Category, Get Product, Search Products |
+| [ILVA](https://scavio.dev/docs/ilva-product?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Product |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -319,6 +320,15 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
+
+## What changed in 0.122.0
+
+**One new resource: ILVA (1 operation), and one new Costco option.** No existing operation changed.
+
+- **ILVA** (ILVA, the Danish furniture and interior retailer: ilva.dk in Denmark in Danish kroner and ilva.se in Sweden in Swedish kronor, chosen with Country or by the link), 1 credit: **Get Product** (one product by product link, optionally with ?variant=, or by ILVA's article number, full or base: price, previous price, availability, every variant with its article number, images, description, the assembled dimensions and the packaging, one entry per delivery box with its label, width, height, length in cm and weight in kg, for van, trailer and transport planning, freight quotes and assembly planning; packages differ per variant). Search, store stock, delivery dates and ILVA Iceland are not included. Not-founds, failed calls and refused inputs are not charged.
+- **Costco** Get Product gains **Include Purchasable**: whether Costco's own add-to-cart stock check says each item can be bought online right now (United States only).
+
+ILVA Get Product usually answers in 2 to 10 seconds, an article-number lookup up to about 18 seconds, and carries a 180-second request timeout.
 
 ## What changed in 0.121.0
 
