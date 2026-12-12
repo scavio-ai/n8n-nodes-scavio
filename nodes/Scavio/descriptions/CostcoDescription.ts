@@ -549,6 +549,15 @@ export const costcoFields: INodeProperties[] = [
 				"Whether to add if each item's costco.com / costco.ca product page can be shopped right now: open, waiting_room, event_ended, page_unavailable or unknown (United States and Canada only). Online stock is distribution-center stock, so a limited drop can be in stock while its page is closed. Costs 2 credits per item.",
 			routing: { request: { body: { include_storefront_status: '={{ $value }}' } } },
 		},
+		{
+			displayName: 'Include Purchasable',
+			name: 'include_purchasable',
+			type: 'boolean',
+			default: true,
+			description:
+				"Whether to add if Costco's own add-to-cart stock check says each item can be bought online right now (true or false, null when unknown). Answers in about a second, so it suits polling limited drops (United States only). Counts as one lookup per item, priced with the product call at 1 credit per 5.",
+			routing: { request: { body: { include_purchasable: '={{ $value }}' } } },
+		},
 	]),
 	additionalOptions(['prices', 'availability', 'autocomplete'], [countryOption(false)]),
 	additionalOptions(
