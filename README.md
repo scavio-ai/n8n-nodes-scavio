@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 286 resources and 2,253 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 287 resources and 2,257 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -105,6 +105,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Supreme](https://scavio.dev/docs/supreme-catalog?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Catalog, Get Product, Get Stores |
 | [Hershey's Store](https://scavio.dev/docs/hersheys-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product, Get Reviews, Get Search Suggestions, Search Products |
 | [ASICS](https://scavio.dev/docs/asics-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Get Categories, Get Category, Get Product, Search Products |
+| [Pokémon Center](https://scavio.dev/docs/pokemoncenter-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Get Category on the United States store 2 | Get Categories, Get Category, Get Product, Search Products |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -319,6 +320,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
+
+## What changed in 0.123.0
+
+**New resource: Pokémon Center (4 operations).** No existing operation changed.
+
+- **Pokémon Center** (pokemoncenter.com, the official Pokémon store for trading cards, plush, figures, clothing and more; every operation covers the United States in US dollars, Canada in Canadian dollars, the United Kingdom in pounds, Australia in Australian dollars, New Zealand in New Zealand dollars and Germany in euros, in German or English, chosen with Country and Language, or by the link; Japan is a separate site and is not offered), 1 credit each, Get Category on the United States store 2: **Search Products** (the words typed, 32 items a page with the store's total and in-stock count, by relevance, price low to high or high to low, newest or best selling, a price band and the store's own filters as a JSON object, one value each: category, character, type, region, gender, size, and legendary, mythical, starter, fossil or in stock set to true; the store's own spelling hint as it gives it), **Get Category** (one category by slug or link, such as trading-card-game, plush, new-releases or back-in-stock, with the same paging, sorts and filters), **Get Categories** (the store's main menu with every category slug and link) and **Get Product** (by ID, such as 72-10815-101, or link: the current price and availability as shown by Pokémon Center, the list price, the store's own availability word, the quantity limit per order, release date and pre-order status, the store's own new, back-in-stock, limited-edition and final-sale flags, made-on-demand items with their blanks, and each size or color with its own price and availability; the site's invitation-only and protected checkout flags are reported as given). Prices are as shown by Pokémon Center in the store's currency; there are no unit counts, reviews, search suggestions or stores (the store is online only). When the store holds visitors in a queue, the answer is an uncharged 503: try again later. Pokémon, Pokémon Center and Poké Ball are trademarks of Nintendo, Creatures, GAME FREAK and The Pokémon Company; Scavio is not affiliated with them.
+
+Pokémon Center operations usually answer in 5 to 20 seconds and carry a 120-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.121.0
 
