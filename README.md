@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 309 resources and 2,334 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 310 resources and 2,337 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -128,6 +128,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [UGG](https://scavio.dev/docs/ugg-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category, Get Product |
 | [Revolve](https://scavio.dev/docs/revolve-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category, Get Product |
 | [ASUS](https://scavio.dev/docs/asus-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product |
+| [Dell](https://scavio.dev/docs/dell-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Deals |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -342,6 +343,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | Account | Free | Get Usage |
+
+## What changed in 0.124.0
+
+**One new resource: Dell (3 operations).** No existing operation changed.
+
+- **Dell** (Dell's own online store for laptops, desktops, monitors, accessories and the other brands Dell sells; the United States in US dollars (default), Canada in Canadian dollars, the United Kingdom in pounds, Germany in euros in German, France in euros in French, Australia in Australian dollars and Japan in yen in Japanese, chosen with Country, each its own store with its own prices and language; Get Deals covers the United States only; Scavio is not affiliated with Dell, XPS or Alienware), 1 credit each: **Search Products** (the words typed, 12 items a page, pages 1 to 50, with Dell's total and page count, in Dell's relevance order or by price, narrowed by up to 10 of Dell's own filter IDs from an earlier answer, price bands included: each item's ID (a computer appears once per configuration), name, link, model code, price, the struck-through compare price with Dell's own label for it and the saving Dell shows, availability, deal flag, rating, review count, key specs and promo text as shown, plus every filter of the page with its value counts; the total is Dell's figure and can differ from one page to the next; words Dell matches nothing for come back flagged with no items), **Get Product** (one product page by an item's link, the market read from the link: for a computer, the configurations the page shows with their price, compare price, savings and spec lines and the number of configurations Dell offers for the model; for an accessory, monitor or other-brand item, its GTIN and manufacturer part number; plus price, availability, Dell's own stock state, tech specs, rating and rating count, and the newest reviews the page carries, up to 10, with title, text, rating, date and Dell's verified-buyer mark and no reviewer names; a configuration Dell no longer offers is a charged not-found) and **Get Deals** (one of Dell's own US deals pages: the deals home or laptop, desktop, gaming PC, monitor, PC accessory or business deals, up to 36 items in Dell's order with the same fields as Search Products and Dell's total for the page). Prices are as shown by Dell and savings are never computed; some business systems show no price, as on Dell's own page, and tax wording is as Dell shows it. Not offered: category pages, deals outside the United States, minimum and maximum price fields (price bands are filters), reviews beyond those on the page, ordering, other countries.
+
+Dell operations usually answer in 4 to 15 seconds and carry a 60-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.123.0
 
