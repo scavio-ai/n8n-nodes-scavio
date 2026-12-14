@@ -29,7 +29,11 @@ function clamp(value: unknown, min: number, max: number, fallback: number): numb
 	return Math.min(Math.max(n, min), max);
 }
 
-export function waitForJob(type: 'crawl' | 'batch') {
+/**
+ * `prefix` is the API path the job type hangs off: Extract jobs live under
+ * /api/v1/extract (crawl, batch), Batch API jobs under /api/v1 (batch).
+ */
+export function waitForJob(type: 'crawl' | 'batch', prefix = '/api/v1/extract') {
 	return async function (
 		this: IExecuteSingleFunctions,
 		items: INodeExecutionData[],
@@ -69,7 +73,7 @@ export function waitForJob(type: 'crawl' | 'batch') {
 				try {
 					latest = (await this.helpers.httpRequestWithAuthentication.call(this, 'scavioApi', {
 						method: 'GET',
-						url: `${BASE_URL}/api/v1/extract/${type}/${encodeURIComponent(id)}`,
+						url: `${BASE_URL}${prefix}/${type}/${encodeURIComponent(id)}`,
 						headers: {
 							Accept: 'application/json',
 							'User-Agent': `n8n-nodes-scavio/${NODE_PACKAGE_VERSION}`,
@@ -84,8 +88,11 @@ export function waitForJob(type: 'crawl' | 'batch') {
 						throw new NodeApiError(this.getNode(), error as JsonObject);
 					}
 				}
-				const status = (latest?.data as IDataObject | undefined)?.status;
-				if (typeof status === 'string' && FINISHED.has(status)) {
+				const data = latest?.data as IDataObject | undefined;
+				const status = data?.status;
+				// A Batch API batch reports items still settling after a cancel in
+				// queued/running; Extract jobs have neither field.
+				if (typeof status === 'string' && FINISHED.has(status) && !data?.queued && !data?.running) {
 					finished = true;
 					break;
 				}

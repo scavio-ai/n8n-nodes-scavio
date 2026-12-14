@@ -362,7 +362,16 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [SEC EDGAR](https://scavio.dev/docs/sec-edgar-lookup?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Look Up Company, Get Company Profile, Get Filings, Get XBRL Concept, Get XBRL Facts Index, Search Filings Full Text |
 | [Companies House (UK)](https://scavio.dev/docs/companies-house-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Companies, Get Company, Get Officers, Get Filing History |
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
+| [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.125.0
+
+**New resource: Batch API (Any Endpoint), 4 operations.** No existing operation changed.
+
+- **Create** runs many calls to any Scavio data endpoint as one background job, instead of one HTTP call per item: a Requests (JSON) array of `{"endpoint", "body", "ref"}` items, a Matrix (JSON) that makes one item per combination of values (every product at every store), or both. Each item is billed exactly like the single call when it runs; failed and skipped items are free. Duplicates are removed. Optional Wait for Completion polls until the batch finishes and returns its status and first page of items. Items per batch: Free 25, PAYG 2,000, Hobby 1,000, Project 2,000, Bootstrap 5,000, Startup and above 10,000.
+- **Get Status** returns live progress (succeeded, failed, skipped, queued, running, credits used) and the items in input order with each endpoint's full response, paged with `next_cursor`, filterable by item status. Free. Results are kept 7 days.
+- **Cancel** stops a batch: items not started are skipped and never billed; running items finish. **List** returns your 50 most recent batches. Both free.
 
 ## What changed in 0.124.0
 

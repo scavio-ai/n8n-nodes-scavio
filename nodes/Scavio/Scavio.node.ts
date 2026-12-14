@@ -229,6 +229,7 @@ import { googleAdsOperations, googleAdsFields } from './descriptions/GoogleAdsDe
 import { metaAdsOperations, metaAdsFields } from './descriptions/MetaAdsDescription';
 import { extractOperations, extractFields } from './descriptions/ExtractDescription';
 import { accountOperations, accountFields } from './descriptions/AccountDescription';
+import { batchOperations, batchFields } from './descriptions/BatchDescription';
 import { aliexpressOperations, aliexpressFields } from './descriptions/AliExpressDescription';
 import { metroOperations, metroFields } from './descriptions/MetroDescription';
 import { ankorstoreOperations, ankorstoreFields } from './descriptions/AnkorstoreDescription';
@@ -431,6 +432,7 @@ export class Scavio implements INodeType {
 					{ name: 'B-Stock', value: 'bstock' },
 					{ name: 'B&H Photo', value: 'bhphoto' },
 					{ name: 'Barnes & Noble', value: 'barnesandnoble' },
+					{ name: 'Batch API (Any Endpoint)', value: 'batch' },
 					{ name: 'Bath & Body Works', value: 'bathandbodyworks' },
 					{ name: 'Bed Bath & Beyond', value: 'bedbathbeyond' },
 					{ name: 'Belk', value: 'belk' },
@@ -1409,6 +1411,8 @@ export class Scavio implements INodeType {
 			...extractFields,
 			...accountOperations,
 			...accountFields,
+			...batchOperations,
+			...batchFields,
 		],
 	};
 }
