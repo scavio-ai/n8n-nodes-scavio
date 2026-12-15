@@ -44,6 +44,7 @@ function caListingOptions(): INodeProperties[] {
 			type: 'multiOptions',
 			default: [],
 			options: [
+				{ name: 'Clearance', value: 'clearance' },
 				{ name: 'New Lower Price', value: 'new_lower_price' },
 				{ name: 'Savings', value: 'savings' },
 				{ name: 'Special Buy', value: 'special_buy' },

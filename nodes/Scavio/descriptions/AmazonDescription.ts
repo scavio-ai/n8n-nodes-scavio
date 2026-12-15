@@ -9,8 +9,10 @@ import type { INodeProperties } from 'n8n-workflow';
 //   filter that silently does nothing.
 // - start_page: replaced by Page (the API still accepts start_page as a
 //   deprecated alias, but new workflows should not learn it).
-// - min_price / max_price: these were never in the API request schema, so the
-//   backend silently dropped them. They only ever looked like they worked.
+// - min_price / max_price: these were never in the API request schema before,
+//   so the backend silently dropped them. Since 0.125.1 they are real again, on
+//   Search Products and Get Offers: they filter the page Amazon returned (same
+//   cost, the page can come back shorter), they are not a marketplace filter.
 // - domain: replaced by Country, which is what the site actually wants (an ISO
 //   3166-1 alpha-2 marketplace code, not an amazon.<suffix> string).
 
@@ -127,6 +129,26 @@ export const amazonFields: INodeProperties[] = [
 		displayOptions: { show: { resource: ['amazon'], operation: ['search'] } },
 		options: [
 			{
+				displayName: 'Max Price',
+				name: 'max_price',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0 },
+				description:
+					'Keep only products priced at or below this, in the marketplace currency. Filters the page Amazon returned: same 1 credit, the page can come back shorter (removed_by_filters says by how many). Products with no price are dropped when a price filter is set.',
+				routing: { request: { body: { max_price: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Min Price',
+				name: 'min_price',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0 },
+				description:
+					'Keep only products priced at or above this, in the marketplace currency. Filters the page Amazon returned, like Max Price. Must not be above Max Price.',
+				routing: { request: { body: { min_price: '={{ $value }}' } } },
+			},
+			{
 				displayName: 'Page',
 				name: 'page',
 				type: 'number',
@@ -135,6 +157,48 @@ export const amazonFields: INodeProperties[] = [
 				description:
 					'Results page, 1-based. One page per call, and each call costs 1 credit.',
 				routing: { request: { body: { page: '={{ $value }}' } } },
+			},
+		],
+	},
+
+	// ── Additional Options (offers) ──
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { resource: ['amazon'], operation: ['offers'] } },
+		options: [
+			{
+				displayName: 'Max Price',
+				name: 'max_price',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0 },
+				description:
+					'Keep only offers priced at or below this, in the marketplace currency. Filters the offers Amazon returned: same 1 credit, the list can come back shorter (removed_by_filters says by how many). Offers with no price are dropped when a price filter is set.',
+				routing: { request: { body: { max_price: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Min Price',
+				name: 'min_price',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0 },
+				description:
+					'Keep only offers priced at or above this, in the marketplace currency. Filters the offers Amazon returned, like Max Price. Must not be above Max Price.',
+				routing: { request: { body: { min_price: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Seller',
+				name: 'seller',
+				type: 'string',
+				default: '',
+				placeholder: 'amazon',
+				description:
+					'Keep only one seller\'s offers. "amazon" keeps offers sold by Amazon itself (Amazon.com, Amazon.ca, Amazon.co.uk and so on), not Amazon Resale; any other value keeps the seller with that exact seller_name or seller_id, case ignored. Filters the offers Amazon returned: same 1 credit.',
+				routing: { request: { body: { seller: '={{ $value || undefined }}' } } },
 			},
 		],
 	},

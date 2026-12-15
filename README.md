@@ -365,6 +365,15 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
 
+## What changed in 0.125.1
+
+**New options on Amazon, Home Depot and Costco.** No operation was added or removed.
+
+- **Amazon Get Offers: Seller, Min Price and Max Price.** Seller `amazon` keeps the offers sold by Amazon itself (not Amazon Resale); any other value keeps the seller with that exact seller name or seller ID, case ignored. Min Price and Max Price keep offers inside the band, in the marketplace currency. They filter the offers Amazon returned: still 1 credit, and the list can come back shorter.
+- **Amazon Search Products: Min Price and Max Price**, filtering the returned page the same way.
+- **Home Depot Canada Search Products and Get Category Products: Deals adds Clearance**, alongside Special Buy, New Lower Price and Savings.
+- **Costco Get Warehouse Prices** prices Canadian Business Centres (e.g. 595, 1740) at their own shelf price.
+
 ## What changed in 0.125.0
 
 **New resource: Batch API (Any Endpoint), 4 operations.** Plus one new option on Walmart.

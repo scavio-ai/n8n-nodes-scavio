@@ -365,7 +365,7 @@ export const costcoFields: INodeProperties[] = [
 		displayOptions: show(['prices', 'availability']),
 		routing: { send: { type: 'body', property: 'warehouse_ids', value: splitList } },
 		description:
-			'Costco warehouse numbers separated by commas, up to 10. Find them with Get Warehouses. On Get Warehouse Prices the online price is always included.',
+			'Costco warehouse numbers separated by commas, up to 10. Find them with Get Warehouses. On Get Warehouse Prices the online price is always included, and Canadian Business Centres (e.g. 595, 1740) price at their own shelf price.',
 	},
 
 	// ── Get Reviews ──
