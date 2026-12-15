@@ -288,6 +288,24 @@ export const walmartFields: INodeProperties[] = [
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 			{
+				displayName: 'Sold by Walmart Only',
+				name: 'sold_by_walmart',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to return only items sold by Walmart itself, leaving out marketplace sellers (walmart.com and walmart.ca only)',
+				routing: { request: { body: { sold_by_walmart: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Sold by Walmart Only',
+				name: 'sold_by_walmart',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to return only items sold by Walmart itself, leaving out marketplace sellers (walmart.com and walmart.ca only)',
+				routing: { request: { body: { sold_by_walmart: '={{ $value }}' } } },
+			},
+			{
 				displayName: 'Sort By',
 				name: 'sort_by',
 				type: 'options',
