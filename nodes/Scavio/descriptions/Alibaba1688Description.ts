@@ -5,7 +5,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 });
 
 // 1688.com (Alibaba's China domestic wholesale marketplace, where factories sell in bulk in CNY), 3 operations, 1 credit
-// each; credits_used is the truth. The route path stays /api/v1/1688/...; the resource value is `alibaba1688` because
+// each, 2 for product with premium; credits_used is the truth. The route path stays /api/v1/1688/...; the resource value is `alibaba1688` because
 // an identifier cannot start with a digit. Search and product carry a 120s timeout, product reviews 180s.
 const request = (url: string, timeout = 120000) => ({
 	request: { method: 'POST' as const, url, timeout },
@@ -205,4 +205,16 @@ export const alibaba1688Fields: INodeProperties[] = [
 
 	// -- Get Product, Get Product Reviews --
 	...offerFields(['product', 'productReviews']),
+
+	// -- Get Product --
+	{
+		displayName: 'Premium',
+		name: 'alibaba1688Premium',
+		type: 'boolean',
+		default: false,
+		displayOptions: show(['product']),
+		routing: { request: { body: { premium: '={{ $value || undefined }}' } } },
+		description:
+			'Whether to fetch the offer with higher reliability for 2 credits instead of 1. Use it to resend a request that failed.',
+	},
 ];

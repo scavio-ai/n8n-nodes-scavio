@@ -36,7 +36,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Ankorstore](https://scavio.dev/docs/ankorstore-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products and Get Category Products 5 | Search Products, Get Product, Get Brand, Get Categories, Get Category Products |
 | [Veepee Marketplace (France)](https://scavio.dev/docs/veepee-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category Products, Get Categories, Get Product, Get Brand Products |
 | [Alibaba.com](https://scavio.dev/docs/alibaba-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Search Suppliers, Get Supplier, Get Supplier Products, Get Category Products, Get Search Suggestions |
-| [1688.com](https://scavio.dev/docs/1688-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Product Reviews |
+| [1688.com](https://scavio.dev/docs/1688-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Get Product with Premium 2 | Search Products, Get Product, Get Product Reviews |
 | [Mercato](https://scavio.dev/docs/mercato-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Stores, Get Store, Get Store Products, Get Deals, Get Product, Get Product Across Stores, Get Categories, Get Store Reviews, Get Store Info, Get Delivery Slots |
 | [Coles](https://scavio.dev/docs/coles-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Specials, Get Brand Products, Get Store, Find Stores |
 | [Woolworths Australia](https://scavio.dev/docs/woolworths-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Get Category Products and Get Specials 2; Get Store Stock 2 with a latitude and longitude, 3 with a postcode | Search Products, Get Product, Get Categories, Get Category Products, Get Specials, Get Search Suggestions, Find Stores, Get Store, Get Store Stock, Get Reviews |
@@ -364,6 +364,10 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.125.2
+
+- **1688.com Get Product: Premium.** If a request fails, turn Premium on and run it again: it is more reliable and costs 2 credits instead of 1. Off by default, and a failed call is still not charged.
 
 ## What changed in 0.125.1
 
