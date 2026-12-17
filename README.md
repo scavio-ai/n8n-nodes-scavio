@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 330 resources and 2,389 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 332 resources and 2,397 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -149,6 +149,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [HMV](https://scavio.dev/docs/hmv-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category, Get Product |
 | [Costway](https://scavio.dev/docs/costway-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product |
 | [Overstock](https://scavio.dev/docs/overstock-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product |
+| [Kleinanzeigen](https://scavio.dev/docs/kleinanzeigen-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Ads, Get Ad, Get Categories, Get Locations |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -364,6 +365,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.126.0
+
+**One new resource: Kleinanzeigen (4 operations).** No existing operation changed.
+
+- **Kleinanzeigen** (Germany's classifieds marketplace, formerly eBay Kleinanzeigen; Germany only, prices in euros, values in German as Kleinanzeigen shows them; Scavio is not affiliated with Kleinanzeigen or eBay), 1 credit each: **Search Ads** (the words typed, a Category ID from Get Categories, a Location ID from Get Locations with a radius of 5 to 200 km, offered or wanted ads (Gesuche), private or commercial sellers, shipping possible or pickup only, Direkt kaufen (buy now) only and a price range in euros, sorted by relevance, newest or price; about 25 ads a page, pages 1 to 50, as Kleinanzeigen shows at most 50 pages per search, with the result count the page states: each ad's ID, link, title, short description, price with its type (negotiable VB, fixed, or Zu verschenken) and text as shown, the seller's earlier price as shown, postcode and town, distance from the place, date as shown, top-ad flag, shipping and buy-now flags, attributes, photos and seller type), **Get Ad** (by ID or link: title, price with its type and the seller's earlier price as shown, offered or wanted, condition and every attribute of the ad's detail list, cars, homes and jobs included, the ticked features, the category path with IDs, postcode, town, district and state, the date, the description, the photos, the shipping line and cost as shown, Direkt kaufen and the seller; a removed or expired ad is a charged not-found), **Get Categories** (every top category with its sub-categories, IDs and the ad counts the page shows) and **Get Locations** (the places Kleinanzeigen suggests for a town, district or postcode, each with its Location ID). The earlier price is the seller's own earlier price as the page shows it, never a discount claim; savings are never computed. Privacy: private sellers' names are never returned; a private seller is a Kleinanzeigen user ID and seller type only, and a commercial seller adds its Kleinanzeigen shop name and link where the page shows a shop; phone numbers, email addresses and IBANs written into ads are replaced with [phone removed] / [email removed] / [iban removed]. Not offered: seller inventories, pro shop pages, saved searches, messages, view counts, a sold or reserved state, facet counts, a distance sort, carrier and per-category filters and other countries.
+
+Kleinanzeigen operations usually answer in 15 to 25 seconds and carry a 90-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.125.2
 
