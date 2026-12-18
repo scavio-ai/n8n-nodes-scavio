@@ -6,7 +6,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 
 // Trade Me (trademe.co.nz), New Zealand's online marketplace. 2 operations, 1 credit each; credits_used is the truth.
 // One market, New Zealand in NZD, Marketplace listings only (Motors, Property and Jobs are not included); no country or
-// language param. One backend time constant, TIME "Usually 6 to 10 s, up to 20 s; allow 90 s.", so every request
+// language param. One backend time constant, TIME "Usually 6 to 10 s; allow 90 s.", so every request
 // timeout is 90 s. Search Listings needs Query, Category or both; Min / Max Price need a Category (Trade Me offers its
 // price filter on a category search only) and Min Price is not above Max Price; nine category trees Trade Me shows on a
 // different search page are refused (400). Get Listing: Listing ID or Listing URL, exactly one. The backend checks these
@@ -26,7 +26,7 @@ const KIND =
 	'The listing type is auction (bids, maybe with a Buy Now price), buy_now (Buy Now only) or classified (an asking price, no bidding); the reserve is the reserve state the page shows (met, not_met or not_applicable).';
 const PRIVACY =
 	"Privacy: no bidder is ever returned (bid counts and amounts only, as shown) and private sellers' names are never returned. A private seller is a Trade Me member ID, seller type private, region and feedback figures only; an in-trade seller adds its business name and its Trade Me Store link where it has one. Phone numbers, email addresses and bank account numbers written into listings are replaced with [phone removed] / [email removed] / [bank account removed].";
-const TIME = 'Usually 6 to 10 seconds, up to 20 seconds; allow up to 90 seconds.';
+const TIME = 'Usually 6 to 10 seconds; allow up to 90 seconds.';
 const ROW =
 	'ID, URL, title, subtitle, listing type, category (ID, path), image, images, price display, Buy Now price, start price (auctions), asking price (classifieds), highest bid, bid count, reserve, was price, percentage off, clearance, has Buy Now, is new, start and closing time, shipping (price, destination, delivery days, rural), free shipping, pick-up, Afterpay, sponsored and seller (member ID, region)';
 

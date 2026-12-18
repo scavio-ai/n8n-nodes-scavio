@@ -385,7 +385,7 @@ DHgate operations usually answer in 2 to 20 seconds and carry a 90-second reques
 
 London Drugs operations usually answer in 2 to 20 seconds and carry a 90-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
-Trade Me operations usually answer in 6 to 10 seconds, up to 20 seconds, and carry a 90-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
+Trade Me operations usually answer in 6 to 10 seconds, and carry a 90-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.126.0
 
