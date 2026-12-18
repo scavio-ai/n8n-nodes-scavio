@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 332 resources and 2,397 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 333 resources and 2,400 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -150,6 +150,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Costway](https://scavio.dev/docs/costway-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product |
 | [Overstock](https://scavio.dev/docs/overstock-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category, Get Product |
 | [Kleinanzeigen](https://scavio.dev/docs/kleinanzeigen-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Ads, Get Ad, Get Categories, Get Locations |
+| [Tradera](https://scavio.dev/docs/tradera-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Items, Get Item, Get Categories |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -365,6 +366,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.127.0
+
+**One new resource: Tradera (3 operations).** No existing operation changed.
+
+- **Tradera** (Sweden's online marketplace for auctions, fixed-price and second-hand items; Sweden only, prices in SEK, Swedish values as Tradera shows them, or Tradera's English site with Language set to English: Tradera's own translated titles, the same SEK prices; Scavio is not affiliated with Tradera), 1 credit each: **Search Items** (the words typed, a Category ID from Get Categories or both, with auction, fixed-price or contact-only items, private or company sellers, active, sold or unsold listings, Tradera's pickup county filter (the 21 counties), condition and a price range in SEK, sorted by relevance, ending soon, newest, price, price with shipping, most or fewest bids, or popular; 80 items a page, pages 1 to 125, as Tradera shows at most 125 pages per search, with the result count and the filter counts the page shows: each item's ID, link, title, category ID, images, item type, end time, current price, bid count, buy now price, discount as shown, the sold price where Tradera shows it and seller type), **Get Item** (by ID or link: title, item type, the category path with IDs, condition and attributes, quantity, start and end time, seconds left, visits as shown, opening bid, leading bid, next valid bid, bid count, whether the reserve price is reached, buy now price, the active, ended and sold state with the sold price as shown by Tradera, images, shipping options with their SEK costs, payment options, the buyer protection fee as shown, the description and the seller; an item Tradera does not have is a charged not-found) and **Get Categories** (the 34 top categories with their sub-categories and IDs). Sold prices and ended listings are as shown by Tradera; savings are never computed. Privacy: bidder and buyer data is never returned (bid counts and amounts only) and private sellers' names are never returned; a private seller is a Tradera member ID, seller type, the town the page shows and the rating, and a company seller adds its business name and shop link; phone numbers, email addresses and IBANs written into listings are replaced with [phone removed] / [email removed] / [iban removed]. Not offered: bid history, member or shop item lists, search suggestions, saved searches, messages and other countries.
+
+Tradera operations usually answer in 1 to 6 seconds and carry a 60-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.126.0
 
