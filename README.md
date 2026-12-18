@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 337 resources and 2,412 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 338 resources and 2,413 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -155,6 +155,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [London Drugs](https://scavio.dev/docs/londondrugs-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Categories, Get Stores |
 | [Trade Me](https://scavio.dev/docs/trademe-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Listing |
 | [Shoppers Drug Mart](https://scavio.dev/docs/shoppersdrugmart-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
+| [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Get Website Traffic |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
 | [Ashley Furniture](https://scavio.dev/docs/ashley-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2; Search Products and Get Product 1 in Canada, the Philippines, Saudi Arabia and Turkey | Search Products, Get Product, Get Category Products, Get Deal Event Products, Find Stores, Get Store |
@@ -370,6 +371,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.128.0
+
+**One new resource: Similarweb (1 operation).** No existing operation changed.
+
+- **Similarweb** (the website traffic and digital market intelligence platform; any public domain, no country or language choice; every figure is Similarweb's own estimate for the snapshot month, as its free public page for the domain shows it, never a measured count; Scavio is not affiliated with Similarweb), 2 credits: **Get Website Traffic** (one site by domain or any link to it, looked up as the hostname without the scheme, www., port, path or query, a subdomain kept: the snapshot month, category, description and company profile (name, year founded, employee and revenue ranges, headquarters, industry), the global, country and category rank with the month before, its change, history and the sites ranked next to it, estimated visits with their change on the month before and the months the page charts, bounce rate, pages per visit and visit duration, the traffic channels in Similarweb's order with the leading channel's share (the free page shows no other channel's share), top countries, age and gender, similar sites with their affinity, the organic and paid search shares with the keyword count and top keywords, social networks, interests, technologies, referring and outgoing sites and display ads, with the totals the page gives; rows the free page hides are left out and ad images are not returned; a domain Similarweb shows no estimate for, unknown to it or with too little traffic for an estimate, is a charged not-found).
+
+Similarweb Get Website Traffic usually answers in 2 to 8 seconds and carries a 90-second request timeout. Failed calls and refused inputs are not charged; a not-found is charged.
 
 ## What changed in 0.127.0
 
