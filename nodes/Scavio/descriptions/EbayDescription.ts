@@ -29,8 +29,18 @@ export const ebayOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search ebay listings',
 				description:
-					'Search live or completed eBay listings: price, condition, bids, shipping, seller, feedback. Turn on Sold Listings for completed listings that actually sold; eBay publishes no headline count on that view, so total_results comes back null. Costs 1 credit.',
+					'Search live eBay listings: price, condition, bids, shipping, seller, feedback. Costs 1 credit.',
 				routing: { request: { method: 'POST', url: '/api/v1/ebay/search' } },
+			},
+			{
+				name: 'Search Sold Listings',
+				value: 'searchSold',
+				action: 'Search sold ebay listings',
+				description:
+					'Search completed eBay sales on 8 eBay sites: sold price, sale date, shipping, condition, seller. Costs 3 credits per 20 results, free when nothing is found.',
+				routing: {
+					request: { method: 'POST', url: '/api/v1/ebay/search', body: { sold: true } },
+				},
 			},
 		],
 		default: 'search',
@@ -88,6 +98,29 @@ export const ebayFields: INodeProperties[] = [
 		routing: { request: { body: { seller: '={{ $value }}' } } },
 		description:
 			"Username to scope the search to a single eBay seller. With no keyword this pages that seller's entire catalogue, which the Get Seller Profile operation cannot do.",
+	},
+
+	// ── Search Sold Listings ──
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'nintendo switch oled',
+		displayOptions: { show: { resource: ['ebay'], operation: ['searchSold'] } },
+		routing: { request: { body: { query: '={{ $value }}' } } },
+		description: 'Keyword to search completed eBay sales for',
+	},
+	{
+		displayName: 'Limit',
+		name: 'limit',
+		type: 'number',
+		typeOptions: { minValue: 1 },
+		default: 50,
+		displayOptions: { show: { resource: ['ebay'], operation: ['searchSold'] } },
+		routing: { request: { body: { limit: '={{ $value }}' } } },
+		description: 'Max number of results to return',
 	},
 
 	// ── Get Listing ──
@@ -221,7 +254,7 @@ export const ebayFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description:
-					'Whether to search completed listings that actually sold instead of live ones. This is the price-research view; eBay publishes no headline count on it, so total_results comes back null.',
+					'Whether to search completed sales instead of live listings. Works only with Query and Min Price; the Search Sold Listings operation has the other options for it.',
 				routing: { request: { body: { sold: '={{ $value }}' } } },
 			},
 			{
@@ -239,6 +272,61 @@ export const ebayFields: INodeProperties[] = [
 					{ name: 'Price: Low to High', value: 'price_low' },
 				],
 				routing: { request: { body: { sort_by: '={{ $value }}' } } },
+			},
+		],
+	},
+
+	// ── Additional Options: Search Sold Listings ──
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { resource: ['ebay'], operation: ['searchSold'] } },
+		options: [
+			{
+				displayName: 'Days Back',
+				name: 'days',
+				type: 'number',
+				typeOptions: { minValue: 1, maxValue: 90 },
+				default: 30,
+				description: 'How many days back to look',
+				routing: { request: { body: { days: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'eBay Site',
+				name: 'site',
+				type: 'options',
+				default: 'ebay.com',
+				description: 'Which eBay site to search. Prices are in its currency. The UK site gives no sale dates.',
+				options: [
+					{ name: 'Australia', value: 'ebay.com.au' },
+					{ name: 'Canada', value: 'ebay.ca' },
+					{ name: 'France', value: 'ebay.fr' },
+					{ name: 'Germany', value: 'ebay.de' },
+					{ name: 'Italy', value: 'ebay.it' },
+					{ name: 'Spain', value: 'ebay.es' },
+					{ name: 'United Kingdom', value: 'ebay.co.uk' },
+					{ name: 'United States', value: 'ebay.com' },
+				],
+				routing: { request: { body: { site: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Min Price',
+				name: 'min_price',
+				type: 'number',
+				default: 0,
+				description: "Lowest sold price, in the site's currency",
+				routing: { request: { body: { min_price: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Next Page',
+				name: 'nextPage',
+				type: 'string',
+				default: '',
+				description: 'The next_page_token of the last response, sent with the same query and options',
+				routing: { request: { body: { page_token: '={{ $value }}' } } },
 			},
 		],
 	},
