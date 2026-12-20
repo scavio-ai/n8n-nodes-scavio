@@ -373,6 +373,12 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
 
+## What changed in 0.129.0
+
+**One new resource: Shopee (8 operations).** Search, product, specs and SKUs, reviews, shop, categories, trending searches and search suggestions for Singapore, Malaysia, the Philippines, Indonesia, Thailand, Vietnam, Taiwan and Brazil. Search is 10 credits per 20 products returned, reviews 20 per page, a product 3, the rest 1. Nothing found and failed calls are free. Scavio is not affiliated with Shopee.
+
+**eBay** gained **Search Sold Listings**: sold price and, where eBay shows it, the sale date, up to 90 days back.
+
 ## What changed in 0.128.0
 
 **One new resource: Similarweb (1 operation).** No existing operation changed.
