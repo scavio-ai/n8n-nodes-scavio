@@ -174,6 +174,14 @@ export const homeDepotOperations: INodeProperties[] = [
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/category' } },
 			},
 			{
+				name: 'Get Clearance',
+				value: 'clearance',
+				action: 'Get home depot store clearance',
+				description:
+					"United States only: one store's in-store clearance list, optionally in one category: each item's regular and clearance price at that store, percent and dollars off, units at the store, brand, model, rating and link. 24 items per page; only items with a clearance price at the store are returned. Shelf-only markdowns are not listed. An unknown store returns an empty list. Costs 2 credits.",
+				routing: { request: { method: 'POST', url: '/api/v1/homedepot/clearance' } },
+			},
+			{
 				name: 'Get Delivery Quote',
 				value: 'shipping',
 				action: 'Get a home depot delivery quote',
@@ -313,6 +321,59 @@ export const homeDepotFields: INodeProperties[] = [
 		displayOptions: show(['category']),
 		routing: { request: { body: { category_id: '={{ $value }}' } } },
 		description: 'A category or collection ID from Get Categories, e.g. 661103 for Christmas Trees',
+	},
+
+	// ── Get Clearance (US) ──
+	{
+		displayName: 'Store ID',
+		name: 'clearanceStoreId',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: '1103',
+		displayOptions: show(['clearance']),
+		routing: { request: { body: { store_id: '={{ String($value).trim() }}' } } },
+		description: 'Home Depot store number from Find Stores. The list, prices and units are that store\'s.',
+	},
+	{
+		displayName: 'Category',
+		name: 'clearanceCategoryId',
+		type: 'string',
+		default: '',
+		placeholder: '5yc1vZc1xy',
+		displayOptions: show(['clearance']),
+		routing: { request: { body: { category_id: '={{ $value || undefined }}' } } },
+		description:
+			'Limit to one category: the N- value of a homedepot.com category URL (5yc1vZc1xy for Tools) or the URL itself. Leave empty for every department.',
+	},
+	{
+		displayName: 'Page',
+		name: 'clearancePage',
+		type: 'number',
+		typeOptions: { minValue: 1, maxValue: 50 },
+		default: 1,
+		displayOptions: show(['clearance']),
+		routing: { request: { body: { page: '={{ $value > 1 ? $value : undefined }}' } } },
+		description: 'Results page, 24 items each, up to page 50',
+	},
+	{
+		displayName: 'Minimum Percent Off',
+		name: 'clearanceMinPercentOff',
+		type: 'number',
+		typeOptions: { minValue: 0, maxValue: 99 },
+		default: 0,
+		displayOptions: show(['clearance']),
+		routing: { request: { body: { min_percent_off: '={{ $value > 0 ? $value : undefined }}' } } },
+		description: 'Only items at least this percent off the regular price. Filters the page; the cost is the same.',
+	},
+	{
+		displayName: 'In Stock Only',
+		name: 'clearanceInStockOnly',
+		type: 'boolean',
+		default: false,
+		displayOptions: show(['clearance']),
+		routing: { request: { body: { in_stock_only: '={{ $value || undefined }}' } } },
+		description: 'Whether to return only items with at least one unit at the store',
 	},
 
 	// ── Get Store Stock ──
