@@ -358,6 +358,7 @@ import { londondrugsOperations, londondrugsFields } from './descriptions/Londond
 import { trademeOperations, trademeFields } from './descriptions/TrademeDescription';
 import { shoppersdrugmartOperations, shoppersdrugmartFields } from './descriptions/ShoppersdrugmartDescription';
 import { similarwebOperations, similarwebFields } from './descriptions/SimilarwebDescription';
+import { shopeeOperations, shopeeFields } from './descriptions/ShopeeDescription';
 import { douyinOperations, douyinFields } from './descriptions/DouyinDescription';
 import { etsyOperations, etsyFields } from './descriptions/EtsyDescription';
 import { facebookOperations, facebookFields } from './descriptions/FacebookDescription';
@@ -678,6 +679,7 @@ export class Scavio implements INodeType {
 					{ name: 'SEC EDGAR', value: 'sec' },
 					{ name: 'Sephora', value: 'sephora' },
 					{ name: 'SharkNinja', value: 'sharkninja' },
+					{ name: 'Shopee', value: 'shopee' },
 					{ name: 'Shopify Store', value: 'shopify' },
 					{ name: 'Shoppers Drug Mart', value: 'shoppersdrugmart' },
 					{ name: 'Similarweb', value: 'similarweb' },
@@ -1419,6 +1421,8 @@ export class Scavio implements INodeType {
 			...shoppersdrugmartFields,
 			...similarwebOperations,
 			...similarwebFields,
+			...shopeeOperations,
+			...shopeeFields,
 			...douyinOperations,
 			...douyinFields,
 			...etsyOperations,
