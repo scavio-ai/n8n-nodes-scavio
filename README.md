@@ -23,7 +23,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Gemini](https://scavio.dev/docs/gemini-api?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 5 | Prompt |
 | [Amazon](https://scavio.dev/docs/amazon-product?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Offers, Get Best Sellers, Get Categories, Get Category Products, Get Seller, Get Seller Products, Get Search Suggestions |
 | [Walmart](https://scavio.dev/docs/walmart-api?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1, or 2 on walmart.com.mx or when targeting one store | Search Products, Get Product, Get Reviews, Get Category Products, Get Buy Box Offer, Get Seller, Get Seller Products, Get Search Suggestions, Get Categories, [Get Stores](https://scavio.dev/docs/walmart-stores?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) |
-| [eBay](https://scavio.dev/docs/ebay-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Listing, Get Seller Profile |
+| [eBay](https://scavio.dev/docs/ebay-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Listing, Get Seller Profile, Get Seller Feedback |
 | [Target](https://scavio.dev/docs/target-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product, Get Reviews, [Get Store Availability](https://scavio.dev/docs/target-availability?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) |
 | [Home Depot (US; Canada via Country)](https://scavio.dev/docs/home-depot-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2, Get Delivery Quote 4; 1 for Home Depot Canada | Search Products, Get Product, Get Reviews, Find Stores, Get Availability, Get Delivery Quote and Get Clearance (US only); Canada only: Get Category Products, Get Categories, Get Store Stock, Get Store, Get Search Suggestions |
 | [Costco](https://scavio.dev/docs/costco-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products, Get Category Products, Get Deals and Find Clearance Items 2 in the United States; Get Warehouse Prices, Get Availability and Get Gas Prices scale with the number of warehouses; Get Products with Include Online Stock costs 1 per 5 lookups, Include Storefront Status adds 2 per item | Search Products, Get Category Products, Get Categories, Get Products, Get Warehouse Prices, Get Availability, Get Reviews, Get Warehouses, Get Gas Prices, Get Coupon Book, Get Deals, Find Clearance Items, Get Search Suggestions |
@@ -372,6 +372,10 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.133.0
+
+**eBay: Get Seller Feedback.** Returns a member's feedback a page at a time: feedback score, 12-month positive percentage, positive / neutral / negative counts for 1, 6 and 12 months, the detailed seller ratings, and each feedback with its rating, comment, item, price and the buyer as eBay masks them. Feedback Options set the role, sort, period, page, page size (25 to 200) and whether eBay's automated feedback is included. 1 credit a page. No existing operation changed.
 
 ## What changed in 0.132.0
 

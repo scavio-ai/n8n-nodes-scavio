@@ -17,6 +17,14 @@ export const ebayOperations: INodeProperties[] = [
 				routing: { request: { method: 'POST', url: '/api/v1/ebay/product' } },
 			},
 			{
+				name: 'Get Seller Feedback',
+				value: 'sellerFeedback',
+				action: 'Get ebay seller feedback',
+				description:
+					"Get a member's feedback, a page at a time: feedback score, 12-month positive percentage, positive / neutral / negative counts for 1, 6 and 12 months, detailed seller ratings, and each feedback with rating, comment, item, price and masked buyer. Costs 1 credit per page.",
+				routing: { request: { method: 'POST', url: '/api/v1/ebay/seller-feedback' } },
+			},
+			{
 				name: 'Get Seller Profile',
 				value: 'seller',
 				action: 'Get an ebay seller profile',
@@ -145,9 +153,92 @@ export const ebayFields: INodeProperties[] = [
 		required: true,
 		default: '',
 		placeholder: 'musicmagpie',
-		displayOptions: { show: { resource: ['ebay'], operation: ['seller'] } },
+		displayOptions: { show: { resource: ['ebay'], operation: ['seller', 'sellerFeedback'] } },
 		routing: { request: { body: { seller: '={{ $value }}' } } },
 		description: 'Username exactly as it appears in an eBay /usr/ profile URL',
+	},
+
+	// ── Get Seller Feedback: options ──
+	{
+		displayName: 'Feedback Options',
+		name: 'feedbackOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { resource: ['ebay'], operation: ['sellerFeedback'] } },
+		options: [
+			{
+				displayName: 'Include Automated Feedback',
+				name: 'include_automated',
+				type: 'boolean',
+				default: true,
+				description:
+					"Whether to include the positive feedback eBay leaves by itself when a buyer leaves none. Turn off for what buyers wrote.",
+				routing: { request: { body: { include_automated: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Page',
+				name: 'page',
+				type: 'number',
+				typeOptions: { minValue: 1 },
+				default: 1,
+				description: 'Results page, 1-based. The response carries total_pages and has_next_page.',
+				routing: { request: { body: { page: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Per Page',
+				name: 'limit',
+				type: 'options',
+				default: 25,
+				description: 'Feedback per page; eBay offers only these sizes',
+				options: [
+					{ name: '25', value: 25 },
+					{ name: '50', value: 50 },
+					{ name: '100', value: 100 },
+					{ name: '200', value: 200 },
+				],
+				routing: { request: { body: { limit: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Period',
+				name: 'period',
+				type: 'options',
+				default: 'all',
+				description: 'Only feedback left in this window',
+				options: [
+					{ name: 'All Time', value: 'all' },
+					{ name: 'Last Month', value: '1m' },
+					{ name: 'Last 6 Months', value: '6m' },
+					{ name: 'Last 12 Months', value: '12m' },
+				],
+				routing: { request: { body: { period: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Role',
+				name: 'role',
+				type: 'options',
+				default: 'seller',
+				description: 'Which feedback to read',
+				options: [
+					{ name: 'All Received', value: 'all' },
+					{ name: 'Received as Buyer', value: 'buyer' },
+					{ name: 'Received as Seller', value: 'seller' },
+				],
+				routing: { request: { body: { role: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				default: 'relevant',
+				description: 'Order of the feedback: most relevant (eBay default) or newest first',
+				options: [
+					{ name: 'Most Recent', value: 'recent' },
+					{ name: 'Most Relevant', value: 'relevant' },
+				],
+				routing: { request: { body: { sort: '={{ $value }}' } } },
+			},
+		],
 	},
 
 	// ── Additional Options: Search Listings ──
