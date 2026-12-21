@@ -17,6 +17,14 @@ export const walmartOperations: INodeProperties[] = [
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/offers' } },
 			},
 			{
+				name: 'Get Categories',
+				value: 'categories',
+				action: 'Get walmart categories',
+				description:
+					'List every walmart.com department and the subcategories under it. Departments and browse links carry a category_id for Get Category Products; curated hub pages carry a page_id instead. walmart.com only. Costs 1 credit.',
+				routing: { request: { method: 'POST', url: '/api/v1/walmart/categories', body: {} } },
+			},
+			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get walmart category products',
@@ -42,6 +50,14 @@ export const walmartOperations: INodeProperties[] = [
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/reviews' } },
 			},
 			{
+				name: 'Get Search Suggestions',
+				value: 'suggestions',
+				action: 'Get walmart search suggestions',
+				description:
+					"Get the completions walmart.com's search box shows for a partial term (about 10), plus Walmart's shortcut links into filtered category pages. walmart.com only. Costs 1 credit.",
+				routing: { request: { method: 'POST', url: '/api/v1/walmart/suggestions' } },
+			},
+			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a walmart seller',
@@ -54,7 +70,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'sellerProducts',
 				action: 'Get walmart seller products',
 				description:
-					"Get a seller's catalog. Only the roughly 40 server-rendered items come back and there is no pagination, but total_count reports the seller's real catalog size. Costs 1 credit.",
+					"Get a seller's catalog, 40 items a page. Set Page under Additional Options and keep going while has_next_page is true. Costs 1 credit a page.",
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/seller-products' } },
 			},
 			{
@@ -221,6 +237,40 @@ export const walmartFields: INodeProperties[] = [
 		routing: { request: { body: { seller_id: '={{ $value }}' } } },
 		description:
 			'Numeric Walmart catalog seller ID, returned as seller_catalog_id on products and offers. The GUID form of the seller identifier returns 404.',
+	},
+
+	// ── Query (suggestions) ──
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'air fry',
+		displayOptions: { show: { resource: ['walmart'], operation: ['suggestions'] } },
+		routing: { request: { body: { query: '={{ $value }}' } } },
+		description: 'What a shopper has typed so far, a full or partial term',
+	},
+
+	// ── Additional Options: Get Seller Products ──
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: { show: { resource: ['walmart'], operation: ['sellerProducts'] } },
+		options: [
+			{
+				displayName: 'Page',
+				name: 'page',
+				type: 'number',
+				default: 1,
+				typeOptions: { minValue: 1, maxValue: 100 },
+				description: 'Catalog page to fetch, starting at 1, 40 items a page. Each page is a separate billed call.',
+				routing: { request: { body: { page: '={{ $value }}' } } },
+			},
+		],
 	},
 
 	// ── Additional Options: Search Products ──
