@@ -25,6 +25,30 @@ export const amazonOperations: INodeProperties[] = [
 		displayOptions: { show: { resource: ['amazon'] } },
 		options: [
 			{
+				name: 'Get Best Sellers',
+				value: 'bestsellers',
+				action: 'Get amazon best sellers',
+				description:
+					'Get Amazon\'s Best Sellers or New Releases top 100 for a category: 50 ranks a page, 2 pages, with ASIN, title, price, rating and review count. Ranks 31-50 of a page carry ASIN and rank only. Also returns the subcategories to drill into.',
+				routing: { request: { method: 'POST', url: '/api/v1/amazon/bestsellers' } },
+			},
+			{
+				name: 'Get Categories',
+				value: 'categories',
+				action: 'Get amazon categories',
+				description:
+					'Get one level of Amazon\'s category tree: the departments, or the children of a category, with the node IDs Get Category Products and Get Best Sellers take',
+				routing: { request: { method: 'POST', url: '/api/v1/amazon/categories' } },
+			},
+			{
+				name: 'Get Category Products',
+				value: 'category',
+				action: 'Get amazon category products',
+				description:
+					'Get the products in an Amazon category (browse node), a page at a time: ASIN, title, price, was price, rating, review count, badge',
+				routing: { request: { method: 'POST', url: '/api/v1/amazon/category' } },
+			},
+			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get amazon offers',
@@ -39,6 +63,30 @@ export const amazonOperations: INodeProperties[] = [
 				description:
 					'Get full detail for an ASIN: title, brand, price, list price, rating, review count, availability, images, videos, specifications, variants, best sellers rank and structured shipping',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/product' } },
+			},
+			{
+				name: 'Get Search Suggestions',
+				value: 'suggestions',
+				action: 'Get amazon search suggestions',
+				description:
+					'Get the completions Amazon\'s search box offers for a partial term, in Amazon\'s order (about 10)',
+				routing: { request: { method: 'POST', url: '/api/v1/amazon/suggestions' } },
+			},
+			{
+				name: 'Get Seller',
+				value: 'seller',
+				action: 'Get an amazon seller',
+				description:
+					'Get a marketplace seller\'s profile: ratings for 30 days, 90 days, 12 months and lifetime, the star breakdown, business details and the latest 5 feedback entries. amazon.com only.',
+				routing: { request: { method: 'POST', url: '/api/v1/amazon/seller' } },
+			},
+			{
+				name: 'Get Seller Products',
+				value: 'sellerProducts',
+				action: 'Get amazon seller products',
+				description:
+					'Get the products a marketplace seller lists (their storefront), a page at a time',
+				routing: { request: { method: 'POST', url: '/api/v1/amazon/seller-products' } },
 			},
 			{
 				name: 'Search Products',
@@ -83,6 +131,92 @@ export const amazonFields: INodeProperties[] = [
 		description: 'The 10-character Amazon product ID, e.g. B09V3KXJPB. Found in /dp/ASIN URLs.',
 	},
 
+	// ── Query (suggestions) ──
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'air fry',
+		displayOptions: { show: { resource: ['amazon'], operation: ['suggestions'] } },
+		routing: { request: { body: { query: '={{ $value }}' } } },
+		description: 'What a shopper has typed so far, 1-100 characters',
+	},
+
+	// ── Category (best sellers, categories) ──
+	{
+		displayName: 'Category',
+		name: 'category',
+		type: 'string',
+		default: '',
+		placeholder: 'electronics',
+		displayOptions: { show: { resource: ['amazon'], operation: ['bestsellers', 'categories'] } },
+		routing: { request: { body: { category: '={{ $value || undefined }}' } } },
+		description:
+			'A department slug (electronics) or a node ID (502394), as returned in subcategories[].category. Leave empty for the top level.',
+	},
+	{
+		displayName: 'List',
+		name: 'list',
+		type: 'options',
+		default: 'bestsellers',
+		displayOptions: { show: { resource: ['amazon'], operation: ['bestsellers'] } },
+		options: [
+			{ name: 'Best Sellers', value: 'bestsellers' },
+			{ name: 'New Releases', value: 'new_releases' },
+		],
+		routing: { request: { body: { list: '={{ $value }}' } } },
+	},
+
+	// ── Node ID (category products) ──
+	{
+		displayName: 'Node ID',
+		name: 'node_id',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: '502394',
+		displayOptions: { show: { resource: ['amazon'], operation: ['category'] } },
+		routing: { request: { body: { node_id: '={{ $value }}' } } },
+		description: 'Browse node ID, from Get Categories (subcategories[].node_id)',
+	},
+
+	// ── Seller ID (seller, seller products) ──
+	{
+		displayName: 'Seller ID',
+		name: 'seller_id',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'A17MC6HOH9AVE6',
+		displayOptions: { show: { resource: ['amazon'], operation: ['seller', 'sellerProducts'] } },
+		routing: { request: { body: { seller_id: '={{ $value }}' } } },
+		description: "Amazon seller ID: seller_id on an offer, or the seller= value in a seller page URL",
+	},
+
+	// ── Page (best sellers, category products, seller products) ──
+	{
+		displayName: 'Page',
+		name: 'page',
+		type: 'number',
+		default: 1,
+		typeOptions: { minValue: 1, maxValue: 2 },
+		displayOptions: { show: { resource: ['amazon'], operation: ['bestsellers'] } },
+		routing: { request: { body: { page: '={{ $value }}' } } },
+		description: 'Page 1 is ranks 1-50, page 2 is ranks 51-100',
+	},
+	{
+		displayName: 'Page',
+		name: 'page',
+		type: 'number',
+		default: 1,
+		typeOptions: { minValue: 1, maxValue: 400 },
+		displayOptions: { show: { resource: ['amazon'], operation: ['category', 'sellerProducts'] } },
+		routing: { request: { body: { page: '={{ $value }}' } } },
+		description: 'Results page, 1-based. One page per call, 1 credit each.',
+	},
+
 	// ── Country (all operations) ──
 	{
 		displayName: 'Country',
@@ -116,7 +250,7 @@ export const amazonFields: INodeProperties[] = [
 		],
 		routing: { request: { body: { country: '={{ $value }}' } } },
 		description:
-			'Amazon marketplace to query, as an ISO 3166-1 alpha-2 code. Two do not match their domain suffix: amazon.com is United States (us) and amazon.co.uk is United Kingdom (gb).',
+			'Amazon marketplace to query, as an ISO 3166-1 alpha-2 code. Two do not match their domain suffix: amazon.com is United States (us) and amazon.co.uk is United Kingdom (gb). Best sellers, categories, category products and seller products work everywhere except China; search suggestions everywhere except China and India; Get Seller in the United States only.',
 	},
 
 	// ── Additional Options (search) ──
