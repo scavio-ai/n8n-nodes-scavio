@@ -35,7 +35,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [METRO / Makro](https://scavio.dev/docs/metro-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Deals, Get Stores, Get Store, Get Recommendations |
 | [Ankorstore](https://scavio.dev/docs/ankorstore-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products and Get Category Products 5 | Search Products, Get Product, Get Brand, Get Categories, Get Category Products |
 | [Veepee Marketplace (France)](https://scavio.dev/docs/veepee-category?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Category Products, Get Categories, Get Product, Get Brand Products |
-| [Alibaba.com](https://scavio.dev/docs/alibaba-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Search Suppliers, Get Supplier, Get Supplier Products, Get Category Products, Get Search Suggestions |
+| [Alibaba.com](https://scavio.dev/docs/alibaba-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Shipping Estimate, Get Related Products, Search Suppliers, Get Supplier, Get Supplier Products, Get Category Products, Get Search Suggestions, Search Buying Requests, Get Buying Request |
 | [1688.com](https://scavio.dev/docs/1688-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Get Product with Premium 2 | Search Products, Get Product, Get Product Reviews |
 | [Mercato](https://scavio.dev/docs/mercato-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Stores, Get Store, Get Store Products, Get Deals, Get Product, Get Product Across Stores, Get Categories, Get Store Reviews, Get Store Info, Get Delivery Slots |
 | [Coles](https://scavio.dev/docs/coles-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Specials, Get Brand Products, Get Store, Find Stores |
@@ -372,6 +372,10 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.135.0
+
+**Alibaba.com: buying requests, shipping and related products.** Four new operations, 1 credit each. **Search Buying Requests** lists the open RFQs buyers post, 20 a page (query, delivery country, posted within and sort are optional), with RFQ number, title, quantity, delivery country, quotes left and buyer badges. **Get Buying Request** returns one request in full by ID or link: category path, quantity, ship-to, posted date, quotes left and received, specifications and details; a missing or closed request is a charged not-found. The buyer's name is never returned, and phone numbers and email addresses typed into a request are removed. **Get Shipping Estimate** returns the shipping line a United States buyer sees on a product (method, fee, free shipping, delivery, delivery type). **Get Related Products** returns about 100 products the site recommends on a product's page (title, image, price, MOQ, badge), without product IDs because the site shows none. No existing operation changed.
 
 ## What changed in 0.134.0
 

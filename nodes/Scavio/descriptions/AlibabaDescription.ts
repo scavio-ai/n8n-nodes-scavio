@@ -4,7 +4,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 	show: { resource: ['alibaba'], operation, ...extra },
 });
 
-// Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers), 7 operations,
+// Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers), 11 operations,
 // 1 credit each; credits_used is the truth. One global catalogue in 16 display languages and 10 display currencies.
 // Every operation carries a 180s timeout.
 const request = (url: string) => ({
@@ -17,6 +17,7 @@ const SUPPLIER_BRIEF =
 	'supplier (company name and ID, country, years, verified, verified by, certifications, store rating, review count, shop host, URL)';
 const NOT_COVERED = 'Review text, top-ranking and deals pages, and image search are not covered.';
 const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
+const PRIVACY = "The buyer's name is never returned; phone numbers and email addresses typed into a request are removed.";
 
 const LANGUAGES: INodeProperties['options'] = [
 	{ name: 'Arabic', value: 'ar' },
@@ -99,6 +100,13 @@ export const alibabaOperations: INodeProperties[] = [
 		displayOptions: { show: { resource: ['alibaba'] } },
 		options: [
 			{
+				name: 'Get Buying Request',
+				value: 'buyingRequest',
+				action: 'Get an alibaba com buying request',
+				description: `One buying request (RFQ) in full on ${SITE} by buying request ID or link: RFQ number, title, category path, quantity, ship-to country, posted date, quotes left and received, the specifications as the buyer filled them, the full details and the attachment count. ${PRIVACY} A request that does not exist or is closed is a charged 404. ${BILL} Costs 1 credit.`,
+				routing: request('/api/v1/alibaba/buying-request'),
+			},
+			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get alibaba com category products',
@@ -113,11 +121,25 @@ export const alibabaOperations: INodeProperties[] = [
 				routing: request('/api/v1/alibaba/product'),
 			},
 			{
+				name: 'Get Related Products',
+				value: 'related',
+				action: 'Get alibaba com related products',
+				description: `The products ${SITE} recommends on a product's page (about 100), by product ID or link: title, image, price, MOQ and badge. The site shows these cards without a product ID or link, so none is returned: search a title to open one. ${BILL} Costs 1 credit.`,
+				routing: request('/api/v1/alibaba/related'),
+			},
+			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get alibaba com search suggestions',
 				description: `Up to 10 search phrases ${SITE} suggests for the start of a query. ${BILL} Costs 1 credit.`,
 				routing: request('/api/v1/alibaba/suggestions'),
+			},
+			{
+				name: 'Get Shipping Estimate',
+				value: 'shipping',
+				action: 'Get an alibaba com shipping estimate',
+				description: `A product's shipping line as ${SITE} shows it to a buyer in the United States, by product ID or link: method, fee, free shipping, delivery (guaranteed date or transit time), delivery type, and freight_rate_only when the site shows its general sea-freight rate instead of a price for this product. United States only. ${BILL} Costs 1 credit.`,
+				routing: request('/api/v1/alibaba/shipping'),
 			},
 			{
 				name: 'Get Supplier',
@@ -132,6 +154,13 @@ export const alibabaOperations: INodeProperties[] = [
 				action: 'Get alibaba com supplier products',
 				description: `One supplier's product list on ${SITE}, most recently updated first, 16 a page, with the shop's own product groups. ${BILL} Costs 1 credit.`,
 				routing: request('/api/v1/alibaba/supplier-products'),
+			},
+			{
+				name: 'Search Buying Requests',
+				value: 'buyingRequests',
+				action: 'Search alibaba com buying requests',
+				description: `Search the open buying requests (RFQs) buyers post on ${SITE}, 20 a page: buying_request_id, RFQ number, title, description snippet, image, quantity, delivery country, posted, quotes left, attachments flag, buyer badges and URL. Leave the query out for every open request. ${PRIVACY} ${BILL} Costs 1 credit.`,
+				routing: request('/api/v1/alibaba/buying-requests'),
 			},
 			{
 				name: 'Search Products',
@@ -284,7 +313,7 @@ export const alibabaFields: INodeProperties[] = [
 		options: [pageOption(20), supplierCountryOption],
 	},
 
-	// -- Get Product --
+	// -- Get Product, Get Shipping Estimate, Get Related Products --
 	{
 		displayName: 'Look Up By',
 		name: 'alibabaLookupBy',
@@ -294,7 +323,7 @@ export const alibabaFields: INodeProperties[] = [
 			{ name: 'Product ID', value: 'product_id' },
 			{ name: 'Product Link', value: 'url' },
 		],
-		displayOptions: show(['product']),
+		displayOptions: show(['product', 'shipping', 'related']),
 		description: 'Whether to send a product ID or a product link on alibaba.com',
 	},
 	{
@@ -304,7 +333,7 @@ export const alibabaFields: INodeProperties[] = [
 		required: true,
 		default: '',
 		placeholder: '1601315292887',
-		displayOptions: show(['product'], { alibabaLookupBy: ['product_id'] }),
+		displayOptions: show(['product', 'shipping', 'related'], { alibabaLookupBy: ['product_id'] }),
 		routing: { request: { body: { product_id: '={{ String($value).trim() }}' } } },
 		description: "The product's numeric ID (items[].product_id)",
 	},
@@ -315,7 +344,7 @@ export const alibabaFields: INodeProperties[] = [
 		required: true,
 		default: '',
 		placeholder: 'https://www.alibaba.com/product-detail/...',
-		displayOptions: show(['product'], { alibabaLookupBy: ['url'] }),
+		displayOptions: show(['product', 'shipping', 'related'], { alibabaLookupBy: ['url'] }),
 		routing: { request: { body: { url: '={{ String($value).trim() }}' } } },
 		description: 'A product link on alibaba.com (any language host)',
 	},
@@ -371,5 +400,100 @@ export const alibabaFields: INodeProperties[] = [
 		default: {},
 		displayOptions: show(['category']),
 		options: [pageOption(40)],
+	},
+
+	// -- Search Buying Requests --
+	{
+		displayName: 'Additional Options',
+		name: 'alibabaBuyingRequestsOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: show(['buyingRequests']),
+		options: [
+			{
+				displayName: 'Delivery Country',
+				name: 'alibabaRfqCountry',
+				type: 'string',
+				default: '',
+				placeholder: 'US',
+				description: 'Only requests shipping to this country, a two-letter country code (US, GB, DE, AE, ...)',
+				routing: { request: { body: { country: '={{ String($value).trim().toUpperCase() || undefined }}' } } },
+			},
+			pageOption(20),
+			{
+				displayName: 'Posted Within',
+				name: 'alibabaRfqPostedWithin',
+				type: 'options',
+				default: 'any',
+				options: [
+					{ name: 'Any Time', value: 'any' },
+					{ name: 'Last 12 Hours', value: '12h' },
+					{ name: 'Last 24 Hours', value: '24h' },
+					{ name: 'Last 3 Days', value: '3d' },
+					{ name: 'Last 3 Hours', value: '3h' },
+					{ name: 'Last 7 Days', value: '7d' },
+					{ name: 'Last Hour', value: '1h' },
+				],
+				description: 'Only requests posted in this window',
+				routing: { request: { body: { posted_within: '={{ $value === "any" ? undefined : $value }}' } } },
+			},
+			{
+				displayName: 'Query',
+				name: 'alibabaRfqQuery',
+				type: 'string',
+				default: '',
+				placeholder: 'led strip',
+				description: "Search words in the requests (letters, digits, spaces and - ' & + .); leave empty for every open request",
+				routing: { request: { body: { query: '={{ String($value).trim() || undefined }}' } } },
+			},
+			{
+				displayName: 'Sort',
+				name: 'alibabaRfqSort',
+				type: 'options',
+				default: 'relevance',
+				options: [
+					{ name: 'Newest', value: 'newest' },
+					{ name: 'Relevance', value: 'relevance' },
+				],
+				routing: { request: { body: { sort: '={{ $value === "relevance" ? undefined : $value }}' } } },
+			},
+		],
+	},
+
+	// -- Get Buying Request --
+	{
+		displayName: 'Look Up By',
+		name: 'alibabaRfqLookupBy',
+		type: 'options',
+		default: 'buying_request_id',
+		options: [
+			{ name: 'Buying Request ID', value: 'buying_request_id' },
+			{ name: 'Buying Request Link', value: 'url' },
+		],
+		displayOptions: show(['buyingRequest']),
+		description: 'Whether to send a buying request ID or a buying request link',
+	},
+	{
+		displayName: 'Buying Request ID',
+		name: 'alibabaBuyingRequestId',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'ID1Si01WFHKP3VF9SjtdHSP-...',
+		displayOptions: show(['buyingRequest'], { alibabaRfqLookupBy: ['buying_request_id'] }),
+		routing: { request: { body: { buying_request_id: '={{ String($value).trim() }}' } } },
+		description: 'The items[].buying_request_id from Search Buying Requests (starts with ID1)',
+	},
+	{
+		displayName: 'Buying Request Link',
+		name: 'alibabaBuyingRequestUrl',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'https://sourcing.alibaba.com/rfq_detail.htm?p=...',
+		displayOptions: show(['buyingRequest'], { alibabaRfqLookupBy: ['url'] }),
+		routing: { request: { body: { url: '={{ String($value).trim() }}' } } },
+		description: "The request's link on sourcing.alibaba.com, as Search Buying Requests returns it",
 	},
 ];
