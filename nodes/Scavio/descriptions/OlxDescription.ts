@@ -8,16 +8,16 @@ const show = (
 });
 
 // OLX Europe (olx.pl, plus olx.ro, olx.pt, olx.bg, olx.ua, olx.kz and olx.uz), 9 operations, 1
-// credit each. Get Category Filters and Get Similar Ads are pl, ro, pt, bg and ua only. Language is
+// credit each. OLX Brasil (olx.com.br, br) is on Search Ads and Get Ad only; on br, Search Ads takes
+// query (required), page, sort, min / max price and state, and every other search field is refused. Get Category Filters and Get Similar Ads are pl, ro, pt, bg and ua only. Language is
 // kz / uz only, on Search Ads, Get Seller Ads and Get Ad. A call can take up to about a minute, so
 // every route carries a 120s timeout.
 const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
 });
 
+const BR_OPERATIONS = ['search', 'offer'];
 const ALL_MARKET_OPERATIONS = [
-	'search',
-	'offer',
 	'seller',
 	'sellerAds',
 	'categories',
@@ -45,8 +45,49 @@ const COUNTRY_OPTIONS = [
 	{ name: 'Uzbekistan (Olx.uz, UZS, Russian or Uzbek)', value: 'uz' },
 ];
 
+const BR_COUNTRY_OPTIONS = [
+	{ name: 'Brazil (Olx.com.br, BRL, Portuguese)', value: 'br' },
+	...COUNTRY_OPTIONS,
+];
+
+const BR_STATE_OPTIONS = [
+	{ name: 'Acre (AC)', value: 'ac' },
+	{ name: 'Alagoas (AL)', value: 'al' },
+	{ name: 'Amapa (AP)', value: 'ap' },
+	{ name: 'Amazonas (AM)', value: 'am' },
+	{ name: 'Bahia (BA)', value: 'ba' },
+	{ name: 'Ceara (CE)', value: 'ce' },
+	{ name: 'Distrito Federal (DF, Federal District)', value: 'df' },
+	{ name: 'Espirito Santo (ES)', value: 'es' },
+	{ name: 'Goias (GO)', value: 'go' },
+	{ name: 'Maranhao (MA)', value: 'ma' },
+	{ name: 'Mato Grosso (MT)', value: 'mt' },
+	{ name: 'Mato Grosso Do Sul (MS)', value: 'ms' },
+	{ name: 'Minas Gerais (MG)', value: 'mg' },
+	{ name: 'Para (PA)', value: 'pa' },
+	{ name: 'Paraiba (PB)', value: 'pb' },
+	{ name: 'Parana (PR)', value: 'pr' },
+	{ name: 'Pernambuco (PE)', value: 'pe' },
+	{ name: 'Piaui (PI)', value: 'pi' },
+	{ name: 'Rio De Janeiro (RJ)', value: 'rj' },
+	{ name: 'Rio Grande Do Norte (RN)', value: 'rn' },
+	{ name: 'Rio Grande Do Sul (RS)', value: 'rs' },
+	{ name: 'Rondonia (RO)', value: 'ro' },
+	{ name: 'Roraima (RR)', value: 'rr' },
+	{ name: 'Santa Catarina (SC)', value: 'sc' },
+	{ name: 'Sao Paulo (SP)', value: 'sp' },
+	{ name: 'Sergipe (SE)', value: 'se' },
+	{ name: 'Tocantins (TO)', value: 'to' },
+];
+
 const SCOPE =
-	'OLX Europe only (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz, olx.uz); OLX Brasil, olx.in and other OLX-branded sites are not covered.';
+	'OLX Europe (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz, olx.uz) and, on Search Ads and Get Ad only, OLX Brasil (olx.com.br, BRL); olx.in and other OLX-branded sites are not covered.';
+
+const BR_SEARCH =
+	'On Brazil (olx.com.br) only query (required), page (up to 100, 50 ads a page), sort, price range and state apply; items carry price in BRL, condition, params, category, location (city, district, state), listed_at and photos, with no seller.';
+
+const BR_OFFER =
+	'On Brazil (olx.com.br, by ad number with Country Brazil or by an olx.com.br link) the ad also carries pix_price (the price paying by Pix), vehicle on car ads (the FIPE reference value and the OLX price band of comparable ads) and the seller with sales_count and average_dispatch_time.';
 
 const PRICE =
 	'price (value, currency, negotiable, type price / free / exchange / budget, label as shown, previous_value when the seller lowered it; when the site converts a price, e.g. olx.uz y.e. to UZS, value is the converted figure and original_value with original_currency keep what the seller entered)';
@@ -260,6 +301,8 @@ export const olxOperations: INodeProperties[] = [
 					", salary for jobs, condition, every parameter (a car's VIN is never returned), category with breadcrumb, all photos, location (city, district, region with IDs), created_at, refreshed_at, valid_to, status, is_active, is_promoted, olx_delivery, is_job and the seller (ID, is_business, business_name for business sellers, member_since). An ad that does not exist and an ad that has ended answer the same 404 (not found or no longer active). No view counts, phone numbers or messaging. " +
 					SCOPE +
 					' ' +
+					BR_OFFER +
+					' ' +
 					PRIVACY +
 					' ' +
 					NOTE,
@@ -337,6 +380,8 @@ export const olxOperations: INodeProperties[] = [
 					"Search OLX classifieds (used goods, cars, real estate, jobs, services) by keyword and / or category: sort by newest or price; filter by price range, condition, private or business seller, OLX delivery, photos, region / city / district with a radius, and the category's own filters (rooms, area, year, mileage ... from Get Category Filters). Up to 1000 results per query (OLX's own cap). Promoted ads are interleaved and flagged. A query with no exact match returns the closest ads, never an empty list. " +
 					SCOPE +
 					' ' +
+					BR_SEARCH +
+					' ' +
 					GRID +
 					' ' +
 					PRIVACY +
@@ -360,6 +405,17 @@ export const olxOperations: INodeProperties[] = [
 
 export const olxFields: INodeProperties[] = [
 	// -- Market --
+	{
+		displayName: 'Country',
+		name: 'country',
+		type: 'options',
+		default: 'pl',
+		options: BR_COUNTRY_OPTIONS,
+		displayOptions: show(BR_OPERATIONS),
+		routing: { request: { body: { country: '={{ $value === "pl" ? undefined : $value }}' } } },
+		description:
+			"The OLX site. Titles and labels come in the site's language, prices in its currency. Brazil is available on Search Ads and Get Ad only; on Brazil only query, page, sort, price range and state apply.",
+	},
 	{
 		displayName: 'Country',
 		name: 'country',
@@ -417,7 +473,7 @@ export const olxFields: INodeProperties[] = [
 		type: 'string',
 		default: '',
 		placeholder: 'iphone',
-		displayOptions: show(['search']),
+		displayOptions: { ...show(['search']), hide: { country: ['br'] } },
 		routing: { request: { body: { query: '={{ $value || undefined }}' } } },
 		description:
 			'Search keywords, in any language. Query, Category ID or both: leave empty to list a whole category.',
@@ -428,7 +484,7 @@ export const olxFields: INodeProperties[] = [
 		type: 'collection',
 		placeholder: 'Add Option',
 		default: {},
-		displayOptions: show(['search']),
+		displayOptions: { ...show(['search']), hide: { country: ['br'] } },
 		options: sorted([
 			{
 				displayName: 'Category ID',
@@ -442,6 +498,83 @@ export const olxFields: INodeProperties[] = [
 			},
 			...GRID_OPTIONS,
 		]),
+	},
+
+	// -- Search Ads on Brazil --
+	{
+		displayName: 'Query',
+		name: 'query',
+		type: 'string',
+		required: true,
+		default: '',
+		placeholder: 'iphone',
+		displayOptions: show(['search'], { country: ['br'] }),
+		routing: { request: { body: { query: '={{ $value }}' } } },
+		description: 'Search keywords. Required on Brazil.',
+	},
+	{
+		displayName: 'Additional Options',
+		name: 'brSearchOptions',
+		type: 'collection',
+		placeholder: 'Add Option',
+		default: {},
+		displayOptions: show(['search'], { country: ['br'] }),
+		description: 'On Brazil only page, sort, price range and state apply',
+		options: [
+			{
+				displayName: 'Max Price',
+				name: 'max_price',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0 },
+				description: 'Highest price, in whole reais',
+				routing: { request: { body: { max_price: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Min Price',
+				name: 'min_price',
+				type: 'number',
+				default: 0,
+				typeOptions: { minValue: 0 },
+				description: 'Lowest price, in whole reais',
+				routing: { request: { body: { min_price: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Page',
+				name: 'page',
+				type: 'number',
+				default: 1,
+				typeOptions: { minValue: 1, maxValue: 100 },
+				description: 'Results page, 1-based, up to 100 (50 ads a page)',
+				routing: { request: { body: { page: '={{ $value }}' } } },
+			},
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				default: 'relevance',
+				options: [
+					{ name: 'Newest', value: 'newest' },
+					{ name: 'Price: High to Low', value: 'price_high_to_low' },
+					{ name: 'Price: Low to High', value: 'price_low_to_high' },
+					{ name: 'Relevance', value: 'relevance' },
+				],
+				description:
+					'Relevance (default), newest or price. Low to high often starts with R$ 1 placeholder ads.',
+				routing: {
+					request: { body: { sort: '={{ $value === "relevance" ? undefined : $value }}' } },
+				},
+			},
+			{
+				displayName: 'State',
+				name: 'state',
+				type: 'options',
+				default: 'sp',
+				options: BR_STATE_OPTIONS,
+				description: 'Only ads in this Brazilian state. Without it, all of Brazil.',
+				routing: { request: { body: { state: '={{ $value }}' } } },
+			},
+		],
 	},
 
 	// -- Get Ad / Get Similar Ads --
@@ -461,7 +594,8 @@ export const olxFields: INodeProperties[] = [
 				},
 			},
 		},
-		description: 'An OLX ad ID (the ID of a search result) or an ad link on any of the seven sites',
+		description:
+			'An OLX ad ID (the ID of a search result; on Brazil the ad number, e.g. 1559427182, with Country Brazil) or an ad link on any of the sites, including olx.com.br',
 	},
 
 	// -- Get Seller / Get Seller Ads --
