@@ -1,7 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { PREVIOUS_VERSION } from './SocialShared';
 
-// YouTube on /api/v2/. No v2 exists for: Get Streams.
+// YouTube on /api/v2/. No v2 exists for: Get Channel Shorts, Get Streams.
 // Operation and parameter names never change: saved workflows depend on them. See SocialShared.ts for the
 // parameters that only older workflows use.
 
@@ -41,11 +41,13 @@ export const youtubeOperations: INodeProperties[] = [
 				name: 'Get Channel Shorts',
 				value: 'channelShorts',
 				action: 'Get you tube channel shorts',
-				description:
-					"A channel's Shorts, newest first: up to 40 by @handle, up to 20 by channel ID. 1 credit; nothing found is free.",
-				routing: request(
-					'={{ ![""].includes(String($parameter.additionalOptions?.cursor ?? "")) ? "/api/v1/youtube/channel/shorts" : "/api/v2/youtube/channel/shorts" }}',
-				),
+				description: 'List shorts published by a YouTube channel',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/youtube/channel/shorts',
+					},
+				},
 			},
 			{
 				name: 'Get Channel Videos',
@@ -186,11 +188,33 @@ export const youtubeFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['youtube'],
-				operation: ['channel', 'channelCommunity', 'channelShorts', 'channelVideos'],
+				operation: ['channel', 'channelCommunity', 'channelVideos'],
 			},
 		},
 		placeholder: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
 		description: 'Channel ID, @handle, or URL',
+		routing: {
+			request: {
+				body: {
+					channel_id: '={{ $value }}',
+				},
+			},
+		},
+	},
+	{
+		displayName: 'Channel ID',
+		name: 'channel_id',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['channelShorts'],
+			},
+		},
+		placeholder: 'UC_x5XG1OV2P6uZZ5FSM9Ttw',
+		description: 'YouTube channel ID. For Get Channel you may also pass an @handle or channel URL.',
 		routing: {
 			request: {
 				body: {
@@ -397,21 +421,21 @@ export const youtubeFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['youtube'],
-				operation: ['channelShorts', 'related'],
+				operation: ['channelShorts'],
 			},
 		},
 		placeholder: 'Add Option',
 		options: [
 			{
-				displayName: 'Cursor (Previous Version)',
+				displayName: 'Cursor',
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description: PREVIOUS_VERSION,
+				description: 'Pagination cursor returned from a previous response',
 				routing: {
 					request: {
 						body: {
-							cursor: '={{ [""].includes(String($value)) ? undefined : $value }}',
+							cursor: '={{ $value }}',
 						},
 					},
 				},
@@ -442,6 +466,35 @@ export const youtubeFields: INodeProperties[] = [
 					request: {
 						body: {
 							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
+						},
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['youtube'],
+				operation: ['related'],
+			},
+		},
+		placeholder: 'Add Option',
+		options: [
+			{
+				displayName: 'Cursor (Previous Version)',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description: PREVIOUS_VERSION,
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ [""].includes(String($value)) ? undefined : $value }}',
 						},
 					},
 				},

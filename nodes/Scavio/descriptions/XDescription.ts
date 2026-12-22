@@ -1,7 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { PREVIOUS_VERSION } from './SocialShared';
 
-// X on /api/v2/.
+// X on /api/v2/. No v2 exists for: Get Tweet Comments, Get Tweet Retweeters, Get User Followers, Get User Followings, Get User Replies, Search Communities.
 // Operation and parameter names never change: saved workflows depend on them. See SocialShared.ts for the
 // parameters that only older workflows use.
 
@@ -59,17 +59,25 @@ export const xOperations: INodeProperties[] = [
 				name: 'Get Tweet Comments',
 				value: 'tweetComments',
 				action: 'Get tweet comments',
-				description: "Replies to a tweet, in X's own order. 1 credit; nothing found is free.",
-				routing: request(
-					'={{ ![""].includes(String($parameter.additionalOptions?.rank ?? "")) ? "/api/v1/x/tweet/comments" : "/api/v2/x/tweet/comments" }}',
-				),
+				description: 'Get replies to a tweet, ranked or chronological',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/x/tweet/comments',
+					},
+				},
 			},
 			{
 				name: 'Get Tweet Retweeters',
 				value: 'tweetRetweeters',
 				action: 'Get tweet retweeters',
-				description: 'Users who retweeted a tweet. 1 credit; nothing found is free.',
-				routing: request('/api/v2/x/tweet/retweeters'),
+				description: 'Get the users who retweeted a tweet',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/x/tweet/retweeters',
+					},
+				},
 			},
 			{
 				name: 'Get User',
@@ -82,15 +90,25 @@ export const xOperations: INodeProperties[] = [
 				name: 'Get User Followers',
 				value: 'userFollowers',
 				action: 'Get X user followers',
-				description: "A user's followers. 1 credit; nothing found is free.",
-				routing: request('/api/v2/x/user/followers'),
+				description: "Get a user's followers",
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/x/user/followers',
+					},
+				},
 			},
 			{
 				name: 'Get User Followings',
 				value: 'userFollowings',
 				action: 'Get X user followings',
-				description: 'Accounts a user follows. 1 credit; nothing found is free.',
-				routing: request('/api/v2/x/user/followings'),
+				description: 'Get the accounts a user follows',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/x/user/followings',
+					},
+				},
 			},
 			{
 				name: 'Get User Media',
@@ -103,8 +121,13 @@ export const xOperations: INodeProperties[] = [
 				name: 'Get User Replies',
 				value: 'userReplies',
 				action: 'Get X user replies',
-				description: "A user's replies. 1 credit; nothing found is free.",
-				routing: request('/api/v2/x/user/replies'),
+				description: "Get a user's tweets and replies",
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/x/user/replies',
+					},
+				},
 			},
 			{
 				name: 'Get User Tweets',
@@ -126,8 +149,13 @@ export const xOperations: INodeProperties[] = [
 				value: 'searchCommunities',
 				action: 'Search X communities',
 				description:
-					'Find X Communities by keyword, with member counts, topic and NSFW flag. 1 credit; nothing found is free.',
-				routing: request('/api/v2/x/search/communities'),
+					'Find X Communities by keyword, with member counts, topic and NSFW flag. Costs 1 credit.',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/x/search/communities',
+					},
+				},
 			},
 		],
 		default: 'search',
@@ -187,11 +215,33 @@ export const xFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['x'],
-				operation: ['tweet', 'tweetComments', 'tweetRetweeters'],
+				operation: ['tweet'],
 			},
 		},
 		placeholder: '1808168603721650364',
 		description: 'A numeric tweet ID or a tweet link',
+		routing: {
+			request: {
+				body: {
+					tweet_id: '={{ $value }}',
+				},
+			},
+		},
+	},
+	{
+		displayName: 'Tweet ID',
+		name: 'tweet_id',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['x'],
+				operation: ['tweetComments', 'tweetRetweeters'],
+			},
+		},
+		placeholder: '1808168603721650364',
+		description: 'The numeric ID of the tweet',
 		routing: {
 			request: {
 				body: {
@@ -209,18 +259,33 @@ export const xFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['x'],
-				operation: [
-					'user',
-					'userFollowers',
-					'userFollowings',
-					'userMedia',
-					'userReplies',
-					'userTweets',
-				],
+				operation: ['user', 'userMedia', 'userTweets'],
 			},
 		},
 		placeholder: 'elonmusk',
 		description: 'An X handle (without @)',
+		routing: {
+			request: {
+				body: {
+					screen_name: '={{ $value }}',
+				},
+			},
+		},
+	},
+	{
+		displayName: 'Screen Name',
+		name: 'screen_name',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['x'],
+				operation: ['userFollowers', 'userFollowings', 'userReplies'],
+			},
+		},
+		placeholder: 'elonmusk',
+		description: 'An X handle without the leading @',
 		routing: {
 			request: {
 				body: {
@@ -346,18 +411,17 @@ export const xFields: INodeProperties[] = [
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description:
-					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
+				description: 'Pagination cursor returned from a previous response',
 				routing: {
 					request: {
 						body: {
-							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
+							cursor: '={{ $value }}',
 						},
 					},
 				},
 			},
 			{
-				displayName: 'Rank (Previous Version)',
+				displayName: 'Rank',
 				name: 'rank',
 				type: 'options',
 				default: 'top',
@@ -374,11 +438,10 @@ export const xFields: INodeProperties[] = [
 				routing: {
 					request: {
 						body: {
-							rank: '={{ [""].includes(String($value)) ? undefined : $value }}',
+							rank: '={{ $value }}',
 						},
 					},
 				},
-				description: PREVIOUS_VERSION,
 			},
 		],
 	},
@@ -394,11 +457,38 @@ export const xFields: INodeProperties[] = [
 					'tweetRetweeters',
 					'userFollowers',
 					'userFollowings',
-					'userMedia',
 					'userReplies',
-					'userTweets',
 					'searchCommunities',
 				],
+			},
+		},
+		placeholder: 'Add Option',
+		options: [
+			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description: 'Pagination cursor returned from a previous response',
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ $value }}',
+						},
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['x'],
+				operation: ['userMedia', 'userTweets'],
 			},
 		},
 		placeholder: 'Add Option',

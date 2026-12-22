@@ -1,7 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { NOT_USED, PREVIOUS_VERSION } from './SocialShared';
 
-// Instagram on /api/v2/. No v2 exists for: Get Similar Accounts, Get User Tagged, Search Locations, Search Music, Search Reels, Search Users.
+// Instagram on /api/v2/. No v2 exists for: Get Similar Accounts, Get User Tagged, Search Hashtags, Search Locations, Search Music, Search Reels, Search Users.
 // Operation and parameter names never change: saved workflows depend on them. See SocialShared.ts for the
 // parameters that only older workflows use.
 
@@ -159,10 +159,13 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'searchHashtags',
 				action: 'Search instagram hashtags',
 				description:
-					'Hashtags Instagram suggests for a keyword, up to about 15, with post counts. 2 credits. Nothing found and failed calls are free.',
-				routing: request(
-					'={{ ![""].includes(String($parameter.additionalOptions?.cursor ?? "")) ? "/api/v1/instagram/search/hashtags" : "/api/v2/instagram/search/hashtags" }}',
-				),
+					'Search Instagram hashtags by keyword. Costs 2 credits; a request with a cursor costs 8.',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/instagram/search/hashtags',
+					},
+				},
 			},
 			{
 				name: 'Search Locations',
@@ -698,21 +701,22 @@ export const instagramFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['instagram'],
-				operation: ['searchHashtags'],
+				operation: ['searchHashtags', 'searchUsers'],
 			},
 		},
 		placeholder: 'Add Option',
 		options: [
 			{
-				displayName: 'Cursor (Previous Version)',
+				displayName: 'Cursor',
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description: PREVIOUS_VERSION,
+				description:
+					'Rank token from a previous response. A request with a cursor costs 8 credits instead of 2.',
 				routing: {
 					request: {
 						body: {
-							cursor: '={{ [""].includes(String($value)) ? undefined : $value }}',
+							cursor: '={{ $value }}',
 						},
 					},
 				},
@@ -739,36 +743,6 @@ export const instagramFields: INodeProperties[] = [
 				default: '',
 				description:
 					'Pagination cursor from a previous response: pagination_token for Search Reels, paging_info.max_id for Get Music Posts',
-				routing: {
-					request: {
-						body: {
-							cursor: '={{ $value }}',
-						},
-					},
-				},
-			},
-		],
-	},
-	{
-		displayName: 'Additional Options',
-		name: 'additionalOptions',
-		type: 'collection',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['instagram'],
-				operation: ['searchUsers'],
-			},
-		},
-		placeholder: 'Add Option',
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'Rank token from a previous response. A request with a cursor costs 8 credits instead of 2.',
 				routing: {
 					request: {
 						body: {

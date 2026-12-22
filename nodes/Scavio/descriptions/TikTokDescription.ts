@@ -1,7 +1,7 @@
 import type { INodeProperties } from 'n8n-workflow';
 import { BY_ID, NOT_USED, PREVIOUS_VERSION } from './SocialShared';
 
-// TikTok on /api/v2/. No v2 exists for: Get Ad Detail, Get Similar Creators, Get Trending Searches, Get Trending Videos, Get User Followers, Get User Region, Search Ads.
+// TikTok on /api/v2/. No v2 exists for: Get Ad Detail, Get Hashtag Videos, Get Music Chart, Get Similar Creators, Get Trending Searches, Get Trending Videos, Get User Followers, Get User Region, Search Ads, Search Music.
 // Operation and parameter names never change: saved workflows depend on them. See SocialShared.ts for the
 // parameters that only older workflows use.
 
@@ -54,11 +54,13 @@ export const tiktokOperations: INodeProperties[] = [
 				name: 'Get Hashtag Videos',
 				value: 'getHashtagVideos',
 				action: 'Get tiktok hashtag videos',
-				description:
-					'About 10 videos for a TikTok hashtag, by name or ID. Each video carries the same fields everywhere: ID, link, description, time, duration, counts, hashtags, sound and author. One page only. 1 credit. Nothing found, refused inputs and failed calls are free.',
-				routing: request(
-					'={{ !["","0"].includes(String($parameter.additionalOptions?.cursor ?? "")) ? "/api/v1/tiktok/hashtag/videos" : "/api/v2/tiktok/hashtag/videos" }}',
-				),
+				description: 'List videos under a TikTok hashtag',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/tiktok/hashtag/videos',
+					},
+				},
 			},
 			{
 				name: 'Get Music',
@@ -73,10 +75,13 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getMusicChart',
 				action: 'Get the tiktok sound chart',
 				description:
-					"The top 10 of TikTok's Top 50 or Viral 50 sound chart, with rank and sound details. One global chart. 1 credit. Nothing found, refused inputs and failed calls are free.",
-				routing: request(
-					'={{ !["","0"].includes(String($parameter.additionalOptions?.cursor ?? "")) ? "/api/v1/tiktok/music/chart" : "/api/v2/tiktok/music/chart" }}',
-				),
+					"TikTok's Top 50 or Viral 50 sound chart with each sound's details and trend. One global chart, no region filter. Costs 1 credit.",
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/tiktok/music/chart',
+					},
+				},
 			},
 			{
 				name: 'Get Music Videos',
@@ -265,8 +270,13 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'searchMusic',
 				action: 'Search tiktok sounds',
 				description:
-					'Search TikTok sounds by song, artist or sound name: title, artist, album, duration, usage count, release date and play link. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
-				routing: request('/api/v2/tiktok/search/music'),
+					'Search TikTok sounds by keyword: ID, title, artist, duration, usage count and play URL. Costs 1 credit.',
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/tiktok/search/music',
+					},
+				},
 			},
 			{
 				name: 'Search Users',
@@ -401,30 +411,10 @@ export const tiktokFields: INodeProperties[] = [
 		},
 	},
 	{
-		displayName: 'Hashtag Name',
-		name: 'hashtag_name',
-		type: 'string',
-		default: '',
-		displayOptions: {
-			show: {
-				resource: ['tiktok'],
-				operation: ['getHashtagVideos'],
-			},
-		},
-		placeholder: 'fitness',
-		description: 'The hashtag, with or without #. Faster than hashtag_id.',
-		routing: {
-			request: {
-				body: {
-					hashtag_name: '={{ String($value).trim() || undefined }}',
-				},
-			},
-		},
-	},
-	{
 		displayName: 'Hashtag ID',
 		name: 'hashtag_id',
 		type: 'string',
+		required: true,
 		default: '',
 		displayOptions: {
 			show: {
@@ -437,7 +427,7 @@ export const tiktokFields: INodeProperties[] = [
 		routing: {
 			request: {
 				body: {
-					hashtag_id: '={{ String($value).trim() || undefined }}',
+					hashtag_id: '={{ $value }}',
 				},
 			},
 		},
@@ -485,7 +475,7 @@ export const tiktokFields: INodeProperties[] = [
 				value: 'viral',
 			},
 		],
-		description: 'Top = Top 50, viral = Viral 50',
+		description: 'Which sound chart to return',
 		routing: {
 			request: {
 				body: {
@@ -695,7 +685,7 @@ export const tiktokFields: INodeProperties[] = [
 		displayOptions: {
 			show: {
 				resource: ['tiktok'],
-				operation: ['getCommentReplies', 'getVideoComments', 'searchMusic', 'searchUsers'],
+				operation: ['getCommentReplies', 'getVideoComments', 'searchUsers'],
 			},
 		},
 		placeholder: 'Add Option',
@@ -738,22 +728,33 @@ export const tiktokFields: INodeProperties[] = [
 		placeholder: 'Add Option',
 		options: [
 			{
-				displayName: 'Count (No Longer Used)',
-				name: 'count',
-				type: 'number',
-				default: 20,
-				description: NOT_USED,
-			},
-			{
-				displayName: 'Cursor (Previous Version)',
+				displayName: 'Cursor',
 				name: 'cursor',
 				type: 'string',
 				default: '0',
-				description: PREVIOUS_VERSION,
+				description: 'Pagination cursor returned from a previous response',
 				routing: {
 					request: {
 						body: {
-							cursor: '={{ ["","0"].includes(String($value)) ? undefined : $value }}',
+							cursor: '={{ $value }}',
+						},
+					},
+				},
+			},
+			{
+				displayName: 'Count',
+				name: 'count',
+				type: 'number',
+				default: 20,
+				typeOptions: {
+					minValue: 1,
+					maxValue: 30,
+				},
+				description: 'Number of videos to return (1-30)',
+				routing: {
+					request: {
+						body: {
+							count: '={{ $value }}',
 						},
 					},
 				},
@@ -774,22 +775,33 @@ export const tiktokFields: INodeProperties[] = [
 		placeholder: 'Add Option',
 		options: [
 			{
-				displayName: 'Count (No Longer Used)',
-				name: 'count',
-				type: 'number',
-				default: 50,
-				description: NOT_USED,
-			},
-			{
-				displayName: 'Cursor (Previous Version)',
+				displayName: 'Cursor',
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description: PREVIOUS_VERSION,
+				description: 'Pagination cursor (data.cursor) from the previous page',
 				routing: {
 					request: {
 						body: {
-							cursor: '={{ ["","0"].includes(String($value)) ? undefined : $value }}',
+							cursor: '={{ $value }}',
+						},
+					},
+				},
+			},
+			{
+				displayName: 'Count',
+				name: 'count',
+				type: 'number',
+				default: 50,
+				typeOptions: {
+					minValue: 1,
+					maxValue: 50,
+				},
+				description: 'Sounds per page (1-50)',
+				routing: {
+					request: {
+						body: {
+							count: '={{ $value }}',
 						},
 					},
 				},
@@ -1407,6 +1419,53 @@ export const tiktokFields: INodeProperties[] = [
 					request: {
 						body: {
 							period: '={{ $value }}',
+						},
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['tiktok'],
+				operation: ['searchMusic'],
+			},
+		},
+		placeholder: 'Add Option',
+		options: [
+			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description: 'Pagination offset (data.cursor) from the previous page',
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ $value }}',
+						},
+					},
+				},
+			},
+			{
+				displayName: 'Count',
+				name: 'count',
+				type: 'number',
+				default: 20,
+				typeOptions: {
+					minValue: 1,
+					maxValue: 20,
+				},
+				description: 'Sounds per page (1-20)',
+				routing: {
+					request: {
+						body: {
+							count: '={{ $value }}',
 						},
 					},
 				},
