@@ -112,7 +112,7 @@ export const tumblrFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
@@ -152,7 +152,8 @@ export const tumblrFields: INodeProperties[] = [
 						value: 'video',
 					},
 				],
-				description: 'Only posts of this type. All types when left out.',
+				description:
+					'Only posts of this type; a page then holds fewer posts. All types when left out.',
 				routing: {
 					request: {
 						body: {

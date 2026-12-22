@@ -684,7 +684,7 @@ export const douyinFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
+					'The cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
 				routing: {
 					request: {
 						body: {
@@ -795,7 +795,7 @@ export const douyinFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
+					'The max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
 				routing: {
 					request: {
 						body: {
@@ -846,7 +846,7 @@ export const douyinFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
+					'The max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
 				routing: {
 					request: {
 						body: {
@@ -1024,7 +1024,7 @@ export const douyinFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
+					'The max_cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
 				routing: {
 					request: {
 						body: {
@@ -1054,7 +1054,7 @@ export const douyinFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
+					'The cursor from the previous response, sent with the same parameters (search: within 1 hour, other lists: within 24 hours)',
 				routing: {
 					request: {
 						body: {

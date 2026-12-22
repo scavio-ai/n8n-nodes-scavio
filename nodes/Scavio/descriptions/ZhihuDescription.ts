@@ -208,7 +208,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchPapers',
 				action: 'Search zhihu papers',
 				description:
-					'Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. The number per page varies. 1 credit; nothing found and failed calls are free.',
+					'Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. Returns the first page only. 1 credit; nothing found and failed calls are free.',
 				routing: request('/api/v1/zhihu/search/papers'),
 			},
 			{
@@ -480,7 +480,6 @@ export const zhihuFields: INodeProperties[] = [
 					'questionComments',
 					'searchColumns',
 					'searchEbooks',
-					'searchPapers',
 					'searchPremium',
 					'searchUsers',
 					'userAnswers',
@@ -496,7 +495,7 @@ export const zhihuFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
@@ -591,7 +590,7 @@ export const zhihuFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {

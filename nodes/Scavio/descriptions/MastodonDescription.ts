@@ -99,7 +99,7 @@ export const mastodonFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
@@ -144,7 +144,7 @@ export const mastodonFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
@@ -189,7 +189,7 @@ export const mastodonFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {

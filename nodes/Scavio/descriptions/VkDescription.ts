@@ -32,7 +32,7 @@ export const vkOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get vk user posts',
 				description:
-					'Posts on the public wall of a VK community or user, up to 20 a page, with like, comment, repost and view counts. A pinned post comes first, then the newest. 4 credits; nothing found and failed calls are free.',
+					'Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing found and failed calls are free.',
 				routing: request('/api/v1/vk/user/posts'),
 			},
 		],
@@ -84,35 +84,5 @@ export const vkFields: INodeProperties[] = [
 				},
 			},
 		},
-	},
-	{
-		displayName: 'Additional Options',
-		name: 'additionalOptions',
-		type: 'collection',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['vk'],
-				operation: ['userPosts'],
-			},
-		},
-		placeholder: 'Add Option',
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
-				routing: {
-					request: {
-						body: {
-							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
-						},
-					},
-				},
-			},
-		],
 	},
 ];

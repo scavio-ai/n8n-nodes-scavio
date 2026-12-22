@@ -24,7 +24,7 @@ export const juejinOperations: INodeProperties[] = [
 				value: 'recommended',
 				action: 'Get juejin recommended',
 				description:
-					'Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 a page: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. Later pages repeat some articles, so remove duplicates by ID; the feed usually ends after three or four pages. 10 credits; nothing found and failed calls are free.',
+					'Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits; nothing found and failed calls are free.',
 				routing: request('/api/v1/juejin/recommended'),
 			},
 		],
@@ -32,35 +32,4 @@ export const juejinOperations: INodeProperties[] = [
 	},
 ];
 
-export const juejinFields: INodeProperties[] = [
-	{
-		displayName: 'Additional Options',
-		name: 'additionalOptions',
-		type: 'collection',
-		default: {},
-		displayOptions: {
-			show: {
-				resource: ['juejin'],
-				operation: ['recommended'],
-			},
-		},
-		placeholder: 'Add Option',
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
-				routing: {
-					request: {
-						body: {
-							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
-						},
-					},
-				},
-			},
-		],
-	},
-];
+export const juejinFields: INodeProperties[] = [];

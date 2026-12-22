@@ -378,7 +378,7 @@ export const youtubeFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
@@ -436,7 +436,8 @@ export const youtubeFields: INodeProperties[] = [
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description: 'Next_cursor from a previous page, or comments_cursor from the post endpoint',
+				description:
+					'The next_cursor from a previous page, or comments_cursor from the post endpoint',
 				routing: {
 					request: {
 						body: {
@@ -562,7 +563,7 @@ export const youtubeFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
@@ -782,7 +783,7 @@ export const youtubeFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description:
-					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+					'The next_cursor from the previous response, sent with the same parameters within 24 hours',
 				routing: {
 					request: {
 						body: {
