@@ -1,4 +1,14 @@
 import type { INodeProperties } from 'n8n-workflow';
+import { PREVIOUS_VERSION } from './SocialShared';
+
+// Reddit on /api/v2/. No v2 exists for: Get User Comments, Search Comments, Search Subreddits.
+// Operation and parameter names never change: saved workflows depend on them. See SocialShared.ts for the
+// parameters that only older workflows use.
+
+// A live read can take up to 90 seconds. body: {} so operations with only optional inputs still post JSON.
+const request = (url: string) => ({
+	request: { method: 'POST' as const, url, timeout: 100000, body: {} },
+});
 
 export const redditOperations: INodeProperties[] = [
 	{
@@ -6,85 +16,105 @@ export const redditOperations: INodeProperties[] = [
 		name: 'operation',
 		type: 'options',
 		noDataExpression: true,
-		displayOptions: { show: { resource: ['reddit'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+			},
+		},
 		options: [
 			{
 				name: 'Get Comment Replies',
 				value: 'commentReplies',
 				action: 'Get reddit comment replies',
-				description: 'Get replies to a specific comment',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/post/comments/replies' } },
+				description:
+					"Replies to a comment, including replies to replies, by the comment's reply_cursor. 1 credit; nothing found is free.",
+				routing: request(
+					'={{ ![""].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/post/comments/replies" : "/api/v2/reddit/post/comments/replies" }}',
+				),
 			},
 			{
 				name: 'Get Popular',
 				value: 'popular',
 				action: 'Get reddit popular feed',
-				description: 'Get the site-wide popular feed',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/popular' } },
+				description: 'The site-wide popular feed. 1 credit; nothing found is free.',
+				routing: request('/api/v2/reddit/popular'),
 			},
 			{
 				name: 'Get Post',
 				value: 'post',
 				action: 'Get a reddit post',
 				description:
-					"Fetch a Reddit post's metadata. Comments are a separate call, use Get Post Comments.",
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/post' } },
+					'Full details for a single post, by ID, link or share link. 1 credit; nothing found is free.',
+				routing: request('/api/v2/reddit/post'),
 			},
 			{
 				name: 'Get Post Comments',
 				value: 'postComments',
 				action: 'Get reddit post comments',
-				description: 'Get the top-level comments for a post',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/post/comments' } },
+				description:
+					"Comments on a post, in Reddit's own order. Each comment carries a reply_cursor for its replies. 1 credit; nothing found is free.",
+				routing: request(
+					'={{ ![""].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/post/comments" : "/api/v2/reddit/post/comments" }}',
+				),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get reddit search suggestions',
-				description: 'Get autocomplete suggestions for a query',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/search/suggestions' } },
+				description: 'Autocomplete suggestions for a query. 1 credit; nothing found is free.',
+				routing: request('/api/v2/reddit/search/suggestions'),
 			},
 			{
 				name: 'Get Subreddit',
 				value: 'subreddit',
 				action: 'Get a reddit subreddit',
-				description: 'Get metadata for a subreddit',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/subreddit' } },
+				description:
+					'Metadata for a subreddit: members, weekly visitors, description, type, icon and creation date. 1 credit; nothing found is free.',
+				routing: request('/api/v2/reddit/subreddit'),
 			},
 			{
 				name: 'Get Subreddit Posts',
 				value: 'subredditPosts',
 				action: 'Get reddit subreddit posts',
-				description: "Get a subreddit's post feed",
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/subreddit/posts' } },
+				description: "A subreddit's post feed. 1 credit; nothing found is free.",
+				routing: request(
+					'={{ ["CONTROVERSIAL"].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/subreddit/posts" : "/api/v2/reddit/subreddit/posts" }}',
+				),
 			},
 			{
 				name: 'Get Trending',
 				value: 'trending',
 				action: 'Get reddit trending searches',
-				description: 'Get the current trending search queries',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/trending' } },
+				description: 'Current trending search queries. 1 credit; nothing found is free.',
+				routing: request('/api/v2/reddit/trending'),
 			},
 			{
 				name: 'Get User',
 				value: 'user',
 				action: 'Get a reddit user',
-				description: "Get a redditor's profile",
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/user' } },
+				description: "A redditor's profile and karma. 1 credit; nothing found is free.",
+				routing: request('/api/v2/reddit/user'),
 			},
 			{
 				name: 'Get User Comments',
 				value: 'userComments',
 				action: 'Get reddit user comments',
 				description: "Get a redditor's comments",
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/user/comments' } },
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/reddit/user/comments',
+					},
+				},
 			},
 			{
 				name: 'Get User Posts',
 				value: 'userPosts',
 				action: 'Get reddit user posts',
-				description: "Get a redditor's submitted posts",
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/user/posts' } },
+				description: "A redditor's submitted posts. 1 credit; nothing found is free.",
+				routing: request(
+					'={{ ["CONTROVERSIAL"].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/user/posts" : "/api/v2/reddit/user/posts" }}',
+				),
 			},
 			{
 				name: 'Search Comments',
@@ -92,14 +122,19 @@ export const redditOperations: INodeProperties[] = [
 				action: 'Search reddit comments',
 				description:
 					'Search Reddit comments by keyword. Each result carries the comment text, author, score and date, plus the post and subreddit it was left on. Costs 1 credit.',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/search/comments' } },
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/reddit/search/comments',
+					},
+				},
 			},
 			{
 				name: 'Search Posts',
 				value: 'search',
 				action: 'Search reddit posts',
-				description: 'Search Reddit and return matching posts',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/search' } },
+				description: "Search Reddit posts, with each post's text. 1 credit; nothing found is free.",
+				routing: request('/api/v2/reddit/search'),
 			},
 			{
 				name: 'Search Subreddits',
@@ -107,60 +142,83 @@ export const redditOperations: INodeProperties[] = [
 				action: 'Search subreddits',
 				description:
 					'Find subreddits by keyword, with subscriber counts, descriptions and NSFW flags. Costs 1 credit.',
-				routing: { request: { method: 'POST', url: '/api/v1/reddit/search/subreddits' } },
+				routing: {
+					request: {
+						method: 'POST',
+						url: '/api/v1/reddit/search/subreddits',
+					},
+				},
 			},
 		],
 		default: 'search',
 	},
 ];
 
-const SORTS = [
-	{ name: 'Best', value: 'BEST' },
-	{ name: 'Controversial', value: 'CONTROVERSIAL' },
-	{ name: 'Hot', value: 'HOT' },
-	{ name: 'New', value: 'NEW' },
-	{ name: 'Top', value: 'TOP' },
-];
-
-const FEED_SORTS = [
-	{ name: 'Best', value: 'BEST' },
-	{ name: 'Controversial', value: 'CONTROVERSIAL' },
-	{ name: 'Hot', value: 'HOT' },
-	{ name: 'New', value: 'NEW' },
-	{ name: 'Rising', value: 'RISING' },
-	{ name: 'Top', value: 'TOP' },
-];
-
 export const redditFields: INodeProperties[] = [
-	// ── Shared query (search, suggestions) ──
 	{
-		displayName: 'Query',
-		name: 'query',
+		displayName: 'Post ID',
+		name: 'post_id',
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'n8n automation',
 		displayOptions: {
 			show: {
 				resource: ['reddit'],
-				operation: ['search', 'suggestions', 'searchComments', 'searchSubreddits'],
+				operation: ['commentReplies', 'postComments'],
 			},
 		},
-		routing: { request: { body: { query: '={{ $value }}' } } },
-		description: 'Reddit search query',
+		placeholder: 't3_1v6ngaf',
+		description: 'Post fullname (t3_...) or bare ID',
+		routing: {
+			request: {
+				body: {
+					post_id: '={{ $value }}',
+				},
+			},
+		},
 	},
-
-	// ── Post lookup (post) ──
+	{
+		displayName: 'Reply Cursor',
+		name: 'cursor',
+		type: 'string',
+		required: true,
+		default: '',
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['commentReplies'],
+			},
+		},
+		description: 'Reply_cursor of a comment from Get Post Comments',
+		routing: {
+			request: {
+				body: {
+					cursor: '={{ $value }}',
+				},
+			},
+		},
+	},
 	{
 		displayName: 'Lookup By',
 		name: 'postLookup',
 		type: 'options',
-		noDataExpression: true,
 		default: 'url',
-		displayOptions: { show: { resource: ['reddit'], operation: ['post'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['post'],
+			},
+		},
+		noDataExpression: true,
 		options: [
-			{ name: 'Post ID', value: 'post_id' },
-			{ name: 'Post URL', value: 'url' },
+			{
+				name: 'Post ID',
+				value: 'post_id',
+			},
+			{
+				name: 'Post URL',
+				value: 'url',
+			},
 		],
 		description: 'Whether to identify the post by its ID or by its full URL',
 	},
@@ -170,187 +228,342 @@ export const redditFields: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['post'],
+				postLookup: ['url'],
+			},
+		},
 		placeholder: 'https://www.reddit.com/r/programming/comments/abc123/example/',
-		displayOptions: {
-			show: { resource: ['reddit'], operation: ['post'], postLookup: ['url'] },
-		},
-		routing: { request: { body: { url: '={{ $value }}' } } },
 		description: 'Full Reddit post URL (typically returned by Search Posts)',
-	},
-	{
-		displayName: 'Post ID',
-		name: 'post_id',
-		type: 'string',
-		required: true,
-		default: '',
-		placeholder: 't3_1v6ngaf',
-		displayOptions: {
-			show: { resource: ['reddit'], operation: ['post'], postLookup: ['post_id'] },
+		routing: {
+			request: {
+				body: {
+					url: '={{ $value }}',
+				},
+			},
 		},
-		routing: { request: { body: { post_id: '={{ $value }}' } } },
-		description: 'Post fullname (t3_...) or bare ID, as returned in post_id by Search Posts',
 	},
-
-	// ── Shared post_id (postComments, commentReplies) ──
 	{
 		displayName: 'Post ID',
 		name: 'post_id',
 		type: 'string',
 		required: true,
 		default: '',
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['post'],
+				postLookup: ['post_id'],
+			},
+		},
 		placeholder: 't3_1v6ngaf',
-		displayOptions: { show: { resource: ['reddit'], operation: ['postComments', 'commentReplies'] } },
-		routing: { request: { body: { post_id: '={{ $value }}' } } },
 		description: 'Post fullname (t3_...) or bare ID',
+		routing: {
+			request: {
+				body: {
+					post_id: '={{ $value }}',
+				},
+			},
+		},
 	},
-
-	// ── Reply Cursor (commentReplies, required) ──
 	{
-		displayName: 'Reply Cursor',
-		name: 'cursor',
+		displayName: 'Query',
+		name: 'query',
 		type: 'string',
 		required: true,
 		default: '',
-		displayOptions: { show: { resource: ['reddit'], operation: ['commentReplies'] } },
-		routing: { request: { body: { cursor: '={{ $value }}' } } },
-		description: 'The reply_cursor from a comment returned by the Get Post Comments operation',
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['suggestions', 'searchComments', 'search', 'searchSubreddits'],
+			},
+		},
+		placeholder: 'n8n automation',
+		description: 'Reddit search query',
+		routing: {
+			request: {
+				body: {
+					query: '={{ $value }}',
+				},
+			},
+		},
 	},
-
-	// ── Shared subreddit (subreddit, subredditPosts) ──
 	{
 		displayName: 'Subreddit',
 		name: 'subreddit',
 		type: 'string',
 		required: true,
 		default: '',
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['subreddit', 'subredditPosts'],
+			},
+		},
 		placeholder: 'AskReddit',
-		displayOptions: { show: { resource: ['reddit'], operation: ['subreddit', 'subredditPosts'] } },
-		routing: { request: { body: { subreddit: '={{ $value }}' } } },
 		description: 'The subreddit name (without r/)',
+		routing: {
+			request: {
+				body: {
+					subreddit: '={{ $value }}',
+				},
+			},
+		},
 	},
-
-	// ── Shared username (user, userPosts, userComments) ──
 	{
 		displayName: 'Username',
 		name: 'username',
 		type: 'string',
 		required: true,
 		default: '',
-		placeholder: 'spez',
 		displayOptions: {
-			show: { resource: ['reddit'], operation: ['user', 'userPosts', 'userComments'] },
+			show: {
+				resource: ['reddit'],
+				operation: ['user', 'userComments', 'userPosts'],
+			},
 		},
-		routing: { request: { body: { username: '={{ $value }}' } } },
+		placeholder: 'spez',
 		description: 'The redditor username (without u/)',
+		routing: {
+			request: {
+				body: {
+					username: '={{ $value }}',
+				},
+			},
+		},
 	},
-
-	// ── Additional Options: Search Posts ──
 	{
 		displayName: 'Additional Options',
 		name: 'additionalOptions',
 		type: 'collection',
-		placeholder: 'Add Option',
 		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['search'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['commentReplies'],
+			},
+		},
+		placeholder: 'Add Option',
 		options: [
 			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description: 'Pagination cursor returned from a previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
-			},
-		],
-	},
-
-	// ── Additional Options: Post Comments ──
-	{
-		displayName: 'Additional Options',
-		name: 'additionalOptions',
-		type: 'collection',
-		placeholder: 'Add Option',
-		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['postComments'] } },
-		options: [
-			{
-				displayName: 'Cursor',
-				name: 'cursor',
-				type: 'string',
-				default: '',
-				description: 'Pagination cursor returned from a previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
-			},
-			{
-				displayName: 'Sort',
+				displayName: 'Sort (Previous Version)',
 				name: 'sort',
 				type: 'options',
 				default: 'TOP',
-				options: SORTS,
-				description: 'Comment sort order',
-				routing: { request: { body: { sort: '={{ $value }}' } } },
+				options: [
+					{
+						name: 'Best',
+						value: 'BEST',
+					},
+					{
+						name: 'Controversial',
+						value: 'CONTROVERSIAL',
+					},
+					{
+						name: 'Hot',
+						value: 'HOT',
+					},
+					{
+						name: 'New',
+						value: 'NEW',
+					},
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
+				],
+				description: PREVIOUS_VERSION,
+				routing: {
+					request: {
+						body: {
+							sort: '={{ [""].includes(String($value)) ? undefined : $value }}',
+						},
+					},
+				},
 			},
 		],
 	},
-
-	// ── Additional Options: Comment Replies ──
 	{
 		displayName: 'Additional Options',
 		name: 'additionalOptions',
 		type: 'collection',
-		placeholder: 'Add Option',
 		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['commentReplies'] } },
-		options: [
-			{
-				displayName: 'Sort',
-				name: 'sort',
-				type: 'options',
-				default: 'TOP',
-				options: SORTS,
-				description: 'Comment sort order',
-				routing: { request: { body: { sort: '={{ $value }}' } } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['popular', 'search'],
 			},
-		],
-	},
-
-	// ── Additional Options: Subreddit Posts ──
-	{
-		displayName: 'Additional Options',
-		name: 'additionalOptions',
-		type: 'collection',
+		},
 		placeholder: 'Add Option',
-		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['subredditPosts'] } },
 		options: [
 			{
 				displayName: 'Cursor',
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description: 'Pagination cursor returned from a previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
+				description:
+					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
+						},
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['postComments'],
+			},
+		},
+		placeholder: 'Add Option',
+		options: [
+			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description:
+					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
+						},
+					},
+				},
+			},
+			{
+				displayName: 'Sort (Previous Version)',
+				name: 'sort',
+				type: 'options',
+				default: 'TOP',
+				options: [
+					{
+						name: 'Best',
+						value: 'BEST',
+					},
+					{
+						name: 'Controversial',
+						value: 'CONTROVERSIAL',
+					},
+					{
+						name: 'Hot',
+						value: 'HOT',
+					},
+					{
+						name: 'New',
+						value: 'NEW',
+					},
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
+				],
+				description: PREVIOUS_VERSION,
+				routing: {
+					request: {
+						body: {
+							sort: '={{ [""].includes(String($value)) ? undefined : $value }}',
+						},
+					},
+				},
+			},
+		],
+	},
+	{
+		displayName: 'Additional Options',
+		name: 'additionalOptions',
+		type: 'collection',
+		default: {},
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['subredditPosts'],
+			},
+		},
+		placeholder: 'Add Option',
+		options: [
+			{
+				displayName: 'Cursor',
+				name: 'cursor',
+				type: 'string',
+				default: '',
+				description:
+					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
+						},
+					},
+				},
 			},
 			{
 				displayName: 'Sort',
 				name: 'sort',
 				type: 'options',
 				default: 'HOT',
-				options: FEED_SORTS,
-				description: 'Post feed sort order',
-				routing: { request: { body: { sort: '={{ $value }}' } } },
+				options: [
+					{
+						name: 'Best',
+						value: 'BEST',
+					},
+					{
+						name: 'Controversial (Previous Version)',
+						value: 'CONTROVERSIAL',
+						description: PREVIOUS_VERSION,
+					},
+					{
+						name: 'Hot',
+						value: 'HOT',
+					},
+					{
+						name: 'New',
+						value: 'NEW',
+					},
+					{
+						name: 'Rising',
+						value: 'RISING',
+					},
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
+				],
+				description: 'HOT (default), NEW, TOP, BEST or RISING',
+				routing: {
+					request: {
+						body: {
+							sort: '={{ $value }}',
+						},
+					},
+				},
 			},
 		],
 	},
-
-	// ── Additional Options: User Posts / User Comments ──
 	{
 		displayName: 'Additional Options',
 		name: 'additionalOptions',
 		type: 'collection',
-		placeholder: 'Add Option',
 		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['userPosts', 'userComments'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['userComments'],
+			},
+		},
+		placeholder: 'Add Option',
 		options: [
 			{
 				displayName: 'Cursor',
@@ -358,48 +571,131 @@ export const redditFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'Pagination cursor returned from a previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ $value }}',
+						},
+					},
+				},
 			},
 			{
 				displayName: 'Sort',
 				name: 'sort',
 				type: 'options',
 				default: 'NEW',
-				options: SORTS,
+				options: [
+					{
+						name: 'Best',
+						value: 'BEST',
+					},
+					{
+						name: 'Controversial',
+						value: 'CONTROVERSIAL',
+					},
+					{
+						name: 'Hot',
+						value: 'HOT',
+					},
+					{
+						name: 'New',
+						value: 'NEW',
+					},
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
+				],
 				description: 'Sort order',
-				routing: { request: { body: { sort: '={{ $value }}' } } },
+				routing: {
+					request: {
+						body: {
+							sort: '={{ $value }}',
+						},
+					},
+				},
 			},
 		],
 	},
-
-	// ── Additional Options: Popular ──
 	{
 		displayName: 'Additional Options',
 		name: 'additionalOptions',
 		type: 'collection',
-		placeholder: 'Add Option',
 		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['popular'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['userPosts'],
+			},
+		},
+		placeholder: 'Add Option',
 		options: [
 			{
 				displayName: 'Cursor',
 				name: 'cursor',
 				type: 'string',
 				default: '',
-				description: 'Pagination cursor returned from a previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
+				description:
+					'Next_cursor from the previous response, sent with the same parameters within 24 hours',
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ ["", "0"].includes(String($value).trim()) ? undefined : $value }}',
+						},
+					},
+				},
+			},
+			{
+				displayName: 'Sort',
+				name: 'sort',
+				type: 'options',
+				default: 'NEW',
+				options: [
+					{
+						name: 'Best',
+						value: 'BEST',
+					},
+					{
+						name: 'Controversial (Previous Version)',
+						value: 'CONTROVERSIAL',
+						description: PREVIOUS_VERSION,
+					},
+					{
+						name: 'Hot',
+						value: 'HOT',
+					},
+					{
+						name: 'New',
+						value: 'NEW',
+					},
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
+				],
+				description: 'NEW (default), HOT, TOP or BEST',
+				routing: {
+					request: {
+						body: {
+							sort: '={{ $value }}',
+						},
+					},
+				},
 			},
 		],
 	},
-
-	// ── Additional Options: Search Comments ──
 	{
 		displayName: 'Additional Options',
 		name: 'additionalOptions',
 		type: 'collection',
-		placeholder: 'Add Option',
 		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['searchComments'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['searchComments'],
+			},
+		},
+		placeholder: 'Add Option',
 		options: [
 			{
 				displayName: 'Cursor',
@@ -407,7 +703,13 @@ export const redditFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'The next_cursor from the previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ $value }}',
+						},
+					},
+				},
 			},
 			{
 				displayName: 'Sort',
@@ -415,24 +717,46 @@ export const redditFields: INodeProperties[] = [
 				type: 'options',
 				default: 'RELEVANCE',
 				options: [
-					{ name: 'Hot', value: 'HOT' },
-					{ name: 'New', value: 'NEW' },
-					{ name: 'Relevance', value: 'RELEVANCE' },
-					{ name: 'Top', value: 'TOP' },
+					{
+						name: 'Hot',
+						value: 'HOT',
+					},
+					{
+						name: 'New',
+						value: 'NEW',
+					},
+					{
+						name: 'Relevance',
+						value: 'RELEVANCE',
+					},
+					{
+						name: 'Top',
+						value: 'TOP',
+					},
 				],
 				description: 'Sort order for comment results',
-				routing: { request: { body: { sort: '={{ $value }}' } } },
+				routing: {
+					request: {
+						body: {
+							sort: '={{ $value }}',
+						},
+					},
+				},
 			},
 		],
 	},
-	// ── Additional Options: Search Subreddits ──
 	{
 		displayName: 'Additional Options',
 		name: 'additionalOptions',
 		type: 'collection',
-		placeholder: 'Add Option',
 		default: {},
-		displayOptions: { show: { resource: ['reddit'], operation: ['searchSubreddits'] } },
+		displayOptions: {
+			show: {
+				resource: ['reddit'],
+				operation: ['searchSubreddits'],
+			},
+		},
+		placeholder: 'Add Option',
 		options: [
 			{
 				displayName: 'Cursor',
@@ -440,7 +764,13 @@ export const redditFields: INodeProperties[] = [
 				type: 'string',
 				default: '',
 				description: 'The next_cursor from the previous response',
-				routing: { request: { body: { cursor: '={{ $value }}' } } },
+				routing: {
+					request: {
+						body: {
+							cursor: '={{ $value }}',
+						},
+					},
+				},
 			},
 		],
 	},
