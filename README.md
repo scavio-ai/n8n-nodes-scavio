@@ -414,7 +414,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 - **New format: TikTok, Instagram, Kuaishou.** Each has one schema with snake_case names on every operation: lists come back as `videos`, `users`, `comments`, `posts` and so on, with `next_cursor` and `has_more`. Before, most of them returned the platform's own nested payload, so expressions that read it need changes.
 - **Same format: Douyin, YouTube, X, Reddit, Threads, TikTok Shop.** A field the new version cannot fill is null, never removed.
 - **Paging.** A cursor from the previous version is refused. A new one works for 24 hours with the same parameters it came from. A call that finds nothing is free.
-- **Options marked "Previous Version"** (for example YouTube duration and features, TikTok video search sort, the United Kingdom on TikTok Shop, and a user ID instead of a username on TikTok and Threads) are not in the new version. A node that sets one keeps calling the previous version, with its old format, until SUNSET_DATE. Clear the option, or fill in Username, to move the node.
+- **Options marked "Previous Version"** (for example YouTube duration and features, TikTok video search sort, the United Kingdom on TikTok Shop, and a user ID instead of a username on TikTok and Threads) are not in the new version. A node that sets one keeps calling the previous version, with its old format, until March 22, 2027. Clear the option, or fill in Username, to move the node.
 - **Options marked "No Longer Used"** (Count and Limit) load and are not sent: page sizes are fixed.
 - **Unchanged:** LinkedIn, Weibo, and the operations with no new version, such as TikTok Get User Followers, Instagram Search Users and TikTok Shop Get Product.
 
