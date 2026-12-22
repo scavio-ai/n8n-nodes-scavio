@@ -181,7 +181,7 @@ export const xiaohongshuFields: INodeProperties[] = [
 				operation: ['hashtag', 'hashtagPosts'],
 			},
 		},
-		placeholder: '56b1e6a414de41130754fc08',
+		placeholder: '5a438d9d800086066172097e',
 		description: 'Topic ID from the topics of a post, or a topic link',
 		routing: {
 			request: {
