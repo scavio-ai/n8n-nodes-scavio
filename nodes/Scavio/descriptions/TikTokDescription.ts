@@ -1273,11 +1273,11 @@ export const tiktokFields: INodeProperties[] = [
 		placeholder: 'Add Option',
 		options: [
 			{
-				displayName: 'Ad Format',
+				displayName: 'Ad Format (No Longer Used)',
 				name: 'ad_format',
 				type: 'string',
 				default: '',
-				description: 'Restrict to a given ad format',
+				description: 'Has no effect on the results',
 				routing: {
 					request: {
 						body: {
@@ -1287,11 +1287,11 @@ export const tiktokFields: INodeProperties[] = [
 				},
 			},
 			{
-				displayName: 'Country',
+				displayName: 'Country (No Longer Used)',
 				name: 'country',
 				type: 'string',
 				default: 'US',
-				description: 'Two-letter country the ad ran in (defaults to US)',
+				description: 'Has no effect on the results. For ads by country use Get Top Ads.',
 				routing: {
 					request: {
 						body: {
@@ -1353,7 +1353,8 @@ export const tiktokFields: INodeProperties[] = [
 				name: 'objective',
 				type: 'string',
 				default: '',
-				description: 'Restrict to ads with a given campaign objective',
+				description:
+					'Campaign objective code: 1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales',
 				routing: {
 					request: {
 						body: {
@@ -1363,12 +1364,12 @@ export const tiktokFields: INodeProperties[] = [
 				},
 			},
 			{
-				displayName: 'Order By',
+				displayName: 'Order By (No Longer Used)',
 				name: 'order_by',
 				type: 'string',
 				default: '',
 				placeholder: 'for_you',
-				description: 'Result ordering',
+				description: 'Has no effect on the results',
 				routing: {
 					request: {
 						body: {

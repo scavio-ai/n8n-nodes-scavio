@@ -407,6 +407,12 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
 
+## What changed in 0.136.1
+
+TikTok ad search: **Country**, **Order By** and **Ad Format** never changed the results, so they are now marked
+as no longer used. They are still accepted. For ads by country use **Get Top Ads**. **Objective** takes a code
+(1 traffic, 3 conversions, 4 video views, 5 reach, 8 lead generation, 15 product sales).
+
 ## What changed in 0.136.0
 
 **Nine social platforms moved to the new version of their API, and TikTok, Instagram and Kuaishou answer in a new format.** Check any workflow step that reads their output. Saved nodes still load: no resource, operation or parameter was renamed. The full list of changes is in the [migration guide](https://scavio.dev/docs/social-v1-to-v2-migration?utm_source=n8n-node&utm_medium=package&utm_campaign=readme).
