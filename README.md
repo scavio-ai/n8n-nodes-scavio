@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 339 resources and 2,422 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 374 resources and 2,625 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -156,6 +156,7 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Trade Me](https://scavio.dev/docs/trademe-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Listing |
 | [Shoppers Drug Mart](https://scavio.dev/docs/shoppersdrugmart-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
 | [Shopee](https://scavio.dev/docs/shopee-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 to 20 | Search Products, Get Product, Get Product Specs, Get Product Reviews, Get Shop, Get Categories, Get Trending Searches, Get Search Suggestions |
+| [Temu (US)](https://scavio.dev/docs/temu-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 5, Get Product 8 | Search Products, Get Product |
 | [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Get Website Traffic |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
@@ -406,6 +407,10 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.137.0
+
+**One new resource: Temu (2 operations).** The US store, prices in USD. **Search Products** returns usually 10 to 20 products, 40 at most, with no second page: 5 credits. **Get Product** reads one product by link or ID, with every variant's own price and stock and the shop: 8 credits. The main price is the headline price Temu shows, and a variant can cost more. Nothing found, refused inputs and failed calls are free. A search usually takes 17 to 75 seconds. Scavio is not affiliated with Temu.
 
 ## What changed in 0.136.1
 
