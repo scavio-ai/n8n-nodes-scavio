@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 374 resources and 2,625 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 382 resources and 2,649 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -157,6 +157,14 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Shoppers Drug Mart](https://scavio.dev/docs/shoppersdrugmart-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
 | [Shopee](https://scavio.dev/docs/shopee-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 to 20 | Search Products, Get Product, Get Product Specs, Get Product Reviews, Get Shop, Get Categories, Get Trending Searches, Get Search Suggestions |
 | [Temu (US)](https://scavio.dev/docs/temu-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 5, Get Product 8 | Search Products, Get Product |
+| [World Market (US)](https://scavio.dev/docs/worldmarket-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product |
+| [Skechers (US)](https://scavio.dev/docs/skechers-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product |
+| [Pandora (US)](https://scavio.dev/docs/pandora-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product |
+| [Bose (US)](https://scavio.dev/docs/bose-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
+| [Lands' End (US)](https://scavio.dev/docs/landsend-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product |
+| [Neiman Marcus (US)](https://scavio.dev/docs/neimanmarcus-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1, Get Product 2 | Search Products, Get Category Products, Get Product |
+| [Ralph Lauren (US)](https://scavio.dev/docs/ralphlauren-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
+| [Columbia Sportswear (US)](https://scavio.dev/docs/columbia-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
 | [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Get Website Traffic |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
@@ -407,6 +415,20 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.138.0
+
+**Eight new resources, 3 operations each: World Market, Skechers, Pandora, Bose, Lands' End, Neiman Marcus, Ralph Lauren and Columbia Sportswear.** US stores, prices in USD. No existing operation changed.
+
+- **Search Products** and **Get Category Products** return a page of products with prices, colors and badges, and the total. A category is read by its link or path. **Get Product** reads one product by link or ID with every variant the page lists.
+- **Prices**: `price` is what the store charges now, `price_max` the top of a range, `regular_price` the struck price. `promo_price` is a further offer, not the current price: at Neiman Marcus the price during the promotion named in `badges`, at Lands' End the price with the store's current promo code.
+- **Pages**: World Market 60 products, Skechers 24, Pandora 28, Bose up to 46 in search and 30 in a category, Lands' End 48 in a category, Neiman Marcus 60 in search and 120 in a category, Ralph Lauren 30. Lands' End search returns the first 96 matches by relevance only, and Columbia the first 47 products of the chosen order, both with no second page.
+- **World Market**: a top category such as `c/rugs` lists its subcategories and no products.
+- **Skechers, Pandora and Lands' End** answer words that match nothing with other products. **Neiman Marcus** corrects misspelled words and shows no ratings.
+- **Get Product**: at Bose only the color the page opens on has a price. At Ralph Lauren the variants are the sizes of that color, a collection's price is the range over its pieces, and a piece made to order has no price or variants.
+- **Credits**: 1 per call at World Market, Skechers, Pandora and Lands' End; 2 at Bose, Ralph Lauren and Columbia; at Neiman Marcus 1, and 2 for Get Product. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged.
+
+Pandora is the jewelry store, not the music service, and Bose is the bose.com store, not speaker control. Every operation carries a 100-second request timeout. Not offered: review texts, store stock, other countries. Scavio is not affiliated with any of these stores.
 
 ## What changed in 0.137.0
 
