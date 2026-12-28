@@ -13,16 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST =
-	'Rent.com (rent.com) and Apartment Guide (apartmentguide.com, the same rentals), the US rental listing sites run by Redfin';
-const NAME = 'Rent.com';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NO_CONTACT =
-	'No phone number, email or agent or landlord name is returned; the management company is given only for listings a property manager pays to list.';
-const CARD =
-	'listings with ID (what Get Listing takes; IDs of kind building are what Get Building takes), kind (listing or building), name, address, city, state, ZIP, coordinates, property type, price (lowest listed rent, USD a month), rent, bed, bath and square-foot ranges, rent by bed count, units available, availability, rent specials, price drops, pet friendly, highlighted amenities, image, URL, management company, verified and updated date';
-
 const SQFT = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600];
 const AMENITIES =
 	'air-conditioning, assisted-living, att-fiber, available-now, cable-ready, college, controlled-limited-access, corporate-billing-available, disability-access, dishwasher, elevator, ev-charging, extra-storage, fitness-center, furnished, garage, gated-access, hardwood-floor, best, high-speed-internet-access, income-restricted, independent-living, laundry-facility, loft, military, new-construction, remodeled, no-credit-check, onsite-personnel, oversized-closets, patio, pool, new, senior-living, short-term-available, virtual-tours, utilities-included, view, washer-dryer-connections, washer-dryer-in-unit, waterfront';
@@ -80,42 +70,42 @@ export const rentcomOperations: INodeProperties[] = [
 				name: 'Get Building',
 				value: 'building',
 				action: 'Get a rentcom building',
-				description: `One building on ${NAME} (the separate unit listings at one address) by building ID or link: address, neighborhoods, coordinates, rent, bed, bath and square-foot text, photos, count, ${CARD}, and schools. Captured 2026-11-26: building b147857, 8616 60th Ave, Elmhurst, NY, one 1-bed unit at 1188 USD a month. An unknown building is a charged not-found. ${NO_CONTACT} ${ONE}.`,
+				description: 'One building on Rent.com by building ID or link',
 				routing: request('/api/v1/rentcom/building'),
 			},
 			{
 				name: 'Get Cities',
 				value: 'cities',
 				action: 'Get rentcom cities',
-				description: `The cities ${NAME} links from a state page, A to Z, with name, city (what Search Rentals and Get Rent Trends take) and URL. A smaller town can be missing and still have a search page. Captured 2026-11-26: Texas listed 600 cities. ${ONE}.`,
+				description: 'The cities Rent.com links from a state page, A to Z, with name, city and URL',
 				routing: request('/api/v1/rentcom/cities'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a rentcom listing',
-				description: `One rental on ${NAME} or Apartment Guide in full by ID or link: description, address, neighborhoods, property type, total and available units, rent, bed, bath and square-foot ranges, floor plans with their units (rent, square feet, available date, deposit, floor), fees, pet policies, parking, amenities, office hours, rent specials, price drops, lease terms, income restrictions, schools, nearby places, walk score, photos, management company, verified, updated date and similar listings. Fields the site leaves empty are null or empty. Captured 2026-11-26: Karnes House (lc5916981), 2222 Rio Grande St, Austin, 2-bed floor plans from 624 USD a month, walk score 95. An ID the site does not have (or a listing taken down) is a charged not-found. ${NO_CONTACT} ${ONE}.`,
+				description: 'One rental on Rent.com or Apartment Guide in full by ID or link',
 				routing: request('/api/v1/rentcom/listing'),
 			},
 			{
 				name: 'Get Rent Trends',
 				value: 'rent-trends',
 				action: 'Get rentcom rent trends',
-				description: `${NAME}'s rent trends for one city: the current average rent per bed count (studio to 3 bedrooms, USD a month) with its year-on-year change, listing count, the monthly series as Rent.com publishes it on the page (series_range says which months it covers; it can end well before today), the rent distribution and nearby cities and neighborhoods with their averages. Captured 2026-11-26: Los Angeles, CA had 3275 listings, a studio average of 1375 USD a month, and a series from 2024-04 to 2025-05 (13 months). An unknown city is a charged not-found. ${ONE}.`,
+				description: "Rent.com's rent trends for one city",
 				routing: request('/api/v1/rentcom/rent-trends'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get rentcom suggestions',
-				description: `The search-box suggestions of ${NAME} or Apartment Guide for the start of a place or property name: places (name, type such as city, ZIP, neighborhood or school, ID, path, URL) and listings (ID, name, address, property type, URL). Captured 2026-11-26: Austin gave 20 suggestions, the first Austin, TX. ${ONE}.`,
+				description: 'Rent.com or Apartment Guide suggestions for a place or property',
 				routing: request('/api/v1/rentcom/suggestions'),
 			},
 			{
 				name: 'Search Rentals',
 				value: 'search',
 				action: 'Search rentcom rentals',
-				description: `Search rentals on ${FIRST}: by city and state, ZIP or neighborhood; property type, beds, baths, monthly rent range, minimum square feet, pets, cheap or luxury, rent specials and up to 8 amenities; sorted 6 ways; 30 a page on Rent.com, 50 on Apartment Guide. Returns the query as read, location, total, available_units, page, pages, has_more, average_rent per bed count with its year-on-year change, and ${CARD}. Captured 2026-11-26: 2-bed apartments in Austin, TX by lowest price gave 1819 listings (20380 available units) over 61 pages, the first Karnes House from 624 USD a month. A page past the last one is an empty page with a note (charged); an unknown city, ZIP or neighborhood is a charged not-found. ${NO_CONTACT} ${ONE}.`,
+				description: 'Search rentals on Rent.com and Apartment Guide',
 				routing: request('/api/v1/rentcom/search'),
 			},
 		],

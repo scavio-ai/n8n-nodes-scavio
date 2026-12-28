@@ -35,14 +35,6 @@ const COUNTRY_OPTIONS = [
 	{ name: 'United States (Footlocker.com, USD)', value: 'us' },
 ];
 
-const GRID =
-	'48 items per page, each with ID (the SKU, for Get Product), base_product, title, brand, URL, image, price, list_price, percent_off, lowest_price_30d (European storefronts: the lowest price of the last 30 days), on_sale, is_new, is_launch, member_only_sale, rating, review_count, color_count and colors (SKU, color, price, list_price per colorway). Also returns total, page, page_size, total_pages, the sort applied, applied_filters, every facet (ID, label, values with value, label, count; any of them works in Other Filters), country, language, currency and data_as_of: listings can be a few hours old, data_as_of says when this one was built.';
-
-const NOT_FOUND = 'Failed calls are not charged; a not-found is charged.';
-
-const SLOW =
-	'Slow: usually 25-90 s, up to about 3-4 minutes when a call is retried; failed calls are not charged. A product without an online page is a charged error. US only.';
-
 // Grid options shared by Search Products, Get Category Products, Get Brand Products and Get
 // Deals (Get Brand Products has no Brands filter: the page is one brand).
 const gridOptions = (withBrand: boolean): INodeProperties[] => {
@@ -155,7 +147,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find foot locker stores',
 				description:
-					'Foot Locker stores near a US ZIP code, a city and state or a point (latitude and longitude), nearest first (up to 50, default 10, within 25 miles by default, up to 120): store_id, name, name_secondary, address, city, state, ZIP, phone, latitude and longitude, distance_miles, weekly hours, opened_at, alert and closure notices, and the store page URL. Foot Locker banner stores only (no Kids Foot Locker or Champs). US only. Costs 1 credit.',
+					'Foot Locker stores near a US ZIP code, a city and state or a point, nearest first',
 				routing: request('/api/v1/footlocker/stores'),
 			},
 			{
@@ -163,11 +155,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'brand',
 				action: 'Get foot locker brand products',
 				description:
-					'Every Foot Locker product of one brand by name (any case) or a brand page URL (Nike, Jordan, adidas, New Balance, HOKA...), optionally narrowed by a keyword, with the same filters and sorts as Search Products. ' +
-					GRID +
-					' brand echoes the brand as the site writes it, brand_id its ID. An unknown brand is an error. ' +
-					NOT_FOUND +
-					' Costs 1 credit.',
+					'Every Foot Locker product of one brand by name or a brand page URL',
 				routing: request('/api/v1/footlocker/brand'),
 			},
 			{
@@ -175,11 +163,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get foot locker category products',
 				description:
-					"Browse one Foot Locker category by its page path, URL or collection ID (Men's Shoes, Women's Clothing, Kids...), in the site's order by default, with the same filters and sorts as Search Products. " +
-					GRID +
-					" Also returns the category's ID (collection ID), name, path and URL. An unknown category is an error. " +
-					NOT_FOUND +
-					' Costs 1 credit.',
+					'Browse one Foot Locker category by its page path, URL or collection ID',
 				routing: request('/api/v1/footlocker/category'),
 			},
 			{
@@ -187,9 +171,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'deals',
 				action: 'Get foot locker deals',
 				description:
-					'Foot Locker deal listings: Sale (default; every storefront), Foot Locker Exclusives (US and Canada only) or Promo Code Eligible (the items a promo code applies to), with the same filters and sorts as Search Products. ' +
-					GRID +
-					' No price history: to track prices over time, poll and store your own. Costs 1 credit.',
+					'Sale, Foot Locker Exclusives or Promo Code Eligible',
 				routing: request('/api/v1/footlocker/deals'),
 			},
 			{
@@ -197,9 +179,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a foot locker product',
 				description:
-					'One Foot Locker product by SKU or URL: title, brand, description, genders, sports, category, color, style code, images, rating, review_count, the price block (price, list_price, percent_off, lowest_price_30d on European storefronts), availability online / to ship / for pickup, launch info (is_launch, launch_type, launch_date, web_only), flags, the size chart, every colorway (SKU, color, price, availability) and every size: available, ship, pickup, stores_available (how many stores show that size as available: a store count, not units), UPC and store SKU. Availability is yes / no per size: Foot Locker publishes no unit counts. A SKU without an online page (unknown, store-only or not launched yet) is an error. ' +
-					NOT_FOUND +
-					' Costs 1 credit.',
+					'One Foot Locker product by SKU or URL',
 				routing: request('/api/v1/footlocker/product'),
 			},
 			{
@@ -207,9 +187,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'questions',
 				action: 'Get foot locker product questions',
 				description:
-					'Shopper questions about one Foot Locker (US) product by SKU or URL, 1-50 per call (default 10), newest answered first, with every answer: question, details, author, submitted_at, answer_count, helpful votes, and per answer its text, author, author_type (brand, retailer or customer), best-answer flag, date and votes. Also returns total_questions. ' +
-					SLOW +
-					' Costs 1 credit.',
+					'Shopper questions about one Foot Locker product by SKU or URL',
 				routing: request('/api/v1/footlocker/questions', 240000),
 			},
 			{
@@ -217,7 +195,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'releases',
 				action: 'Get the foot locker release calendar',
 				description:
-					'The Foot Locker sneaker release calendar as monitoring data (US, Canada, UK): SKU, title, brand, colorway (style), style_code, gender, launch_at, online_at, heat_level, in_stock, image, URL, retail_price and currency (US and Canada; the UK has no prices), the reservation status and windows where the storefront runs them (status open / closed / store_only, starts_at, ends_at, assignment_at, awarding_at, online_reveal_at, store procedures; not in the UK) and sizes (US, EU, UK, participating channels). Also returns total, count and data_as_of. Filter by status, a date window and brand. Read-only: nothing here enters, reserves or buys a release. Costs 1 credit.',
+					'The Foot Locker sneaker release calendar as monitoring data',
 				routing: request('/api/v1/footlocker/releases'),
 			},
 			{
@@ -225,9 +203,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get foot locker product reviews',
 				description:
-					"Customer reviews of one Foot Locker (US) product by SKU or URL, 1-98 per call (default 38), sorted most recent (default), most helpful, highest or lowest rating, or relevance, optionally only one star rating. Returns the review statistics: total_reviews (every language), displayed_reviews (the English reviews the site pages through), average_rating, rating_distribution, recommended_percent, secondary rating averages (fit, comfort, quality...) and photo_count, plus matching_reviews. Each review has ID, rating, title, text, author nickname, submitted_at, recommended, helpful and unhelpful votes, verified_purchaser, incentivized, syndicated and its source, secondary ratings, photos, videos and the brand's response. Reviewer age, gender, location and IP are never returned. More reviews take longer (about 4 s per 30). " +
-					SLOW +
-					' Costs 1 credit.',
+					'Customer reviews of one Foot Locker product by SKU or URL',
 				routing: request('/api/v1/footlocker/reviews', 240000),
 			},
 			{
@@ -235,9 +211,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'storeAvailability',
 				action: 'Get foot locker store availability',
 				description:
-					'Which Foot Locker stores near a US ZIP code or a point show a product (or one size) as available: each store (as in Find Stores) with available and sizes_available, plus per size whether it ships online, can be picked up and in how many of the listed stores it shows (stores_in_results), and stores_with_availability. Yes / no only: Foot Locker publishes no unit counts. Foot Locker banner stores only. US only. ' +
-					NOT_FOUND +
-					' Costs 1 credit.',
+					'Foot Locker stores near a ZIP code or point that show a product as available (US only)',
 				routing: request('/api/v1/footlocker/store-availability'),
 			},
 			{
@@ -245,9 +219,7 @@ export const footlockerOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search foot locker products',
 				description:
-					'Search Foot Locker by keyword on any of 13 storefronts, filtered by brand, gender, color, price bucket, on sale and any facet (shoe size per gender, style, sport, rating...), sorted by relevance, price, new arrivals, top rated, name or brand. ' +
-					GRID +
-					" A bare brand keyword (nike, hoka) is answered by the site with a landing page: the brand's listing is returned instead and redirected_to says which. A keyword the site sends to a landing page without a product listing (samba, clearance) is an unbilled error: use Get Brand Products, Get Category Products or Get Deals instead. Costs 1 credit.",
+					'Search Foot Locker by keyword on any of 13 storefronts',
 				routing: request('/api/v1/footlocker/search'),
 			},
 		],

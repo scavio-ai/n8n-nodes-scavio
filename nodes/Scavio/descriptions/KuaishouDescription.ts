@@ -27,7 +27,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'commentReplies',
 				action: 'Get kuaishou comment replies',
 				description:
-					'Get the replies under one root comment on a Kuaishou video, cursor-paginated. Costs 1 credit.',
+					'Get the replies under one root comment on a Kuaishou video, cursor-paginated',
 				routing: {
 					request: {
 						method: 'POST',
@@ -40,7 +40,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get a kuaishou profile',
 				description:
-					"Get a Kuaishou user's profile by user ID. Costs 10 credits, the dearest single-object call on this platform.",
+					"Get a Kuaishou user's profile by user ID",
 				routing: {
 					request: {
 						method: 'POST',
@@ -52,7 +52,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				name: 'Get Tag Feed',
 				value: 'tagFeed',
 				action: 'Get a kuaishou tag feed',
-				description: 'Get the posts under a Kuaishou hashtag, cursor-paginated. Costs 1 credit.',
+				description: 'Get the posts under a Kuaishou hashtag, cursor-paginated',
 				routing: {
 					request: {
 						method: 'POST',
@@ -65,7 +65,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get kuaishou trending boards',
 				description:
-					'A whole Kuaishou leaderboard, about 50 rows: hot (topics with heat and label), live (streamers with stream title), shopping (selling streamers) or brand (brand accounts). 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'A whole Kuaishou leaderboard, about 50 rows',
 				routing: request(
 					'={{ ["music"].includes(String($parameter.board ?? "")) ? "/api/v1/kuaishou/trending" : "/api/v2/kuaishou/trending" }}',
 				),
@@ -75,7 +75,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'userLive',
 				action: 'Get a kuaishou user live status',
 				description:
-					"Whether a Kuaishou account is live right now, with its live stream ID, whether it is a shopping stream, and the account's name, bio and avatar. 1 credit. Nothing found, refused inputs and failed calls are free.",
+					'Whether a Kuaishou account is live right now',
 				routing: request('/api/v2/kuaishou/user/live'),
 			},
 			{
@@ -83,7 +83,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get kuaishou user posts',
 				description:
-					"An account's videos, newest first, 20 per page. Each video has its ID, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit per page. Nothing found, refused inputs and failed calls are free.",
+					"An account's videos, newest first, 20 per page",
 				routing: request('/api/v2/kuaishou/user/posts'),
 			},
 			{
@@ -91,14 +91,14 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'video',
 				action: 'Get a kuaishou video',
 				description:
-					'One Kuaishou video by ID or link: description, time, duration, view, like, comment and share counts, cover, play link and author. play_url is a signed file link that expires. 2 credits. Nothing found, refused inputs and failed calls are free.',
+					'One Kuaishou video by ID or link',
 				routing: request('/api/v2/kuaishou/video'),
 			},
 			{
 				name: 'Get Video Comments',
 				value: 'videoComments',
 				action: 'Get kuaishou video comments',
-				description: 'Get the comments on a Kuaishou video, cursor-paginated. Costs 1 credit.',
+				description: 'Get the comments on a Kuaishou video, cursor-paginated',
 				routing: {
 					request: {
 						method: 'POST',
@@ -111,7 +111,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'videosBatch',
 				action: 'Get kuaishou videos in batch',
 				description:
-					'Costs 40 credits, the dearest call on this platform: get up to 20 Kuaishou videos in one request, priced per call rather than per video. Use Get Video at 2 credits for a single video.',
+					'Details for up to 20 Kuaishou videos in one call',
 				routing: {
 					request: {
 						method: 'POST',
@@ -124,7 +124,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'userResolve',
 				action: 'Resolve a kuaishou share link',
 				description:
-					'Turn a Kuaishou share link into the user ID every other operation takes. Costs 1 credit.',
+					'Turn a Kuaishou share link into the user ID every other operation takes',
 				routing: {
 					request: {
 						method: 'POST',
@@ -137,14 +137,14 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search kuaishou',
 				description:
-					'Search Kuaishou by keyword: up to 20 videos per page. Each video has its ID, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. 10 credits per page. Nothing found, refused inputs and failed calls are free.',
+					'Search Kuaishou by keyword',
 				routing: request('/api/v2/kuaishou/search'),
 			},
 			{
 				name: 'Search Live Streams',
 				value: 'searchLive',
 				action: 'Search kuaishou live streams',
-				description: 'Search Kuaishou live streams by keyword, cursor-paginated. Costs 10 credits.',
+				description: 'Search Kuaishou live streams by keyword, cursor-paginated',
 				routing: {
 					request: {
 						method: 'POST',
@@ -157,7 +157,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search kuaishou users',
 				description:
-					'Search Kuaishou accounts by keyword: numeric user ID, Kuaishou ID, name, bio, gender, verified flag and follower count. Up to 30 per page. 10 credits per page. Nothing found, refused inputs and failed calls are free.',
+					'Search Kuaishou accounts by keyword',
 				routing: request('/api/v2/kuaishou/search/users'),
 			},
 			{
@@ -165,7 +165,7 @@ export const kuaishouOperations: INodeProperties[] = [
 				value: 'searchVideos',
 				action: 'Search kuaishou videos',
 				description:
-					'Search Kuaishou videos by keyword, up to 20 per page. Each video has its ID, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. 10 credits per page. Nothing found, refused inputs and failed calls are free.',
+					'Search Kuaishou videos by keyword, up to 20 per page',
 				routing: request('/api/v2/kuaishou/search/videos'),
 			},
 		],

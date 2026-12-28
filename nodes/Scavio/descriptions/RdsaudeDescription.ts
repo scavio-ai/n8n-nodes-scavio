@@ -11,15 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000 },
 });
 
-const SITE =
-	'Drogasil and Droga Raia (drogasil.com.br and drogaraia.com.br, the pharmacy chains of RD Saude), Brazil only, Portuguese text';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRICES =
-	"Prices in BRL are the site's default online price (a reference price, not a per-store price).";
-const GRID =
-	'sort, page, page_size, total, total_pages, reachable_pages, has_more, count, items (position, SKU for Get Product, EAN, name, brand, manufacturer, URL, image, type, status, in_stock, price, list_price, discount_percent, price_type, quantity_discount, index_price, labels, categories, quantity, variant_count, is_kit, sold_by, delivered_by, regulatory flags exactly as the site gives them), facets (name, values with counts; send back in Facets) and filters_applied.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -181,77 +172,77 @@ export const rdsaudeOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get rdsaude categories',
-				description: `The ${SITE} menu tree, three levels: department_count, category_count and categories (ID for Get Category Products, name, URL, level, children). Category IDs differ per banner. Captured 2026-11-27: Droga Raia listed 9 departments and 379 categories. ${ONE}`,
+				description: 'The Drogasil and Droga Raia menu tree, three levels',
 				routing: request('/api/v1/rdsaude/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get rdsaude category products',
-				description: `One ${SITE} category by ID or category page link, sorted and filtered like Search Products: category_id, name, URL and ${GRID} ${PRICES} An unknown or empty category is a charged not-found. Captured 2026-11-27: a Droga Raia sunscreen category held 353 products. ${ONE}`,
+				description: 'One Drogasil and Droga Raia category by ID or category page link',
 				routing: request('/api/v1/rdsaude/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get rdsaude deals',
-				description: `The ${SITE} deals: Oferta do Dia, % Especial, Black Friday, or coupons (the running coupons with code, label and count, or with Coupon that coupon's products), by brand or category: ${GRID} ${PRICES} The site gives no start or end dates for deals. Captured 2026-11-27: the Droga Raia coupon NIVEABRAND covered 195 products. ${ONE}`,
+				description: 'The Drogasil and Droga Raia deals',
 				routing: request('/api/v1/rdsaude/deals'),
 			},
 			{
 				name: 'Get Prices',
 				value: 'prices',
 				action: 'Get rdsaude prices',
-				description: `Current prices of up to 48 ${SITE} products in one call: requested, found and items (SKU, found, name, in_stock, price, list_price, discount_percent, price_type, quantity_discount, variant_count). ${PRICES} Captured 2026-11-27: 3 Drogasil codes, all found. ${ONE}`,
+				description: 'Current prices of up to 48 Drogasil and Droga Raia products',
 				routing: request('/api/v1/rdsaude/prices'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an rdsaude product',
-				description: `One ${SITE} product by SKU or page link: name, URL, EAN, brand, manufacturer, breadcrumb, images, labels, in_stock, price, list_price, discount_percent, price_ladder (offers, quantity discount, lab program, payment discounts, as given), quantity, dosage, weight_kg, refrigerated, regulatory flags (as given), seller (the marketplace business name), variants and kit. ${PRICES} No descriptions or package-insert text. An unknown product is a charged not-found. Captured 2026-11-27: the Kit Nivea Sun Protect & Hidrata FPS 50 on Drogasil at 43.99 BRL (list 72.99). ${ONE}`,
+				description: 'One Drogasil and Droga Raia product by SKU or page link',
 				routing: request('/api/v1/rdsaude/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get rdsaude reviews',
-				description: `Customer reviews of one ${SITE} product, up to 50 a page, filtered by stars: total, average_rating, recommended_by, rating_distribution, the site's own summary, tags and use cases (as given), reviews (review_id, rating, text, date, verified, incentivized, helpful, unhelpful, replies) and next_cursor. No reviewer names. Each banner has its own reviews. Captured 2026-11-27: an Episol sunscreen powder on Droga Raia averaged 4.82 from 164 reviews. ${ONE}`,
+				description: 'Customer reviews of one Drogasil and Droga Raia product',
 				routing: request('/api/v1/rdsaude/reviews'),
 			},
 			{
 				name: 'Get Store Availability',
 				value: 'storeAvailability',
 				action: 'Get rdsaude store availability',
-				description: `Store pickup availability at ${SITE} for products (codes or EANs) at stores, up to 5 product x store checks per call: skus (code, code_type, SKU, name, stores with store_id and pickup_available). A yes / no from the site's own store-pickup filter: no unit counts, and the price is the same at every store. Captured 2026-11-27: one product available for pickup at 2 Droga Raia stores. ${ONE}`,
+				description: 'Pickup availability of products at Drogasil or Droga Raia stores',
 				routing: request('/api/v1/rdsaude/store-availability'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get rdsaude stores near a CEP',
-				description: `The nearest stores (up to 6) of one ${SITE} banner to a Brazilian CEP (postal code): stores (store_id, banner, name, address, latitude, longitude, distance_km, phone, open_24h, parking, farmacia_popular, hours). An empty list: no store of that banner near the CEP. Captured 2026-11-27: CEP 01310-100 listed 6 Drogasil stores. ${ONE}`,
+				description: 'The nearest stores of one Drogasil and Droga Raia banner to a Brazilian CEP',
 				routing: request('/api/v1/rdsaude/stores'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get rdsaude suggestions',
-				description: `The ${SITE} search box suggestions for what has been typed: suggestions, quick_filters and product_count. Captured 2026-11-27: shamp on Droga Raia gave 8 suggestions. ${ONE}`,
+				description: 'The Drogasil and Droga Raia search box suggestions for what has been typed',
 				routing: request('/api/v1/rdsaude/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search rdsaude products',
-				description: `${SITE} search by keyword, product code or EAN, sorted by relevance or price and filtered by brand, own or partner store, highlight, pickup store, a price range and any facet; 24, 36 or 48 a page: query, ${GRID} ${PRICES} The site's search reaches about 2016 results by relevance and about 1008 sorted by price. Captured 2026-11-27: protetor solar on Drogasil gave 5583 results, the first at 84.99 BRL. ${ONE}`,
+				description: 'Search Drogasil or Droga Raia by keyword, product code or EAN',
 				routing: request('/api/v1/rdsaude/search'),
 			},
 			{
 				name: 'Search Stores',
 				value: 'storesSearch',
 				action: 'Search rdsaude stores',
-				description: `The ${SITE} store locator (about 4,000 stores across the two banners) by state, city, neighborhood or free text, filtered by open 24 hours, parking and Farmacia Popular, up to 50 a page: total, total_pages and stores (store_id, banner, name, address, latitude, longitude, phone, open_24h, parking, farmacia_popular, hours). Captured 2026-11-27: a Droga Raia city search listed 48 stores. ${ONE}`,
+				description: 'The Drogasil and Droga Raia store locator by state, city, neighborhood or free text',
 				routing: request('/api/v1/rdsaude/stores/search'),
 			},
 		],

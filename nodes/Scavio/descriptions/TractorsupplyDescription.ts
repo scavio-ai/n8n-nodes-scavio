@@ -16,15 +16,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const NAME = 'Tractor Supply (tractorsupply.com, the US rural lifestyle retailer)';
-const PRICED =
-	"Tractor Supply prices by store, so send a store number or a ZIP (the nearest store Tractor Supply lists for it): priced_for (store_id, zone, city, state) names the store the prices are for. Tractor Supply's terms note that prices may vary in different geographic markets, so the same item can be priced differently at different stores.";
-const ITEM =
-	'items with item_number (for Get Product, Get Store Prices, Get Store Stock, Get Fulfillment and Get Promotions), part_number, name, brand, URL, image, price, price_min, price_max, was_price, on_sale, clearance, discount_percent, unit_price, badge, rating, review_count, availability, pickup and delivery flags';
-const LIST =
-	'plus priced_for, total, page, page_size, total_pages, breadcrumbs and facets (each value carries the filter Filters takes).';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
 const STORE_HINT = 'A Tractor Supply store number (e.g. 1933, Glendive MT). Find Stores lists them near a ZIP.';
 const ITEM_HINT = 'A 7-digit Tractor Supply item number (item_number from a list, e.g. 2340147)';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
@@ -182,84 +173,84 @@ export const tractorsupplyOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find tractor supply stores near a zip code',
-				description: `The ${NAME} stores nearest a US ZIP code, in Tractor Supply's order: store_id, name, address, phone, coordinates, distance_miles, zone (the store's price zone), hours, services (propane, trailer rental, PetVet, pet wash, ...), store_pickup and dated store events. A ZIP with no store is a charged not-found. ${ONE}`,
+				description: "The Tractor Supply stores nearest a US ZIP code, in Tractor Supply's order",
 				routing: request('/api/v1/tractorsupply/stores'),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get tractor supply brand products',
-				description: `One brand's products on ${NAME}, priced for one store, optionally matching keywords, sorted, filtered and paged: ${ITEM}, ${LIST} ${PRICED} A brand with no products is a charged not-found. ${CHARGE} Costs 1 credit (credits_used says what was charged).`,
+				description: "One brand's products on Tractor Supply, priced for one store",
 				routing: request('/api/v1/tractorsupply/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get tractor supply categories',
-				description: `${NAME}'s departments, or one department's or category's categories (two levels): tree_id (for Parent ID), name, URL (for Get Category Products) and children. An unknown tree ID is a charged not-found. ${ONE}`,
+				description: "Tractor Supply's departments, or one department's or category's categories",
 				routing: request('/api/v1/tractorsupply/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get tractor supply category products',
-				description: `One ${NAME} category's products by link, path, slug or listing ID, priced for one store, sorted, filtered and paged: ${ITEM}, ${LIST} ${PRICED} A wrong category is a charged not-found. ${CHARGE} Costs 1 credit (credits_used says what was charged).`,
+				description: "One Tractor Supply category's products by link",
 				routing: request('/api/v1/tractorsupply/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get tractor supply deals',
-				description: `${NAME}'s products on sale or its new arrivals, priced for one store, optionally matching keywords, sorted, filtered and paged: ${ITEM}, ${LIST} ${PRICED} ${ONE}`,
+				description: "Tractor Supply's products on sale or its new arrivals, priced for one store",
 				routing: request('/api/v1/tractorsupply/deals'),
 			},
 			{
 				name: 'Get Fulfillment',
 				value: 'fulfillment',
 				action: 'Get tractor supply fulfillment options',
-				description: `How one ${NAME} item can reach a ZIP from one store, as Tractor Supply gives it: pickup (units at the store, status, in transit) and delivery options (standard delivery, same day delivery, ship to store) with delivery_date and the order cut-off. ${CHARGE} Costs 1 credit (credits_used says what was charged).`,
+				description: 'How one Tractor Supply item can reach a ZIP from one store',
 				routing: request('/api/v1/tractorsupply/fulfillment'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a tractor supply product',
-				description: `One ${NAME} product or size in full by item number or link, priced for one store. ${PRICED} Returns priced_for, price, price_max, was_price, pickup_price, price_type, discount_percent, mapp (the manufacturer's minimum advertised price where Tractor Supply flags it; reported as given; flagged items can still show different prices at different stores), UPC, description, specifications, variants, breadcrumbs, fulfilment, promotions, rating and review_count (no review text). An unknown item is a charged not-found. ${CHARGE} Costs 1 credit (2 on the first call for a store not yet looked up).`,
+				description: 'One Tractor Supply product or size in full by item number or link',
 				routing: request('/api/v1/tractorsupply/product'),
 			},
 			{
 				name: 'Get Promotions',
 				value: 'promotions',
 				action: 'Get tractor supply item promotions',
-				description: `The promotions ${NAME} lists for one item, with their dates: name, description, type, kind (product or shipping), site_wide, starts and ends (empty: open-ended). Ended promotions are left out. An unknown item is a charged not-found. ${ONE}`,
+				description: 'The promotions Tractor Supply lists for one item, with their dates',
 				routing: request('/api/v1/tractorsupply/promotions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a tractor supply store',
-				description: `One ${NAME} store by store number: name, address, phone, coordinates, zone (the store's price zone), store_pickup, hours, services and dated store events. An unknown store number is a charged not-found. ${ONE}`,
+				description: 'One Tractor Supply store by store number',
 				routing: request('/api/v1/tractorsupply/store'),
 			},
 			{
 				name: 'Get Store Prices',
 				value: 'storePrices',
 				action: 'Get tractor supply prices across stores',
-				description: `One ${NAME} item's price at up to 25 stores, or at the stores nearest a ZIP, as Tractor Supply shows it for each store: per store store_id, city, state, zone, price, was_price, pickup_price, price_type, on_sale, discount_percent and mapp, plus price_range (min, max). An unknown item is a charged not-found. ${CHARGE} Costs 1 credit per 5 lookups (each store's price, a store's details when not yet known, the item): 25 new stores cost 11.`,
+				description: "One Tractor Supply item's price at up to 25 stores",
 				routing: request('/api/v1/tractorsupply/store-prices'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get tractor supply store stock',
-				description: `Units on hand as ${NAME} reports them, for one item at up to 25 stores or at the stores nearest a ZIP: per store units, status, in_stock and in-transit units with the pickup date Tractor Supply gives, plus in_stock_count, total_units and in_transit_units. Stock is as Tractor Supply reports it, not a promise. An unknown item is a charged not-found. ${ONE}`,
+				description: 'Units on hand, for one item at up to 25 stores or at the stores nearest a ZIP',
 				routing: request('/api/v1/tractorsupply/store-stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search tractor supply products',
-				description: `Search ${NAME} by keywords, an item number or a UPC, priced for one store, sorted, filtered (brand, on sale, new, pickup, rating, any facet) and paged (24-200 a page): ${ITEM}, ${LIST} redirected_to names the category Tractor Supply sent the search to. ${PRICED} Not available: review text, search suggestions, the weekly ad, a clearance list, price history, Neighbor's Club member prices, checkout. ${ONE}`,
+				description: 'Search Tractor Supply by keywords, an item number or a UPC, priced for one store',
 				routing: request('/api/v1/tractorsupply/search'),
 			},
 		],

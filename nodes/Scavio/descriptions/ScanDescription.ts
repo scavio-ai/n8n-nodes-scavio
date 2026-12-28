@@ -15,19 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	'Scan (scan.co.uk, the UK PC components and computer shop); the UK store only, prices in GBP including VAT. Scavio is not affiliated with Scan.';
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	"Prices are as shown by Scan in GBP including VAT: the price it asks now and the price it shows struck through next to it with its own Was or RRP label (empty when it shows one price); every price is empty when Scan shows no price for an item. Savings are never computed.";
-const STOCK =
-	"The stock line is Scan's own (In stock, Low stock, Pre order, Due 20th Dec, ETA 1-2 days) with its longer wording and the store's in-stock flag; the store shows no unit counts. Ratings are the star average and review count Scan shows; review texts are not returned.";
-const FULL_LIST =
-	'Scan lists every result on one page, so one call covers them all: sort, brand, in stock, price range, page and page size are applied by Scavio over that full list.';
-const TIME = 'Usually 2 to 8 seconds; allow up to 60 seconds.';
-const LIST =
-	"brands sent, in stock, price range sent, sort, page, page size, the store's total, total after narrowing, page count, count, has more, the items (LN code, name, full product line, URL, image, brand, page block, price, price text, was price, was price text, was price label, stock line, stock wording, in-stock flag, built to order, configurable, delivery day, delivery line, star average, review count, tags, key specifications, position) and brands with counts";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const BRANDS =
 	'={{ (() => { const a = String($value ?? "").split(",").map((s) => s.trim()).filter(Boolean); return a.length === 0 ? undefined : a.length === 1 ? a[0] : a; })() }}';
@@ -119,28 +106,28 @@ export const scanOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a scan category',
-				description: `One Scan listing by its path or link: a listing (e.g. GeForce RTX 5070 graphics cards), a section page ending in /all with every listing of that section, or the store's offers page (todayonly), with the same rows as Search Products, each with the block of the page it sits in. ${FULL_LIST} Returns the store, country, currency, path, URL, page title, ${LIST}, the page's blocks with counts, the sorts and notes. A path the store does not have, or a department page that lists no products itself, is a charged 404. ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Scan listing by its path or link',
 				routing: request('/api/v1/scan/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a scan product',
-				description: `One Scan product by its LN code or link: the store, country, currency, requested, and the product (LN code, name, full product line, URL, brand, manufacturer part number, barcode number, condition, images, price, price text, was price, was price text, was price label, stock line, stock wording, in-stock flag, built to order, tags, star average, review count, delivery day, cut-off line, delivery line, delivery and in-store pickup choices with their prices, breadcrumb with paths, model variants with their prices, the full specification table with group, name and value, warranty terms and the items frequently bought together with their prices) and notes. A product the store does not have is a charged 404. ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Scan product by its LN code or link',
 				routing: request('/api/v1/scan/product'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get scan suggestions',
-				description: `What the Scan search box shows for the words typed, in its own order: the store, country, currency, query, count, categories (name, path, the section above it and its path), products (LN code, name, URL, image, price, was price, in-stock flag, tags) and notes. Send an LN code to Get Product and a path to Get Category. Prices are in GBP including VAT as shown by Scan. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'What the Scan search box shows for the words typed, in its own order',
 				routing: request('/api/v1/scan/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search scan products',
-				description: `What the Scan search finds for the words typed (a keyword, an LN code or a model number): the store, country, currency, query, ${LIST}, the store's matching categories (name, path, the section above it and its path), the sorts and notes. ${FULL_LIST} Send an item's LN code to Get Product and a category path to Get Category. ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'What the Scan search finds for the words typed',
 				routing: request('/api/v1/scan/search'),
 			},
 		],

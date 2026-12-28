@@ -11,15 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
 });
 
-const SITE =
-	'Mercato (the US online marketplace for independent grocers, butchers, bakeries and specialty food shops; US only, prices in USD, set by each store)';
-const ITEM =
-	'store_product_id, product_id, name, brand, URL, image, price (each or per lb), price text, price per lb, estimated (a weighed item), sale and original price, sale offer, limit and end time, net weight, packaging, quantity rules, in stock, organic, SNAP eligible, claims, ingredients and the store';
-const STORE_ROW =
-	'store ID, slug, name, type, neighborhood, address, phone, distance, order minimum, delivery fee to the ZIP, next delivery and pickup, same-day delivery, national shipping, SNAP, rating, review count, favorites, listings count, URL';
-const NO_CODES = 'Mercato shows no UPC or SKU: store_product_id and product_id are the IDs.';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const pageOption = (max: number, per: string): INodeProperties => ({
 	displayName: 'Page',
 	name: 'mercatoPage',
@@ -52,77 +43,77 @@ export const mercatoOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get mercato categories',
-				description: `One store's categories on ${SITE} in three levels, with the store's item count in each, and the store's filters. Category IDs feed Search Products and Get Store Products. ${BILL} Costs 1 credit.`,
+				description: "One store's categories on Mercato in three levels",
 				routing: request('/api/v1/mercato/categories'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get mercato deals',
-				description: `One store's discounted items on ${SITE} as its Discounted Items list shows them, 20 a page: total, has_more, count and products (${ITEM}). ${BILL} Costs 1 credit.`,
+				description: "One store's discounted items on Mercato, 20 a page",
 				routing: request('/api/v1/mercato/deals'),
 			},
 			{
 				name: 'Get Delivery Slots',
 				value: 'deliverySlots',
 				action: 'Get mercato delivery slots',
-				description: `One store's delivery and pickup windows on ${SITE} for the next 30 days, as offered to a visitor in a US ZIP (nothing is booked): availability flags, order minimum, and each day's windows with open slots and the delivery fee. ${BILL} Costs 1 credit.`,
+				description: "One store's delivery and pickup windows on Mercato for the next 30 days",
 				routing: request('/api/v1/mercato/delivery-slots'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a mercato product',
-				description: `One store's listing of a product on ${SITE} by store product ID: price (each or per lb), sale, stock flag, organic, SNAP, claims, description, ingredients, nutrition, the seller store (business address and phone) and same-day, next-day and pickup flags. ${NO_CODES} ${BILL} Costs 1 credit.`,
+				description: "One store's listing of a product on Mercato by store product ID",
 				routing: request('/api/v1/mercato/product'),
 			},
 			{
 				name: 'Get Product Across Stores',
 				value: 'productGlobal',
 				action: 'Get a mercato product across stores',
-				description: `One product on ${SITE} as a visitor in a US ZIP sees it, by product ID or link: category, breadcrumbs, the store the site shows first with its listing and price, the other stores that list it (listed, not priced: send their store_product_id to Get Product) and related products. ${BILL} Costs 1 credit.`,
+				description: 'One product across the Mercato stores serving a US ZIP',
 				routing: request('/api/v1/mercato/product-global'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a mercato store',
-				description: `One store on ${SITE} by slug, as its page shows it: address, phone, hours, about, order minimum, delivery fee, rating, review count, aisles, the first 20 products, its groupings (Featured, Popular in My Area, New Items...) and delivery ZIPs. ${BILL} Costs 1 credit.`,
+				description: 'One store on Mercato by slug',
 				routing: request('/api/v1/mercato/store'),
 			},
 			{
 				name: 'Get Store Info',
 				value: 'storeInfo',
 				action: 'Get mercato store info',
-				description: `One store's published business details on ${SITE} by slug or ID: type, status, description, address, phone, rating, review count, favorites, logo, delivery ZIPs and featured products. ${BILL} Costs 1 credit.`,
+				description: "One store's published business details on Mercato by slug or ID",
 				routing: request('/api/v1/mercato/store-info'),
 			},
 			{
 				name: 'Get Store Products',
 				value: 'storeProducts',
 				action: 'Get mercato store products',
-				description: `One store's products on ${SITE} with that store's prices, 20 a page, by keywords and category, sorted by featured, popularity, price or name: total, has_more, count, products (${ITEM}), subcategories and aisles. ${NO_CODES} ${BILL} Costs 1 credit.`,
+				description: "One store's products on Mercato",
 				routing: request('/api/v1/mercato/store-products'),
 			},
 			{
 				name: 'Get Store Reviews',
 				value: 'storeReviews',
 				action: 'Get mercato store reviews',
-				description: `One store's reviews on ${SITE}, newest first, 20 a page: rating (1-5), comment, date, likes and reply count. Reviewer names, initials, photos and home towns are not returned. ${BILL} Costs 1 credit.`,
+				description: "One store's reviews on Mercato, newest first, 20 a page",
 				routing: request('/api/v1/mercato/store-reviews'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get mercato stores',
-				description: `The stores on ${SITE} that serve a US ZIP, nearest first, 9 a page: ${STORE_ROW}. Phone numbers and addresses are the stores' published business contacts. ${BILL} Costs 1 credit.`,
+				description: 'The stores on Mercato that serve a US ZIP, nearest first, 9 a page',
 				routing: request('/api/v1/mercato/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search mercato products',
-				description: `Search the stores on ${SITE} near a US ZIP for a product: the stores that list it, nearest first, 9 stores a page, each (${STORE_ROW}) with up to 15 of its matching products priced at that store (${ITEM}), plus the aisles. ${NO_CODES} ${BILL} Costs 1 credit.`,
+				description: 'Search the stores on Mercato near a US ZIP for a product',
 				routing: request('/api/v1/mercato/search'),
 			},
 		],

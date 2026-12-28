@@ -14,18 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Subito.it, Italy's classifieds site for goods, cars, real estate and jobs.";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	'Italy only: prices in EUR, values (titles, categories, conditions, attributes, places) in Italian as Subito gives them.';
-const PRICES =
-	'The price is the asking price as shown by Subito, with its own wording (on job ads, the pay the ad states); null where the ad shows none. Savings are never computed.';
-const PRIVACY =
-	'Privacy: a private seller comes back as a Subito user ID with is_business false only, never a name, phone, email or profile; a business keeps its business name and shop ID only. Phone numbers and email addresses typed into ad text are replaced with [phone removed] / [email removed].';
-const TIME = 'Usually 2 to 8 seconds; allow up to 60 seconds.';
-const ITEM =
-	'ID, URL, title, price, price text, currency, ad type, category (ID, name, slug, parent ID), condition, date, urgent flag, location (region, province, province code, town), images, attributes (key, name, value), shipping (shippable, shipped through Subito, method, cost, cost text, package size, carriers) and advertiser (user ID, is_business, business name, shop ID)';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const REGIONS: Array<{ name: string; value: string }> = [
@@ -64,28 +52,28 @@ export const subitoOperations: INodeProperties[] = [
 				name: 'Get Ad',
 				value: 'ad',
 				action: 'Get a subito ad',
-				description: `One ad by ID or link: ${ITEM}, with the description, availability, shop URL, the payment-on-Subito flag, Subito's own delivery options (to the door, to a pickup point, couriers) with the costs as shown, and notes. Cars, homes and jobs come with every attribute Subito lists. ${MARKET} ${PRICES} ${PRIVACY} An ad that was removed, sold or expired is a charged 404. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'One ad by ID or link',
 				routing: request('/api/v1/subito/ad'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get subito categories',
-				description: `Subito's category menu, in Italian: the site, country, language, currency, count and its groups (motori, immobili, lavoro e servizi, elettronica and more) with all 43 categories, each with the slug to send to Search Ads as Category and the ad type Subito lists it under, and notes. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: "Subito's category menu, in Italian",
 				routing: request('/api/v1/subito/categories'),
 			},
 			{
 				name: 'Get Shop',
 				value: 'shop',
 				action: 'Get a subito shop',
-				description: `A business's shop by shop ID or link: the shop ID, business name, URL, opening hours as it publishes them, the category and sort applied, page, page size, total, has more, count, the shop's own categories (ID, name) and its ads, 30 a page (ID, URL, title, price, price text, currency, category ID, specs, date, town, province code, image, photo count), and notes. Keyword search inside a shop is not offered (Subito does not apply it). Contact names and contact details are never returned. ${MARKET} ${PRICES} A shop Subito does not have is a charged 404. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: "A business' shop by shop ID or link",
 				routing: request('/api/v1/subito/shop'),
 			},
 			{
 				name: 'Search Ads',
 				value: 'search',
 				action: 'Search subito ads',
-				description: `Ads for the words typed, a category or group, an ad type (for sale, wanted, free, rent, holiday rent) and a place (all of Italy, a region, a province, a town), 30 a page: the site, country, language, currency, the query, category, ad type and place sent with their names, the sort Subito applied, the filters, page, page size, total and total pages (Subito's own counts), has more, count, the ads (${ITEM}, snippet) and notes. Promoted showcase ads are not mixed in. No radius search and no category-specific filters (car make or model, rooms). ${MARKET} ${PRICES} ${PRIVACY} A category, ad type or place Subito does not have is a charged 404; a filter Subito ignores is never passed on (an uncharged 502 after one retry). ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'Ads for the words typed, a category or group, an ad type and a place, 30 a page',
 				routing: request('/api/v1/subito/search'),
 			},
 		],
@@ -128,7 +116,7 @@ export const subitoFields: INodeProperties[] = [
 					{ name: 'Wanted', value: 'wanted' },
 				],
 				description:
-					'For sale on most categories, rent on camere-posti-letto and holiday rent on case-vacanza. An ad type Subito does not offer in the category is a charged 404.',
+					'For sale on most categories, rent on camere-posti-letto and holiday rent on case-vacanza. An ad type Subito does not offer in the category is a 404.',
 				routing: {
 					request: { body: { ad_type: '={{ $value === "category" ? undefined : $value }}' } },
 				},

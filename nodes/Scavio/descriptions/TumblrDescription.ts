@@ -24,7 +24,7 @@ export const tumblrOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get tumblr profile',
 				description:
-					'A Tumblr blog: name, description, link and the time of its latest post. Tumblr does not publish follower counts. 1 credit; nothing found and failed calls are free.',
+					'A Tumblr blog',
 				routing: request('/api/v1/tumblr/profile'),
 			},
 			{
@@ -32,7 +32,7 @@ export const tumblrOperations: INodeProperties[] = [
 				value: 'tag',
 				action: 'Get tumblr tag',
 				description:
-					'Public posts that carry a tag, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.',
+					'Public posts that carry a tag, newest first, up to 20 a page',
 				routing: request('/api/v1/tumblr/tag'),
 			},
 			{
@@ -40,7 +40,7 @@ export const tumblrOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get tumblr user posts',
 				description:
-					"A blog's posts, newest first, up to 20 a page, with full text, tags, type and note count. Notes are likes, reblogs and replies together. 9 credits; nothing found and failed calls are free.",
+					"A blog's posts, newest first, up to 20 a page",
 				routing: request('/api/v1/tumblr/user/posts'),
 			},
 		],

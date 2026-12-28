@@ -11,19 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE =
-	'Abercrombie & Fitch Co. (abercrombie.com: Abercrombie & Fitch, abercrombie kids, YPB; hollisterco.com: Hollister, Gilly Hicks), chosen with Brand';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRICE =
-	"Price (text, current, original, was, discount_text, flag) is as the storefront shows it; member_price (text, value, label) is the member price the site shows to every visitor, with the site's own label such as Black Friday Price.";
-const WD =
-	"On the worldwide storefronts (wd, wd_es) prices are the site's own conversion from USD into the ship-to country's currency (converted_currency true) and usd_price carries the same item in USD.";
-const CARD =
-	'product_id, collection_id, name, department, gender, URL, online_available, descriptors, badges, price, member_price, promo_message, image, colors (name, product_id)';
-const STORE =
-	'store_number (for Get Store), name, brand, address, distance, phone, coordinates, hours (this week, holiday hours included) and messages';
-
 const MARKET_OPS = ['search', 'product', 'category', 'categories', 'promotions', 'reviews', 'suggestions'];
 const STORE_OPS = ['storeStock', 'stores', 'store'];
 
@@ -181,70 +168,70 @@ export const abercrombieOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get abercrombie and fitch categories',
-				description: `The category tree of one ${SITE} storefront: root_category_id, count and categories (category_id for Get Category Products on this storefront, name, URL, type regular, clearance or featured, children). Category IDs are per region. Captured 2026-11-27: the Abercrombie & Fitch UK storefront listed 71 categories under New, Women's, Men's, Jeans, Gifts, Sale and About Us. ${ONE}`,
+				description: "The category tree of one brand's storefront",
 				routing: request('/api/v1/abercrombie/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get abercrombie and fitch category products',
-				description: `One ${SITE} category's products on one storefront, 1 to 90 a page with the site's 6 sorts and facet filters: category_id, name, title, breadcrumbs, currency, converted_currency, page, page_size, total, total_pages, count, has_more, sort_options, facets and products (${CARD}, social_proof as the site gives it, e.g. 567 people purchased). ${PRICE} ${WD} Sale and Black Friday landing categories list no products: use a department's clearance category. An unknown category on the storefront is a charged not-found. Captured 2026-11-27: Men's Jeans (12236) on the US storefront held 86 products, the first the Relaxed Jean at 80 USD. ${ONE}`,
+				description: "One category's products for the chosen brand",
 				routing: request('/api/v1/abercrombie/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an abercrombie and fitch product',
-				description: `One ${SITE} product by product ID, with every color and every size (and length) SKU: currency, converted_currency, is_sold_out, size_headings, sizes, breadcrumbs, reviews_summary (average, count, distribution, fit), color_count, sku_count and colors (product_id, name, color_family, item_numbers, short_description, fabric, care, measurements, final_sale, max_purchase_qty, badges, price, member_price, URL, images, skus with sku for Get Store Stock, size, online_units as the exact units the site shows online, status, preorder, price, member_price). No UPC or EAN is published. ${PRICE} ${WD} An unknown product ID is a charged not-found. Captured 2026-11-27: the Baggy Jean came in 15 colors and 480 SKUs at 90 USD, member price 67.50 USD (Black Friday Price), rated 4.8 from 3822 reviews. ${ONE}`,
+				description: 'One product by product ID, with every color and size',
 				routing: request('/api/v1/abercrombie/product'),
 			},
 			{
 				name: 'Get Promotions',
 				value: 'promotions',
 				action: 'Get abercrombie and fitch promotions',
-				description: `The banner offers one ${SITE} storefront shows now, in its own language: count, offers (text, markers, valid_from, valid_to, terms) and terms (marker, text as given, dates, valid_from, valid_to; dates read from the text where it states full dates). Captured 2026-11-27: the US Abercrombie & Fitch storefront showed a Black Friday 25-50% off everything A&F valid 2026-11-23 to 2026-11-30 and free standard shipping on orders over 99 USD. ${ONE}`,
+				description: 'The banner offers the chosen brand shows',
 				routing: request('/api/v1/abercrombie/promotions', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get abercrombie and fitch reviews',
-				description: `The 8 newest reviews of one ${SITE} product as its product page shows them (storefronts us, ca, uk, eu and eu_de): total, count, summary (average, count, distribution, recommended_count, not_recommended_count, fit_average) and reviews (ID, rating, title, text, submitted_at, recommended, incentivized, syndicated, language, fit_rating, ratings, helpful votes, brand_responses). No reviewer names; no deeper pages, sorts or star filters. Takes 15 to 60 seconds. Captured 2026-11-27: the Baggy Jean had 3676 reviews averaging 4.81, fit average 3.09. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit with the product URL, 2 without it (credits_used says what was charged).`,
+				description: 'The 8 newest reviews of one product',
 				routing: request('/api/v1/abercrombie/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get abercrombie and fitch search suggestions',
-				description: `The search suggestions one ${SITE} storefront gives for a few letters: query, count and suggestions (terms). Captured 2026-11-27: hoo on the US Abercrombie & Fitch storefront gave 10 suggestions, from hoodie to sunday popover hoodie. ${ONE}`,
+				description: "The chosen brand's search suggestions for a partial query",
 				routing: request('/api/v1/abercrombie/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an abercrombie and fitch store',
-				description: `One ${SITE} store by store number: name, address, phone, coordinates and hours dated for the next 7 days (date, label, open, close, closed; holiday hours included). An unknown store is a charged not-found. Captured 2026-11-27: store 11958, Northpark Center in Dallas, TX, open 10am to 9pm on 2026-11-27. ${ONE}`,
+				description: 'One store of the chosen brand by store number',
 				routing: request('/api/v1/abercrombie/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get abercrombie and fitch store stock',
-				description: `Store stock for 1 to 10 SKUs at the ${SITE} stores near a US ZIP code or a point, nearest first: total, count and stores (${STORE}, stock with sku, units as the exact units the store shows, status available, backorderable or unavailable, available_date, available_label). Prices are national (online), not per store. Captured 2026-11-27: two Baggy Jean SKUs near ZIP 10001 were in stock at 10 stores, the nearest Flatiron at 0.83 miles with 4 and 3 units. ${ONE}`,
+				description: 'Store stock for 1 to 10 SKUs of the chosen brand',
 				routing: request('/api/v1/abercrombie/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get abercrombie and fitch stores',
-				description: `The ${SITE} stores near a US ZIP code or a point, nearest first (anf: Abercrombie & Fitch and abercrombie kids; hol: Hollister and Gilly Hicks): total, count and stores (${STORE}). Captured 2026-11-27: ZIP 43215 had 3 Hollister stores within 50 miles, the nearest Easton Town Center at 7.71 miles. ${ONE}`,
+				description: 'Stores of the chosen brand',
 				routing: request('/api/v1/abercrombie/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search abercrombie and fitch products',
-				description: `${SITE} keyword search on one of 16 storefronts, 48 products a page with the site's 6 sorts and facet filters: query, currency, converted_currency, page, total, total_pages, count, has_more, sort_options, facets (ID, name, values with count and filter) and products (${CARD}, usd_price on wd). ${PRICE} ${WD} Captured 2026-11-27: baggy jeans on the US Abercrombie & Fitch storefront gave 1219 results, the first the Baggy Jean at 90 USD with a 67.50 USD Black Friday Price; hoodie on Hollister worldwide shipped to Australia gave 559 results in AUD. ${ONE}`,
+				description: 'Search the chosen brand by keyword',
 				routing: request('/api/v1/abercrombie/search'),
 			},
 		],

@@ -24,7 +24,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'articleEndorsement',
 				action: 'Get zhihu article endorsement',
 				description:
-					'The line Zhihu shows under an article about who endorsed it, such as how many people liked it, and what kind of line it is. 1 credit; nothing found and failed calls are free.',
+					'The line Zhihu shows under an article about who endorsed it',
 				routing: request('/api/v1/zhihu/article/endorsement'),
 			},
 			{
@@ -32,7 +32,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'articleRelated',
 				action: 'Get zhihu article related',
 				description:
-					'Articles Zhihu recommends under an article, up to 12 a page, with text and like counts. 1 credit; nothing found and failed calls are free.',
+					'Articles Zhihu recommends under an article, up to 12 a page',
 				routing: request('/api/v1/zhihu/article/related'),
 			},
 			{
@@ -40,7 +40,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'columnPosts',
 				action: 'Get zhihu column posts',
 				description:
-					'The 10 newest articles, answers and ideas of a Zhihu column. Zhihu shows visitors no older ones. 1 credit; nothing found and failed calls are free.',
+					'The 10 newest articles, answers and ideas of a Zhihu column',
 				routing: request('/api/v1/zhihu/column/posts'),
 			},
 			{
@@ -48,7 +48,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'postCommentsReplies',
 				action: 'Get zhihu comment replies',
 				description:
-					'Replies to one comment on a Zhihu answer or article, 20 a page, with likes and who is answered. 1 credit; nothing found and failed calls are free.',
+					'Replies to one comment on a Zhihu answer or article, 20 a page',
 				routing: request('/api/v1/zhihu/post/comments/replies'),
 			},
 			{
@@ -56,7 +56,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'pin',
 				action: 'Get zhihu pin',
 				description:
-					'One Zhihu idea (pin, a short post): text, images, dates, like, comment, repost and collect counts and author. A video idea also carries its cover image. 1 credit; nothing found and failed calls are free.',
+					'One Zhihu idea',
 				routing: request('/api/v1/zhihu/pin'),
 			},
 			{
@@ -64,7 +64,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'pinComments',
 				action: 'Get zhihu pin comments',
 				description:
-					"The first 20 comments on a Zhihu idea, in Zhihu's order, with like and reply counts. There are no further pages. 1 credit; nothing found and failed calls are free.",
+					"The first 20 comments on a Zhihu idea, in Zhihu's order, with like and reply counts",
 				routing: request('/api/v1/zhihu/pin/comments'),
 			},
 			{
@@ -72,7 +72,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get zhihu post',
 				description:
-					'One Zhihu answer or article with its full text, date, like, comment and collect counts and author. 1 credit; nothing found and failed calls are free.',
+					'One Zhihu answer or article',
 				routing: request('/api/v1/zhihu/post'),
 			},
 			{
@@ -80,7 +80,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get zhihu post comments',
 				description:
-					"The first 20 comments on a Zhihu answer or article, in Zhihu's order, with like and reply counts. There are no further pages: read the replies to a comment with post/comments/replies. 1 credit; nothing found and failed calls are free.",
+					"The first 20 comments on a Zhihu answer or article, in Zhihu's order",
 				routing: request('/api/v1/zhihu/post/comments'),
 			},
 			{
@@ -88,7 +88,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get zhihu profile',
 				description:
-					'A Zhihu account: name, bio, avatar, follower, answer and article counts and likes received. 1 credit; nothing found and failed calls are free.',
+					'A Zhihu account',
 				routing: request('/api/v1/zhihu/profile'),
 			},
 			{
@@ -96,7 +96,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'question',
 				action: 'Get zhihu question',
 				description:
-					'A Zhihu question: title, description, topics, answer, follower, visit, comment and like counts, dates and who asked it. 1 credit; nothing found and failed calls are free.',
+					'A Zhihu question',
 				routing: request('/api/v1/zhihu/question'),
 			},
 			{
@@ -104,7 +104,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'questionAnswers',
 				action: 'Get zhihu question answers',
 				description:
-					'Top answers to a Zhihu question with full text, likes, comments, collects and thanks. Zhihu shows visitors only a few, often 3 to 5 and never more than 20, and there are no further pages. 1 credit; nothing found and failed calls are free.',
+					'Top answers to a Zhihu question with full text, likes, comments, collects and thanks',
 				routing: request('/api/v1/zhihu/question/answers'),
 			},
 			{
@@ -112,7 +112,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'questionComments',
 				action: 'Get zhihu question comments',
 				description:
-					"Comments on a Zhihu question itself, not on its answers, 10 a page, in Zhihu's order. 1 credit; nothing found and failed calls are free.",
+					"Comments on a Zhihu question itself, not on its answers, 10 a page, in Zhihu's order",
 				routing: request('/api/v1/zhihu/question/comments'),
 			},
 			{
@@ -120,7 +120,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'questionRelated',
 				action: 'Get zhihu question related',
 				description:
-					'Up to 5 questions Zhihu shows beside a question, with answer, follower and comment counts. 1 credit; nothing found and failed calls are free.',
+					'Up to 5 questions Zhihu shows beside a question',
 				routing: request('/api/v1/zhihu/question/related'),
 			},
 			{
@@ -128,7 +128,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchSuggestions',
 				action: 'Get zhihu search suggestions',
 				description:
-					"Up to 10 searches Zhihu suggests while a keyword is typed, in Zhihu's order. 1 credit; nothing found and failed calls are free.",
+					"Up to 10 searches Zhihu suggests while a keyword is typed, in Zhihu's order",
 				routing: request('/api/v1/zhihu/search/suggestions'),
 			},
 			{
@@ -136,7 +136,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchDiscover',
 				action: 'Get zhihu suggested searches',
 				description:
-					"About 12 searches from the discover box of Zhihu's search page, in Zhihu's order, with its hot or new label. 1 credit; nothing found and failed calls are free.",
+					"About 12 searches from the discover box of Zhihu's search page, in Zhihu's order",
 				routing: request('/api/v1/zhihu/search/discover'),
 			},
 			{
@@ -144,7 +144,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get zhihu trending',
 				description:
-					"The 30 questions on Zhihu's hot list now, in rank order, with the heat score Zhihu shows and answer and follower counts. 1 credit; nothing found and failed calls are free.",
+					"The 30 questions on Zhihu's hot list now, in rank order",
 				routing: request('/api/v1/zhihu/trending'),
 			},
 			{
@@ -152,7 +152,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchTrending',
 				action: 'Get zhihu trending searches',
 				description:
-					"About 30 searches Zhihu rotates in its search box now, in Zhihu's order, with its hot or new label. 1 credit; nothing found and failed calls are free.",
+					"About 30 searches Zhihu rotates in its search box now, in Zhihu's order",
 				routing: request('/api/v1/zhihu/search/trending'),
 			},
 			{
@@ -160,7 +160,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'userAnswers',
 				action: 'Get zhihu user answers',
 				description:
-					'Answers a Zhihu account has written, newest first, 20 a page, with the question title, full text and like and comment counts. 1 credit; nothing found and failed calls are free.',
+					'Answers a Zhihu account has written, newest first, 20 a page',
 				routing: request('/api/v1/zhihu/user/answers'),
 			},
 			{
@@ -168,7 +168,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'userArticles',
 				action: 'Get zhihu user articles',
 				description:
-					'Up to 20 articles a Zhihu account has published, with text and like and comment counts. There are no further pages. 1 credit; nothing found and failed calls are free.',
+					'Up to 20 articles a Zhihu account has published',
 				routing: request('/api/v1/zhihu/user/articles'),
 			},
 			{
@@ -176,7 +176,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'userPins',
 				action: 'Get zhihu user pins',
 				description:
-					"Ideas (pins, Zhihu's short posts) of an account, newest first, 20 a page, with images and like, comment, repost and collect counts. 1 credit; nothing found and failed calls are free.",
+					'Ideas of an account, newest first, 20 a page',
 				routing: request('/api/v1/zhihu/user/pins'),
 			},
 			{
@@ -184,7 +184,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search zhihu',
 				description:
-					'Zhihu answers and articles that match a keyword, up to 20 a page, with like, comment and collect counts and the author. Filter by answers or articles and sort by relevance, newest or most liked. 1 credit; nothing found and failed calls are free.',
+					'Zhihu answers and articles that match a keyword, up to 20 a page',
 				routing: request('/api/v1/zhihu/search'),
 			},
 			{
@@ -192,7 +192,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchColumns',
 				action: 'Search zhihu columns',
 				description:
-					'Zhihu columns (blogs run by one author) that match a keyword, 20 a page, with follower, like and article counts. 1 credit; nothing found and failed calls are free.',
+					'Zhihu columns that match a keyword, 20 a page, with follower, like and article counts',
 				routing: request('/api/v1/zhihu/search/columns'),
 			},
 			{
@@ -200,7 +200,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchEbooks',
 				action: 'Search zhihu ebooks',
 				description:
-					'Ebooks on Zhihu, and chapters inside them, that match a keyword, about 20 a page, with an extract. type is publication for a whole book and publication_chapter for a chapter. 1 credit; nothing found and failed calls are free.',
+					'Ebooks on Zhihu, and chapters inside them, that match a keyword, about 20 a page',
 				routing: request('/api/v1/zhihu/search/ebooks'),
 			},
 			{
@@ -208,7 +208,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchPapers',
 				action: 'Search zhihu papers',
 				description:
-					'Chinese journal papers listed on Zhihu that match a keyword, with abstract, authors, keywords, journal, year, volume and issue. Returns the first page only. 1 credit; nothing found and failed calls are free.',
+					'Chinese journal papers listed on Zhihu that match a keyword',
 				routing: request('/api/v1/zhihu/search/papers'),
 			},
 			{
@@ -216,7 +216,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchPremium',
 				action: 'Search zhihu premium',
 				description:
-					"Zhihu's paid stories and columns that match a keyword, 20 a page: title, opening lines, the series it belongs to, likes and comments. The paid text itself is not included. Chinese keywords work best. 1 credit; nothing found and failed calls are free.",
+					"Zhihu's paid stories and columns that match a keyword, 20 a page",
 				routing: request('/api/v1/zhihu/search/premium'),
 			},
 			{
@@ -224,7 +224,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchTopics',
 				action: 'Search zhihu topics',
 				description:
-					'Up to 20 Zhihu topics that match a keyword, with follower, question and visit counts. 1 credit; nothing found and failed calls are free.',
+					'Up to 20 Zhihu topics that match a keyword, with follower, question and visit counts',
 				routing: request('/api/v1/zhihu/search/topics'),
 			},
 			{
@@ -232,7 +232,7 @@ export const zhihuOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search zhihu users',
 				description:
-					'Zhihu accounts that match a name or keyword, 20 a page, with bio, follower, answer and article counts and likes received. 1 credit; nothing found and failed calls are free.',
+					'Zhihu accounts that match a name or keyword, 20 a page',
 				routing: request('/api/v1/zhihu/search/users'),
 			},
 		],

@@ -11,11 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 300000 },
 });
 
-const SITE =
-	'Mouser Electronics (mouser.com, the electronic component distributor), prices as the storefront shows them to a visitor who is not signed in, per piece; stock as the page shows it when fetched';
-const BILL =
-	'Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged. credits_used says what was charged.';
-
 const market = (name: string, operation: string): INodeProperties => ({
 	displayName: 'Market',
 	name,
@@ -42,28 +37,28 @@ export const mouserOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get mouser categories',
-				description: `The electronic components category tree of ${SITE}, read from mouser.com. ${BILL} Returns top-level categories, groups and subcategories with part counts; any category value is the Category Path of Search Parts, in either market.`,
+				description: 'The electronic components category tree of Mouser Electronics',
 				routing: request('/api/v1/mouser/categories'),
 			},
 			{
 				name: 'Get Manufacturer',
 				value: 'manufacturer',
 				action: 'Get a mouser manufacturer',
-				description: `One manufacturer's profile on ${SITE}, by slug or link. ${BILL} Returns the logo, the ECIA authorized flag, sections and the product categories Mouser links for it.`,
+				description: "One manufacturer's profile on Mouser Electronics",
 				routing: request('/api/v1/mouser/manufacturer'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a mouser product',
-				description: `One part of ${SITE}, by Mouser part number or the URL of a search row (a number with a / needs the URL): the full price table per packaging, stock, on-order quantities and dates, factory lead time, minimum and multiple, specifications, documents, trade codes and country of origin. Captured 2026-11-28: 595-NE555P, Texas Instruments NE555P, 0.59 USD at 1 piece, 26-week factory lead time. ${BILL}`,
+				description: 'One part of Mouser Electronics',
 				routing: request('/api/v1/mouser/product'),
 			},
 			{
 				name: 'Search Parts',
 				value: 'search',
 				action: 'Search mouser parts',
-				description: `Search ${SITE}, by keyword or part number, across the catalog or within a category, 25 parts a page in Mouser's own order (no sort): price breaks per packaging, stock, on-order quantities and dates, factory lead time and lifecycle, with the matching categories and manufacturers. Captured 2026-11-28: LM7805 matched 33 parts on 2 pages. ${BILL}`,
+				description: 'Search Mouser Electronics',
 				routing: request('/api/v1/mouser/search'),
 			},
 		],

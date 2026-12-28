@@ -13,7 +13,7 @@ export const secOperations: INodeProperties[] = [
 				value: 'company',
 				action: 'Get a SEC EDGAR company profile',
 				description:
-					'Get a filer profile: legal and former names, SIC industry, filer category, EIN, LEI, state of incorporation, fiscal year end, business and mailing addresses, every ticker with its exchange, and a preview of its 10 most recent filings',
+					'Get a filer profile',
 				routing: { request: { method: 'POST', url: '/api/v1/sec/company' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const secOperations: INodeProperties[] = [
 				value: 'filings',
 				action: 'Get SEC EDGAR filings',
 				description:
-					"Get a page of one filer's filings: accession number, form and root form, filing and period dates, 8-K item codes, and direct links to the primary document, filing index and attachment directory",
+					"Get a page of one filer's filings",
 				routing: { request: { method: 'POST', url: '/api/v1/sec/filings' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const secOperations: INodeProperties[] = [
 				value: 'concept',
 				action: 'Get a SEC EDGAR XBRL concept',
 				description:
-					'Get every value a filer reported for one XBRL concept, newest period first, with the form and filing each number came from. Restatements are kept, not collapsed.',
+					'Get every value a filer reported for one XBRL concept, newest period first',
 				routing: { request: { method: 'POST', url: '/api/v1/sec/concept' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const secOperations: INodeProperties[] = [
 				value: 'facts',
 				action: 'Get SEC EDGAR XBRL facts',
 				description:
-					'Get the index of every XBRL concept a filer reports, with tag, label, description, units and most recent value. This is how you find what to ask Get XBRL Concept for.',
+					'Get the index of every XBRL concept a filer reports',
 				routing: { request: { method: 'POST', url: '/api/v1/sec/facts' } },
 			},
 			{
@@ -45,7 +45,7 @@ export const secOperations: INodeProperties[] = [
 				value: 'lookup',
 				action: 'Look up a SEC EDGAR company',
 				description:
-					'START HERE. Resolve a company name or a ticker such as AAPL to the CIK such as 0000320193 that every other SEC EDGAR operation is keyed by.',
+					"Find a filer's CIK by name or ticker",
 				routing: { request: { method: 'POST', url: '/api/v1/sec/lookup' } },
 			},
 			{
@@ -53,7 +53,7 @@ export const secOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search SEC EDGAR filings',
 				description:
-					'Search the full text of EDGAR filings, 2001 to today. Each hit is the matching document with its URL, form, filing date and filer identity, plus facets breaking the whole result set down by company, form, industry and state.',
+					'Search the full text of EDGAR filings, 2001 to today',
 				routing: { request: { method: 'POST', url: '/api/v1/sec/search' } },
 			},
 		],
@@ -234,7 +234,7 @@ export const secFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description:
-					"Whether to also read up to 10 archived filing shards, still for 1 credit. EDGAR's recent block is not a fixed window: a decade for a quiet filer, about a year for a prolific one. history_truncated in the response flags a filer that had more.",
+					"Whether to also read up to 10 archived filing shards. EDGAR's recent block is not a fixed window: a decade for a quiet filer, about a year for a prolific one. history_truncated in the response flags a filer that had more.",
 				routing: { request: { body: { include_history: '={{ $value }}' } } },
 			},
 			{

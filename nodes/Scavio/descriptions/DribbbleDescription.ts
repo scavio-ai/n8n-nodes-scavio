@@ -24,7 +24,7 @@ export const dribbbleOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get dribbble profile',
 				description:
-					'A designer or studio: name, bio, avatar, location, follower count and rating, where the profile shows them. Takes up to a minute. 3 credits; nothing found and failed calls are free.',
+					'A designer or studio',
 				routing: request('/api/v1/dribbble/profile'),
 			},
 			{
@@ -32,7 +32,7 @@ export const dribbbleOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search dribbble',
 				description:
-					'Shots (design works) that match a keyword, 24 a page, with image, tags, views, likes and the designer. 1 credit; nothing found and failed calls are free.',
+					'Shots that match a keyword, 24 a page',
 				routing: request('/api/v1/dribbble/search'),
 			},
 			{
@@ -40,7 +40,7 @@ export const dribbbleOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search dribbble users',
 				description:
-					'Designers and studios for hire, up to 30 a page, by specialty, location, rating and budget, with rating, review count, starting price and response time. 1 credit; nothing found and failed calls are free.',
+					'Designers and studios for hire',
 				routing: request('/api/v1/dribbble/search/users'),
 			},
 		],

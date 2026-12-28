@@ -12,14 +12,14 @@ export const facebookOperations: INodeProperties[] = [
 				name: 'Get Event',
 				value: 'getEvent',
 				action: 'Get a facebook event',
-				description: 'Get a public event: name, description, times, location, host, going and interested counts',
+				description: 'Get a public event',
 				routing: { request: { method: 'POST', url: '/api/v1/facebook/event' } },
 			},
 			{
 				name: 'Get Group',
 				value: 'getGroup',
 				action: 'Get a facebook group',
-				description: 'Get a public group profile: name, visibility, member count, description and privacy',
+				description: 'Get a public group profile',
 				routing: { request: { method: 'POST', url: '/api/v1/facebook/group' } },
 			},
 			{
@@ -40,7 +40,7 @@ export const facebookOperations: INodeProperties[] = [
 				name: 'Get Post',
 				value: 'getPost',
 				action: 'Get a facebook post',
-				description: 'Get full details for one post: text, reactions, comments, media and permalink',
+				description: 'Get full details for one post',
 				routing: { request: { method: 'POST', url: '/api/v1/facebook/post' } },
 			},
 			{
@@ -54,7 +54,7 @@ export const facebookOperations: INodeProperties[] = [
 				name: 'Get Profile',
 				value: 'getProfile',
 				action: 'Get a facebook profile',
-				description: 'Get a Facebook page or public profile: name, likes, followers, bio, website, contact info',
+				description: 'Get a Facebook page or public profile',
 				routing: { request: { method: 'POST', url: '/api/v1/facebook/profile' } },
 			},
 			{
@@ -68,7 +68,7 @@ export const facebookOperations: INodeProperties[] = [
 				name: 'Get Profile Posts',
 				value: 'getProfilePosts',
 				action: 'Get facebook profile posts',
-				description: "Get the most recent top posts on a page",
+				description: 'Get the most recent top posts on a page',
 				routing: { request: { method: 'POST', url: '/api/v1/facebook/profile/posts' } },
 			},
 			{
@@ -82,7 +82,7 @@ export const facebookOperations: INodeProperties[] = [
 				name: 'Get Reel',
 				value: 'getReel',
 				action: 'Get a facebook reel',
-				description: 'Get one reel or video: downloadable HD/SD video URLs, views, reactions, comments',
+				description: 'Get one reel or video',
 				routing: { request: { method: 'POST', url: '/api/v1/facebook/reel' } },
 			},
 		],

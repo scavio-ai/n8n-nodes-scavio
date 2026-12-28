@@ -12,13 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const SITE =
-	"RS Components (rs-online.com, RS Group's electronic and industrial component distributor), prices excluding VAT as shown to a visitor who is not signed in; stock is the market's own, as the page shows it when fetched";
-const BILL =
-	'Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged. credits_used says what was charged.';
-const GRID =
-	"20 a page with stock number, title, MPN, brand, unit price and pack price labelled, pack size, stock status, lifecycle and key specs; facets are the site's filters listed with counts (not applicable as filters). No sort.";
-
 const market = (name: string, operation: string): INodeProperties => ({
 	displayName: 'Market',
 	name,
@@ -66,28 +59,28 @@ export const rscomponentsOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get rs components brand products',
-				description: `One brand's products on ${SITE}, by slug or link: ${GRID} ${BILL}`,
+				description: "One brand's products on RS Components",
 				routing: request('/api/v1/rscomponents/brand'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an rs components category',
-				description: `One category of ${SITE}, by path or link: breadcrumbs, child categories, the site's curated filtered listings and its products, ${GRID} ${BILL}`,
+				description: 'One category of RS Components',
 				routing: request('/api/v1/rscomponents/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an rs components product',
-				description: `One product of ${SITE}, by stock number or link: price breaks, the VAT-inclusive unit price, unit and pack price, pack size, the market's own stock with its ship-date schedule (no lead time in weeks), RoHS, country of origin, datasheets and specs. Alternative products are not returned. Captured 2026-11-28: 221-5535, Texas Instruments NE555P, 0.304 GBP a unit (0.365 with VAT) in packs of 50. ${BILL}`,
+				description: 'One product of RS Components',
 				routing: request('/api/v1/rscomponents/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search rs components products',
-				description: `Search ${SITE}, by keyword, MPN or stock number. ${BILL} Returns ${GRID} Captured 2026-11-28 on uk.rs-online.com: BC547 matched 10 products.`,
+				description: 'Search RS Components',
 				routing: request('/api/v1/rscomponents/search'),
 			},
 		],

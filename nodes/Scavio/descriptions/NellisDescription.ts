@@ -14,19 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'Nellis Auction (nellisauction.com, the liquidation auction marketplace with pickup warehouses in Las Vegas, Phoenix, Houston, Philadelphia, Denver and Dallas)';
-const NAME = 'Nellis Auction';
-const PRICES =
-	'current_bid is the current high bid in USD (0 before the first bid), as of the fetch: bids move live and a late bid extends the close (extended). retail_price is Nellis\'s own "Estimated Retail Price", as Nellis labels it (Nellis does not state its source): not an MSRP or a verified retail price.';
-const FEES =
-	'Fees as Nellis\'s FAQ and terms state them: a buyer\'s premium added to the winning bid ("typically 15% but may vary based on the auction event"; each item carries buyer_premium_percent), plus sales tax. Pickup only, no shipping.';
-const ITEM =
-	"items with ID (what Get Lot takes), title, URL, current_bid, bid_count, retail_price, buyer_premium_percent, opens, closes, extended, market_status, condition (Nellis's 1-5 star grade and inspection answers), inspection_notes, pickup_location and photos";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NOT_AVAILABLE =
-	'Not available: closed or sold lots in search (read them by ID with Get Lot), search suggestions, shipping (pickup only), UPC or model numbers, buy-now, reserve prices, live bid updates, bidding, watchlists, checkout.';
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 
 const LOCATIONS: Array<[string, string]> = [
@@ -169,28 +156,28 @@ export const nellisOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get nellis auction categories',
-				description: `The live category, brand and auction-event counts of one ${NAME} shopping location (open auctions only), or the subcategories of one category: total_open_items, categories, subcategories, brands (Nellis's top 100), auction_events, auction_event_types and pickup_locations, each with name and count. The names are what Search Lots' Category, Subcategory, Brand, Auction Event and Pickup Warehouse options take. A category with no open lots is a charged not-found. ${ONE}.`,
+				description: 'Live category, brand and event counts of one shopping location',
 				routing: request('/api/v1/nellis/categories', true),
 			},
 			{
 				name: 'Get Locations',
 				value: 'locations',
 				action: 'Get nellis auction pickup locations',
-				description: `The pickup warehouses of ${FIRST} (13 in all), or those of one shopping location: name, address, city, state, coordinates, operator (Nellis Auction or a partner), shopping_location and opening hours per day (local time, null when closed), as Nellis's location page gives them. Pickup only: won lots are picked up at the warehouse by appointment. ${ONE}.`,
+				description: 'The pickup warehouses of Nellis Auction, or those of one shopping location',
 				routing: request('/api/v1/nellis/locations', true),
 			},
 			{
 				name: 'Get Lot',
 				value: 'item',
 				action: 'Get a nellis auction lot',
-				description: `One ${NAME} lot by ID or link, open, closed or sold: current_bid, bid_count, retail_price, buyer_premium_percent, opens, closes, initial_closes, extended, market_status (Nellis's own: open, sold, relisted, closed ...), condition and inspection_notes, pickup_location, operator, category, brand, features, descriptions, dimensions, photos, final_price (the winning bid of a sold lot, before Nellis's buyer's premium and tax; null otherwise) and bid_history (time, amount, Winning or Outbid; no bidder names or IDs). A sold lot's final price is public by ID. Captured 2026-11-25: a sold lot (ID 141100004, Estimated Retail Price 9.99) had a final price of 6 after 5 bids. ${PRICES} ${FEES} An unknown ID is a charged not-found. ${ONE}.`,
+				description: 'One Nellis Auction lot by ID or link, open, closed or sold',
 				routing: request('/api/v1/nellis/item'),
 			},
 			{
 				name: 'Search Lots',
 				value: 'search',
 				action: 'Search nellis auction lots',
-				description: `Search the open auctions of ${FIRST} in one shopping location, by keywords (or none: every open auction), sorted (featured, current bid, ending soon or last, estimated retail, bids), filtered (category, subcategory, brand, pickup warehouse, condition stars, estimated retail range, auction event, color, size) and paged (48, 120 or 240 a page): ${ITEM}, plus total, total_pages, has_more and facets (Nellis's counts of open lots). Open auctions only, as Nellis's own search shows. ${PRICES} ${FEES} ${NOT_AVAILABLE} ${ONE}.`,
+				description: 'Search the open auctions of Nellis Auction in one shopping location',
 				routing: request('/api/v1/nellis/search', true),
 			},
 		],

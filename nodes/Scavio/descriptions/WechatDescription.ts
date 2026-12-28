@@ -24,7 +24,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'account',
 				action: 'Get wechat official accounts account',
 				description:
-					'An official account: name, original ID, description, avatar and whether it is a subscription or a service account. WeChat publishes no follower counts. 6 credits; nothing found and failed calls are free.',
+					'An official account',
 				routing: request('/api/v1/wechat/account'),
 			},
 			{
@@ -32,7 +32,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'accountArticles',
 				action: 'Get wechat official accounts account articles',
 				description:
-					"The latest articles of an official account, newest first, up to 30 a page. For some accounts WeChat gives only the first page. position is the article's place in the push it was sent with: 1 is the headline. 6 credits; nothing found and failed calls are free.",
+					'The latest articles of an official account, newest first, up to 30 a page',
 				routing: request('/api/v1/wechat/account/articles'),
 			},
 			{
@@ -40,7 +40,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'accountArticlesToday',
 				action: 'Get wechat official accounts account articles today',
 				description:
-					'Articles an official account published today, China time. Empty when it has not published today. 6 credits; nothing found and failed calls are free.',
+					'Articles an official account published today, China time',
 				routing: request('/api/v1/wechat/account/articles/today'),
 			},
 			{
@@ -48,7 +48,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'article',
 				action: 'Get wechat official accounts article',
 				description:
-					'One article in full: text, HTML, images, author, account, hashtags, date and the region it was published from. 4 credits; nothing found and failed calls are free.',
+					'One article in full',
 				routing: request('/api/v1/wechat/article'),
 			},
 			{
@@ -56,7 +56,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'articleComments',
 				action: 'Get wechat official accounts article comments',
 				description:
-					"The comments shown under an article, up to 260 in one answer, with like and reply counts, date and the commenter's country and province. An account chooses which comments it shows. 5 credits; nothing found and failed calls are free.",
+					'The comments shown under an article, up to 260',
 				routing: request('/api/v1/wechat/article/comments'),
 			},
 			{
@@ -64,7 +64,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'articleMetrics',
 				action: 'Get wechat official accounts article metrics',
 				description:
-					'Read, like, recommend (Wow), share, favorite and comment counts of an article. WeChat shows a read count above 100,000 as 100001. 4 credits; nothing found and failed calls are free.',
+					'Read, like, recommend, share, favorite and comment counts of an article',
 				routing: request('/api/v1/wechat/article/metrics'),
 			},
 			{
@@ -72,7 +72,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'articleCommentsReplies',
 				action: 'Get wechat official accounts comment replies',
 				description:
-					"Replies to one comment under an article, with like count, date and the author's country and province. Reply IDs count up from 1 inside each comment. 5 credits; nothing found and failed calls are free.",
+					'Replies to one comment under an article',
 				routing: request('/api/v1/wechat/article/comments/replies'),
 			},
 			{
@@ -80,7 +80,7 @@ export const wechatOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search wechat official accounts',
 				description:
-					'Articles by WeChat official accounts that match a keyword, up to 20, with title, summary, cover, account name and date. 6 credits; nothing found and failed calls are free.',
+					'Articles by WeChat official accounts that match a keyword, up to 20',
 				routing: request('/api/v1/wechat/search'),
 			},
 		],

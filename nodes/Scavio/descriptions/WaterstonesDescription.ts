@@ -21,20 +21,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	'Waterstones, the UK bookseller: books, stationery, games and gifts. Scavio is not affiliated with Waterstones.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One market: the United Kingdom, prices in GBP.';
-const PRICES =
-	'Prices are as shown on waterstones.com: the price and, where the site prints them, the RRP and its "Save" line. Savings are never computed.';
-const TIME = 'Usually 3 to 20 seconds; allow up to 60 seconds.';
-const ITEM =
-	"ISBN, product ID, title, link, authors with their links, image, price and RRP as shown, format, the card's stock label as shown (e.g. In stock online, Pre-order) and the stars shown (in half stars)";
-const LISTING_RETURNS = `Returns the store, country, currency, site, the page type, the listing name, link, page, items per page, sort, the filters sent and the filters the page shows as applied, total, total label, page count, count, whether there is a next page, the items (${ITEM}), the site's filters (each with the request field its values go in) and notes.`;
-const LISTING_LIMITS =
-	'Up to 24 items a page and at most 100 pages. The total is the site\'s own count where it is below 2400; where the site shows "2400 items", the total is empty and the total label carries the text as shown: that is the most the site lists for one listing, not a count of matching items. The site shows no counts on its filters. Send an item\'s ISBN to Get Product for the full detail.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const LIST =
 	'={{ (() => { const a = String($value ?? "").split(/[\\s,|]+/).map((s) => s.trim()).filter(Boolean); return a.length ? a : undefined; })() }}';
@@ -184,35 +170,35 @@ export const waterstonesOperations: INodeProperties[] = [
 				name: 'Get Bookshop',
 				value: 'bookshop',
 				action: 'Get a waterstones bookshop',
-				description: `One Waterstones bookshop by its name or link. Returns the store, country, site, shop name and ID, name, link, address, latitude and longitude, facilities, the opening line for today or tomorrow as shown, the opening times the shop page lists for the coming days (about two and a half weeks ahead: day, date as shown, opens and closes as shown, whether closed, and the site's note for special days such as Christmas Eve), the shop's own published phone number and notes. Stock per shop is not returned. An unknown shop is a charged not-found. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Waterstones bookshop by its name or link',
 				routing: request('/api/v1/waterstones/bookshop'),
 			},
 			{
 				name: 'Get Bookshops',
 				value: 'bookshops',
 				action: 'Get waterstones bookshops',
-				description: `Waterstones bookshops near a town, city or postcode (the 10 nearest as the site's shop finder lists them, with the distance it shows in miles), or the site's A-Z shop directory a page at a time. Returns the store, country, site, location, page, page count, whether there is a next page, count, the shops (shop name, name, link, address, distance in miles, the opening line for today or tomorrow as shown, facilities such as Café, Step-free access, Wi-Fi, Toilets) and notes. Send a shop name to Get Bookshop for its opening times and phone. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'Waterstones bookshops near a town',
 				routing: request('/api/v1/waterstones/bookshops'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a waterstones category',
-				description: `One Waterstones category (e.g. Science Fiction, Food and Drink, Children's) or collection (e.g. Signed & Special Editions, Great Book Deals) by its path, name or link: the items it lists, sorted by bestselling (default), price, rating or publication date, optionally narrowed by the site's own filters (format, price, rating and its other filters; a collection also category and publisher), with a category's sub-categories. ${LISTING_RETURNS} A category also returns its sub-categories (send one as the category). ${LISTING_LIMITS} A collection shows no total. An unknown category or collection, or a page past the last, is a charged not-found. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Waterstones category or collection by its path, name or link',
 				routing: request('/api/v1/waterstones/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a waterstones product',
-				description: `One Waterstones item by ISBN / EAN or link. Returns the store, country, currency, site, ISBN, product ID, name, the title as shown, link, format, contributors with their roles (author, illustrator, translator ...), publisher, publication date, pages, language, dimensions in mm, weight in grams, price, RRP and "Save" line as shown, availability, whether it can be ordered, the stock and dispatch labels shown beside the price (a figure such as 10+ as shown), the stars shown (in half stars) and review count shown, the site's subject categories and category paths, images, the site's own search for the title's other formats and editions, and notes. Review texts and stock per shop are not returned. An unknown ISBN is a charged not-found. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Waterstones item by ISBN / EAN or link',
 				routing: request('/api/v1/waterstones/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search waterstones products',
-				description: `One page of Waterstones search results for keywords (a title, an author, a subject or an ISBN), sorted by relevance (default), bestselling, price, rating or publication date, optionally narrowed by the site's own filters (format, category, publisher, price, rating, age, language, edition type). ${LISTING_RETURNS} ${LISTING_LIMITS} An ISBN or an exact title can open one item's page: the page type is product and the items hold that one item. A search that matches nothing is an empty answer with the page type no_results (charged). ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of Waterstones search results for keywords',
 				routing: request('/api/v1/waterstones/search'),
 			},
 		],

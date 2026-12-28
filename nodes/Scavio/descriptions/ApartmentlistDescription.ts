@@ -11,14 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = 'Apartment List (apartmentlist.com, the US rental search site)';
-const NAME = 'Apartment List';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NO_PII = 'No reviewer names are returned.';
-const SUMMARY =
-	"average rent by bed count (studio to 3 bedrooms, with the pricing date and trend) and a listings summary (average and median price and size, property and unit counts, the share of listings with each amenity and a price histogram)";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -186,42 +178,42 @@ export const apartmentlistOperations: INodeProperties[] = [
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get an apartment list listing',
-				description: `One ${NAME} listing in full by link or slug: rental type, address, neighborhood, coordinates, description, year built, total units, rent by bed count, floor plans with every unit's price, base price, total price and required fees, rent specials, fees (application fee, deposit, move-in and additional fees, utilities included), pet policies, parking, requirements (income, credit and criminal checks), lease terms, occupancy types, amenities, office hours, website, phone (apartment communities only), photos, the resident review summary and the reviews the listing page shows. Captured 2026-11-26: The Asher in Austin, TX 78717, built 2023, 377 units, 32 floor plans and 40 available units, from 1381 USD for 1 bedroom. A listing no longer on ${NAME} is a charged not-found. ${NO_PII} ${ONE}.`,
+				description: 'One Apartment List listing in full by link or slug',
 				routing: request('/api/v1/apartmentlist/listing'),
 			},
 			{
 				name: 'Get Market Summary',
 				value: 'marketSummary',
 				action: 'Get an apartment list market summary',
-				description: `Average rents and a listings summary on ${NAME} for a city, neighborhood or ZIP code (a ZIP code reads its city), optionally for some bed counts and amenities: ${SUMMARY}. Captured 2026-11-26: New York City filtered to 2 bedrooms had an average 2-bedroom rent of 7141 USD (pricing date 2026-11-20), 268 properties and 335 units, at a median of 6510 USD. ${ONE}.`,
+				description: 'Average rents and a listings summary on Apartment List for a city',
 				routing: request('/api/v1/apartmentlist/market-summary'),
 			},
 			{
 				name: 'Get Rent Report',
 				value: 'rentReport',
 				action: 'Get an apartment list rent report',
-				description: `${NAME}'s monthly rent report for a US city, as ${NAME} publishes it (its own rent estimates): median rent for 1 and 2 bedrooms, rent growth on the month and the year (as a fraction: -0.0133 is -1.33%), the 12-month trend for the city, its state and the nation, year-to-date growth, the metro table and the report's sections. Captured 2026-11-26: Chicago, IL had a median rent of 1723 USD for 1 bedroom and 1875 USD for 2, -1.12% on the month and +3.37% on the year. A city with no rent report is a charged not-found. ${ONE}.`,
+				description: "Apartment List's monthly rent report for a US city",
 				routing: request('/api/v1/apartmentlist/rent-report'),
 			},
 			{
 				name: 'Get Review Summaries',
 				value: 'reviewSummaries',
 				action: 'Get apartment list review summaries',
-				description: `Resident-review summaries on ${NAME} for every listing with reviews in a city, most reviewed first: listing ID (the ID Search Rentals returns), rating, amenities and value ratings, rating count, best and worst rating and a review snippet with its rating and date. Captured 2026-11-26: Austin, TX gave 217 listings with review summaries. ${NO_PII} ${ONE}.`,
+				description: 'Resident-review summaries on Apartment List for every listing',
 				routing: request('/api/v1/apartmentlist/review-summaries'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get apartment list suggestions',
-				description: `${NAME}'s location suggestions for a city, neighborhood, ZIP code, county or state: slug (what Search Rentals and Get Market Summary take as Location Slug; a city's slug is also the City Slug of Get Rent Report and Get Review Summaries), type, name, display name, population, coordinates, bounds and parent places. Captured 2026-11-26: Austin gave 10 places, the first Austin, TX (slug /tx/austin). ${ONE}.`,
+				description: "Apartment List's location suggestions for a city",
 				routing: request('/api/v1/apartmentlist/suggestions'),
 			},
 			{
 				name: 'Search Rentals',
 				value: 'search',
 				action: 'Search apartment list rentals',
-				description: `Search rentals on ${FIRST} in a city, neighborhood or ZIP code, 20 a page: total listings and units, pages, has_more and listings with ID, name, slug, URL (what Get Listing takes), address, neighborhood, coordinates, rent range and rent by bed count, floor plans with their units and prices, units available, soonest available date, rent special flag, occupancy types, amenities, photos, highlights, rating, value rating and a review snippet, plus a location summary (${SUMMARY}). Without filters or sort the answer is fast and lists every listing in ${NAME}'s map order; filters and sort (city or ZIP code only) can take up to about 2 minutes. A ZIP code search returns its city's listings inside the ZIP code's bounding box. Captured 2026-11-26: Austin, TX gave 2197 listings and 20223 units over 110 pages; 1-bedroom rentals in Chicago up to 2000 USD by lowest price gave 442 listings, the first from 660 USD a month. A place ${NAME} does not have is a charged not-found. ${ONE}.`,
+				description: 'Search rentals on Apartment List in a city, neighborhood or ZIP code, 20 a page',
 				routing: request('/api/v1/apartmentlist/search'),
 			},
 		],

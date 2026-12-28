@@ -173,7 +173,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'clearance',
 				action: 'Find costco clearance items',
 				description:
-					'Scan a query or category at one warehouse and return the items whose in-warehouse price carries a markdown code: .97 clearance and .00/.88 manager markdown by default, .49/.79/.89 special buy on request. The codes are the member-community decode; Costco does not publish them, and only items Costco lists online are covered. Costs 2 credits in the United States at any page count, 1 on Costco.ca.',
+					'Clearance items for a query or category at one warehouse',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/clearance', timeout: 120000 } },
 			},
 			{
@@ -181,7 +181,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'availability',
 				action: 'Get costco warehouse availability',
 				description:
-					'In-warehouse stock status for one item at up to 10 warehouses, plus pickup and same-day delivery availability. Status only, never quantities. Costs 1 credit per 5 warehouses.',
+					'In-warehouse stock status for one item at up to 10 warehouses',
 				routing: {
 					request: { method: 'POST', url: '/api/v1/costco/availability', timeout: 120000 },
 				},
@@ -191,7 +191,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get costco categories',
 				description:
-					'The Costco department list, or the full subcategory tree under one department. Costs 1 credit.',
+					'The Costco department list, or the full subcategory tree under one department',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/categories' } },
 			},
 			{
@@ -199,7 +199,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get costco category products',
 				description:
-					'Products in a Costco category, with the same sort, filters and per-warehouse pricing as search. Costs 2 credits in the United States, 1 on Costco.ca.',
+					'Products in a Costco category',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/category' } },
 			},
 			{
@@ -207,7 +207,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'coupons',
 				action: 'Get the costco coupon book',
 				description:
-					"The current Costco member coupon book: every offer with its item number, amount off, final price, warehouse/online scope, limits and the book's valid dates. United States only, no parameters. Costs 1 credit.",
+					'The current Costco member coupon book (US only)',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/coupons' } },
 			},
 			{
@@ -215,7 +215,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'deals',
 				action: 'Get costco deals',
 				description:
-					'Costco deal feeds: new items, while supplies last, treasure hunt, member favorites, online-only and everything on sale, with the same filters and optional per-warehouse pricing as search. Costs 2 credits in the United States, 1 on Costco.ca.',
+					'Costco deal feeds',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/deals' } },
 			},
 			{
@@ -223,7 +223,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'gas',
 				action: 'Get costco gas prices',
 				description:
-					'Current regular, premium and diesel prices at Costco gas stations near a ZIP code or coordinates, or at specific warehouses. By location costs 1 credit (2 on Costco.ca); by warehouse IDs costs 1 credit per 5 warehouses (2 credits per warehouse on Costco.ca).',
+					'Current fuel prices at Costco gas stations',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/gas', timeout: 120000 } },
 			},
 			{
@@ -231,7 +231,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get costco products',
 				description:
-					'Full details for up to 20 Costco items: description, features, specifications, variants, member-only and purchase limits, delivery fee, and promotions with start and end dates. Costs 1 credit for up to 20 items.',
+					'Full details for up to 20 Costco items',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/product' } },
 			},
 			{
@@ -239,7 +239,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get costco product reviews',
 				description:
-					'Customer reviews for a Costco product with the rating distribution and recommend count; sort, star filter and up to 100 reviews per page. Costs 1 credit.',
+					'Customer reviews for a Costco product',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/reviews' } },
 			},
 			{
@@ -247,7 +247,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'autocomplete',
 				action: 'Get costco search suggestions',
 				description:
-					'Costco search suggestions for a partial query, plus matching warehouse locations. Costs 1 credit.',
+					'Costco search suggestions for a partial query, plus matching warehouse locations',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/autocomplete' } },
 			},
 			{
@@ -255,7 +255,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'prices',
 				action: 'Get costco warehouse prices',
 				description:
-					"Online price versus in-warehouse price for up to 20 items across up to 10 warehouses, with each location's discount, final price, promotion start and end dates, per-order and per-member limits and price code. Costs 1 credit for up to 9 warehouses, 2 credits at 10.",
+					'Online price versus in-warehouse price for up to 20 items across up to 10 warehouses',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/prices', timeout: 120000 } },
 			},
 			{
@@ -263,7 +263,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'warehouses',
 				action: 'Get costco warehouses',
 				description:
-					'Costco warehouses near a ZIP code or coordinates: address, hours, departments, services, and gas station hours and prices. Costs 1 credit, 2 on Costco.ca.',
+					'Costco warehouses near a ZIP code or coordinates',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/warehouses' } },
 			},
 			{
@@ -271,7 +271,7 @@ export const costcoOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search costco products',
 				description:
-					"Search Costco by keyword or item number: online price and original price, ratings, member-only and stock flags, promotions and facets. Set Warehouse ID to add that warehouse's in-store price, stock and price code to every result. Costs 2 credits in the United States, 1 elsewhere.",
+					'Search Costco by keyword or item number',
 				routing: { request: { method: 'POST', url: '/api/v1/costco/search' } },
 			},
 		],

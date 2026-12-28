@@ -13,16 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 240000;
 const FAST_MS = 120000;
 
-const SITE =
-	"Terabyteshop (terabyteshop.com.br, Brazil's PC-parts store), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const ITEM =
-	'items (product_id for Get Product, name, URL, image, brand, category, GTIN, MPN, price as the card price, pix_price as the Pix price, list_price, discount_percent, installment, available, open_box, free_shipping, on_promotion, offer with the campaign and its end, units_sold, best_seller_rank, rating, review_count, coupon, labels)';
-const GRID = `30 per page, in the site's order or by price, filtered by Subcategory and spec Filters (JSON). Returns category, URL, page, page_size, sort, total, total_pages, has_more, count, ${ITEM} (listing cards carry the Pix price, list price and installments; the card total is on Get Product), facets (price range, subcategories, brands with brand_id, spec attributes with their keys and values), filters_applied and notes.`;
-const NOT_BUILT =
-	'Not available: shipping by CEP (Terabyteshop quotes it in the cart), stores (it has none) and stock unit counts.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -125,63 +115,63 @@ export const terabyteOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get terabyteshop brand products',
-				description: `One brand's products in one ${SITE} category, by category path and brand name or brand ID (facets brands of a category answer): brand (brand_id, name, count) and the listing. ${GRID} A brand with no products in the category is a charged not-found listing the brands there. Captured 2026-11-27: Logitech had 91 products in perifericos/mouse. ${ONE}`,
+				description: "One brand's products in one Terabyteshop category",
 				routing: request('/api/v1/terabyte/brand', SLOW_MS),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get terabyteshop category products',
-				description: `One ${SITE} category by path. ${GRID} An unknown category is a charged not-found. Captured 2026-11-27: hardware/placas-de-video held 878 products, the first an RTX 3050 card at 1679.99 BRL by Pix (list 2809.90). ${ONE}`,
+				description: 'One Terabyteshop category by path',
 				routing: request('/api/v1/terabyte/category', SLOW_MS),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get terabyteshop coupons',
-				description: `The active ${SITE} coupons: all of them, one coupon category's, or one code with the products it covers: coupons (code, discount, discount_type, discount_value, scope, units_left, valid_until, minimum_order, free_shipping, conditions, product_count, URL) and coupon_categories (slug, name, coupon_count); with a code, coupon and products. An unknown code or category is a charged not-found. Captured 2026-11-27: 11 active coupons in 4 coupon categories. ${ONE}`,
+				description: 'The active Terabyteshop coupons',
 				routing: request('/api/v1/terabyte/coupons', FAST_MS, true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get terabyteshop deals',
-				description: `The ${SITE} deal listings: Black Friday (the promotions page), Open Box or Free Shipping, sorted, by sub-category or brand. ${GRID} offer ends_at is each deal's end; Get Product adds its units left. Captured 2026-11-27: the Black Friday listing held 6767 products. ${ONE}`,
+				description: 'The Terabyteshop deal listings',
 				routing: request('/api/v1/terabyte/deals', SLOW_MS, true),
 			},
 			{
 				name: 'Get PC Builder',
 				value: 'pc_builder',
 				action: 'Get the terabyteshop pc builder',
-				description: `The Full Custom PC builder of ${SITE}: without inputs, platforms (platform_id, name, URL); with Platform ID, its component groups (group_id, name, optional, max_items, min_items, option_count, note); with Platform ID and Group ID, that group's options (product_id, name, URL, image, brand, price, pix_price, pix_discount_percent, installment, on_offer, new_release, selected_by_default, assembly_available, available, availability_by_distribution_center for SC and ES). Builder prices are the builder's own and can differ from the product page. Nothing is added to a cart or saved. An unknown platform is a charged not-found. Captured 2026-11-27: platform 18613, group 21065 listed 5 processor options. ${ONE}`,
+				description: 'The Full Custom PC builder of Terabyteshop',
 				routing: request('/api/v1/terabyte/pc-builder', FAST_MS, true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a terabyteshop product',
-				description: `One ${SITE} product by product ID or link: name, URL, brand, category, GTIN (EAN), MPN, part_number, images, price (card total), pix_price (the Pix price; Pix is Brazil's instant payment), list_price, discount_percent, pix_discount_percent, installment, installments (every card plan), available, availability, condition, open_box, warranty, warranty_months, sold_by, best_seller_rank, offer (campaign, ends_at in Brasilia time, units_sold, units_left, stock_label), price_valid_until, coupon, free_shipping, free_shipping_states, rating, review_count, return_days, key_specs, specs and the 5 newest reviews (no reviewer names). ${NOT_BUILT} An unknown product is a charged not-found. Captured 2026-11-27: a Gigabyte GS24F14 monitor at 549.99 BRL by Pix (647.05 by card), in a Black Friday offer ending 2026-11-30 with 6 units left. ${ONE}`,
+				description: 'One Terabyteshop product by product ID or link',
 				routing: request('/api/v1/terabyte/product', SLOW_MS),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get terabyteshop reviews',
-				description: `Customer reviews of one ${SITE} product, newest to oldest, 5 per page: product_id, URL, page, page_size, has_more, count and reviews (rating, date, verified_buyer, text); sent with a product ID it also returns average_rating, total_reviews and total_pages. No reviewer names or places. Captured 2026-11-27: a Ryzen 5 processor had 367 reviews. ${ONE}`,
+				description: 'Customer reviews of one Terabyteshop product, newest to oldest, 5 per page',
 				routing: request('/api/v1/terabyte/reviews', FAST_MS),
 			},
 			{
 				name: 'Get Trending Searches',
 				value: 'trending_searches',
 				action: 'Get terabyteshop trending searches',
-				description: `The top ${SITE} search terms, as the site ranks them, up to 48: count and terms (position, term, search_count, top_product with its price and Pix price). Captured 2026-11-27: 48 terms, the first placa de video, searched 60900 times. ${ONE}`,
+				description: 'The top Terabyteshop search terms, as the site ranks them, up to 48',
 				routing: request('/api/v1/terabyte/trending-searches', FAST_MS, true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search terabyteshop products',
-				description: `${SITE} keyword search, up to 100 per page: query, page, page_size, sort, total, total_pages, has_more, count, ${ITEM} and notes. The site's search ignores sorting, so Scavio sorts the returned page (by Pix price, units sold, rating or review count) and a note says so. A keyword that matches nothing returns total 0. Captured 2026-11-27: rtx 5060 matched 162 products, the first an RTX 5060 Ti card at 4199.99 BRL by Pix. ${ONE}`,
+				description: 'Terabyteshop keyword search, up to 100 per page',
 				routing: request('/api/v1/terabyte/search', SLOW_MS),
 			},
 		],

@@ -15,18 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 45000, body: {} },
 });
 
-const SITE =
-	'Costway, the online home, furniture, appliance and outdoor store. Scavio is not affiliated with Costway.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Sites: the United States (costway.com, USD, default) and Canada (costway.ca, CAD), each with its own prices and listings (never a conversion). A link sets the site by itself.';
-const PRICES =
-	'Prices are as shown on Costway in the site\'s currency: the compare figure the site prints next to the price (labelled "Comp. Value" on costway.com; unlabelled on costway.ca) and the saving line exactly as printed, where the site prints them. Savings are never computed.';
-const TIME = 'Usually 2 to 9 seconds; allow up to 45 seconds.';
-const ITEM =
-	'name, link, price, the compare figure with its label and the saving line as printed, tags (e.g. Clearance, New Arrivals, Bestseller), the offer line, the limited time offer flag, the stock line as shown, the "sold recently" line, free shipping and 2-Day Delivery flags, the colour swatch count, the size line and the review count';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const costwayOperations: INodeProperties[] = [
@@ -41,14 +29,14 @@ export const costwayOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a costway product',
-				description: `One Costway item by link or page name. Returns the store, country, currency, site, name, link, SKU, item number, brand, price, the compare figure with its label and the saving line as shown, the sale label (e.g. Clearance), the limited time offer flag, the coupon line with its code, availability (InStock, OutOfStock), rating and review count (null and 0 on an item not yet reviewed), shipping terms (free shipping, destination country, handling and transit days), return terms (return window, free returns, return by mail), the option selectors (e.g. Color) with the selected value and the values offered, the Specifications table, the category path, the main image and notes. Each option value is its own item on the site. Review texts and the long description are not returned. An unknown item is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Costway item by link or page name',
 				routing: request('/api/v1/costway/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search costway products',
-				description: `One page of Costway search results for keywords (sofa, office chair, mini fridge, patio set), sorted by the site's own order (default), price, rating or best sellers. Returns the store, country, currency, site, query, link, page, items per page, sort, page count, count, whether there is a next page, the items (${ITEM}) and notes. Up to 48 items a page on costway.com and 36 on costway.ca, at most 200 pages; the page count is the last page number the site's pagination shows (the site prints no result count). The site's filters are not offered. Send an item's link to Get Product for the rating, options, specifications, shipping and return terms. A search that matches nothing is an empty answer (charged); a page past the last is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of Costway search results for keywords',
 				routing: request('/api/v1/costway/search'),
 			},
 		],

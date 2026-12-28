@@ -14,14 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const FIRST =
-	'First page only (Whatnot loads more by scrolling, with no page parameter); totals are Whatnot\'s own counts.';
-const NO_BIDS =
-	'Current bids, timers and winners are shown only to signed-in viewers in a live show, and sold prices are not shown to visitors, so they are not returned.';
-const PRIVACY =
-	'Sellers come by their public username; display name and bio only for accounts Whatnot marks as business sellers. Bidder, buyer, reviewer, viewer and chat names are never returned.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const LIST =
 	'={{ String($value).includes(",") ? String($value).split(",").map((v) => v.trim()).filter((v) => v) : String($value).trim() || undefined }}';
@@ -142,70 +134,70 @@ export const whatnotOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get whatnot categories',
-				description: `Whatnot's top-level categories as its browse page lists them, with subcategories, tag IDs, viewers and live and upcoming show counts. ${BILL} Costs 1 credit.`,
+				description: "Whatnot's top-level categories",
 				routing: request('/api/v1/whatnot/categories'),
 			},
 			{
 				name: 'Get Category Shows',
 				value: 'categoryShows',
 				action: 'Get whatnot category shows',
-				description: `The shows of one category as its page lists them: live shows first; when fewer than a page are live, Whatnot fills the page with upcoming shows (each row carries its status), with live and upcoming totals. Read as a US visitor. ${FIRST} An unknown category is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'The shows of one category',
 				routing: request('/api/v1/whatnot/category-shows'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a whatnot listing',
-				description: `One listing by ID or link: price in the listing's own currency as shown by Whatnot (starting price for an auction), format, condition, attributes, images, the show it is sold in and more from the seller. Shipping cost is not returned (Whatnot prices it for a buyer address). ${NO_BIDS} ${PRIVACY} An unknown listing is a charged 404. ${BILL} Costs 1 credit as a US visitor, 2 credits in another market.`,
+				description: 'One listing by ID or link',
 				routing: request('/api/v1/whatnot/listing'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a whatnot seller',
-				description: `A seller profile by username or link: rating, review count, followers, sold count, average ship days, verified, Premier Shop, badges and whether the seller is live. Display name and bio only for accounts Whatnot marks as business sellers. A seller's show schedule is not returned. An unknown username is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'A seller profile by username or link',
 				routing: request('/api/v1/whatnot/seller'),
 			},
 			{
 				name: 'Get Seller Reviews',
 				value: 'sellerReviews',
 				action: 'Get whatnot seller reviews',
-				description: `The latest reviews of a seller: rating, shipping, packaging and accuracy ratings, text, the seller's response and date, with the reviews total. Reviewers are never returned. ${FIRST} An unknown username is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'The latest reviews of a seller',
 				routing: request('/api/v1/whatnot/seller-reviews'),
 			},
 			{
 				name: 'Get Seller Shop',
 				value: 'sellerShop',
 				action: 'Get a whatnot seller shop',
-				description: `The listings in a seller's shop: the first 20 with prices as shown by Whatnot, Whatnot's exact total and facets. ${FIRST} An unknown username is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "The listings in a seller's shop",
 				routing: request('/api/v1/whatnot/seller-shop'),
 			},
 			{
 				name: 'Get Show',
 				value: 'show',
 				action: 'Get a whatnot show',
-				description: `One show by ID or link, as its page shows it to a visitor: title, status, start time, viewers, categories, tags, the seller, the show's shop items with flash sale and giveaway counts, and the seller's own show notes. ${NO_BIDS} An unknown show is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One show by ID or link',
 				routing: request('/api/v1/whatnot/show'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search whatnot listings',
-				description: `Buy it now and auction listings by keyword with Whatnot's sorts and format, price, condition, category, ship from and Premier Shop filters, 24 rows. Prices are in each listing's own currency as shown by Whatnot; in another market only Relevance puts that market's local sellers first. ${FIRST} Totals for very broad queries stop at Whatnot's 600,000 ceiling. ${NO_BIDS} ${BILL} Costs 1 credit as a US visitor, 2 credits in another market.`,
+				description: 'Buy it now and auction listings by keyword',
 				routing: request('/api/v1/whatnot/search'),
 			},
 			{
 				name: 'Search Sellers',
 				value: 'sellerSearch',
 				action: 'Search whatnot sellers',
-				description: `Sellers whose username matches a query: followers, sold count, rating, review count, live now and badges. Only accounts with sales are returned (an account without sales is a buyer). ${FIRST} ${BILL} Costs 1 credit.`,
+				description: 'Sellers whose username matches a query',
 				routing: request('/api/v1/whatnot/seller-search'),
 			},
 			{
 				name: 'Search Shows',
 				value: 'shows',
 				action: 'Search whatnot shows',
-				description: `Live and upcoming shows by keyword (titles, tags and categories), optionally by category tag ID, with viewer counts and Whatnot's live and upcoming totals. Read as a US visitor. ${FIRST} ${BILL} Costs 1 credit.`,
+				description: 'Live and upcoming shows by keyword, optionally by category tag ID',
 				routing: request('/api/v1/whatnot/shows'),
 			},
 		],

@@ -26,17 +26,6 @@ const ALL_OPS = [
 ];
 const PRODUCT_OPS = ['product', 'storeStock', 'reviews'];
 
-const SITE =
-	"Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand.";
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Price and original price are as shown by Spencer's / Spirit Halloween (on sale when the price is below the original price); promotions are the site's own text and are never applied to a price.";
-const GRID =
-	'Returns page, page size, total, total pages, has more, count, items (product ID, SKU, name, URL, image, price, original price, on sale, online stock units, rating, review count, size, gender, product type, product brand, categories, promotions), facets (name, label, options with value and count) and sort options.';
-const SEASON =
-	'Spirit Halloween stores are seasonal: off-season its store locator lists only the Spirit Christmas pop-ups with their planned open and close dates.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const SORTS = [
@@ -131,56 +120,56 @@ export const spencersOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get spencers categories',
-				description: `The site menu: sections, groups and category links (name, category ID, path, URL, children), each path or category ID an input of Get Category. Licenses and fandoms are categories too. ${SITE} ${ONE}`,
+				description: 'The site menu',
 				routing: request('/api/v1/spencers/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a spencers category',
-				description: `The items of one category (a path, link or category number from Get Categories: departments, licenses and fandoms, sale and clearance), with the same filters and sorts as Search Products. ${GRID} ${PRICES} An unknown category is a charged 404. ${SITE} ${ONE}`,
+				description: 'The items of one category, with the same filters and sorts as Search Products',
 				routing: request('/api/v1/spencers/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a spencers product',
-				description: `One product with every color and size: price, highest price, original price, on sale, on clearance, online only, ship-to-me units, delivery options (ship to me, pickup in store, same-day delivery), rating, review count, breadcrumbs, details, images and every variant (variant ID, SKU, color, size, price, original price, ship-to-me units, availability, pickup and ship-to-store flags). ${PRICES} Store units are on Get Store Stock. A dead ID is a charged 404. ${SITE} ${ONE}`,
+				description: 'One product with every color and size',
 				routing: request('/api/v1/spencers/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get spencers product reviews',
-				description: `One page (6, newest first, up to page 10) of a product's reviews with the review summary: total reviews, rating count, average rating, rating distribution, recommend share and sub-ratings; each review with rating, title, text, date, recommended, helpful votes, verified buyer, staff reviewer, sub-ratings and photo count. No reviewer names, nicknames, locations or photo captions. Slow: answers take 10 to 45 seconds. A dead ID is a charged 404. ${SITE} ${ONE}`,
+				description: "One page of a product's reviews with the review summary",
 				routing: request('/api/v1/spencers/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get spencers search suggestions',
-				description: `The search box's suggestions for what has been typed: suggestion texts, did you mean, the page a search would open, total products, matching products (product ID, name, URL, image, price, original price, rating) and categories. A category path goes to Get Category. ${SITE} ${ONE}`,
+				description: "The search box's suggestions for what has been typed",
 				routing: request('/api/v1/spencers/suggestions'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get spencers store stock',
-				description: `Store pickup for one product (one variant) near a US ZIP code or a city, as the product page's store picker shows it: up to 10 nearest stores with distance, status and whether the item can be picked up, the exact units per variant at one store (the nearest store with the item, or the Store ID you send), and the same-day delivery check (ZIP code only). Spirit Halloween store pickup is offered only while its Halloween stores are open (about August to October); outside that window the answer is empty. Answers take 8 to 20 seconds. ${SITE} ${ONE}`,
+				description: 'Store pickup for one product near a US ZIP code or a city',
 				routing: request('/api/v1/spencers/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get spencers stores',
-				description: `The brand's stores from its store locator: by ZIP code (the stores of the nearest cities in the ZIP code's state within the radius, nearest first; stores across a state line are not included), by state (its cities) or by state and city or a locator link (that city's stores), with store ID, name, address, business phone, coordinates, weekly hours and planned open and close dates. Spencer's lists US and Canadian stores. ${SEASON} ${SITE} ${ONE}`,
+				description: "The brand's stores from its store locator",
 				routing: request('/api/v1/spencers/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search spencers products',
-				description: `Keyword search with the site's six sorts, its facet filters (size, license, color, gender, product type and more), an in-stock filter and 24 or 48 per page. A keyword the site answers with a category page returns that category's items (redirected to). ${GRID} ${PRICES} ${SITE} ${ONE}`,
+				description: "Keyword search with the site's six sorts",
 				routing: request('/api/v1/spencers/search'),
 			},
 		],

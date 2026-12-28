@@ -1,0 +1,33 @@
+# Spencer's
+
+## Get Categories
+
+The site menu: sections, groups and category links (name, category ID, path, URL, children), each path or category ID an input of Get Category. Licenses and fandoms are categories too. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Category
+
+The items of one category (a path, link or category number from Get Categories: departments, licenses and fandoms, sale and clearance), with the same filters and sorts as Search Products. Returns page, page size, total, total pages, has more, count, items (product ID, SKU, name, URL, image, price, original price, on sale, online stock units, rating, review count, size, gender, product type, product brand, categories, promotions), facets (name, label, options with value and count) and sort options. Price and original price are as shown by Spencer's / Spirit Halloween (on sale when the price is below the original price); promotions are the site's own text and are never applied to a price. An unknown category is a charged 404. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Product
+
+One product with every color and size: price, highest price, original price, on sale, on clearance, online only, ship-to-me units, delivery options (ship to me, pickup in store, same-day delivery), rating, review count, breadcrumbs, details, images and every variant (variant ID, SKU, color, size, price, original price, ship-to-me units, availability, pickup and ship-to-store flags). Price and original price are as shown by Spencer's / Spirit Halloween (on sale when the price is below the original price); promotions are the site's own text and are never applied to a price. Store units are on Get Store Stock. A dead ID is a charged 404. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Reviews
+
+One page (6, newest first, up to page 10) of a product's reviews with the review summary: total reviews, rating count, average rating, rating distribution, recommend share and sub-ratings; each review with rating, title, text, date, recommended, helpful votes, verified buyer, staff reviewer, sub-ratings and photo count. No reviewer names, nicknames, locations or photo captions. Slow: answers take 10 to 45 seconds. A dead ID is a charged 404. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Search Suggestions
+
+The search box's suggestions for what has been typed: suggestion texts, did you mean, the page a search would open, total products, matching products (product ID, name, URL, image, price, original price, rating) and categories. A category path goes to Get Category. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Store Stock
+
+Store pickup for one product (one variant) near a US ZIP code or a city, as the product page's store picker shows it: up to 10 nearest stores with distance, status and whether the item can be picked up, the exact units per variant at one store (the nearest store with the item, or the Store ID you send), and the same-day delivery check (ZIP code only). Spirit Halloween store pickup is offered only while its Halloween stores are open (about August to October); outside that window the answer is empty. Answers take 8 to 20 seconds. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Stores
+
+The brand's stores from its store locator: by ZIP code (the stores of the nearest cities in the ZIP code's state within the radius, nearest first; stores across a state line are not included), by state (its cities) or by state and city or a locator link (that city's stores), with store ID, name, address, business phone, coordinates, weekly hours and planned open and close dates. Spencer's lists US and Canadian stores. Spirit Halloween stores are seasonal: off-season its store locator lists only the Spirit Christmas pop-ups with their planned open and close dates. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Search Products
+
+Keyword search with the site's six sorts, its facet filters (size, license, color, gender, product type and more), an in-stock filter and 24 or 48 per page. A keyword the site answers with a category page returns that category's items (redirected to). Returns page, page size, total, total pages, has more, count, items (product ID, SKU, name, URL, image, price, original price, on sale, online stock units, rating, review count, size, gender, product type, product brand, categories, promotions), facets (name, label, options with value and count) and sort options. Price and original price are as shown by Spencer's / Spirit Halloween (on sale when the price is below the original price); promotions are the site's own text and are never applied to a price. Spencer's and Spirit Halloween (spencersonline.com and spirithalloween.com, one company), chosen with Brand. US store, prices in USD and national (the same online and in every store); IDs are per brand. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.

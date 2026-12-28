@@ -29,18 +29,6 @@ const MARKET_OPS = [
 ];
 const CLOSET_OPS = ['closet', 'closetListings', 'loveNotes'];
 
-const ITEM =
-	'items with listing_id, URL, title, price (amount, currency), original_price (the original price the seller entered), first_price (the price it was first listed at; it can be below price when the seller raised it), price_drop_percent, size, brand, condition, department, category, colors, status, sold_at, like, comment and share counts, seller_username, created_at, updated_at and market';
-const GRID =
-	"48 listings per page; total is Poshmark's approximate count; about 5,000 listings are reachable per query (page up to 105).";
-const SOLD_PRICE =
-	'On a sold listing, price is the price shown on the sold listing (Poshmark says a sold listing reflects the final order price; offers are private and not returned) and sold_at is the date Poshmark marked it sold.';
-const SOLD_CAP =
-	"Sold listings stop at 10 pages = 480 per query and filter combination (Poshmark's own limit): narrow with filters or split by price range to reach more.";
-const GLOBAL =
-	"Listing IDs and closets are global: they open from either market, in the listing's own currency (no conversion).";
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
-
 const DEPARTMENTS = ['Women', 'Men', 'Kids', 'Home', 'Pets', 'Electronics'];
 const departmentOptions = DEPARTMENTS.map((d) => ({ name: d, value: d }));
 
@@ -226,105 +214,105 @@ export const poshmarkOperations: INodeProperties[] = [
 				name: 'Get Brand Listings',
 				value: 'brand',
 				action: 'Get poshmark brand listings',
-				description: `One brand's listings in a market, optionally in one department and category: brand, brand_slug and ${ITEM}, plus total, has_more and facets. Available, sold or all. An unknown brand is a charged 404. ${GRID} ${SOLD_CAP} ${CHARGE} Costs 1 credit.`,
+				description: "One brand's listings in a market, optionally in one department and category",
 				routing: request('/api/v1/poshmark/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get poshmark categories',
-				description: `Poshmark's category tree (the same on the US and Canada): 6 departments with their categories and subcategories (ID, name, slug). Slugs feed Search Listings, Get Sold Listings, Get Category Listings and Get Brand Listings. ${CHARGE} Costs 1 credit.`,
+				description: "Poshmark's category tree",
 				routing: request('/api/v1/poshmark/categories', true),
 			},
 			{
 				name: 'Get Category Listings',
 				value: 'category',
 				action: 'Get poshmark category listings',
-				description: `One category's listings in a market (department required; category and subcategory from Get Categories): ${ITEM}, plus total, has_more and facets. Available, sold or all. A category Poshmark does not know is a charged 404. ${GRID} ${SOLD_CAP} ${CHARGE} Costs 1 credit.`,
+				description: "One category's listings in a market",
 				routing: request('/api/v1/poshmark/category'),
 			},
 			{
 				name: 'Get Closet',
 				value: 'closet',
 				action: 'Get a poshmark closet',
-				description: `A closet (seller) by username: home_market, posh_ambassador, super_seller, followers, following, listings, shares, items_sold (Poshmark's rounded figure, e.g. 700+), orders_shipped, love_notes, on_vacation, last_active_at, joined_at and description. Global. No real names, avatars or cities. ${CHARGE} Costs 1 credit.`,
+				description: 'A closet by username',
 				routing: request('/api/v1/poshmark/closet'),
 			},
 			{
 				name: 'Get Closet Listings',
 				value: 'closetListings',
 				action: 'Get poshmark closet listings',
-				description: `A closet's available or sold listings, 48 per page, read in the seller's home market (market, currency): ${ITEM}, plus on_vacation, total and has_more. ${SOLD_PRICE} ${CHARGE} Costs 1 credit.`,
+				description: "A closet's available or sold listings, 48 per page, read in the seller's home market",
 				routing: request('/api/v1/poshmark/closet-listings'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'product',
 				action: 'Get a poshmark listing',
-				description: `One listing in full by listing ID or link: description, status, sold_at, price, original_price (seller-entered), first_price, price drop, shipping, bundle_discount, promotions, sizes with quantities, colors, pictures, comments (no authors), dates and the seller (username, home_market, posh_ambassador, super_seller, followers, listings, items_sold, orders_shipped, love_notes, last_active_at, joined_at). ${GLOBAL} ${CHARGE} Costs 1 credit.`,
+				description: 'One listing in full by listing ID or link',
 				routing: request('/api/v1/poshmark/product'),
 			},
 			{
 				name: 'Get Love Notes',
 				value: 'loveNotes',
 				action: 'Get poshmark love notes',
-				description: `The latest Love Notes a closet received (at most 100: Poshmark shows only the latest 100, no paging): count, total (all received), complete and notes (comment, created_at, listing_id, picture_url). No author is returned. Global. ${CHARGE} Costs 1 credit.`,
+				description: 'The latest Love Notes a closet received',
 				routing: request('/api/v1/poshmark/love-notes'),
 			},
 			{
 				name: 'Get Parties',
 				value: 'parties',
 				action: 'Get poshmark parties',
-				description: `Posh Parties of one market, upcoming and recent (20): party_id, URL, name, type, status, start_time, end_time, listing_count, theme brands, departments and categories, and hosts (usernames). ${CHARGE} Costs 1 credit.`,
+				description: 'Posh Parties of one market, upcoming and recent',
 				routing: request('/api/v1/poshmark/parties', true),
 			},
 			{
 				name: 'Get Party Listings',
 				value: 'partyListings',
 				action: 'Get poshmark party listings',
-				description: `Listings shared to one Posh Party, 20 per page by cursor: ${ITEM}, plus has_more and next_cursor. Party IDs are per market: ask with the party's own market. An unknown party ID answers 0 items. ${CHARGE} Costs 1 credit.`,
+				description: 'Listings shared to one Posh Party, 20 per page by cursor',
 				routing: request('/api/v1/poshmark/party-listings'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get poshmark search suggestions',
-				description: `Brand and brand + category suggestions for a partial query in a market: type, text, brand, brand_id and category. ${CHARGE} Costs 1 credit.`,
+				description: 'Brand and brand + category suggestions for a partial query in a market',
 				routing: request('/api/v1/poshmark/suggestions'),
 			},
 			{
 				name: 'Get Similar Listings',
 				value: 'similar',
 				action: 'Get poshmark similar listings',
-				description: `16 listings Poshmark shows as similar to one listing, from the market asked (ask with the listing's own market): ${ITEM}. An unknown listing is a charged 404. ${CHARGE} Costs 1 credit.`,
+				description: '16 listings Poshmark shows as similar to one listing, from the market asked',
 				routing: request('/api/v1/poshmark/similar'),
 			},
 			{
 				name: 'Get Sold Listings',
 				value: 'sold',
 				action: 'Get poshmark sold listings',
-				description: `Sold listings by keyword in one market, with sold prices and sold dates: ${ITEM}, plus total (approximate) and facets. ${SOLD_PRICE} ${SOLD_CAP} ${CHARGE} Costs 1 credit.`,
+				description: 'Sold listings by keyword in one market, with sold prices and sold dates',
 				routing: request('/api/v1/poshmark/sold'),
 			},
 			{
 				name: 'Get Top Brands',
 				value: 'brands',
 				action: 'Get poshmark top brands',
-				description: `Poshmark's top 50 brands in a market (ID, name). The full brand directory is not available; brand inputs take any brand name. ${CHARGE} Costs 1 credit.`,
+				description: "Poshmark's top 50 brands in a market",
 				routing: request('/api/v1/poshmark/brands', true),
 			},
 			{
 				name: 'Search Closets',
 				value: 'closetsSearch',
 				action: 'Search poshmark closets',
-				description: `Closets whose username matches a query, 24 per page: username, URL, home_market and joined_at. Use Get Closet for a closet's stats. Global. ${CHARGE} Costs 1 credit.`,
+				description: 'Closets whose username matches a query, 24 per page',
 				routing: request('/api/v1/poshmark/closets-search'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search poshmark listings',
-				description: `Search listings in one market: ${ITEM}, plus total, has_more and facets. Available (default), sold or all. ${GRID} ${SOLD_CAP} Not available: Posh Shows, trending searches, offers, bundles, price history. ${CHARGE} Costs 1 credit.`,
+				description: 'Search listings in one market',
 				routing: request('/api/v1/poshmark/search'),
 			},
 		],

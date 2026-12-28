@@ -11,18 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = 'Autotrader (autotrader.com, the US car marketplace run by Cox Automotive)';
-const NAME = 'Autotrader';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
-const DEAL =
-	"deal_label is Autotrader's own label (Great, Good) as Autotrader gives it, based on the Kelley Blue Book Fair Purchase Price range: kbb_fair_purchase_price (amount, low, high, delta: that price minus the listing price, negative = above it), as given.";
-const PRIVATE =
-	'Private sellers: seller is type private, city, state and distance_miles only (no name, phone or street address). VINs and stock numbers are never returned; phone numbers, emails, stock numbers and VIN-like codes inside descriptions read "[removed]".';
-const TILE =
-	'listings with listing_id (what Get Listing takes), URL, title, year, make, make_code, model, model_code, trim, trim_code, listing_type (new, used, certified, third_party_certified), mileage, colours, body_style, drivetrain, engine, fuel, transmission, mpg_city, mpg_highway, doors, days_on_site, newly_listed, reduced_price, price (USD; null when the dealer asks you to call: price_label), display_price, msrp, deal_label, kbb_fair_purchase_price, dealer_fees, price_history, history_preview (Autotrader\'s history flags as given), warranties, image, sponsored and seller (a dealer with dealer_id, name, rating, rating_count, city, state, distance_miles, URL; or a private seller)';
-const NOT_AVAILABLE =
-	'Not available: VINs, stock numbers, private sellers\' names or contact details, dealer reviews (rating and rating count only), autotrader.co.uk or autotrader.ca (separate sites), more than 100 pages of a search.';
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 
 type Codes = Array<[string, string]>;
@@ -80,7 +68,7 @@ const zipField = (name: string, operation: string): INodeProperties => ({
 	displayOptions: show([operation]),
 	routing: { request: { body: { zip: '={{ String($value).trim() }}' } } },
 	description:
-		'A 5-digit US ZIP code: Autotrader lists cars around it. An unknown ZIP answers 400, not charged.',
+		'A 5-digit US ZIP code: Autotrader lists cars around it. An unknown ZIP answers 400.',
 });
 
 const makeField = (name: string, description: string): INodeProperties => ({
@@ -102,7 +90,7 @@ const searchOptions: INodeProperties[] = sorted([
 		default: '',
 		placeholder: 'Civic',
 		description:
-			"A model as Autotrader names it (Civic, F150, RAV4, C-Class) or its model code (model_code, or a model code from Get Make Models). Needs Make. A different spelling (F-150) is matched to Autotrader's name; a model Autotrader does not list for the make is a charged not-found that lists the make's models.",
+			"A model as Autotrader names it (Civic, F150, RAV4, C-Class) or its model code (model_code, or a model code from Get Make Models). Needs Make. A different spelling (F-150) is matched to Autotrader's name; a model Autotrader does not list for the make is a not-found that lists the make's models.",
 		routing: { request: { body: { model: '={{ String($value).trim() || undefined }}' } } },
 	},
 	{
@@ -235,35 +223,35 @@ export const autotraderOperations: INodeProperties[] = [
 				name: 'Find Dealers',
 				value: 'dealers',
 				action: 'Find autotrader dealers',
-				description: `Car dealers near a US ZIP code on ${FIRST}, optionally of one make, within a radius, and with cars in a price or model-year range: location (ZIP, place, radius_miles), count and dealers with dealer_id (what Get Dealer takes), name, franchise_name, make, rating, rating_count, distance_miles, address, phone, website and URL (the first 50, nearest first as Autotrader orders them; the dealer finder does not page, so narrow with radius or make). Dealer details are the dealer's public business details. Captured 2026-11-26: Ford dealers around 75201 resolved to Dallas, TX (50 miles), 50 dealers. ${TWO}.`,
+				description: 'Car dealers near a US ZIP code on Autotrader',
 				routing: request('/api/v1/autotrader/dealers'),
 			},
 			{
 				name: 'Get Dealer',
 				value: 'dealer',
 				action: 'Get an autotrader dealer',
-				description: `One dealer on ${FIRST} by dealer ID or link: name, rating, rating_count, address, phone, website, hours, home_services (buy online, test drive, vehicle delivery, virtual tour), is_open, URL, inventory_count (the dealer's listings on ${NAME}), makes with counts, and the first page of the dealer's inventory, lowest price first, with the search listing fields. Dealer reviews are not included (rating and rating count only). Captured 2026-11-26: dealer 87788, an Irving, TX Ford dealer rated 4.6 from 5621 ratings, with 496 listings. An unknown ID is a charged not-found. ${TWO}.`,
+				description: 'One dealer on Autotrader by dealer ID or link',
 				routing: request('/api/v1/autotrader/dealer'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get an autotrader listing',
-				description: `One car listing on ${FIRST} by listing ID or link: the search listing fields plus description, images, features, ranked_features, specifications, warranties (with remaining years and miles), kbb_consumer_rating and kbb_consumer_review_count (Kelley Blue Book owner ratings for the model), price_history, deal_label with deal_basis, and the dealer (address, phone, website, hours, home services; null for a private seller). ${DEAL} Captured 2026-11-26: a used 2016 Ford F150 XLT at 22175 USD with 76887 miles from a Mesquite, TX dealer, labelled Great against a KBB Fair Purchase Price of 23600 (range 22600-24650). ${PRIVATE} A sold or removed listing is a charged not-found. ${TWO}.`,
+				description: 'One car listing on Autotrader by listing ID or link',
 				routing: request('/api/v1/autotrader/listing'),
 			},
 			{
 				name: 'Get Make Models',
 				value: 'makes',
 				action: 'Get autotrader make models',
-				description: `One make's models on ${FIRST}: make (code, name), years, popular_models, count and models with code, name, years, price_by_year (the price range label the page gives per model year), mpg_by_year, body_style, image and search_model (the model name Search Listings takes). Captured 2026-11-26: Toyota with 46 models and model years 1989-2027. ${NOT_AVAILABLE} ${TWO}.`,
+				description: "One make's models on Autotrader",
 				routing: request('/api/v1/autotrader/makes'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search autotrader listings',
-				description: `Search the cars for sale on ${FIRST} around a US ZIP code with a radius, by make, model and trim, sorted (relevance, price, mileage, model year, distance) and filtered (model year, price, mileage, body style, drivetrain, colours, dealer or private seller, new / used / certified, fuel, transmission, vehicle history, Good or Great deal, a feature, doors, seats), 25 or 100 a page up to page 100: location (ZIP, place, radius_miles), filters_applied, filters_not_applied, total, total_pages, has_more, ${TILE}, spotlights (Autotrader's paid Spotlight placements, sponsored) and stats (price, mileage and year min / avg / max for the whole result set). ${DEAL} Captured 2026-11-26: Honda Civic around 90012 resolved to Los Angeles, CA (25 miles) with 1882 listings; a used 2018 Civic LX at 18881 USD was labelled Great against a KBB Fair Purchase Price of 19440 (range 18690-20140). ${PRIVATE} ${TWO}.`,
+				description: 'Search the cars for sale on Autotrader around a US ZIP code',
 				routing: request('/api/v1/autotrader/search'),
 			},
 		],

@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const pccomponentesOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,56 +22,56 @@ export const pccomponentesOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get pccomponentes brand products',
-				description: `PcComponentes: One brand's products, optionally within a category. ${BILL} Costs 1 credit.`,
+				description: "One brand's products, optionally within a category",
 				routing: request('/api/v1/pccomponentes/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get pccomponentes categories',
-				description: `PcComponentes: The category menu. ${BILL} Costs 1 credit.`,
+				description: 'The category menu',
 				routing: request('/api/v1/pccomponentes/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get pccomponentes category products',
-				description: `PcComponentes: One category's products, 40 a page, sorted. ${BILL} Costs 1 credit.`,
+				description: "One category's products, 40 a page, sorted",
 				routing: request('/api/v1/pccomponentes/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get pccomponentes deals',
-				description: `PcComponentes: The weekly top offers, 20 a page (Spain only). ${BILL} Costs 1 credit.`,
+				description: 'The weekly top offers, 20 a page (Spain only)',
 				routing: request('/api/v1/pccomponentes/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a pccomponentes product',
-				description: `PcComponentes: One product: price, offers, Spain store stock, the 30 / 60 / 90-day lows as shown by PcComponentes. ${BILL} Costs 1 credit.`,
+				description: 'One PcComponentes product',
 				routing: request('/api/v1/pccomponentes/product', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get pccomponentes reviews',
-				description: `PcComponentes: A product's customer reviews, up to 50 a page (no reviewer names). ${BILL} Costs 1 credit.`,
+				description: "A product's customer reviews, up to 50 a page",
 				routing: request('/api/v1/pccomponentes/reviews'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a pccomponentes seller',
-				description: `PcComponentes: One marketplace store: legal entity, rating and listing. ${BILL} Costs 1 credit.`,
+				description: 'One marketplace store',
 				routing: request('/api/v1/pccomponentes/seller'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search pccomponentes products',
-				description: `PcComponentes: Search products, 40 a page, with sorts and filters. ${BILL} Costs 1 credit.`,
+				description: 'Search products, 40 a page, with sorts and filters',
 				routing: request('/api/v1/pccomponentes/search'),
 			},
 		],

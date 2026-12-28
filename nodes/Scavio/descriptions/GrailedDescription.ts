@@ -15,12 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	"Prices are US dollars as shown by Grailed (one global storefront), with each listing's shipping price per buyer region.";
-const PRIVACY =
-	"Sellers come by ID and username with their public stats; buyers, the people who left ratings, avatars, payment details and the seller's own listing description are never returned.";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const LIST =
 	'={{ String($value).includes(",") ? String($value).split(",").map((v) => v.trim()).filter((v) => v) : String($value).trim() || undefined }}';
@@ -116,70 +110,70 @@ export const grailedOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get grailed categories',
-				description: `Grailed's category tree (menswear and womenswear) with its size charts: path is the Category filter of Search Listings, slug the input of Get Category, size_filter the Size filter. ${BILL} Costs 1 credit.`,
+				description: "Grailed's category tree with its size charts",
 				routing: request('/api/v1/grailed/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a grailed category',
-				description: `A category page by slug: total listings for sale and the first 40 listings in Grailed's default order, with facets and price range. Use Search Listings with Category for other orders and deeper pages. ${PRICES} An unknown category is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'A category page by slug',
 				routing: request('/api/v1/grailed/category'),
 			},
 			{
 				name: 'Get Designer',
 				value: 'designer',
 				action: 'Get a grailed designer',
-				description: `A designer page by slug (optionally its department or category page): bio, followers, total listings for sale and the first 40 listings in Grailed's default order, facets, price range and related pages. Designer pages ignore sort: use Search Listings with Designers for other orders and deeper pages. ${PRICES} An unknown designer is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'A designer page by slug',
 				routing: request('/api/v1/grailed/designer'),
 			},
 			{
 				name: 'Get Designers',
 				value: 'designers',
 				action: 'Get grailed designers',
-				description: `Every designer in Grailed's directory (about 7,300) with ID, name, slug and listing count, optionally filtered by name. name is the Designers filter of Search Listings, slug the input of Get Designer. ${BILL} Costs 1 credit.`,
+				description: "Every designer in Grailed's directory",
 				routing: request('/api/v1/grailed/designers'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a grailed listing',
-				description: `One listing by ID or link: status, price, price drops, sold price and the shipping the buyer paid on a sold listing (as shown by Grailed), size, condition, designers, category, photos, measurements, shipping per buyer region, the seller's public stats, and on a sold listing the rating, note, tags and date left for the sale (never who left it). ${PRICES} ${PRIVACY} A removed listing is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One listing by ID or link',
 				routing: request('/api/v1/grailed/listing'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a grailed seller',
-				description: `A seller's public profile stats by seller ID, listing ID or link: location, joined, sold count, rating average and count, rating tags, total bought and sold, listings for sale, followers, badges, trusted partner and managed seller flags, vacation. By seller ID the stats are read from the seller's latest rated sale: a seller with no rated sales is a charged 404 (give a listing ID instead). ${PRIVACY} ${BILL} Costs 1 credit.`,
+				description: "A seller's public profile stats by seller ID, listing ID or link",
 				routing: request('/api/v1/grailed/seller'),
 			},
 			{
 				name: 'Get Seller Listings',
 				value: 'sellerListings',
 				action: 'Get grailed seller listings',
-				description: `A seller's listings for sale by seller ID, listing ID or link: the first 30 in Grailed's own order and the total (there is no next page). When the listing given is itself for sale Grailed leaves it out of the list and the total. ${PRICES} ${PRIVACY} ${BILL} Costs 1 credit by listing ID or URL, 2 by seller ID.`,
+				description: "A seller's listings for sale by seller ID, listing ID or link",
 				routing: request('/api/v1/grailed/seller-listings'),
 			},
 			{
 				name: 'Get Seller Sales',
 				value: 'sellerSales',
 				action: 'Get grailed seller sales',
-				description: `A seller's rated sales, newest first, 25 per page, as shown on the seller's feedback: rating (1-5), note, tags, date and the listing that sold, with its sold price shipping included as this feed shows it. Sales without a rating do not appear; who left a rating is never returned. An unknown seller is a charged 404. ${BILL} Costs 1 credit per page.`,
+				description: "A seller's rated sales, newest first, 25 per page, as shown on the seller's feedback",
 				routing: request('/api/v1/grailed/seller-sales'),
 			},
 			{
 				name: 'Get Similar Listings',
 				value: 'similar',
 				action: 'Get similar grailed listings',
-				description: `Up to 30 listings Grailed shows as similar to one listing (by ID or link; sold listings too). ${PRICES} An unknown listing is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'Up to 30 listings Grailed shows as similar to one listing',
 				routing: request('/api/v1/grailed/similar'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search grailed listings',
-				description: `Listings for sale by keyword and / or filters (designers, category, size, condition, department, strata, ships from, badges, price range) with Grailed's sorts: 40 per page, up to 25 pages (1,000 results per query, as on Grailed), with Grailed's total and facets. Sold listings are not searchable (Grailed requires sign-in). ${PRICES} ${PRIVACY} ${BILL} Costs 1 credit for pages 1-5, 2 for 6-10, 3 for 11-15, 4 for 16-20, 5 for 21-25.`,
+				description: "Listings for sale by keyword and / or filters with Grailed's sorts",
 				routing: request('/api/v1/grailed/search'),
 			},
 		],

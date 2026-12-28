@@ -13,15 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const PAGE_TIMEOUT = 270000;
 const FAST_TIMEOUT = 120000;
 
-const SITE =
-	'Magazine Luiza (magazineluiza.com.br, Magalu, the Brazilian retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const TWO =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits (credits_used says what was charged).';
-const PRICES =
-	"price is the card price, list_price the regular price when a lower one applies, pix_price and pix_discount_percent the price paid by Pix (Brazil's instant payment).";
-const GRID =
-	'40 a page (sponsored cards flagged), pages 1 to 25: page, page_size, total, total_pages, has_more, count, sponsored_count, sort, items (position, product_id for Get Product and Get Reviews, title, reference, brand, URL, image, available, sponsored, price, list_price, discount_percent, pix_price, pix_discount_percent, installment, seller with ID, name and is_magalu, rating, review_count, coupon, deal_starts_at, deal_ends_at, badges, tags, variants), facets (slug, label, values with counts; send back in Brand, Seller, Promotion or Attributes), price_range, rating_range and filters_applied.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -164,56 +155,56 @@ export const magaluOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get magalu category products',
-				description: `One ${SITE} category listing (a department or a subcategory) by path or link, sorted and filtered like Search Products: path, URL, category (name, canonical_url, breadcrumbs) and ${GRID} ${PRICES} An unknown category is a charged not-found. Captured 2026-11-27: the Geladeira Refrigerador subcategory sorted Best Sellers held 616 products. ${TWO}`,
+				description: 'One Magazine Luiza category listing by path or link',
 				routing: request('/api/v1/magalu/category', PAGE_TIMEOUT),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get magalu deals',
-				description: `One ${SITE} deal selection: the daily deals (ofertasdodia, default) or a campaign selection (blackfriday2026 ...), sorted and filtered like Search Products; each card carries its deal timer (deal_starts_at, deal_ends_at) and coupon where the site shows them: selection, URL, selection_info and ${GRID} ${PRICES} An unknown selection is a charged not-found. Captured 2026-11-27: ofertasdodia held 353 deals, one running to 2026-11-30T09:59:59-03:00 with a 30 BRL coupon. ${TWO}`,
+				description: 'One Magazine Luiza deal selection',
 				routing: request('/api/v1/magalu/deals', PAGE_TIMEOUT, true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a magalu product',
-				description: `One ${SITE} product by ID or link: title, reference, brand, URL, category, breadcrumbs, available (no stock units), price, list_price, discount_percent, pix_price, pix_discount_percent, best_installment, payment_methods (Luiza Ouro, card brands and Pix with every plan), coupons, deal_starts_at, deal_ends_at, max_checkout_quantity, minimum_order_quantity, badges, seller (ID, name, legal_name, CNPJ, is_magalu, seller_since, score, total_sales, answer_rate, city, state), rating, review_count, variants, images, specs and questions with answers (no names). ${PRICES} No GTIN; shipping by CEP and store pickup are not available. An unknown product is a charged not-found. Captured 2026-11-27: the LG Frost Free Smart Inverse 462L at 3893.68 BRL by card or 3699 BRL by Pix, sold by Magalu. ${TWO}`,
+				description: 'One Magazine Luiza product by ID or link',
 				routing: request('/api/v1/magalu/product', PAGE_TIMEOUT),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get magalu reviews',
-				description: `Reviews of one ${SITE} product, in 4 sorts, up to 50 a page: rating, review_count, comment_count, star_distribution, aspect_ratings, summary (Magalu's own summary of the reviews, as given), page, total, total_pages and reviews (review_id, rating, title, text, submitted_at, variant, aspects, SKU, images, videos). No reviewer names; no star filter. An unknown product is a charged not-found. Captured 2026-11-27: product 238058800 rated 4.8 from 1240 ratings, 620 written reviews. ${TWO}`,
+				description: 'Reviews of one Magazine Luiza product, in 4 sorts, up to 50 a page',
 				routing: request('/api/v1/magalu/reviews', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get magalu search suggestions',
-				description: `The ${SITE} search suggestions for the start of a search: query, count and suggestions (position, term), up to 10 as the site gives them (it can answer none). Failed calls and refused inputs are not charged. Costs 2 credits (credits_used says what was charged).`,
+				description: 'The Magazine Luiza search suggestions for the start of a search',
 				routing: request('/api/v1/magalu/suggestions', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a magalu store',
-				description: `One Magazine Luiza store by store number or link: store_id, name, street_address, city, state, CEP (Brazilian postal code), phone, URL and opening_hours (as the store page gives them; null when it gives none). No coordinates. An unknown store is a charged not-found. Captured 2026-11-27: store 1000, Loja Itaberaba in Sao Paulo, CEP 02739000. ${TWO}`,
+				description: 'One Magazine Luiza store by store number or link',
 				routing: request('/api/v1/magalu/store', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get magalu stores',
-				description: `The physical Magazine Luiza stores in one Brazilian state (UF), optionally one city, in the site's order: state, city, state_total, city_count, count and stores (store_id for Get Store, name, city, neighborhood, state, URL). Address, CEP and phone come from Get Store; store hours, coordinates, search by CEP, store pickup and store stock are not published. Captured 2026-11-27: state SP listed 513 stores, 235 in Sao Paulo city. ${TWO}`,
+				description: 'The physical Magazine Luiza stores in one Brazilian state',
 				routing: request('/api/v1/magalu/stores', FAST_TIMEOUT),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search magalu products',
-				description: `${SITE} keyword search in the site's 8 sorts, filtered by brand, seller (Magalu or a marketplace seller), price range, minimum rating, Black Friday promotion, promotion and attribute facets: query, term, URL and ${GRID} ${PRICES} No results is an empty answer. Captured 2026-11-27: geladeira frost free counted 1000 results over 25 pages, the first at 3893.68 BRL by card or 3699 BRL by Pix, rated 4.8 from 1240 reviews. ${TWO}`,
+				description: "Magazine Luiza keyword search in the site's 8 sorts",
 				routing: request('/api/v1/magalu/search', PAGE_TIMEOUT),
 			},
 		],

@@ -14,17 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const NAME = 'Nike (nike.com, including Jordan Brand)';
-const PRICES =
-	'Price and full_price as Nike shows them; discount_percent as Nike gives it. Prices are per storefront, in its own currency, and differ between markets (also inside the euro zone); no store prices.';
-const ITEM =
-	"items with style_color (for Get Product, Get Reviews and Get Release), name, subtitle, color, price, full_price, discount_percent, currency, product_type, image, URL, badge, promotions (Nike's offer text with its start and end dates) and colorways";
-const LIST =
-	"plus market, total and total_pages (as Nike gives them), facets (each option's filter is what Filter Tokens takes) and categories (each path is what Get Category Products takes). First page only: the 24 product groups Nike's page shows first.";
-const LAUNCH =
-	'per launch item style_color, name, price, full_price, currency, release_start, method (LINE or DRAW, as Nike labels it), entry_start, entry_end, launch_status, thread (slug, title, URL) and sizes with size, GTIN, level (HIGH, MEDIUM, LOW or OOS as Nike gives it) and available';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 const IS_STYLE = '/^[a-z0-9]{5,10}-[a-z0-9]{3}$/i.test(String($value).trim())';
 const MARKET_OPS = ['search', 'product', 'category', 'brand', 'deals'];
@@ -158,56 +147,56 @@ export const nikeOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get nike brand products',
-				description: `Jordan Brand, ACG or Nike SB products on any ${NAME} storefront, sorted and filtered. Returns ${ITEM}, ${LIST} ${PRICES} ${ONE}.`,
+				description: 'Jordan Brand, ACG or Nike SB products on any Nike storefront, sorted and filtered',
 				routing: request('/api/v1/nike/brand'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get nike category products',
-				description: `One ${NAME} listing by path token or link (men's shoes, running, a collection, ...), sorted and filtered by up to 6 facet tokens: ${ITEM}, ${LIST} ${PRICES} A listing with no products is a charged not-found. ${ONE}.`,
+				description: 'One Nike listing by path token or link, sorted and filtered by up to 6 facet tokens',
 				routing: request('/api/v1/nike/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get nike deals',
-				description: `The Sale listing of ${NAME} on any storefront, optionally for one gender or one category, sorted and filtered (e.g. by discount band). Returns ${ITEM}, ${LIST} ${PRICES} ${ONE}.`,
+				description: 'The Sale listing of Nike on any storefront',
 				routing: request('/api/v1/nike/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a nike product',
-				description: `One ${NAME} product by style color or link, on any storefront: price, full_price, discount_percent, every size with its GTIN and Nike's status (sizes, not stock levels: Nike's product page shows no stock), colorways with their prices, status, release_type, launch dates, member_product and by_you flags, features, details and images. ${PRICES} A launch-only product answers a charged not-found pointing to Get Release. ${ONE}.`,
+				description: 'One Nike product by style color or link, on any storefront',
 				routing: request('/api/v1/nike/product'),
 			},
 			{
 				name: 'Get Release',
 				value: 'release',
 				action: 'Get a nike release',
-				description: `One launch of ${NAME}'s launch calendar by style color, thread slug or link (past launches too, back to 2022): thread and ${LAUNCH}. Not on Vietnam, China or Japan in English. An unknown launch is a charged not-found. ${ONE}.`,
+				description: "One launch of Nike's launch calendar by style color, thread slug or link",
 				routing: request('/api/v1/nike/release'),
 			},
 			{
 				name: 'Get Releases',
 				value: 'releases',
 				action: 'Get the nike release calendar',
-				description: `${NAME}'s launch calendar (the upcoming, feed or in stock tab) on a storefront: ${LAUNCH}. Size levels are as Nike gives them; before a launch Nike can show LOW on every size. Not on Vietnam, China or Japan in English. Read-only launch data: no entry or purchase. ${ONE}.`,
+				description: "Nike's launch calendar on a storefront",
 				routing: request('/api/v1/nike/releases', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get nike reviews',
-				description: `The review summary of one ${NAME} product by style color or link (www.nike.com storefronts): total_reviews, average_rating, average_size_rating, average_comfort_rating, review_summary (Nike's own summary, where Nike shows one) and the 3 newest reviews Nike's page shows (heading, rating, created_at, text, verified_purchase; no reviewer names). No paging. ${ONE}.`,
+				description: 'The review summary of one Nike product by style color or link',
 				routing: request('/api/v1/nike/reviews'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search nike products',
-				description: `Search ${NAME} by keywords or a style color on any of its storefronts, sorted (featured, newest, price high or low) and filtered by one facet token: ${ITEM}, ${LIST} ${PRICES} Not available: store locator, in-store or pickup stock, stock levels for regular products, review paging, search suggestions, pages past the first, member prices, gift cards, Nike Factory store prices, Converse, checkout. ${ONE}.`,
+				description: 'Search Nike by keywords or a style color on any of its storefronts',
 				routing: request('/api/v1/nike/search'),
 			},
 		],

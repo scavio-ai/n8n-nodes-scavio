@@ -7,10 +7,6 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Comma-separated text -> string array, blanks dropped.
 const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
-// Price fields every listing, product and batch-price answer carries.
-const PRICES =
-	'price, regular price, on-sale and clearance flags, sale price with end date, public coupon price, code and expiry, Inside Track Club member price and the compare-at price Harbor Freight quotes. Prices are national';
-
 // Listing options shared by Search Products and Find Clearance Items.
 const brandOption: INodeProperties = {
 	displayName: 'Brand',
@@ -74,7 +70,7 @@ export const harborFreightOperations: INodeProperties[] = [
 				value: 'clearance',
 				action: 'Find harbor freight clearance items',
 				description:
-					"Harbor Freight clearance items, optionally narrowed by keyword, category or brand, in the same shape as Search Products: each item's clearance price and end date are in sale. Costs 1 credit.",
+					'Harbor Freight clearance items',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/clearance' } },
 			},
 			{
@@ -82,7 +78,7 @@ export const harborFreightOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find harbor freight stores',
 				description:
-					'Harbor Freight stores near a ZIP code, city and state, or coordinates, nearest first: store number, name, address, phone, coordinates, distance in miles, status, opening date and hours. Costs 1 credit.',
+					'Harbor Freight stores near a ZIP code, city and state, or coordinates, nearest first',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/stores' } },
 			},
 			{
@@ -90,21 +86,21 @@ export const harborFreightOperations: INodeProperties[] = [
 				value: 'availability',
 				action: 'Get harbor freight availability',
 				description:
-					'In-store stock for up to 20 items at chosen stores, or at the stores nearest a ZIP code or coordinates. Per store and item: stock status (in_stock, limited, out_of_stock or not_carried), aisle and a nearby store that has it. Stock is a status from a daily snapshot (inventory_updated_at), not a unit count. Costs 1 credit.',
+					'In-store stock for up to 20 items at chosen stores',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/availability' } },
 			},
 			{
 				name: 'Get Prices',
 				value: 'prices',
 				action: 'Get harbor freight prices',
-				description: `Current prices for up to 50 item numbers in one call: ${PRICES}. Unknown item numbers are listed in not_found. Costs 1 credit.`,
+				description: 'Current prices for up to 50 item numbers',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/prices' } },
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a harbor freight product',
-				description: `One Harbor Freight product by item number, ID or URL: title, brand, UPC, ${PRICES}. Plus rating, review count, badges, description, highlights, the full specification table, warranty, shipping notes, owner's manuals, images and variants. Costs 1 credit.`,
+				description: 'One Harbor Freight product by item number, ID or URL',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/product' } },
 			},
 			{
@@ -112,14 +108,14 @@ export const harborFreightOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get harbor freight reviews',
 				description:
-					"Customer reviews for one item, newest first: title, text, star rating, author, review and purchase dates, incentivized flag, helpful votes and the reviewer's answers (would recommend, what they liked), plus the item's average rating and total review count. Costs 1 credit.",
+					'Customer reviews for one item, newest first',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/reviews' } },
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search harbor freight products',
-				description: `Search Harbor Freight by keyword or category, with brand and clearance filters: item number, ID, title, brand, URL, image, ${PRICES}. Plus badges, rating, review count, in-store-only and online-only flags, total results and facets. When a keyword maps to a category page, redirect carries that category's results. Costs 1 credit.`,
+				description: 'Search Harbor Freight by keyword or category, with brand and clearance filters',
 				routing: { request: { method: 'POST', url: '/api/v1/harborfreight/search' } },
 			},
 		],

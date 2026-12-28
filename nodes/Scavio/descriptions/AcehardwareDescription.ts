@@ -16,17 +16,8 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const NAME = 'Ace Hardware (acehardware.com, the US hardware cooperative)';
-const LISTING =
-	"Listing prices are the price Ace shows in its listing (price_list per item; CORP is Ace's online price), not a store's price: for one store's price use Get Product with a store number.";
-const ITEM =
-	'items with product_code (for Get Product and Get Store Stock), name, brand, URL, image, price, original_price, list_price, sale_price, discount_percent, msrp, price_list, UPC, rating, review_count, Special Offers labels and fulfilment';
-const LIST =
-	'plus title, total, page, page_size, total_pages, facets (each value carries the filter Filters takes) and subcategories.';
 const STORE_HINT =
 	'A 5-digit Ace store number (e.g. 18250 or 03085), shown in every Ace store page link (acehardware.com/store-details/NUMBER). There is no store search by ZIP or city.';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (occasionally 2; credits_used says what was charged).`;
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const pageOption: INodeProperties = {
@@ -153,77 +144,77 @@ export const acehardwareOperations: INodeProperties[] = [
 				name: 'Find Nearest Stores',
 				value: 'stores',
 				action: 'Find the ace hardware stores nearest a store',
-				description: `The 25 ${NAME} stores Ace lists as nearest an Ace store (Ace has no public store search by ZIP or city), with store_id; with details, each one's name, address, phone, coordinates, distance_miles, hours, services and features. An unknown store number is a charged not-found. ${CHARGE} Costs 1 credit without details; with details 1 lookup per store (25 stores 6 credits).`,
+				description: 'The 25 Ace Hardware stores Ace lists as nearest an Ace store, with store_id',
 				routing: request('/api/v1/acehardware/stores'),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get ace hardware brand products',
-				description: `One brand's products on ${NAME} by slug or link, sorted, filtered and paged: ${ITEM}, ${LIST} Without a brand: Ace's brand index (about 5,700 brands, 500 a page, filtered by a name). An unknown brand is a charged not-found. ${LISTING} ${ONE}`,
+				description: "One brand's products on Ace Hardware by slug or link, sorted, filtered and paged",
 				routing: request('/api/v1/acehardware/brand', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get ace hardware categories',
-				description: `${NAME}'s departments and their categories (two levels), or one department's: category_id, name, URL (for Get Category Products), product_count and children. An unknown path is a charged not-found. ${ONE}`,
+				description: "Ace Hardware's departments and their categories, or one department's",
 				routing: request('/api/v1/acehardware/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get ace hardware category products',
-				description: `One ${NAME} category's products by link, path or ID, sorted, filtered and paged: ${ITEM}, ${LIST} A department page answers no items with its subcategories. A wrong path is a charged not-found. ${LISTING} ${ONE}`,
+				description: "One Ace Hardware category's products by link, path or ID, sorted, filtered and paged",
 				routing: request('/api/v1/acehardware/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get ace hardware deals',
-				description: `${NAME}'s sales and specials list, sorted, filtered and paged, plus Ace's site-wide promotions (title, details, promo code, starts, ends): ${ITEM}, ${LIST} ${LISTING} ${ONE}`,
+				description: "Ace Hardware's sales and specials list, sorted, filtered and paged",
 				routing: request('/api/v1/acehardware/deals', true),
 			},
 			{
 				name: 'Get Paint Colors',
 				value: 'paintColors',
 				action: 'Get ace hardware paint colors',
-				description: `${NAME}'s paint colour list (about 5,300 colours: Benjamin Moore, Clark+Kensington, Magnolia Home) with code, name, brand, hex, RGB, families and collections, filtered by name or code, family, brand or collection and paged. ${CHARGE} Costs 1 credit (occasionally 2; credits_used says what was charged).`,
+				description: "Ace Hardware's paint colour list",
 				routing: request('/api/v1/acehardware/paint-colors', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an ace hardware product',
-				description: `One ${NAME} product in full by item number or link, priced for an Ace store if you send one. Ace stores are independently owned and operated, and the same item can be priced differently at different stores (Ace's terms: pricing varies by location). Returns priced_for (the store and price list Ace priced it from; CORP is Ace's online price), price, list and sale price, msrp (as Ace gives it; it can be below a store's price), promotions, UPC, specifications, measurements, images, assembly options, fulfilment, rating and review_count (no review text). An unknown product is a charged not-found. ${CHARGE} Costs 2 credits with or without a store.`,
+				description: 'One Ace Hardware product in full by item number or link',
 				routing: request('/api/v1/acehardware/product'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an ace hardware store',
-				description: `One ${NAME} store by store number: name, address, phone, coordinates, hours, services, departments, brands, programs, features (pickup, curbside, delivery, assembly, propane, Benjamin Moore, Ace Rewards), price zones, the 25 nearest store numbers and same-owner stores. No owner or staff names. An unknown store number is a charged not-found. ${ONE}`,
+				description: 'One Ace Hardware store by store number',
 				routing: request('/api/v1/acehardware/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get ace hardware store stock',
-				description: `Exact units on hand as ${NAME} reports them, for one product at up to 25 Ace stores, or at one store and the 25 stores Ace lists as nearest to it (Nearby): per store units_in_stock, soft_units, in_stock, the shelf location_code and the regional distribution centre's units, plus in_stock_count and total_units. Ace answers 0 for a store number or product it does not know, exactly as for one out of stock. Stock is as Ace reports it, not a promise. ${CHARGE} Costs 1 credit per 5 stores (1 store 1, 25 stores 5; Nearby 6).`,
+				description: 'Exact units on hand',
 				routing: request('/api/v1/acehardware/store-stock'),
 			},
 			{
 				name: 'Get Weekly Ad',
 				value: 'weeklyAd',
 				action: 'Get an ace hardware store weekly ad',
-				description: `One ${NAME} store's weekly ad, page by page: title, valid_from, valid_to, ad_group (for later pages), total_pages and items with heading, title, price_text, details, the Ace item numbers each tile names and image. Prices and details are in the ad's words. An unknown store number is a charged not-found. ${ONE}`,
+				description: "One Ace Hardware store's weekly ad, page by page",
 				routing: request('/api/v1/acehardware/weekly-ad'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search ace hardware products',
-				description: `Search ${NAME} by keywords, an Ace item number or a UPC, sorted, filtered (brand, Special Offers, any facet) and paged (15-200 a page): ${ITEM}, ${LIST} redirected_to names the category or product Ace sent the search to. ${LISTING} Not available: review text, search suggestions, ZIP store search, price history, Ace Rewards member prices, checkout. ${CHARGE} Costs 2 credits (3 when Ace redirects the search to a category and the list options are applied to it).`,
+				description: 'Search Ace Hardware by keywords, an Ace item number or a UPC',
 				routing: request('/api/v1/acehardware/search'),
 			},
 		],

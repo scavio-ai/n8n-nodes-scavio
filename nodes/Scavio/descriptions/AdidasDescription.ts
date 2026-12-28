@@ -15,14 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = 'adidas (adidas.com, the US store), US only, prices in USD.';
-const TWO = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits.';
-const PRICES =
-	"Prices are as shown by adidas: the standard (list) price, the sale price it sells at today (the same figure when the item is not on sale) and the site's own sale percentage text. Scavio computes no saving. A member-only or app-only price is never returned as a price.";
-const ROW =
-	"article number (product ID), model number (model ID), name, subtitle, URL, image, standard price, sale price, sale percentage, badge, division, category, sport, rating, rating count, orderable and preorderable flags, online-from and preview-to dates, flash sale and personalizable flags, extra checkout options, color count, color articles and available sizes";
-const GRID = `48 per page, with the total (the site's own count), total pages, has more, the page title, breadcrumbs, the filters the site applied, the filters sent, the facets (param, title, type, multiselect, options with param, value, label, count and selected; send an option's param and value back in Filters exactly as given) and the sorts; one row per item (${ROW}). Online units per size: Get Availability`;
-const FAST = 'Usually answers in 2 to 7 seconds.';
 const ARTICLE_OPS = ['product', 'availability'];
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -97,56 +89,56 @@ export const adidasOperations: INodeProperties[] = [
 				name: 'Get Availability',
 				value: 'availability',
 				action: 'Get adidas online stock per size',
-				description: `Online stock per size of one article by article number or link: the article's status, extra checkout options and every size with its SKU, size, the site's own status (such as IN_STOCK or NOT_AVAILABLE) and adidas' own online units, exact below 15. The site caps the figure at 15: a size at the cap has empty online units, online units text 15+ and the capped flag true (at least 15 units, never a plain 15). Units are adidas' own figures, never derived or totalled by Scavio. A store's exact units of one size: Get Store Stock with the size's SKU. An unknown article is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: 'Online stock per size of one article by article number or link',
 				routing: request('/api/v1/adidas/availability'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get adidas category products',
-				description: `The items of one category page by path or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} A path that is not one of the site's category pages is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: 'The items of one category page by path or link',
 				routing: request('/api/v1/adidas/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get adidas sale products',
-				description: `The site's own Sale page: every item adidas has on sale with its standard price, sale price and sale percentage as shown. Narrow it with the site's own filters (such as division, sale percentage or color); sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${FAST} ${SITE} ${TWO}`,
+				description: "The site's own Sale page",
 				routing: request('/api/v1/adidas/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an adidas product',
-				description: `One article by article number or link as the site gives it: model number, base model number, name, subtitle, URL, brand, color, gender, category, sport, franchise, product line, product type, fit, materials, closure, partners, breadcrumbs, current price, standard price, sale price and discount text, on-sale and outlet flags, other price types (names only), badges, promo callouts as shown, orderable flag, max order quantity, the site's own launch flags (flash sale, preview, waiting room, special launch), member flags as given, highlights, images, every size with its SKU and GTIN, and the model's other colors with their standard price. Prices are as shown by adidas and Scavio computes no saving; a member-only or app-only price is never returned as a price (when the current price differs from both the standard and the sale price, it is empty, with a note). Reviews: Get Reviews with the model number. An unknown article is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: 'One article by article number or link',
 				routing: request('/api/v1/adidas/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get adidas reviews',
-				description: `A model's reviews, newest or most helpful first, 1 to 10 per call with offset paging, with the site's own total (which can include English reviews from its other storefronts) and has more: review ID, title, text, rating, rating range, recommended, date, date text, locale, color, badges, incentivized and verified purchaser flags, helpful and unhelpful votes, photo count and response count. Reviewer names and the site's AI-written review summary are never returned. ${FAST} ${SITE} ${TWO}`,
+				description: "A model's reviews, newest or most helpful first, 1 to 10 per call",
 				routing: request('/api/v1/adidas/reviews'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get adidas store stock',
-				description: `The status (such as IN_STOCK, LOW_ON_STOCK or OUT_OF_STOCK) and exact units of one size, by SKU, at one store, by store ID, as adidas gives them. Units are adidas' own figure exactly as given, never derived or totalled by Scavio. Store IDs: Get Stores; SKUs: Get Availability or Get Product. A store or SKU without a stock record is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: 'Status and units of one size at one adidas store',
 				routing: request('/api/v1/adidas/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get adidas stores',
-				description: `Up to 20 adidas stores nearest a US ZIP code (from its center) or a point, as the site's own store finder lists them (Originals, Outlet and concept stores among them): store ID, name, street, city, published phone, latitude, longitude, the site's own distance in km, store features and weekly hours (24-hour times). Send a store ID to Get Store Stock. ${FAST} ${SITE} ${TWO}`,
+				description: 'Up to 20 adidas stores nearest a US ZIP code or a point',
 				routing: request('/api/v1/adidas/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search adidas products',
-				description: `Keyword search with the site's own order or its four sorts (price low to high and high to low, newest, top sellers) and its own filters with counts, ${GRID}. Also returns the keyword the site searched and its own match pass. Send an article number to Get Product or Get Availability, a model number to Get Reviews. ${PRICES} ${FAST} ${SITE} ${TWO}`,
+				description: 'Search adidas by keyword',
 				routing: request('/api/v1/adidas/search'),
 			},
 		],

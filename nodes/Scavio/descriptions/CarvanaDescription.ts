@@ -13,17 +13,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST = 'Carvana (carvana.com, the US online used-car retailer)';
-const NAME = 'Carvana';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const TILE =
-	"items with vehicle_id (what Get Vehicle takes), stock_number, URL, year, make, model, model_variant, trim, kbb_trim, colours, body_style, mileage, mpg, fuel_type, seats, horsepower, price, kbb_value (the Kelley Blue Book value Carvana shows next to the price), msrp, market_adjustment, previous_price, price_updated_at, shipping_cost (0 = free), tags (Carvana's labels such as Great Deal and New Price), purchase_pending, purchase_type, offering, remaining warranty and image";
-const LOCATION =
-	"Inventory is national; the location changes shipping costs and delivery flags, not which vehicles exist. There is no ZIP targeting: set City (one of Carvana's own city pages), else the location is the one Carvana sets for the visit (location.source says which).";
-const NOT_AVAILABLE =
-	'Not available: ZIP targeting, keyword search, a minimum-mileage filter, new vehicles (Carvana lists used vehicles), delivery or shipping quotes for an address, monthly payments, taxes and fees, VINs, dealers (Carvana is the seller) and price trends.';
-const MARKET = 'US only, prices in USD, before taxes, title, registration and fees.';
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 
 type Pairs = Array<[string, string]>;
@@ -157,7 +146,7 @@ const searchOptions: INodeProperties[] = sorted([
 		name: 'carvanaSearchIncludeFacets',
 		type: 'boolean',
 		default: false,
-		description: "Whether to also return counts per filter value, the makes, and the make's models with their trims (still 1 credit)",
+		description: "Whether to also return counts per filter value, the makes, and the make's models with their trims",
 		routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 	},
 ]);
@@ -174,42 +163,42 @@ export const carvanaOperations: INodeProperties[] = [
 				name: 'Get Lineup',
 				value: 'make',
 				action: 'Get a carvana make lineup',
-				description: `One make's model lineup on ${FIRST}: make, name, URL, summary, count and models with model (the name Search Vehicles takes), slug, URL, tagline, in_stock, body_types and image. Captured 2026-11-26: Toyota with 27 models, the 4Runner with 334 in stock. An unknown make is a charged not-found. ${ONE}.`,
+				description: "One make's model lineup on Carvana",
 				routing: request('/api/v1/carvana/make'),
 			},
 			{
 				name: 'Get Makes',
 				value: 'makes',
 				action: 'Get carvana makes',
-				description: `Every make in the inventory of ${FIRST} with its in-stock count: count, total_in_stock, makes with make (the name Search Vehicles takes) and in_stock, and location. Captured 2026-11-26: 40 makes, 90664 vehicles in stock. ${ONE}.`,
+				description: 'Every make in the inventory of Carvana with its in-stock count',
 				routing: request('/api/v1/carvana/makes', true),
 			},
 			{
 				name: 'Get Model Year Guide',
 				value: 'model-guide',
 				action: 'Get a carvana model year guide',
-				description: `Carvana's research page for one model year, from ${FIRST}: summary, generation, in_stock, owner rating, rating_count, star_counts, what changed that year, engine / transmission / drivetrain by trim, other specs, trims in stock, the owner reviews the page shows (no names), next year, FAQ and sources. ${NAME} says its owner ratings come from Strategic Vision owner surveys. Captured 2026-11-26: the 2021 Toyota RAV4 rated 4.3 from 1404 ratings, 149 in stock. An unknown year, make or model is a charged not-found. ${ONE}.`,
+				description: "Carvana's research page for one model year",
 				routing: request('/api/v1/carvana/model-guide'),
 			},
 			{
 				name: 'Get Trims',
 				value: 'trims',
 				action: 'Get carvana trims',
-				description: `Carvana's trim guide for one model, from ${FIRST}: summary, count and trim groups with trims, description, best_for, highlights, attributes, in_stock and image, plus FAQ and sources. Captured 2026-11-26: Toyota RAV4 in 7 trim groups. An unknown make or model is a charged not-found. ${ONE}.`,
+				description: "Carvana's trim guide for one model",
 				routing: request('/api/v1/carvana/trims'),
 			},
 			{
 				name: 'Get Vehicle',
 				value: 'vehicle',
 				action: 'Get a carvana vehicle',
-				description: `One vehicle of ${FIRST} by vehicle ID or link: price, previous_price, price_updated_at, kbb_value, fair_market_value, msrp, market_adjustment, mileage, colours, powertrain, dimensions, warranty (factory terms and what remains), in-service date and miles, keys, prior use, recalls, AutoCheck accident flag, highlights (Carvana's labels with their CARFAX / AutoCheck basis text as given), the inspection checklist, imperfections with photos, features, packages, options, ai_summary (Carvana's AI-written text, labelled), hub, sale status and images. Captured 2026-11-26: a 2019 Ford F-150 XLT SuperCab at 21990 USD (previously 22590), KBB value 23600, 93232 miles, prior use Lease. Monthly payments, shipping, taxes, fees and delivery dates are not included. No VIN. An unknown or sold vehicle is a charged not-found. ${ONE}.`,
+				description: 'One vehicle of Carvana by vehicle ID or link',
 				routing: request('/api/v1/carvana/vehicle'),
 			},
 			{
 				name: 'Search Vehicles',
 				value: 'search',
 				action: 'Search carvana vehicles',
-				description: `Search the used-car inventory of ${FIRST} by make and model (names as Carvana writes them), 24 vehicles a page, with six sorts and Carvana's filters (model year, price, maximum mileage, trims, drive types, colours, body styles, fuel types, Carvana's tags, free shipping): total, total_pages, has_more, filters_applied, ${TILE}, location (source, city, state, ZIP, delivery and pickup flags, miles to pickup, earliest delivery date) and, with Include Facets, facets. ${LOCATION} Captured 2026-11-26: Ford F-150 from 2019 tagged Great Deal, lowest price first: 578 vehicles, a 2019 F-150 XLT at 21990 USD with 93232 miles next to a KBB value of 23600. An unknown make or model is a charged not-found that lists Carvana's names. ${NOT_AVAILABLE} ${MARKET} ${ONE}.`,
+				description: 'Search the used-car inventory of Carvana by make and model, 24 vehicles a page',
 				routing: request('/api/v1/carvana/search', true),
 			},
 		],

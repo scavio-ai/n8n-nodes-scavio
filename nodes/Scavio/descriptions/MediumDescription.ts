@@ -24,7 +24,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get medium post',
 				description:
-					'One Medium story by link: full text and paragraphs, tags, clap, clapper and response counts, word count, author and publication. A member-only story comes with its public preview only. 2 credits; nothing found and failed calls are free.',
+					'One Medium story by link',
 				routing: request('/api/v1/medium/post'),
 			},
 			{
@@ -32,7 +32,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get medium profile',
 				description:
-					'A Medium author: name, bio, follower and following counts, avatar, and whether they are in the Partner Program. 2 credits; nothing found and failed calls are free.',
+					'A Medium author',
 				routing: request('/api/v1/medium/profile'),
 			},
 			{
@@ -40,7 +40,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'publication',
 				action: 'Get medium publication',
 				description:
-					'A Medium publication: name, tagline, description, subscriber count, its own domain and who created it. 4 credits; nothing found and failed calls are free.',
+					'A Medium publication',
 				routing: request('/api/v1/medium/publication'),
 			},
 			{
@@ -48,7 +48,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'publicationPosts',
 				action: 'Get medium publication posts',
 				description:
-					'Stories of a Medium publication, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.',
+					'Stories of a Medium publication, newest first, 10 a page',
 				routing: request('/api/v1/medium/publication/posts'),
 			},
 			{
@@ -56,7 +56,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'tagPosts',
 				action: 'Get medium tag posts',
 				description:
-					'The latest stories under a Medium tag, 10 a page, with text, tags, clap and response counts and reading time. Stories come in every language. 1 credit; nothing found and failed calls are free.',
+					'The latest stories under a Medium tag, 10 a page',
 				routing: request('/api/v1/medium/tag/posts'),
 			},
 			{
@@ -64,7 +64,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get medium user posts',
 				description:
-					"An author's stories, newest first, 10 a page, with text, tags, clap and response counts and reading time. Member-only stories can be cut to the public preview. 1 credit; nothing found and failed calls are free.",
+					"An author's stories, newest first, 10 a page",
 				routing: request('/api/v1/medium/user/posts'),
 			},
 			{
@@ -72,7 +72,7 @@ export const mediumOperations: INodeProperties[] = [
 				value: 'searchTags',
 				action: 'Search medium tags',
 				description:
-					'Medium tags that match a keyword, 10 a page, with follower and story counts. 2 credits; nothing found and failed calls are free.',
+					'Medium tags that match a keyword, 10 a page, with follower and story counts',
 				routing: request('/api/v1/medium/search/tags'),
 			},
 		],

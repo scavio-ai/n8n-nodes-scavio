@@ -14,15 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'CarMax (carmax.com, the largest US used-car retailer, with 263 stores in 42 states and no-haggle prices)';
-const NAME = 'CarMax';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NO_VIN = 'No VIN is returned.';
-const LIST =
-	"cars with stock_number (what Get Listing and Get Photos take), URL, year, make, model, trim, body, price (CarMax's no-haggle price, USD), original_price and price_drop as CarMax gives them, mileage, colours, transmission, drivetrain, engine, horsepower, MPG, features, packages, prior uses, the store (ID, name, city, state), distance_miles from the ZIP, shipping (fee in USD to the ZIP, text, arrival, min and max days), model_rating (owner reviews of that model-year) and badges, plus total as CarMax reports it, has_more, applied (the filters CarMax applied), nearest_store and, with Include Facets, every filter value with its URL segment and count";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -268,7 +259,7 @@ const listOptions = (prefix: string): INodeProperties[] => [
 		type: 'boolean',
 		default: false,
 		description:
-			'Whether to also return every filter value with its URL segment and count (makes carry their models) and the year, price and mileage ranges with counts (still 1 credit)',
+			'Whether to also return every filter value with its URL segment and count (makes carry their models) and the year, price and mileage ranges with counts',
 		routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 	},
 ];
@@ -285,84 +276,84 @@ export const carmaxOperations: INodeProperties[] = [
 				name: 'Get Car Value',
 				value: 'car-value',
 				action: 'Get carmax car value',
-				description: `Recent ${NAME} instant offers for one model-year (e.g. 2019 Ford F-150), as CarMax shows them: offer_range (CarMax's range across recent offers), headline_range (the range CarMax's page headline states, which can differ), aggregate (low, high, offer_count), recent_offers (mileage, offer, offered_at, trim), trim_ranges, median_offer_history, median_offer_change and other_years. This is what CarMax offered for cars of that model-year, not an appraisal of any one car. Captured 2026-11-26: the 2019 Ford F150 showed 10 recent offers from 11000 to 20000 USD while the page headline stated $16,400-$25,400. An unknown make, model or year is a charged not-found. ${ONE}.`,
+				description: 'Recent CarMax instant offers for one model-year',
 				routing: request('/api/v1/carmax/car-value'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a carmax listing',
-				description: `One ${NAME} car in full by stock number or link: status, year, make, model, trim, body, engine, transmission, drivetrain, fuel, MPG, mileage, colours, price, price_reduced, previous_price, price drop date and text (as CarMax words it), badge, history (accident_count, owner_count, prior_uses), CarMax's callouts as given, highlights, warranties, features, specifications, reconditioning, the store, saleable, reserved, sold, save_count and the model review summary. Shipping depends on the buyer's ZIP: use Search Cars with a ZIP. Captured 2026-11-26: a 2026 Ford F150 STX at 44998 USD, lowered from 45998 USD on November 20, 2026. A stock number CarMax does not have (or a sold car) is a charged not-found. ${NO_VIN} ${ONE}.`,
+				description: 'One CarMax car in full by stock number or link',
 				routing: request('/api/v1/carmax/listing'),
 			},
 			{
 				name: 'Get Makes',
 				value: 'makes',
 				action: 'Get carmax makes',
-				description: `Every make ${FIRST} lists, with name and slug (60 makes, captured 2026-11-26). ${ONE}.`,
+				description: 'Every make CarMax lists, with name and slug',
 				routing: request('/api/v1/carmax/makes', true),
 			},
 			{
 				name: 'Get Models',
 				value: 'models',
 				action: 'Get carmax models',
-				description: `One make's models on ${NAME}, with name and slug (the model Search Cars and Get Car Value take). Captured 2026-11-26: Toyota had 46 models. An unknown make is a charged not-found. ${ONE}.`,
+				description: "One make's models on CarMax, with name and slug",
 				routing: request('/api/v1/carmax/models'),
 			},
 			{
 				name: 'Get Photos',
 				value: 'photos',
 				action: 'Get carmax photos',
-				description: `Every photo of one ${NAME} car by stock number or link: type (image or 360-exterior), name, category (Exterior, Interior), shot, thumbnail URL, URL (1600x1200) and a 16x9 URL. ${ONE}.`,
+				description: 'Every photo of one CarMax car by stock number or link',
 				routing: request('/api/v1/carmax/photos'),
 			},
 			{
 				name: 'Get Review Summary',
 				value: 'review-summary',
 				action: 'Get a carmax review summary',
-				description: `The owner-review summary of one model-year on ${NAME}: count, average, rounded_average, top_likes, top_dislikes and the star distribution. Captured 2026-11-26: the 2020 Ford F150 had 37 reviews, rounded average 4.5. A model-year with no reviews is a charged not-found. ${ONE}.`,
+				description: 'The owner-review summary of one model-year on CarMax',
 				routing: request('/api/v1/carmax/review-summary'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get carmax reviews',
-				description: `Owner reviews of one model-year on ${NAME} (e.g. 2022 Toyota RAV4), 10 a page, full depth, 5 sorts and an exact star filter: total_reviews, total_pages, average_rating, distribution, top_likes, top_dislikes and reviews (rating, title, recommends, pros and cons with aspect and comment, submitted_at, helpful votes, syndicated, the owner's vehicle year, mileage and time owned). No reviewer name or any reviewer identity is returned. A model-year with no reviews is a charged not-found. ${ONE}.`,
+				description: 'Owner reviews of one model-year on CarMax',
 				routing: request('/api/v1/carmax/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a carmax store',
-				description: `One ${NAME} store by ID: name, URL, address, phone, toll-free phone, coordinates, status, microstore and car-buying-center flags, hours, service hours, holiday hours, is_open_now, alert and fee_disclaimer (CarMax's price and fee terms for that store's state). An unknown ID is a charged not-found. ${ONE}.`,
+				description: 'One CarMax store by ID',
 				routing: request('/api/v1/carmax/store'),
 			},
 			{
 				name: 'Get Store Inventory',
 				value: 'store-inventory',
 				action: 'Get carmax store inventory',
-				description: `The cars on one ${NAME} store's lot, with the same filters, sorts and paging as Search Cars (no keyword, no radius): store_name and ${LIST}. Total is that store's lot count for the filters. Captured 2026-11-26: Toyota at store 7115, Texas Stadium (Irving), gave 71 cars. ${NO_VIN} ${ONE}.`,
+				description: "The cars on one CarMax store's lot",
 				routing: request('/api/v1/carmax/store-inventory'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get carmax stores',
-				description: `${NAME} stores near a US ZIP (nearest first, with distance_miles) or in a state or city: ID (what Get Store and Get Store Inventory take), name, address, phone, coordinates, status, microstore and car-buying-center flags, hours, service hours and holiday hours. Captured 2026-11-26: 75201 gave 5 stores, the nearest Texas Stadium (Irving) at 7 miles. ${ONE}.`,
+				description: 'CarMax stores near a US ZIP or in a state or city',
 				routing: request('/api/v1/carmax/stores'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get carmax suggestions',
-				description: `${NAME}'s make and model suggestions for the start of a name: name, type (make or model) and slug (the make or model Search Cars takes). Makes and models only, not trims. ${ONE}.`,
+				description: "CarMax's make and model suggestions for the start of a name",
 				routing: request('/api/v1/carmax/suggestions'),
 			},
 			{
 				name: 'Search Cars',
 				value: 'search',
 				action: 'Search carmax cars',
-				description: `Search the used-car inventory of ${FIRST} by make and model (F-150 and F150 both work), body type, keyword, facet filters, year, price and mileage ranges and max shipping fee, within a radius of a US ZIP (or nationwide), sorted 8 ways, up to 100 cars a page: ${LIST}. Captured 2026-11-26: Ford F-150 within 100 miles of 75201 gave 49 cars, among them a 2026 F150 STX at 44998 USD with 1971 miles, shipping fee 49 USD. ${NO_VIN} US only, USD. ${ONE}.`,
+				description: 'Search the used-car inventory of CarMax by make and model',
 				routing: request('/api/v1/carmax/search'),
 			},
 		],
@@ -448,7 +439,7 @@ export const carmaxFields: INodeProperties[] = [
 		placeholder: 'toyota',
 		displayOptions: show(['models']),
 		routing: { request: { body: { make: '={{ String($value).trim() }}' } } },
-		description: 'A make by name or slug (Get Makes lists them). An unknown make is a charged not-found.',
+		description: 'A make by name or slug (Get Makes lists them). An unknown make is a not-found.',
 	},
 
 	// -- Get Suggestions --

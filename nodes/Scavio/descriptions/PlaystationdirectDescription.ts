@@ -14,16 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "PlayStation Direct (direct.playstation.com, Sony's own US store); United States only, prices in USD.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	"Prices are in USD as shown by PlayStation Direct: the price it asks now and, while the store runs a promotion on an item, the regular price it shows beside it with the promotion's start and end dates (UTC), plus the store's own price text. Savings are never computed.";
-const STOCK =
-	"Stock status is the store's own (in stock, out of stock, coming soon) with its low-stock flag; the store shows no unit counts. The badge is the store's own (DEAL, EXCLUSIVE, COMING_SOON); a DEAL badge does not always come with a lower price.";
-const QUEUE =
-	'When the store holds visitors in its waiting room (its queue on busy release days), the answer is an uncharged 503: try again later.';
-const TIME = 'Usually 2 to 15 seconds; allow up to 60 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -48,14 +38,14 @@ export const playstationdirectOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a playstationdirect product',
-				description: `Up to 100 products by product code in one call, or one by its page link: the store, country, currency, requested, URL, count, the products (ID, name, overline, base product, price, regular price, price text, regular price text, promotion start and end, stock status, low-stock flag, purchasable, pre-order flag, release date and the store's release date text, the store's per-order limit (empty when it sets no number), sign-in-to-buy and PlayStation Plus flags, badge, primary category, category path with codes, compatibility notices), the codes the store does not know (not found) and notes. When no code is known the answer is a charged 404. ${PRICES} ${STOCK} ${QUEUE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'Up to 100 products by product code, or one by its page link',
 				routing: request('/api/v1/playstationdirect/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search playstationdirect products',
-				description: `What the store finds for the words typed, or the whole store when no words are sent (PS5 consoles, controllers, headsets, accessories, games, Certified Refurbished hardware and merchandise), up to 100 items a page: the store, country, currency, query, sort, filters sent, filters the store did not apply, page, page size, the store's total, page count, count, has more, the items (ID, name, URL, image, price, regular price, price text, regular price text, promotion start and end, stock status, low-stock flag, pre-order flag, release date, sign-in-to-buy and PlayStation Plus flags, badge, base product), the facets with counts (ID, name, multi-select, options with value, name, count and selected), the five sorts, the store's page for these words and notes. Send an item's ID to Get Product. ${PRICES} ${STOCK} ${QUEUE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'What the store finds for the words typed, or the whole store when no words are sent',
 				routing: request('/api/v1/playstationdirect/search'),
 			},
 		],

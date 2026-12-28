@@ -20,22 +20,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 45000, body: {} },
 });
 
-const SITE =
-	'The Works, the UK books, toys, games, jigsaws, stationery and crafts store. Scavio is not affiliated with The Works.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One market: the United Kingdom, prices in GBP.';
-const PRICES =
-	'Prices are as shown on theworks.co.uk: the price and, where the site prints them, the RRP or the earlier "Was" price (two different things) and the site\'s own "Save" line. Savings are never computed.';
-const IN_STORE =
-	'The Works describes itself as an in-store retailer: the site shows the range and its prices, and its product pages ask shoppers to check stock with their local store.';
-const TIME = 'Usually 1 to 8 seconds; allow up to 45 seconds.';
-const ITEM =
-	"EAN, name, link, image, price, RRP, was price and Save line as shown, whether the tile carries a multi-buy badge, the site's in-stock flag, and the stars and review count shown";
-const LISTING_RETURNS = `Returns the store, country, currency, site, the page type, the listing name, category path and ID, link, page, items per page, sort, the filters sent, the site's total, page count, count, whether there is a next page, the items (${ITEM}), the site's filters with their counts (each with the request field its values go in and its key) and notes.`;
-const LISTING_LIMITS =
-	"Up to 100 items a page (20 by default) and at most 500 pages; the total is the site's own count of matching items. Send an item's EAN to Get Product for the named multi-buy offers, the product information list and the category trail.";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Filters: one {name, value} row per value of the fixed collection, sent as {name: value} or {name: [values]} when a
 // name repeats. Each value is sent whole (never split on commas); rows with an empty name or value are dropped.
@@ -178,28 +162,28 @@ export const theworksOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find the works stores',
-				description: `The Works stores near a point (latitude and longitude in the UK or Ireland, within 15, 30, 50, 100 or 300 miles), in order of distance as the site's store finder lists them. Returns the store, country, site, the point, the radius in miles, count, the stores (store ID, name, link, address with city, county, postcode and country, latitude and longitude, the distance as shown and in miles where it is a figure, the store's own published phone number, the week's opening hours and the site's lines for holiday dates) and notes. A point with no store in range is an empty answer (charged). Stock per store is not returned. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'The Works stores near a point, in order of distance',
 				routing: request('/api/v1/theworks/stores'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a the works category',
-				description: `One The Works category (e.g. Books, Fiction Books, Jigsaw Puzzles, Art Paper) by its path, ID or link: the items it lists, sorted by the site's own order (default), best selling, new arrivals, name or price, optionally narrowed by the site's own filters (brand, multi-buy offer, format, genre, age, pieces) and a price range. ${LISTING_RETURNS} Sub-categories are the Categories filter's values (send one as the category ID). ${LISTING_LIMITS} An unknown category, or a page past the last, is a charged not-found. ${MARKET} ${PRICES} ${IN_STORE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One The Works category by its path, ID or link',
 				routing: request('/api/v1/theworks/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a the works product',
-				description: `One The Works item by EAN / ISBN or link. Returns the store, country, currency, site, EAN, item number, name, link, format and authors for a book, brand, price, RRP, was price and Save line as shown, the multi-buy offers the page names (e.g. 2 for £16 Jigsaw Puzzles), the site's in-stock flag, the page's product status and the stock line shown, the stars and review count, the Product Information list (ISBN, author, publisher, format, brand, pieces, sizes), features, the category trail, the category path, images and notes. Review texts and stock per store are not returned. An unknown EAN is a charged not-found. ${MARKET} ${PRICES} ${IN_STORE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One The Works item by EAN / ISBN or link',
 				routing: request('/api/v1/theworks/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search the works products',
-				description: `One page of The Works search results for keywords (a title, an author, a brand, a kind of item or an EAN / ISBN), sorted by the site's own order (default), best selling, new arrivals, name or price, optionally narrowed by category, price range or the site's own filters (brand, multi-buy offer, format, age, pieces). ${LISTING_RETURNS} ${LISTING_LIMITS} Where the site opens one of its categories for a keyword (e.g. jigsaw), the answer is that category's list with the page type category. A search that matches nothing is an empty answer (charged). ${MARKET} ${PRICES} ${IN_STORE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of The Works search results for keywords',
 				routing: request('/api/v1/theworks/search'),
 			},
 		],

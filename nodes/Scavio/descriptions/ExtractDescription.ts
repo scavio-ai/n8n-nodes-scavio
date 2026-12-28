@@ -12,8 +12,6 @@ const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boole
 // One URL per line or comma-separated -> string array, blanks dropped.
 const splitUrls = '={{ String($value).split(/[\\n,]/).map(s => s.trim()).filter(Boolean) }}';
 
-const PRICING =
-	'Billed per successful page at the Extract price for the mode: Normal 1 credit, Advanced 1, Ultra 2. Failed and skipped pages are free, and the job stops cleanly if your balance runs out.';
 const LIMITS =
 	'Plan limits (pages per crawl / active jobs / URLs per batch): Free 10/1/10, PAYG 100/1/50, Project 500/2/100, Bootstrap 2,000/3/500, Startup 5,000/5/1,000, Growth 10,000/10/1,000';
 
@@ -203,7 +201,7 @@ export const extractOperations: INodeProperties[] = [
 				value: 'cancelBatch',
 				action: 'Cancel a batch extract job',
 				description:
-					'Stop a queued or running batch. No further pages are fetched or billed; results so far stay available. Returns 409 if the batch already finished. Free.',
+					'Stop a queued or running batch',
 				routing: { request: { method: 'DELETE' } },
 			},
 			{
@@ -211,7 +209,7 @@ export const extractOperations: INodeProperties[] = [
 				value: 'cancelCrawl',
 				action: 'Cancel a crawl job',
 				description:
-					'Stop a queued or running crawl. No further pages are fetched or billed; results so far stay available. Returns 409 if the crawl already finished. Free.',
+					'Stop a queued or running crawl',
 				routing: { request: { method: 'DELETE' } },
 			},
 			{
@@ -219,7 +217,7 @@ export const extractOperations: INodeProperties[] = [
 				value: 'extract',
 				action: 'Extract a web page',
 				description:
-					'Read any URL and get it back as raw HTML, readability Markdown or plain text, alongside the format, mode and content_length it came back with. Mode sets the price: Normal and Advanced cost 1 credit, Ultra costs 2. Nothing is charged unless the extraction succeeds, so a dead link, bot wall or timeout is free.',
+					'Read any URL as raw HTML or markdown',
 				routing: { request: { method: 'POST', url: '/api/v1/extract' } },
 			},
 			{
@@ -227,7 +225,7 @@ export const extractOperations: INodeProperties[] = [
 				value: 'batchStatus',
 				action: 'Get batch status and results',
 				description:
-					'Progress (page counts, credits used, stopped_reason) and the page results in input order, paged with next_cursor. Results are kept for 3 days after the batch finishes. Free.',
+					'Progress and page results of one batch',
 				routing: { request: { method: 'GET' } },
 			},
 			{
@@ -235,7 +233,7 @@ export const extractOperations: INodeProperties[] = [
 				value: 'crawlStatus',
 				action: 'Get crawl status and results',
 				description:
-					'Progress (page counts, credits used, stopped_reason) and the page results, each with URL, depth, status and content, paged with next_cursor. Results are kept for 3 days after the crawl finishes. Free.',
+					'Progress and page results of one crawl',
 				routing: { request: { method: 'GET' } },
 			},
 			{
@@ -243,7 +241,7 @@ export const extractOperations: INodeProperties[] = [
 				value: 'map',
 				action: 'Map a website',
 				description:
-					'Give a site and get back its list of page URLs from its sitemaps and its start page, deduplicated, filtered by path and limited, with total_found and truncated. Pages disallowed by robots.txt are left out. 1 credit.',
+					"List a site's page URLs from its sitemaps and start page",
 				routing: { request: { method: 'POST', url: '/api/v1/extract/map' } },
 			},
 			{
@@ -251,14 +249,14 @@ export const extractOperations: INodeProperties[] = [
 				value: 'screenshot',
 				action: 'Capture a web page screenshot',
 				description:
-					'Give any public URL and get back a screenshot of the page as a PNG, returned inline as a base64 data URI',
+					'Take a screenshot of any public URL',
 				routing: { request: { method: 'POST', url: '/api/v1/extract/screenshot' } },
 			},
 			{
 				name: 'Start Batch',
 				value: 'batch',
 				action: 'Start a batch extract job',
-				description: `Extract a list of URLs in one job, each returned like Extract Page. Invalid URLs are listed in the response and never billed. Returns a job ID; turn on Wait for Completion or use Get Batch Status for results. ${PRICING}`,
+				description: 'Extract a list of URLs in one job, each returned like Extract Page',
 				routing: {
 					request: { method: 'POST', url: '/api/v1/extract/batch' },
 					output: { postReceive: [waitForJob('batch')] },
@@ -268,7 +266,7 @@ export const extractOperations: INodeProperties[] = [
 				name: 'Start Crawl',
 				value: 'crawl',
 				action: 'Start a crawl job',
-				description: `Crawl a site from one URL: same-site pages are found and extracted breadth-first within your page, depth and path limits, each returned like Extract Page. Pages disallowed by robots.txt are skipped. Returns a job ID; turn on Wait for Completion or use Get Crawl Status for results. ${PRICING}`,
+				description: 'Crawl a site from one URL',
 				routing: {
 					request: { method: 'POST', url: '/api/v1/extract/crawl' },
 					output: { postReceive: [waitForJob('crawl')] },

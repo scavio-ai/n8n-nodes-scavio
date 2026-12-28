@@ -1,0 +1,17 @@
+# Liquidation.com
+
+## Get Closed Auctions
+
+Closed auctions of one seller on Liquidation.com (liquidation.com, the US online liquidation auction site of Liquidity Services), as a visitor who is not signed in sees it, optionally narrowed by category: total, count, has_more and results (title, URL, seller, location_state, condition, packages, items, currency, final_bid, bids, views, est_retail). The site shows no close date for closed lots and does not apply keywords to them. Captured 2026-11-28: Titan Electronics had 2,373 closed lots. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Lot
+
+One open auction of Liquidation.com (liquidation.com, the US online liquidation auction site of Liquidity Services), as a visitor who is not signed in sees it by auction ID or link: title, status, closes_at, time_left, currency, current_bid, minimum_bid, buy_now_price, sealed_bid, bids, bidders (a count), watchers, views, auction_type, buyers_premium_pct, seller (handle and statistics), location, condition, category, quantity, est_retail_per_unit, packages, shipping terms and weights, has_manifest, images and description. A closed or unknown auction is a charged not-found. Amounts in USD, or CAD for lots in Canadian warehouses (Brampton, ON); the buyer's premium, shipping and sales tax come on top of a bid. est_retail is the seller's stated retail value. Seller handles are as the site shows them; bidder identities are not returned. Captured 2026-11-28: a gaming PC lot of 4 returns at a 1,100 USD bid (next minimum 1,150 USD, 11% buyer's premium). Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Manifest
+
+The item manifest of one auction of Liquidation.com (liquidation.com, the US online liquidation auction site of Liquidity Services), as a visitor who is not signed in sees it: columns (header as the seller wrote it, key), row_count, truncated and rows keyed by column (description, quantity, brand, model, category, UPC, ASIN and the seller's price columns, which keep the seller's label). A lot without a manifest is a charged not-found. Captured 2026-11-28: 4 rows under 7 columns. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Search Lots
+
+Search the open auctions of Liquidation.com (liquidation.com, the US online liquidation auction site of Liquidity Services), as a visitor who is not signed in sees it by keyword, category, lot size, condition, US region, auction type and seller (at least one), sorted by close time, current bid, items or title, 27 per page by default (up to 100). Returns total, count, has_more, results (ID for Get Lot, title, URL, seller, closes_at, location_state, condition, packages, items, currency, current_bid, sealed_bid, bids, watchers, views, est_retail) and facets. Amounts in USD, or CAD for lots in Canadian warehouses (Brampton, ON); the buyer's premium, shipping and sales tax come on top of a bid. est_retail is the seller's stated retail value. Seller handles are as the site shows them; bidder identities are not returned. Captured 2026-11-28: laptop matched 73 open auctions. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).

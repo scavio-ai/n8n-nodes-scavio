@@ -15,15 +15,6 @@ const request = (url: string) => ({
 // Comma-separated text -> string array, blanks dropped.
 const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
-const CENTS = 'Prices are integer cents (price 399 = $3.99).';
-const SITE_STORE =
-	'Prices, promotions, stock and aisle are those of the store returned in store (a store the site chooses, which can change between calls); for one specific store use Get Store Prices with a store ID from Find Stores.';
-const ITEM =
-	'UPC, name, brand, URL, image, price, list_price, promo_price with promo_ends_at, price_display, unit_price_display, n-for deals, size, in_stock (null when the store has no stock record), stock_level, SNAP eligibility, dietary info, category and rating (average, count, star distribution; no review text)';
-const GRID = `banner, store, total, count and products with ${ITEM}. Only the first page (up to 24 products) is available, with no sort.`;
-const CHARGE =
-	'Failed calls are not charged (they are retried automatically); a not-found is charged.';
-
 const STORE_ID_DESCRIPTION =
 	"A store's 8-digit location_id from Find Stores, e.g. 70500847. QFC IDs start with 705, Fred Meyer IDs with 701; 024 IDs are Jay C Food Stores or Kroger stores, told apart by the store's own record.";
 
@@ -39,56 +30,56 @@ export const krogerOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find kroger stores',
-				description: `Kroger, QFC, Fred Meyer or Jay C Food Stores stores near a ZIP or a city / address (nearest first), or one store by ID: location_id (the store ID for Get Store Prices, Get Coupons and Get Search Suggestions), banner, type (store or fuel_center), name, store_number, address, coordinates, phone, timezone, hours, open_24_hours, departments, has_pharmacy, has_fuel_center, pickup, delivery and distance_miles. Fuel center locations only, no fuel prices. ${CHARGE} Costs 1 credit.`,
+				description: 'Kroger-family stores near a ZIP code or address, or one store by ID',
 				routing: request('/api/v1/kroger/stores'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get kroger category products',
-				description: `A Kroger, QFC, Fred Meyer or Jay C Food Stores category listing by /pl/ URL or taxonomy ID. Returns category (ID, name, URL) and ${GRID} ${SITE_STORE} ${CENTS} ${CHARGE} Costs 1 credit.`,
+				description: 'One Kroger-family category listing by URL or taxonomy ID',
 				routing: request('/api/v1/kroger/category'),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get kroger digital coupons',
-				description: `The digital coupons at one Kroger, QFC, Fred Meyer or Jay C Food Stores store (store ID, or the banner's store nearest a ZIP), 24 per page: ID, brand, title, description, details, savings (type, amount in cents, percent), type, min_quantity, categories, tags, valid_for, max_redemptions, starts_at, clip_by, expires_at and image; plus total_at_store, has_more and the categories to filter on. Listing only: coupons are not clipped and no account is used. ${CHARGE} Costs 1 credit.`,
+				description: 'The digital coupons at one Kroger-family store',
 				routing: request('/api/v1/kroger/coupons'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a kroger product',
-				description: `One Kroger, QFC, Fred Meyer or Jay C Food Stores product by URL or UPC: the search fields plus description, nutrition facts, ingredients, allergens, images, country of origin, dimensions, weight, dietary flags, the aisle at the store (store_location) and breadcrumbs. ${SITE_STORE} ${CENTS} ${CHARGE} Costs 2 credits.`,
+				description: 'One Kroger-family product by URL or UPC',
 				routing: request('/api/v1/kroger/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get kroger search suggestions',
-				description: `Kroger, QFC, Fred Meyer or Jay C Food Stores search box suggestions for a partial query: suggestions (text, type) and the store they were asked for. ${CHARGE} Costs 1 credit.`,
+				description: 'Kroger-family search suggestions for a partial query',
 				routing: request('/api/v1/kroger/suggestions'),
 			},
 			{
 				name: 'Get Store Prices',
 				value: 'prices',
 				action: 'Get kroger store prices',
-				description: `Price, promotion, stock and aisle for up to 25 UPCs at one Kroger, QFC, Fred Meyer or Jay C Food Stores store you choose (store ID from Find Stores). Per UPC: price, promo_price, promo_ends_at, on_sale, price_display, unit_price_display, in_stock, stock_level, quantity (the site's available estimate, not a shelf count), aisle (description, number, side, bay, shelf), fulfillment and priced_at; unknown UPCs in not_found. ${CENTS} An unknown store ID is a charged not-found. ${CHARGE} Costs 3 credits.`,
+				description: 'Price, promotion, stock and aisle for up to 25 UPCs at one store',
 				routing: request('/api/v1/kroger/prices'),
 			},
 			{
 				name: 'Get Weekly Digital Deals',
 				value: 'deals',
 				action: 'Get kroger weekly digital deals',
-				description: `This week's weekly digital deals of Kroger, QFC, Fred Meyer or Jay C Food Stores: deals_week (ID, ends_at) and ${GRID} Store promotions carry promo_price; digital-coupon deals show the shelf price (the coupon is in Get Coupons, tag Weekly Digital Deals). The printed weekly ad circular is not available. ${SITE_STORE} ${CENTS} ${CHARGE} Costs 1 credit.`,
+				description: "This week's digital deals at a Kroger-family store",
 				routing: request('/api/v1/kroger/deals'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search kroger products',
-				description: `Search Kroger, QFC, Fred Meyer or Jay C Food Stores products by keyword. Returns ${GRID} ${SITE_STORE} ${CENTS} ${CHARGE} Costs 2 credits.`,
+				description: 'Search Kroger-family products by keyword',
 				routing: request('/api/v1/kroger/search'),
 			},
 		],
@@ -357,7 +348,7 @@ export const krogerFields: INodeProperties[] = [
 				default: 1,
 				typeOptions: { minValue: 1, maxValue: 1 },
 				description:
-					'Only page 1 (up to 24 products) is available; a page above 1 is refused before any charge',
+					'Only page 1 (up to 24 products) is available; a page above 1 is refused',
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 		],

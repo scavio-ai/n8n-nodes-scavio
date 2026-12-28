@@ -12,14 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = "Any store built on Shopify, by its domain; each store's own terms apply. Not affiliated with Shopify.";
-const BILL =
-	'Refused inputs and failed calls are not charged; a store that is not on Shopify (400), a password-protected store (403), a not-found (404) or a part of the store that cannot be read (422) is charged.';
-const PRICES = 'Prices and compare-at prices as shown by the store; availability true or false only (no stock counts).';
-const MARKET =
-	'Market gives the requested country, the market the store answered (when it says) and the currency the answer is priced in. Without Country: what a US visitor sees; a store that does not sell to the requested country as a separate market silently answers its primary market.';
-const HEADLESS = 'A store whose storefront is a custom (headless) site answers this with a charged 422.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const COLLECTION_SORTS = [
@@ -110,56 +102,56 @@ export const shopifyOperations: INodeProperties[] = [
 				name: 'Get Collection Products',
 				value: 'collectionProducts',
 				action: 'Get shopify collection products',
-				description: `One collection's products by collection handle. Without Sort: the collection's default order, up to 250 per page, with every variant. With Sort: the store's own collection page in that order, one row per product, the number per page set by the store's theme (often 16 to 24); ${HEADLESS} An unknown collection is a charged 404. ${PRICES} ${MARKET} ${SITE} ${BILL} Costs 1 credit.`,
+				description: "One collection's products by collection handle",
 				routing: request('/api/v1/shopify/collection-products'),
 			},
 			{
 				name: 'Get Collections',
 				value: 'collections',
 				action: 'Get shopify collections',
-				description: `The store's published collections, up to 250 per page: ID, handle (the input of Get Collection Products), title, URL, description, product count (the store's own figure: it can be higher than what the collection lists), dates and image. ${SITE} ${BILL} Costs 1 credit.`,
+				description: "The store's published collections, up to 250 per page",
 				routing: request('/api/v1/shopify/collections'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a shopify product',
-				description: `One product by handle or product link: vendor, type, tags, description, options, images and every variant with price, compare-at price, SKU, barcode, weight and availability. Availability is null when the store does not show it on this answer (a note says so). An unknown handle is a charged 404. ${PRICES} ${MARKET} ${SITE} ${BILL} Costs 1 credit.`,
+				description: 'One product by handle or product link',
 				routing: request('/api/v1/shopify/product'),
 			},
 			{
 				name: 'Get Products',
 				value: 'products',
 				action: 'Get shopify products',
-				description: `The store's catalog, newest published first, up to 250 per page, with every variant's price, compare-at price, SKU and availability. The store lists its newest 25,000 products at most (Page x Limit above 25,000 is refused before any call). ${PRICES} ${MARKET} ${SITE} ${BILL} Costs 1 credit.`,
+				description: "The store's catalog, newest published first, up to 250 per page",
 				routing: request('/api/v1/shopify/products'),
 			},
 			{
 				name: 'Get Recommendations',
 				value: 'recommendations',
 				action: 'Get shopify product recommendations',
-				description: `The products the store recommends with one product (its "you may also like"), up to 10, by product ID or handle. ${PRICES} ${MARKET} ${SITE} ${BILL} Costs 1 credit.`,
+				description: 'Up to 10 products the store recommends with one product',
 				routing: request('/api/v1/shopify/recommendations'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get shopify search suggestions',
-				description: `The suggestions the store's search box shows for the start of a search: products, collections and queries, up to 10 of each, no paging. ${PRICES} ${SITE} ${BILL} Costs 1 credit.`,
+				description: "The suggestions the store's search box shows for the start of a search",
 				routing: request('/api/v1/shopify/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a shopify store',
-				description: `The store's identity: name, description, city, province, country, primary currency, the countries it ships to, the published product count (large catalogs are reported as 25000+) and the published collection count, and whether its catalog can be read. ${MARKET} ${SITE} ${BILL} Costs 1 credit.`,
+				description: "The store's name, currency and other identity details",
 				routing: request('/api/v1/shopify/store'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search shopify products',
-				description: `The store's own product search by keywords, with sort, Available Only and a price range in the store's currency. The number per page is set by the store's theme (often 16 to 24); stores show no total, and a search reaches about the first 1,000 results. ${HEADLESS} ${PRICES} ${MARKET} ${SITE} ${BILL} Costs 1 credit.`,
+				description: "The store's own product search by keywords",
 				routing: request('/api/v1/shopify/search'),
 			},
 		],
@@ -178,7 +170,7 @@ export const shopifyFields: INodeProperties[] = [
 		placeholder: 'www.leatherman.com',
 		displayOptions: show(['store', 'products', 'product', 'collections', 'collectionProducts', 'search', 'suggestions', 'recommendations']),
 		description:
-			"The store's domain, bare: example.com or shop.example.com (a leading https:// and a trailing / are accepted). No path, query, port or user; IP addresses, localhost and internal names are refused (not charged).",
+			"The store's domain, bare: example.com or shop.example.com (a leading https:// and a trailing / are accepted). No path, query, port or user; IP addresses, localhost and internal names are refused.",
 		routing: { request: { body: { domain: '={{ String($value).trim() }}' } } },
 	},
 

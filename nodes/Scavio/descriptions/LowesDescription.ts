@@ -13,7 +13,7 @@ export const lowesOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find lowes stores',
 				description:
-					"Lowe's stores near a US ZIP code, nearest first: store number, name, address, phone, coordinates, distance, time zone, opening hours and features. Pass a store number and that store's ZIP to Search Products and Get Product. Costs 2 credits.",
+					"Lowe's stores near a US ZIP code, nearest first",
 				routing: { request: { method: 'POST', url: '/api/v1/lowes/stores' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const lowesOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a lowes product',
 				description:
-					"One Lowe's item at one store: price, was-price and savings, on-hand stock with lead time per fulfillment method, stock at nearby stores, aisle and bay, specifications, UPC, dimensions, rating, images and the store's address and hours. Costs 2 credits.",
+					"One Lowe's item at one store",
 				routing: { request: { method: 'POST', url: '/api/v1/lowes/product' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const lowesOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get lowes product reviews',
 				description:
-					"One page of an item's customer reviews (10 per page): rating, title, text, date, reviewer, recommended, helpful votes, verified and incentivized flags, photos and brand replies, plus the average rating and count per star. Costs 1 credit.",
+					"One page of an item's customer reviews",
 				routing: { request: { method: 'POST', url: '/api/v1/lowes/reviews' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const lowesOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search lowes products',
 				description:
-					"Search Lowe's by keyword or category at one store: the store's price, was-price and savings with the sale end date, brand, model number, rating, review count, and stock for pickup, truck delivery, parcel shipping and same-day delivery. Turn on On Sale Only for that store's deals. Costs 2 credits.",
+					"Search Lowe's by keyword or category at one store",
 				routing: { request: { method: 'POST', url: '/api/v1/lowes/search' } },
 			},
 		],

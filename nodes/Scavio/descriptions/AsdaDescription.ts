@@ -12,14 +12,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = "Asda groceries (asda.com, one of the UK's largest supermarket chains; Great Britain, prices in GBP)";
-const ITEM =
-	'product_id, name, brand, pack size, URL, image, price, was price, offer type (List, Rollback or Dropped), unit price, multibuy promotions with their dates, Asda Rewards value, rating, rating count, sponsored, in stock and category path';
-const AS_SHOWN = 'Prices, Rollback and was prices, multibuys and Asda Rewards values are listed as shown by Asda.';
-const NATIONAL = "The online price is national (no store or region prices; stock varies by store).";
-const SLOW = 'Takes 10-60 seconds.';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const pageOption = (name: string): INodeProperties => ({
 	displayName: 'Page',
 	name,
@@ -84,56 +76,56 @@ export const asdaOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find asda stores',
-				description: `Asda stores near a UK postcode or town, nearest first, 10 per answer: store ID, name, format, address, the store's public phone number, coordinates, distance, opening and holiday hours, services, facilities and, at stores with a filling station, fuel prices. ${BILL} Costs 1 credit.`,
+				description: 'Asda stores near a UK postcode or town, nearest first, 10 per answer',
 				routing: request('/api/v1/asda/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get asda categories',
-				description: `The grocery menu of ${SITE}, or with a department ID that department's aisles and shelves; paths feed Get Category Products. ${BILL} Costs 1 credit.`,
+				description: "Asda's grocery menu, or one department's aisles and shelves",
 				routing: request('/api/v1/asda/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get asda category products',
-				description: `One aisle's or shelf's products on ${SITE} by path or link, with paging: total, has_more and items (${ITEM}). A category or department path answers its landing list (departments or aisles) instead of products. ${AS_SHOWN} ${SLOW} ${BILL} Costs 1 credit.`,
+				description: "One aisle's or shelf's products on Asda groceries by path or link, with paging",
 				routing: request('/api/v1/asda/category'),
 			},
 			{
 				name: 'Get Fuel Prices',
 				value: 'fuelPrices',
 				action: 'Get asda fuel prices',
-				description: `Asda filling-station fuel prices near a UK postcode or town: the 20 closest Asda stores from the offset are searched and those with fuel prices are listed, with unleaded, diesel, super unleaded and super diesel in pence per litre and the date Asda gives (Asda states the prices as correct at close of business the day before). ${BILL} Costs 1 credit.`,
+				description: 'Asda filling-station fuel prices near a UK postcode or town',
 				routing: request('/api/v1/asda/fuel-prices'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get asda offers',
-				description: `The offer lists of ${SITE}, a page at a time: multibuys (Any 2 for £4, 3 for £10...) with each row's offer text and dates, or Rollback prices with the was price as shown by Asda; items (${ITEM}). ${SLOW} ${BILL} Costs 1 credit.`,
+				description: 'The offer lists of Asda groceries, a page at a time',
 				routing: request('/api/v1/asda/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an asda product',
-				description: `One product on ${SITE} in full, by product ID or link: price, was price and price type as shown by Asda, unit price, Asda Rewards value, GTIN, aggregate rating, stock, ingredients, allergens, dietary flags, nutrition, storage, origin and the manufacturer. Multibuy offers are not on the product page (search, category and offers return them). Review texts are not available. ${BILL} Costs 1 credit.`,
+				description: 'One Asda product by product ID or link',
 				routing: request('/api/v1/asda/product'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an asda store',
-				description: `One Asda store page by link or path: name, format, address, phone, coordinates, opening and holiday hours, services, facilities and fuel prices where it has a filling station. ${BILL} Costs 1 credit.`,
+				description: 'One Asda store page by link or path',
 				routing: request('/api/v1/asda/store'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search asda products',
-				description: `Search ${SITE} with six sorts: total, has_more, items (${ITEM}) and the shop's query suggestions. ${AS_SHOWN} ${NATIONAL} ${SLOW} ${BILL} Costs 1 credit.`,
+				description: 'Search Asda groceries by keyword',
 				routing: request('/api/v1/asda/search'),
 			},
 		],

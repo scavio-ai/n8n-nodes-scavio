@@ -13,11 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	"Prices in USD as shown by Bonanza; another currency is Bonanza's own conversion at the rate it states.";
-const LISTING = `60 per page plus Featured rows, with Bonanza's own total. With a price, free shipping or traits filter Bonanza serves only page 1 (first_page_only). ${PRICES}`;
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // A comma-separated text field sent as a list.
 const LIST =
@@ -178,70 +173,70 @@ export const bonanzaOperations: INodeProperties[] = [
 				name: 'Get Booth',
 				value: 'booth',
 				action: 'Get a bonanza booth',
-				description: `A seller's booth (store) and its listings, 24 per page, searchable inside, with the booth's rating, feedback figure (it includes ratings imported from other marketplaces), membership and categories; Include Profile adds joined, last active, badges and the about text. Never avatars or contact links. An unknown booth is a charged 404. ${BILL} Costs 1 credit, 2 with Include Profile.`,
+				description: "One seller's booth and its listings",
 				routing: request('/api/v1/bonanza/booth'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get bonanza categories',
-				description: `Bonanza's category list with subcategories; the IDs are the Category ID input of the other operations. ${BILL} Costs 1 credit.`,
+				description: "Bonanza's category list with subcategories",
 				routing: request('/api/v1/bonanza/categories'),
 			},
 			{
 				name: 'Get Category Listings',
 				value: 'category',
 				action: 'Get bonanza category listings',
-				description: `Listings in one category, with sort and paging. Some categories serve only page 1; a later page then comes back empty with a note. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Listings in one category, with sort and paging',
 				routing: request('/api/v1/bonanza/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get bonanza deals',
-				description: `Without a query or category: Bonanza's coupons page (coupon categories, the coupons Bonanza features with their booth and sample listings). With a query or category: listings that carry a seller coupon, with the same filters as Search Listings. ${BILL} Costs 1 credit.`,
+				description: "Bonanza's coupons page, or deal listings for a query or category",
 				routing: request('/api/v1/bonanza/deals'),
 			},
 			{
 				name: 'Get Filters',
 				value: 'filters',
 				action: 'Get bonanza filters',
-				description: `The categories, item specifics (traits with their values) and price ranges Bonanza shows for a keyword and / or category, with listing counts. Trait and value IDs are the Traits filter of the listing operations. ${BILL} Costs 1 credit.`,
+				description: 'The filters Bonanza shows for a keyword or category',
 				routing: request('/api/v1/bonanza/filters'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a bonanza listing',
-				description: `One listing by item number or link, available or sold: price (a sold listing's "Sold for"), variations, condition, item specifics, shipping, policies, the price the seller states on eBay (as Bonanza shows it, not checked) and the seller's booth, rating and badges. Include Description adds the seller's description as plain text. ${PRICES} ${BILL} Costs 1 credit, 2 with Include Description.`,
+				description: 'One listing by item number or link, available or sold',
 				routing: request('/api/v1/bonanza/listing'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get bonanza search suggestions',
-				description: `What Bonanza's search box suggests for a partial term: search suggestions and suggested listings. ${BILL} Costs 1 credit.`,
+				description: "What Bonanza's search box suggests for a partial term",
 				routing: request('/api/v1/bonanza/suggestions'),
 			},
 			{
 				name: 'Get Seller Feedback',
 				value: 'sellerFeedback',
 				action: 'Get bonanza seller feedback',
-				description: `A user's feedback as Bonanza shows it: star counts, totals on Bonanza and imported from other marketplaces, and dated rows with the item and the seller's response, about 20 per page. Buyer and reviewer names are never returned. An unknown user is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A user's feedback",
 				routing: request('/api/v1/bonanza/seller-feedback'),
 			},
 			{
 				name: 'Get Sold Listings',
 				value: 'sold',
 				action: 'Get bonanza sold listings',
-				description: `Listings Bonanza marks as sold within the last year, with the price shown on the sold listing. Bonanza shows no sale date, so none is returned. Same filters as Search Listings. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Listings Bonanza marks as sold within the last year',
 				routing: request('/api/v1/bonanza/sold'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search bonanza listings',
-				description: `Search listings by keywords and / or category, with Bonanza's five sorts and its price, free shipping and item-specific filters. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Search listings by keywords and / or category',
 				routing: request('/api/v1/bonanza/search'),
 			},
 		],

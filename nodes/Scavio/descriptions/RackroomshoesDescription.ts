@@ -21,17 +21,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = 'Rack Room Shoes (rackroomshoes.com, one US store shared with Off Broadway Shoe Warehouse), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	'Price is the price as shown by Rack Room Shoes and compare price the higher price it shows next to it (its was price) when it shows one; where the site shows "See Price in Cart" instead of a price, price and compare price are empty, the price-visible flag is false and the price note carries the site\'s text. Scavio computes no saving.';
-const TAGS =
-	"The sale, best seller, new arrival and online only flags are the site's own tags of the item, and rating is the item's star rating as the grid gives it.";
-const ROW =
-	"code, name, brand, URL, price, compare price, price-visible flag, price note, rating, sale, best seller, new arrival and online only flags, categories, the style's colors (each with its code, colors and materials), more colors and image";
-const GRID = `30 or 90 per page, with the total (the site's own count, with its own flag for an exact count), total pages, has more, what the site applied (the site's own search can add a filter of its own for a keyword, shown there with a note), the facets (name, multi-select flag, options with value, count and selected; send a name and a value back in Filters exactly as given) and the sorts; one row per item (${ROW}). The site serves up to 1,000 items of one grid (34 pages of 30, 12 of 90) even when the total is higher`;
-const SLOW =
-	'Page 1 in the default order answers within about 10 seconds; a later page, another sort or page size, or a filter takes about 12 to 20 seconds.';
 const PRODUCT_OPS = ['product', 'reviews'];
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -145,56 +134,56 @@ export const rackroomshoesOperations: INodeProperties[] = [
 				name: 'Get Brand',
 				value: 'brand',
 				action: 'Get rack room shoes brand products',
-				description: `The items of one brand page by its code or name, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${TAGS} A brand without a page is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one brand page by its code or name',
 				routing: request('/api/v1/rackroomshoes/brand'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get rack room shoes category products',
-				description: `The items of one category page by code or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${TAGS} A code without a page is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one category page by code or link',
 				routing: request('/api/v1/rackroomshoes/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a rack room shoes product',
-				description: `One product by 6-digit code or link as its page shows it: code, name, brand, primary and secondary color, URL, price, compare price, the site's price label, price-visible flag, price note, the lowest and highest size price, pickup, ship and expedited flags, categories, features, image, the style's other colors (code, colors, URL) and every size (12-digit variant code, size, width, the site's own size conversion, UPC, price, compare price, price-visible flag and the site's own pickup, ship and expedited flags). ${PRICES} Send a variant code to Get Store Stock. Products carry no banner: Rack Room Shoes and Off Broadway Shoe Warehouse sell one catalog on this site. A dead code is a charged 404. ${SITE} ${ONE}`,
+				description: 'One product by 6-digit code or link',
 				routing: request('/api/v1/rackroomshoes/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get rack room shoes reviews',
-				description: `A product's review rollup (average rating, rating and review counts, the 1-5 star histogram, the recommended ratio and the pros, cons, best uses, sizing and width tallies as given; it can span every color of the style) and its first 10 reviews, the newest (rating, headline, comments, date, bottom line, properties, verified buyer and staff flags, helpful and not helpful votes, photo count). Later pages are not offered. Reviewer names, locations and self-descriptions are never returned; ratings and texts are as shown by Rack Room Shoes. Answers can take about 110 seconds. ${SITE} ${ONE}`,
+				description: "A product's review rollup and its first 10 reviews, the newest",
 				routing: request('/api/v1/rackroomshoes/reviews'),
 			},
 			{
 				name: 'Get Sale',
 				value: 'sale',
 				action: 'Get rack room shoes sale products',
-				description: `The items of the site's On Sale page (every item it tags as on sale), sorted, filtered and paged like Search Products, ${GRID}. Send a code to Get Product. ${PRICES} ${TAGS} ${SLOW} ${SITE} ${ONE}`,
+				description: "The items of the site's On Sale page",
 				routing: request('/api/v1/rackroomshoes/sale'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get rack room shoes store stock',
-				description: `The site's own stock figure of one size (a variant code from Get Product) at one store, or at the nearest stores to a US ZIP code (4 by default, up to 20): per store its store number, name, banner, address, city, state, postal code, published phone, distance in miles, stock level and status (Rack Room Shoes' own figure and status exactly as given, such as inStock, lowStock or outOfStock), the site's own flag for a rounded figure, the pickup flag and the fulfillment type, with the number of stores whose stock level is above 0. The figures are never derived or totalled by Scavio. An unknown store or variant is a charged 404, never a 0. Costs 1 credit for one store; by ZIP code ceil((stores checked + 1) / 5) credits (4 stores = 1 credit, 5 = 2, 20 = 5). Failed calls and refused inputs are not charged. ${SITE}`,
+				description: "The site's own stock figure of one size at one store",
 				routing: request('/api/v1/rackroomshoes/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get rack room shoes stores',
-				description: `The store finder's Rack Room Shoes and Off Broadway Shoe Warehouse stores near a US ZIP code (within the store finder's own distance) or a point, nearest first, 10 per page by default: store number, name, banner (the store's sign), address, city, state, postal code, country, published phone, latitude, longitude, distance, status as the site gives it, coming-soon, pickup and curbside flags, weekly hours and the site's own dated special hours (such as holiday hours), with the total and total pages. Send a store number to Get Store Stock. ${SITE} ${ONE}`,
+				description: 'Rack Room Shoes and Off Broadway stores near a ZIP code or point',
 				routing: request('/api/v1/rackroomshoes/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search rack room shoes products',
-				description: `Keyword search with the site's seven sorts (relevance, new arrivals, top rated, brand A to Z and Z to A, price) and filters as facet names from an earlier answer, ${GRID}. Send a code to Get Product. ${PRICES} ${TAGS} ${SLOW} ${SITE} ${ONE}`,
+				description: 'Search Rack Room Shoes by keyword',
 				routing: request('/api/v1/rackroomshoes/search'),
 			},
 		],

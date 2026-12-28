@@ -12,11 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	'Price, regular price, sale price, price source (full_price or markdown) and final sale as shown by SSENSE, in the currency of the chosen country; Scavio computes no discount.';
-const LISTING = `120 per page. ${PRICES} Total can be null when SSENSE shows only the number of pages (total_pages is given).`;
-
 const COUNTRIES = [
 	{ name: 'Argentina', value: 'ar' },
 	{ name: 'Australia', value: 'au' },
@@ -111,7 +106,7 @@ const listingOptions = (prefix: string): INodeProperties[] => [
 		default: '',
 		placeholder: 'black',
 		description:
-			'A colour as the storefront lists it (facets.colors[].key, e.g. black; French storefronts: noir). A colour SSENSE does not list for the listing is refused (400, not charged).',
+			'A colour as the storefront lists it (facets.colors[].key, e.g. black; French storefronts: noir). A colour SSENSE does not list for the listing is refused (400).',
 		routing: { request: { body: { color: '={{ String($value).trim() || undefined }}' } } },
 	},
 	{
@@ -130,7 +125,7 @@ const listingOptions = (prefix: string): INodeProperties[] => [
 		default: '',
 		placeholder: 'M',
 		description:
-			"A size as the listing's size filter shows it (facets.sizes[].key, e.g. 43, M, UNI). A size SSENSE does not list for the listing is refused (400, not charged).",
+			"A size as the listing's size filter shows it (facets.sizes[].key, e.g. 43, M, UNI). A size SSENSE does not list for the listing is refused (400).",
 		routing: { request: { body: { size: '={{ String($value).trim() || undefined }}' } } },
 	},
 	{
@@ -192,49 +187,49 @@ export const ssenseOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get ssense categories',
-				description: `SSENSE: The category tree of one department and country, with the product count SSENSE shows for each (names and slugs are the storefront's own). ${BILL} Costs 1 credit.`,
+				description: 'The category tree of one department and country',
 				routing: request('/api/v1/ssense/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get ssense category products',
-				description: `SSENSE: One category's products (any level of the tree) in a department, optionally with keywords. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: "One category's products in a department, optionally with keywords",
 				routing: request('/api/v1/ssense/category'),
 			},
 			{
 				name: 'Get Designer Products',
 				value: 'designer',
 				action: 'Get ssense designer products',
-				description: `SSENSE: One designer's products in a department, optionally on sale only, within a category or with keywords. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: "One designer's products in a department",
 				routing: request('/api/v1/ssense/designer'),
 			},
 			{
 				name: 'Get Designers',
 				value: 'designers',
 				action: 'Get ssense designers',
-				description: `SSENSE: Every designer in SSENSE's designer filter for one department and country, sorted by name, with SSENSE's product counts. ${BILL} Costs 1 credit.`,
+				description: "Every designer in SSENSE's designer filter for one department and country",
 				routing: request('/api/v1/ssense/designers'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an ssense product',
-				description: `SSENSE: One product by ID or link: ${PRICES} Also composition, origin, garment measurements and stock per size (exact units, or in stock plus SSENSE's low-stock number). SSENSE shows no reviews. ${BILL} Costs 1 credit.`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/ssense/product'),
 			},
 			{
 				name: 'Get Sale Products',
 				value: 'sale',
 				action: 'Get ssense sale products',
-				description: `SSENSE: The sale of one department, optionally within one category or with keywords. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'The sale of one department, optionally within one category or with keywords',
 				routing: request('/api/v1/ssense/sale'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search ssense products',
-				description: `SSENSE: Search a department by keywords, optionally within one designer, one category or the sale. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Search a department by keywords',
 				routing: request('/api/v1/ssense/search'),
 			},
 		],

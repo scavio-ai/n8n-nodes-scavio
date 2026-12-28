@@ -12,15 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = 'Public Storage (publicstorage.com, the largest US self-storage operator, now also in Canada)';
-const NAME = 'Public Storage';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const UNITS =
-	"units with name, size class, size, dimension, vehicle flag, features, In-Store Rent, Online price, first month rent, first and second month after the promotion, move-in cost, admin fee, lock charge, the promotion (name, label, reward type, amount, length in months) and units left (only where the page says so)";
-const PRICES =
-	"Prices are the page's own per unit, in the market's currency; promotions are Public Storage's as given and can vary between visits. Public Storage does not publish occupancy.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -70,21 +61,21 @@ export const publicstorageOperations: INodeProperties[] = [
 				name: 'Get Facility',
 				value: 'facility',
 				action: 'Get a public storage facility',
-				description: `One ${NAME} facility in full by store ID or link: site number, name, market, language, currency, phone, address, coordinates, market area, rating and review count (US; Canadian pages show no reviews), office, access and rental support hours, amenities, images, payments accepted, the admin fee note and ${UNITS}. ${PRICES} Captured 2026-11-26: store 2044, Public Storage - Dallas, TX 75204, rated 4.7 from 422 reviews with 20 unit types, its 5'x5' climate-controlled unit at an In-Store Rent of 66 USD and an Online price of 39.60 USD (40% off for 4 months). An unknown store ID is a charged not-found. ${ONE}.`,
+				description: 'One Public Storage facility in full by store ID or link',
 				routing: request('/api/v1/publicstorage/facility'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get public storage reviews',
-				description: `Every customer review ${NAME} shows for one US facility, newest first (its only order), in one answer, optionally only one star rating: rating, date, source (as given: Google) and text. No reviewer name is returned. US only (Canadian facility pages show none). Captured 2026-11-26: store 2223 had 819 five-star reviews; store 2044 had 12 four-star reviews. ${ONE}.`,
+				description: 'Customer reviews of one Public Storage facility (US only)',
 				routing: request('/api/v1/publicstorage/reviews'),
 			},
 			{
 				name: 'Search Facilities',
 				value: 'search',
 				action: 'Search public storage facilities',
-				description: `Self-storage facilities on ${FIRST} near a ZIP or postal code, a city or an address, in the US or Canada (English or French), sorted recommended, by distance or by price, with filters (climate controlled, drive-up, 24/7 access, business, vehicle, RV or boat storage, a unit size) applied to the facilities on the page: location (with the search slug for later pages), pages, has_more and facilities with rank, store ID (what Get Facility and Get Reviews take), site number, name, URL, address, phone, coordinates, distance, today's hours, starting price, features, unit sizes and ${UNITS}. 9-19 facilities a page; a ZIP search pages through its slug, while a city or a Canadian place lists every facility on page 1. ${PRICES} Captured 2026-11-26: ZIP 75201 by lowest price gave 10 facilities on page 1 of 2, the first 0.5 miles away from 32 USD (In-Store Rent 32 USD, Online price 16 USD for a 5'x5'); Toronto, ON on Market Canada gave 18 facilities. A place Public Storage cannot find is a charged not-found. ${ONE}.`,
+				description: 'Self-storage facilities on Public Storage near a ZIP or postal code',
 				routing: request('/api/v1/publicstorage/search'),
 			},
 		],

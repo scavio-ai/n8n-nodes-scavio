@@ -14,14 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 
 const trimmed = '={{ String($value).trim() || undefined }}';
 
-const SITE = "Coles (coles.com.au, one of Australia's two largest supermarket chains; Australia only, prices in AUD)";
-const STORE =
-	"Prices, stock units and aisles are the store's: send a Store ID for the store you choose (default 7674); store_used says which store the page priced at. Regional and remote stores can price differently from metro ones.";
-const ITEM =
-	'product_id, name, brand, size, URL, image, price, was price, saving and price text as shown by Coles, unit price, promotion and special type, offer text, multibuy, stock units at the store, aisle, limits and categories';
-const NOT_SHOWN = 'Coles shows no end date for its specials; Flybuys member prices and reviews are not returned.';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const storeIdOption = (name: string): INodeProperties => ({
 	displayName: 'Store ID',
 	name,
@@ -84,56 +76,56 @@ export const colesOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find coles stores',
-				description: `The Coles group stores nearest an Australian postcode or suburb, as the Coles store finder lists them (up to 50, nearest first): store ID, brand (Coles, Liquorland, First Choice Liquor, Vintage Cellars), name, address, coordinates, distance, phone, hours today, open now and services. Takes 15-30 seconds. ${BILL} Costs 1 credit.`,
+				description: 'The Coles group stores nearest an Australian postcode or suburb',
 				routing: request('/api/v1/coles/stores'),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get coles brand products',
-				description: `One brand's products on ${SITE}, priced at the store you choose, best sellers first unless sorted otherwise: total, has_more and items (${ITEM}). ${STORE} ${BILL} Costs 1 credit.`,
+				description: "One brand's products on Coles",
 				routing: request('/api/v1/coles/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get coles categories',
-				description: `The category tree of ${SITE}: departments, categories and subcategories (3 levels) with their paths and product counts. With a category path: that category's subcategories. Paths feed Get Category Products. ${BILL} Costs 1 credit.`,
+				description: 'The category tree of Coles',
 				routing: request('/api/v1/coles/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get coles category products',
-				description: `One category's products on ${SITE} by path (1 to 3 levels), priced at the store you choose: total, has_more, items (${ITEM}) and filter counts. ${STORE} ${BILL} Costs 1 credit.`,
+				description: "One category's products on Coles by path, priced at the store you choose",
 				routing: request('/api/v1/coles/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a coles product',
-				description: `One product on ${SITE} by ID or link, priced at the store you choose, with its stock units and aisle there: price, was price and saving as shown by Coles, unit price, barcode, ingredients, allergens, dietary, nutrition, country of origin, storage, variations and sizes. ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'One product on Coles by ID or link, priced at the store you choose',
 				routing: request('/api/v1/coles/product'),
 			},
 			{
 				name: 'Get Specials',
 				value: 'specials',
 				action: 'Get coles specials',
-				description: `The products ${SITE} has on special this week, priced at the store you choose: every special, or half price or multibuy only; items (${ITEM}). ${NOT_SHOWN} ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'The products Coles has on special this week, priced at the store you choose',
 				routing: request('/api/v1/coles/specials', true),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a coles store',
-				description: `One Coles store by store number or link: name, brand, address, coordinates, the store's own phone number, hours today, opening hours, holiday hours, services and next-door stores. ${BILL} Costs 1 credit.`,
+				description: 'One Coles store by store number or link',
 				routing: request('/api/v1/coles/store'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search coles products',
-				description: `Search ${SITE} by keywords or a product ID, priced at the store you choose, with Coles' brand, allergen, dietary and special filter counts: total, has_more and items (${ITEM}). ${NOT_SHOWN} ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'Search Coles by keywords or a product ID, priced at the store you choose',
 				routing: request('/api/v1/coles/search'),
 			},
 		],

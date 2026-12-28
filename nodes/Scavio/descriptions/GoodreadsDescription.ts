@@ -12,17 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const NAME = 'Goodreads';
-const FIRST = "Goodreads (goodreads.com, Amazon's book community)";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
-const NO_PII =
-	'Reviewer names, avatars and profile links are never returned (profile links are cut out of review text).';
-const BOOK_CARD =
-	'book_id, work_id, title, URL, cover URL, author (author_id, name, URL, Goodreads Author flag), rating (0-5) and ratings count';
-const REVIEW =
-	'review_id, rating (1-5; null when the reader gave no stars), created and updated dates, plain text, spoiler flag, recommend_for, likes and comments';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -87,98 +76,98 @@ export const goodreadsOperations: INodeProperties[] = [
 				name: 'Get Author',
 				value: 'author',
 				action: 'Get a goodreads author',
-				description: `One author's page on ${NAME}: author_id, name, URL, Goodreads Author flag, photo, born (date, place), died, website, genres, influences, member since, bio, rating, ratings count, reviews count, works count, followers, top books (${BOOK_CARD}, published year, editions count) and series. Captured 2026-11-26: Brandon Sanderson (author ID 38550), 464 works, rated 4.39 from 10073402 ratings, 299148 followers. An unknown ID is a charged not-found. ${ONE}`,
+				description: "One author's page on Goodreads",
 				routing: request('/api/v1/goodreads/author'),
 			},
 			{
 				name: 'Get Author Books',
 				value: 'authorBooks',
 				action: 'Get goodreads author books',
-				description: `Every book of one author on ${NAME}, 30 a page, in Goodreads' order or by original publication year, title, average rating or number of pages: author_id, author, sort, page, page size, has_more, count and books (${BOOK_CARD}, other authors, published year, editions count). Captured 2026-11-26: Brandon Sanderson (author ID 38550) by original publication year gave 30 books a page with more to follow. ${ONE}`,
+				description: 'Every book of one author on Goodreads',
 				routing: request('/api/v1/goodreads/author-books'),
 			},
 			{
 				name: 'Get Book',
 				value: 'book',
 				action: 'Get a goodreads book',
-				description: `One book on ${NAME} by ID, link or ISBN: book_id, work_id (what Get Editions and Get Quotes take), title, original title, description, cover, authors with roles, the author's profile, rating, ratings count, rating distribution, reviews count, review languages with counts, genres (slug: what Get Genre Books takes), series, format, pages, publisher, published and first published dates, language, ISBN, ISBN-13, ASIN, awards (winner or nominee, year), places, characters, Kindle price as Goodreads shows it (USD), quotes, questions and discussions counts, and the first 30 reviews in popular order (${REVIEW}). Captured 2026-11-26: book 44767458, Dune by Frank Herbert, rated 4.29 from 1732454 ratings, 91243 reviews in 54 languages, Kindle 9.99 USD. ${NO_PII} An unknown ID or ISBN is a charged not-found. ${ONE}`,
+				description: 'One book on Goodreads by ID, link or ISBN',
 				routing: request('/api/v1/goodreads/book'),
 			},
 			{
 				name: 'Get Book Lists',
 				value: 'bookLists',
 				action: 'Get goodreads lists containing a book',
-				description: `The Listopia lists that contain one book on ${NAME}, 30 a page: book_id, title, page, page size, has_more, count and lists (list_id, title, URL, the book's rank on the list and its rank text, books count, voters). Captured 2026-11-26: Dune (book ID 44767458) is 59th out of 80,324 books on Best Books Ever. ${ONE}`,
+				description: 'The Listopia lists that contain one book on Goodreads, 30 a page',
 				routing: request('/api/v1/goodreads/book-lists'),
 			},
 			{
 				name: 'Get Editions',
 				value: 'editions',
 				action: 'Get goodreads editions of a work',
-				description: `Every edition of one work on ${NAME}, 10 a page, with Goodreads' six sorts: work_id, title, author, first published, total, has_more and editions (book_id, title, URL, cover, published, publisher, format, edition, pages, ISBN-13, ISBN-10, ASIN, language, authors, rating, ratings count). Captured 2026-11-26: Dune (work ID 3634639) had 524 editions. ${ONE}`,
+				description: "Every edition of one work on Goodreads, 10 a page, with Goodreads' six sorts",
 				routing: request('/api/v1/goodreads/editions'),
 			},
 			{
 				name: 'Get Genre Books',
 				value: 'genre',
 				action: 'Get goodreads genre books',
-				description: `Books of one genre on ${NAME}: Popular returns the first 50 of the genre's shelf, most shelved first (book_id, title, URL, cover, author, other authors, shelved count, rating, ratings count, published year; shelved_books is the shelf's size, capped at 100,000); Most Read returns the books most read this week (position, book_id, title, URL, cover). Goodreads shows visitors one page of a genre. Captured 2026-11-26: fantasy (Popular) gave 50 books, the first Harry Potter and the Philosopher's Stone by J.K. Rowling, shelved 91113 times. An unknown genre is a charged not-found. ${ONE}`,
+				description: 'Books of one genre on Goodreads',
 				routing: request('/api/v1/goodreads/genre'),
 			},
 			{
 				name: 'Get List',
 				value: 'list',
 				action: 'Get a goodreads list',
-				description: `One Listopia list on ${NAME}, 100 books a page in vote order: list_id, URL, title, description, books count, voters, created, tags, page, has_more and books (rank, ${BOOK_CARD}, other authors, score, votes). The list's creator is not returned. Captured 2026-11-26: Best Books Ever (list ID 1), 80344 books and 299515 voters, number 1 The Hunger Games by Suzanne Collins. ${ONE}`,
+				description: 'One Listopia list on Goodreads, 100 books a page in vote order',
 				routing: request('/api/v1/goodreads/list'),
 			},
 			{
 				name: 'Get New Releases',
 				value: 'newReleases',
 				action: 'Get goodreads new releases',
-				description: `New releases on ${NAME}: by genre (the new releases Goodreads tags with it: position, book_id, title, URL, cover) or by month (the month's most popular releases across every genre, the first 15 Goodreads shows on its page: rank, count (the number Goodreads ranks by, as given), ${BOOK_CARD}, reviews count, description; has_more says whether its list ranks more). Captured 2026-11-26: 2026-11 gave 15 books, number 1 Peculiar Stars by Rebecca Yarros. ${ONE}`,
+				description: 'New releases on Goodreads',
 				routing: request('/api/v1/goodreads/new-releases'),
 			},
 			{
 				name: 'Get Quotes',
 				value: 'quotes',
 				action: 'Get goodreads quotes',
-				description: `Quotes on ${NAME} by search words, by tag or from one book (work ID): title, page, page size, total, has_more and quotes (quote_id, text, author, book with its title and work_id, tags, likes, URL). Captured 2026-11-26: Dune (work ID 3634639) had 1462 quotes, 30 a page. ${ONE}`,
+				description: 'Goodreads quotes by search words, tag or book',
 				routing: request('/api/v1/goodreads/quotes'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get goodreads reviews',
-				description: `Reader reviews of one book on ${NAME}, 30 a page, with Goodreads' own sort (popular, newest, oldest), star filter, language filter and this-edition filter: book (book_id, work_id, title, author, URL), the view's settings, pages read, total (as Goodreads counts the view), has_more and reviews (${REVIEW}). The default view also returns rating, ratings count, rating distribution and review languages. Up to 4 pages (120 reviews) of one view per call: Goodreads has no jump to a deeper page. Sorted, filtered or multi-page views open the review page and read what it shows: slower (typically 15-60 s, up to about 2 minutes). Captured 2026-11-26: Onyx Storm (book ID 209439446) had 225773 reviews in the popular view. ${NO_PII} ${ONE}`,
+				description: 'Reader reviews of one book on Goodreads, 30 a page',
 				routing: request('/api/v1/goodreads/reviews'),
 			},
 			{
 				name: 'Get Series',
 				value: 'series',
 				action: 'Get a goodreads series',
-				description: `One series on ${NAME} with every book in Goodreads' reading order: series_id, URL, title, primary works, total works, description and books (label such as Book 1 or Book 2.5, position, ${BOOK_CARD}, reviews count, pages, published, description). Captured 2026-11-26: The Stormlight Archive (series ID 49075), 5 primary works of 27. ${ONE}`,
+				description: "One series on Goodreads with every book in Goodreads' reading order",
 				routing: request('/api/v1/goodreads/series'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get goodreads suggestions',
-				description: `The books ${NAME} suggests as a reader types a title, author or ISBN (its search box): query, count and books (${BOOK_CARD}, bare title, pages, description). An ISBN returns that edition. Captured 2026-11-26: sanderson gave 5 books, the first Mistborn: The Final Empire. ${ONE}`,
+				description: 'The books Goodreads suggests as a reader types a title, author or ISBN',
 				routing: request('/api/v1/goodreads/suggestions'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search goodreads',
-				description: `Search ${FIRST} for books (by title, author or ISBN), Listopia lists or quotes, 20 a page: query, type, page, total (exact counts only), total_text (as Goodreads words it, e.g. over 111k), has_more and results. Books carry ${BOOK_CARD}, other authors, reviews and editions counts, published, series, Kindle price (USD, as given) and description; lists carry list_id, title, books count, voters, sponsored and top books; quotes carry quote_id, text, author, book title and likes. Goodreads search has no sort and no title or author field filter. Captured 2026-11-26: dune gave over 111k books, the first Dune by Frank Herbert. Goodreads retired its official API (no new developer keys since 2020). ${ONE}`,
+				description: 'Search Goodreads for books, Listopia lists or quotes, 20 a page',
 				routing: request('/api/v1/goodreads/search'),
 			},
 			{
 				name: 'Search Lists',
 				value: 'listSearch',
 				action: 'Search goodreads lists',
-				description: `Listopia lists on ${NAME} whose title matches, 20 a page: query, page, total_text, has_more and lists (position, list_id, title, URL, books count, voters, sponsored, top books with book_id, title, author, URL, cover, rating and ratings count). Captured 2026-11-26: fantasy gave over 9,332 lists, the first Best Books of the 20th Century. ${ONE}`,
+				description: 'Listopia lists on Goodreads whose title matches, 20 a page',
 				routing: request('/api/v1/goodreads/list-search'),
 			},
 		],

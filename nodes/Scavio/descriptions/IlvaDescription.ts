@@ -13,11 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE =
-	'ILVA, the Danish furniture and interior retailer (ilva.dk in Denmark, DKK; ilva.se in Sweden, SEK).';
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const TIME = 'Usually 2 to 10 seconds, an article-number lookup up to about 18 seconds; allow up to 180 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const ilvaOperations: INodeProperties[] = [
@@ -32,7 +27,7 @@ export const ilvaOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an ilva product',
-				description: `One product by link or article number, with the delivery boxes of the chosen variant: the country, currency, handle, product ID, URL, name, vendor, type, description, images, price, previous price (ILVA's own struck-through price, else null), availability, article number, variant ID and title, the variants (variant ID, article number, title, price, previous price, availability, URL), the assembled dimensions (width, depth, height, length, diameter, weight, each as text and a value in cm or kg) and the packaging: the number of packages and one entry per delivery box (label A, B, C ..., box number, boxes per unit, width, height, length, diameter, weight, quantity), for van, trailer and transport planning, freight quotes and assembly planning. Length is ILVA's Dybde / Djup, the box's long side. Packaging is null when the page shows no package section. The variant is the link's ?variant=, the article number's variant, else the first variant; variants can ship in other boxes. Availability is online availability as shown; there is no store stock or delivery date. Data comes in the store's language. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by link or article number, with the delivery boxes of the chosen variant',
 				routing: request('/api/v1/ilva/product'),
 			},
 		],

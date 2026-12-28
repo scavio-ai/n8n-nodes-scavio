@@ -20,24 +20,6 @@ const request = (url: string, timeout: number) => ({
 const SLOW_TIMEOUT = 180000;
 const FAST_TIMEOUT = 60000;
 
-const SITE = "YETI (yeti.com and yeti.ca, the brand's own store).";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const MARKETS =
-	'United States (USD) in English or Spanish, or Canada (CAD) in English or French, chosen with Country and Language.';
-const PRICES =
-	"Prices are as shown by YETI in the store's currency (the price it sells at today and the struck list price it shows next to it, with the site's promotion callouts and badges as written; a price the site writes as text, such as Starting at $270 for a set, is returned as written); Scavio computes no saving. Items sold to signed-in members only carry no price.";
-const ROW =
-	'product ID, style ID, master ID, name, subline, color, URL, image, price, highest price, list price, price text, starting price, badges, promotions, customizable flag and its colors (color, name, selectable flag, note)';
-const GRID =
-	"32 items a page: the store, country, language, currency, sort and the sort the site reports it used, page, page size, total (the site's own count), has more, count, the filters and price range sent, the facets (the site's own filters such as product type, product family, price band, size, color, features and collections, each with options carrying value, count, selected flag and, for the price band, the lowest and highest price; send a facet's ID and option values back in Filters exactly as given), the sorts and notes";
-const GRID_SLOW =
-	'Usually 2 to 25 seconds, up to about 95 seconds with a retry, so allow up to 180 seconds; when the site does not answer, the call fails without a charge, and a later try usually works.';
-const REVIEWS_SLOW =
-	'Slow: usually 20 to 75 seconds, up to about 180 seconds with a retry, so allow up to 180 seconds; when the site does not answer, the call fails without a charge, and a later try usually works.';
-const PAGE_TIME = 'Usually 3 to 20 seconds.';
-const CALL_TIME = 'Usually 1 to 10 seconds.';
-const NO_UNITS = 'YETI shows no unit counts.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -111,49 +93,49 @@ export const yetiOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a yeti category',
-				description: `One category page by path (such as /coolers/hard-coolers or /bags/backpacks, as breadcrumbs link it; a /es or /fr prefix also sets the language) or link, ${GRID}, with the path and URL; one row per item (${ROW}). ${MARKETS} ${PRICES} A path the site does not have is a charged 404. ${GRID_SLOW} ${SITE} ${CREDITS}`,
+				description: 'One category page by path or link, 32 items a page',
 				routing: request('/api/v1/yeti/category', SLOW_TIMEOUT),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a yeti product',
-				description: `One product by ID or link as its page gives it: the store, country, language, currency, requested, product ID, SKU, page ID, master ID, name, master name, variation name, subline, brand, UPC (US store; empty on yeti.ca), URL, price, highest price, list price, price text, starting price, availability, badges, promotions, breadcrumbs (name, URL), features, options (attribute and its values with value, name, selected and selectable flags, the site's note such as an out-of-stock note, and the values it comes with), images, the combination count, every color and size combination and notes. The price, list price and UPC are those of the variant the page shows; for another color or size use Get Variant with the master ID and option values. ${NO_UNITS} ${MARKETS} ${PRICES} A product the site does not offer is a charged 404. ${PAGE_TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/yeti/product', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get yeti product reviews',
-				description: `The newest reviews of a product by ID or link, up to 8 (the first page its product page shows), with the site's own totals: the store, country, language, currency, requested, review product ID, total ratings, listed reviews, average rating, rating distribution, recommended and not-recommended counts, secondary rating averages, question and answer counts, count and one row per review (review ID, rating, highest rating, title, text, submitted at, recommended, the item it was written for, language, helpful and unhelpful votes, verified-purchaser, incentivized and syndicated flags, secondary ratings, photo count, YETI's own reply) and notes. YETI pools reviews across a product family, so each review names the item it was written for. Older reviews are not available. Reviewer names, nicknames, IDs and locations are never returned. US only. ${REVIEWS_SLOW} ${SITE} ${CREDITS}`,
+				description: "The newest reviews of a product by ID or link, up to 8, with the site's own totals",
 				routing: request('/api/v1/yeti/reviews', SLOW_TIMEOUT),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get yeti search suggestions',
-				description: `What the search box suggests for the words typed so far: the store, country, language, currency, query, count, term and product counts, the number of results the site shows, the related searches and its top products (product ID, style ID, name, subline, URL, image, badges, color count) and notes. Suggested products carry no price on YETI: use Get Product for it. ${MARKETS} ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'What the search box suggests for the words typed so far',
 				routing: request('/api/v1/yeti/suggestions', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get yeti stores',
-				description: `YETI's own retail stores. Without a store ID or link: the store, count and one row per store (store ID, name, group as the site groups them, such as US Stores or International Stores, store page URL) and notes. With a store ID or link: that store's ID, name, URL, published phone, address (street, city, region, postal code, country), address text, weekly hours as written, parking note, latitude, longitude and notes. Independent dealers that also sell YETI are not listed, and store stock is not available. US only. ${PAGE_TIME} ${CREDITS}`,
+				description: "YETI's own retail stores",
 				routing: request('/api/v1/yeti/stores', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Variant',
 				value: 'variant',
 				action: 'Get a yeti variant',
-				description: `One color and size of a product, by variant ID, or by master ID with a color and / or a size, as its page shows it when they are picked: the store, country, language, currency, requested, variant ID, product type, master ID, name, master name, variation name, subline, UPC, URL, price, highest price, list price, members-only flag, the site's own availability status and messages (such as In Stock, Out of Stock, Custom Only), in-stock date, available, ready-to-order, custom-only, notify-me and end-of-life flags, the lowest and highest order quantity, badges, promotions, options (attribute, label, selected and its values with value, name, selected, selectable, custom-only and limited-edition flags and the values it comes with), specs, images and notes. ${NO_UNITS} ${MARKETS} ${PRICES} A selection the site does not offer is a charged 404. ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'One color and size of a product by variant or master ID',
 				routing: request('/api/v1/yeti/variant', FAST_TIMEOUT),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search yeti products',
-				description: `The results of the site's search box for the words typed, ${GRID}, with the query; one row per item (${ROW}). Every color and size of an item: Get Product. ${MARKETS} ${PRICES} ${GRID_SLOW} ${SITE} ${CREDITS}`,
+				description: "The results of the site's search box for the words typed, 32 items a page",
 				routing: request('/api/v1/yeti/search', SLOW_TIMEOUT),
 			},
 		],

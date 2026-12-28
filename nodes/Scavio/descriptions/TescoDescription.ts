@@ -13,13 +13,6 @@ const request = (url: string, emptyBody = false) => ({
 
 const trimmed = '={{ String($value).trim() || undefined }}';
 
-const SITE = "Tesco online groceries (the UK's largest supermarket): tesco.com (UK, GBP) or tesco.ie (Ireland, EUR)";
-const ITEM =
-	'product_id, TPNB, GTIN, title, brand, URL, image, price, unit price, offers with their text and dates (Clubcard Prices flagged), availability, rating, review count, sponsored, source (Tesco or Marketplace) and category path';
-const CLUBCARD = 'Clubcard Prices are listed as shown by Tesco, with their dates; they need a Clubcard or the Tesco app.';
-const NATIONAL = "The online price is national per market (no store or postcode prices).";
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const pageOption = (name: string): INodeProperties => ({
 	displayName: 'Page',
 	name,
@@ -56,49 +49,49 @@ export const tescoOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find tesco stores',
-				description: `Tesco stores near a postcode, Eircode or town, closest first, 10 per answer: store number, name, format (Express, Superstore, Extra, Metro...), trading status, address, the store's business phone line, coordinates, distance, opening and holiday hours, and services. ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: 'Tesco stores near a postcode, Eircode or town, closest first, 10 per answer',
 				routing: request('/api/v1/tesco/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get tesco categories',
-				description: `The category tree of ${SITE}, one level at a time: the subcategories under a browse path with the shop's product count in each, and the shop's top menu. Paths feed Get Category Products and this operation. ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: 'The category tree of Tesco online groceries',
 				routing: request('/api/v1/tesco/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get tesco category products',
-				description: `One category's products on ${SITE} by browse path or link, 24 a page, with sort: total, has_more, items (${ITEM}), subcategories and the shop's filter counts. ${CLUBCARD} ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: "One category's products on Tesco online groceries",
 				routing: request('/api/v1/tesco/category'),
 			},
 			{
 				name: 'Get Offer Products',
 				value: 'offer',
 				action: 'Get tesco offer products',
-				description: `The products in one promotion on ${SITE} (such as Any 2 for £4 Clubcard Price), by promotion ID or link: the promotion with its dates and items (${ITEM}). ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: 'The products in one promotion on Tesco online groceries',
 				routing: request('/api/v1/tesco/offer'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get tesco offers',
-				description: `Every product on offer on ${SITE}, 24 a page, with each offer's text and dates, optionally Clubcard Price rows only: items (${ITEM}). ${CLUBCARD} ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: 'Every product on offer on Tesco online groceries',
 				routing: request('/api/v1/tesco/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a tesco product',
-				description: `One product on ${SITE} in full, by product ID or link: price, unit price, the Clubcard Price with its dates as shown by Tesco, promotions, availability, ingredients, allergens, nutrition, storage, origin, the manufacturer's address, the rating and the 10 most recent reviews (no reviewer names). ${NATIONAL} ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: 'One product on Tesco online groceries',
 				routing: request('/api/v1/tesco/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search tesco products',
-				description: `Search ${SITE}, 24 or 48 a page, with sort: total, has_more, match type, items (${ITEM}) and the shop's filter counts. ${CLUBCARD} ${NATIONAL} Search suggestions are not available. ${BILL} Costs 2 credits in gb, 1 in ie.`,
+				description: 'Search Tesco online groceries',
 				routing: request('/api/v1/tesco/search'),
 			},
 		],

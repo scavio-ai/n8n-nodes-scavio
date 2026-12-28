@@ -13,7 +13,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'offers',
 				action: 'Get a walmart buy box offer',
 				description:
-					'Get the buy box seller for a product, with price, seller, condition and buy box flag. This returns the winning offer only, never the full offer list. Costs 1 credit.',
+					'Get the buy box seller for a product, with price, seller, condition and buy box flag',
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/offers' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get walmart categories',
 				description:
-					'List every walmart.com department and the subcategories under it. Departments and browse links carry a category_id for Get Category Products; curated hub pages carry a page_id instead. walmart.com only. Costs 1 credit.',
+					'List every walmart.com department and the subcategories under it',
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/categories', body: {} } },
 			},
 			{
@@ -29,7 +29,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get walmart category products',
 				description:
-					'List the products inside a Walmart category, in the same shape as search. Costs 1 credit on walmart.com and walmart.ca, 2 on walmart.com.mx.',
+					'List the products inside a Walmart category, in the same shape as search',
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/category' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a walmart product',
 				description:
-					'Get full product detail: price, rating, images, specifications, availability and seller. Costs 1 credit, or 2 when targeted at one store with Store ID and Delivery ZIP.',
+					'Get full product detail',
 				// Store-targeted calls take 10-60s; give them room.
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/product', timeout: 120000 } },
 			},
@@ -46,7 +46,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get walmart product reviews',
 				description:
-					'Get customer reviews with ratings, text, author, date and the rating breakdown. Returns 10 reviews per page and costs 1 credit.',
+					'Get customer reviews with ratings, text, author, date and the rating breakdown',
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/reviews' } },
 			},
 			{
@@ -54,7 +54,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get walmart search suggestions',
 				description:
-					"Get the completions walmart.com's search box shows for a partial term (about 10), plus Walmart's shortcut links into filtered category pages. walmart.com only. Costs 1 credit.",
+					"Get the completions walmart.com's search box shows for a partial term",
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/suggestions' } },
 			},
 			{
@@ -62,7 +62,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'seller',
 				action: 'Get a walmart seller',
 				description:
-					'Get a marketplace seller storefront: name, rating, review count, Pro Seller badge and business details. Costs 1 credit.',
+					'Get a marketplace seller storefront',
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/seller' } },
 			},
 			{
@@ -70,7 +70,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'sellerProducts',
 				action: 'Get walmart seller products',
 				description:
-					"Get a seller's catalog, 40 items a page. Set Page under Additional Options and keep going while has_next_page is true. Costs 1 credit a page.",
+					"Get a seller's catalog, 40 items a page",
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/seller-products' } },
 			},
 			{
@@ -78,7 +78,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Get walmart stores near a zip code',
 				description:
-					'List the Walmart stores near a US ZIP code or Canadian postal code, nearest first, with store_id, distance, address, coordinates and hours. Use a store_id with Search Products or Get Product to target that store. Costs 1 credit.',
+					'List the Walmart stores near a US ZIP code or Canadian postal code, nearest first',
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/stores' } },
 			},
 			{
@@ -86,7 +86,7 @@ export const walmartOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search walmart products',
 				description:
-					'Search Walmart and return structured product rows plus products_count and location. Costs 1 credit on walmart.com and walmart.ca, 2 on walmart.com.mx, and 2 when targeted at one store with Store ID and Delivery ZIP.',
+					'Search Walmart and return structured product rows plus products_count and location',
 				// Store-targeted calls take 10-60s; give them room.
 				routing: { request: { method: 'POST', url: '/api/v1/walmart/search', timeout: 120000 } },
 			},
@@ -267,7 +267,7 @@ export const walmartFields: INodeProperties[] = [
 				type: 'number',
 				default: 1,
 				typeOptions: { minValue: 1, maxValue: 100 },
-				description: 'Catalog page to fetch, starting at 1, 40 items a page. Each page is a separate billed call.',
+				description: 'Catalog page to fetch, starting at 1, 40 items a page',
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 		],
@@ -334,7 +334,7 @@ export const walmartFields: INodeProperties[] = [
 				type: 'number',
 				default: 1,
 				typeOptions: { minValue: 1 },
-				description: 'Result page to fetch, starting at 1. Each page is a separate billed call.',
+				description: 'Result page to fetch, starting at 1',
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 			{
@@ -421,7 +421,7 @@ export const walmartFields: INodeProperties[] = [
 				default: 1,
 				typeOptions: { minValue: 1 },
 				description:
-					'Review page to fetch, starting at 1. Walmart returns 10 reviews per page and each page is a separate billed call.',
+					'Review page to fetch, starting at 1. Walmart returns 10 reviews per page.',
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 			{
@@ -504,7 +504,7 @@ export const walmartFields: INodeProperties[] = [
 				type: 'number',
 				default: 1,
 				typeOptions: { minValue: 1 },
-				description: 'Result page to fetch, starting at 1. Each page is a separate billed call.',
+				description: 'Result page to fetch, starting at 1',
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 			{

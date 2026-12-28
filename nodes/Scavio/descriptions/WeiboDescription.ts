@@ -124,7 +124,7 @@ export const weiboOperations: INodeProperties[] = [
 				name: 'Get User Original Posts',
 				value: 'userOriginalPosts',
 				action: 'Get weibo user original posts',
-				description: "A user's original (non-repost) posts",
+				description: "A user's original posts",
 				routing: { request: { method: 'POST', url: '/api/v1/weibo/user/original-posts' } },
 			},
 			{

@@ -20,18 +20,6 @@ const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boole
 const trimmed = '={{ String($value).trim() || undefined }}';
 const isUrl = '/^https?:/i.test(String($value).trim())';
 
-const FIRST =
-	'RONA (rona.ca, the Canadian home improvement retailer: RONA+ and RONA stores, about 425 corporate and affiliated dealer stores per RONA inc.)';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const STORE =
-	"Without a Store ID the prices and units are for the store RONA's site picks for the visit (store.requested false); with a Store ID every item is priced at that store.";
-const UNITS = 'units are exact store units; null means RONA showed no count, not zero.';
-const TILE =
-	"products with sku (RONA's Article #), name, brand, model, URL, image, price, regular_price, on_sale, unit, rating, review_count, units, availability and price_shown, plus total, total_pages, has_more, the store and facets (Include Facets)";
-const NOT_AVAILABLE =
-	'Not available: review text (rating and review count only), search suggestions, postal-code store lookup, the printed flyer, cart or checkout, price history (poll and store the answers). For the same item at Home Depot Canada use the Home Depot resource with Country Canada: match the same grade and length, or the same model.';
-const POSTAL = 'Postal code lookup is not supported: use a latitude and longitude, or a city or province.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -166,63 +154,63 @@ export const ronaOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find rona stores',
-				description: `Every store on RONA's store locator (${FIRST}): RONA+ and RONA stores, corporate and dealer, filtered by province, city and banner, or nearest a latitude and longitude: store_id, name, banner, format, relationship (corporate, dealer, franchisee), address, postal_code, phone, coordinates, distance_km and services. Captured 2026-11-26: 403 stores. ${POSTAL} ${CHARGE} Costs 1 credit.`,
+				description: "Every store on RONA's store locator",
 				routing: request('/api/v1/rona/stores', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get rona categories',
-				description: `The department tree of ${FIRST}: departments with name, path, URL, category_id and children. Paths are what Get Category Products takes. ${CHARGE} Costs 1 credit.`,
+				description: 'The department tree of RONA',
 				routing: request('/api/v1/rona/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get rona category products',
-				description: `Browse one category of ${FIRST} by path (from Get Categories) with paging, sorts, filters and facets: the category (path, name, category_id, family_id) and ${TILE}. With a Family ID and a Store ID and no sort or filters, the category's products at that store for 1 credit. ${STORE} ${UNITS} ${CHARGE} Costs 2 credits (3 with a Store ID), or 1 with a Family ID and a Store ID.`,
+				description: 'Browse one category of RONA by path with paging, sorts, filters and facets',
 				routing: request('/api/v1/rona/category', true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get rona deals',
-				description: `RONA's weekly deals (or clearance) listing on ${FIRST}: every promoted product with its sale price and regular price, paged and filtered like Search Products, in RONA's own order (no sort): ${TILE}. A product's sale end is on Get Product. Not the printed flyer. ${STORE} ${UNITS} ${CHARGE} Costs 2 credits; 3 with a Store ID.`,
+				description: "RONA's weekly deals",
 				routing: request('/api/v1/rona/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a rona product',
-				description: `One product of ${FIRST} by article number or link: price, regular_price, rebate, on_sale, sale_ends_text (the sale end as RONA shows it, e.g. "until Dec 10th, 2026"), sale_ends (ISO date only when unambiguous), units, aisle, DC and parcel units, nearby stores with units, UPC, model, specs, images, rating and review_count (no review text). ${STORE} ${UNITS} An unknown article is a charged not-found. ${CHARGE} Costs 3 credits.`,
+				description: 'One product of RONA by article number or link',
 				routing: request('/api/v1/rona/product'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a rona store',
-				description: `One RONA store by store number or link: name, banner, address, phone, coordinates, hours, special hours, department hours, relationship and services. Hours are local store time. An unknown store is a charged not-found. ${CHARGE} Costs 1 credit.`,
+				description: 'One RONA store by store number or link',
 				routing: request('/api/v1/rona/store'),
 			},
 			{
 				name: 'Get Store Prices',
 				value: 'prices',
 				action: 'Get rona store prices',
-				description: `Prices and exact stock for up to 60 articles at one RONA store, from ${FIRST}: price, regular_price, rebate, on_sale, units, DC and parcel units, aisle, UPC, model and availability per article, plus not_found. RONA prices some goods per store: captured 2026-11-26, 2-in x 4-in x 8-ft SPF Select Lumber (0971073) was 4.35 CAD at store 41460 (Quebec), 4.22 at 55130 (Ontario) and 4.19 at 62860 (Alberta). ${UNITS} An unknown store or no known article is a charged not-found. ${CHARGE} Costs 1 credit.`,
+				description: 'Prices and exact stock for up to 60 articles at one RONA store',
 				routing: request('/api/v1/rona/prices'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'stock',
 				action: 'Get rona store stock',
-				description: `Which RONA stores near a store (or a latitude and longitude) have one article, from ${FIRST}: each store's name, distance_km, address, exact units, in_stock and pickup message, nearest first. RONA offers no nearby-store list for some articles (lumber), and the list can come back empty now and then: run it once more. ${POSTAL} An unknown article or store is a charged not-found. ${CHARGE} Costs 3 credits.`,
+				description: 'Which nearby RONA stores have one article',
 				routing: request('/api/v1/rona/stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search rona products',
-				description: `Search the products of ${FIRST} by keywords, with paging (24, 48 or 96 a page), six sorts and RONA's filters: query, redirected_to (when RONA sends the term to a category) and ${TILE}. ${STORE} ${UNITS} ${NOT_AVAILABLE} ${CHARGE} Costs 2 credits; 3 with a Store ID; 2 more when RONA redirects the term.`,
+				description: "Search the products of RONA by keywords, with paging, six sorts and RONA's filters",
 				routing: request('/api/v1/rona/search'),
 			},
 		],

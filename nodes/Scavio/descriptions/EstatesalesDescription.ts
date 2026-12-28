@@ -12,13 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = 'EstateSales.net (estatesales.net, the US estate sale directory run by Vintage Software)';
-const NAME = 'EstateSales.net';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
-const PRIVATE =
-	"Private sellers are never identified: a private sale gives its city, state and ZIP only (no name, phone, street address or coordinates). A company's name, phones, website and address are its public business contact.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -80,42 +73,42 @@ export const estatesalesOperations: INodeProperties[] = [
 				name: 'Get Companies',
 				value: 'companies',
 				action: 'Get estatesales companies',
-				description: `Every estate sale company ${NAME} lists for a US metro area, in the site's order: state, metro, heading, count and companies with org_id (what Get Company takes), name, tagline, trusted, package, address, city, state, ZIP, coordinates, phones, website, social links, page URL, logo, created_at and distance. A city resolves to its metro area. Captured 2026-11-26: the Dallas-Fort-Worth-Arlington metro (TX) listed 226 companies. Phones, websites and addresses are each company's public business contact. An unknown metro is a charged not-found. ${ONE}`,
+				description: 'Every estate sale company EstateSales.net lists for a US metro area',
 				routing: request('/api/v1/estatesales/companies'),
 			},
 			{
 				name: 'Get Company',
 				value: 'company',
 				action: 'Get an estatesales company',
-				description: `One estate sale company's public ${NAME} page by org ID or link: profile (name, logo, phones, website, description, city, state, ZIP, primary metro area, metro areas, social links, memberships), testimonials (text and date, no author names), sales_count and its current and upcoming sales with sale_id, name, type, URL, address as published, dates, picture count and thumbnail. Captured 2026-11-26: company 14402 (Arlington, TX) served 10 metro areas, had 22 testimonials and listed 19 sales. Can take 10 to 50 seconds. An unknown org ID is a charged not-found. ${ONE}`,
+				description: "One estate sale company's public EstateSales.net page by org ID or link",
 				routing: request('/api/v1/estatesales/company'),
 			},
 			{
 				name: 'Get Item',
 				value: 'item',
 				action: 'Get an estatesales marketplace item',
-				description: `One ${NAME} marketplace item by item ID or link: sale_id, name, URL, description, prices in USD (current, current bid, starting bid, minimum bid, buy now, discount), bids, reserve, bidding and buy-now flags, shipping, local pickup, payment, terms, categories, tags, city, state, ZIP, dates, status, dimensions, pictures and the company selling it. Prices and bids are as of the fetch. Captured 2026-11-26: item 2038603 had a current bid of 635 USD after 4 bids (starting bid 100, minimum next bid 645), a reserve and local pickup only. No bidder identity is returned. An unknown item ID is a charged not-found. ${ONE}`,
+				description: 'One EstateSales.net marketplace item by item ID or link',
 				routing: request('/api/v1/estatesales/item'),
 			},
 			{
 				name: 'Get Sale',
 				value: 'sale',
 				action: 'Get an estatesales sale',
-				description: `One ${NAME} sale in full by sale ID or link: name, type, URL, status, seller (a company with org_id, name, phones, page URL, website, logo and trusted flag; a private seller as type only), location (street address as published once its show-address time has passed, city, state, ZIP, coordinates, directions), local and UTC start and end times with every sale day, length in days, terms, description, featured flags, pictures, auction and video links. Captured 2026-11-26: sale 5114622, a 3-day company-run estate sale in Garland, TX (2026-11-27 to 2026-11-29) with 287 pictures. ${PRIVATE} An unknown sale ID is a charged not-found. ${ONE}`,
+				description: 'One EstateSales.net sale in full by sale ID or link',
 				routing: request('/api/v1/estatesales/sale'),
 			},
 			{
 				name: 'Get Sales',
 				value: 'sales',
 				action: 'Get estatesales sales near a place',
-				description: `Estate sales, auctions and moving sales near a US ZIP code or in a city's metro area on ${FIRST}: location (kind, state, city, metro, ZIP, heading, coordinates), total_count and filtered_count (the site's own counts for the area), listed, count and sales with sale_id (what Get Sale takes), name, type, URL, seller type (company or private), company (company-run sales), city, state, ZIP, address and coordinates once released, distance in miles, schedule, local and UTC dates, first published time, featured flags, picture count, main picture and auction link. The page lists the first 20 sales of the area (nearest first) with no deeper paging; When, Sale Types and Sort apply to those 20. Captured 2026-11-26: around ZIP 75201 (Dallas, TX) the site counted 164 sales and listed 20, the nearest 2.13 miles away. ${PRIVATE} An unknown ZIP or city is a charged not-found. ${ONE}`,
+				description: 'Estate sales and auctions near a ZIP code or in a metro area',
 				routing: request('/api/v1/estatesales/sales'),
 			},
 			{
 				name: 'Search Sales and Items',
 				value: 'search',
 				action: 'Search estatesales sales and items',
-				description: `${NAME}'s keyword search over estate sales and marketplace items, 24 a page in the site's order, pages 1 to 4: total, total_pages, has_more, max_page, count, items (kind item: item_id for Get Item, name, URL, USD prices and bids, buy-now, shipping and pickup flags, city, state, dates, main picture; kind sale: sale_id, name, type, URL, seller type, company name, address for company-run sales, city, state, ZIP, dates, main picture) and companies whose name matches. Captured 2026-11-26: lamp gave 1057 results over 45 pages (pages 1 to 4 can be read); rolex gave 70. Can take 10 to 50 seconds. ${PRIVATE} ${ONE}`,
+				description: "EstateSales.net's keyword search over estate sales and marketplace items",
 				routing: request('/api/v1/estatesales/search'),
 			},
 		],

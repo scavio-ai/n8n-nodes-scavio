@@ -14,15 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST = 'TrueCar (truecar.com, the US car-buying marketplace)';
-const NAME = 'TrueCar';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NO_VIN =
-	"No VIN, stock number, listing link or dealer photo is returned (TrueCar's listing links and photos carry the VIN), so results cannot be passed to Get Listing.";
-const LIST =
-	"items with year, make, model, trim, style, condition, certified_pre_owned, price, MSRP, price_label and price_rating (TrueCar's own labels as given), mileage, colours, drivetrain, engine, fuel type, transmission, body style, MPG, electric range, key features, history (accident and owner counts, clean title), listed_at, days_on_market, distance_miles, nationwide_delivery and the dealer (ID, name, group, address, city, state, ZIP)";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -152,63 +143,63 @@ export const truecarOperations: INodeProperties[] = [
 				name: 'Get Dealer',
 				value: 'dealer',
 				action: 'Get a truecar dealer',
-				description: `One dealer's profile on ${NAME} by dealer ID or dealership link: ID, name, group, address, city, state, ZIP, phone, hours per day, description, links (website, social, inventory, service), services, online, hybrid and dealer-group flags and images. Captured 2026-11-26: dealer 414984, Castle Volkswagen Downers Grove, 2020 Ogden Avenue, Downers Grove, IL. No employees. TrueCar shows no dealer reviews. An unknown dealer is a charged not-found. ${ONE}.`,
+				description: "One dealer's profile on TrueCar by dealer ID or dealership link",
 				routing: request('/api/v1/truecar/dealer'),
 			},
 			{
 				name: 'Get Dealer Inventory',
 				value: 'dealer-inventory',
 				action: 'Get truecar dealer inventory',
-				description: `One dealer's new or used vehicles on ${NAME}, 30 a page: the dealer (ID, name, group, address, city, state, ZIP, phone), total, total_pages, has_more and ${LIST}. Captured 2026-11-26: dealer 414984 had 73 used vehicles, among them a certified 2024 Volkswagen ID.4 Standard at 18133 USD with 35315 miles. ${NO_VIN} An unknown dealer is a charged not-found. ${ONE}.`,
+				description: "One dealer's new or used vehicles on TrueCar, 30 a page",
 				routing: request('/api/v1/truecar/dealer-inventory'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a truecar listing',
-				description: `One ${NAME} listing by VIN or truecar.com listing link (input only: the VIN is never returned; Search Vehicles returns no VIN or link, so this takes one you already have): year, make, model, trim, style, condition, price, MSRP, price_label and price_rating as TrueCar gives them, price_summary (advertised price, discount, dealer fees, dealer asking price, taxes and fees), mileage, colours, drivetrain, engine, fuel type, transmission, MPG, key features, highlights, specs and features, warranties, CPO program, history flags as TrueCar shows them, seller notes, listed_at, days_on_market, photo count and the dealer with phone and hours. Captured 2026-11-26: a used 2007 Honda Civic LX at 9990 USD with 45236 miles, rated GREAT by TrueCar, at a dealer in Santa Ana, CA. A VIN TrueCar does not list is a charged not-found. ${ONE}.`,
+				description: 'One TrueCar listing by VIN or truecar.com listing link',
 				routing: request('/api/v1/truecar/listing'),
 			},
 			{
 				name: 'Get Makes',
 				value: 'makes',
 				action: 'Get truecar makes',
-				description: `Every make with used inventory on ${FIRST}, with name and slug, plus the national new and used counts (captured 2026-11-26: 63 makes, 1099640 new and 743848 used vehicles). ${ONE}.`,
+				description: 'Every make with used inventory on TrueCar',
 				routing: request('/api/v1/truecar/makes', true),
 			},
 			{
 				name: 'Get Model Overview',
 				value: 'model',
 				action: 'Get a truecar model overview',
-				description: `${NAME}'s overview of one model (optionally one model year): generation, overview, pros, cons, what's new, owner rating with star counts, sub-ratings, trims with starting MSRP and TrueCar's Starting Market Average as labelled, body styles, engines, horsepower, MPG, seating, cargo, towing, warranty, segment ranking, model years and national new and used price data. Captured 2026-11-26: the 2026 Toyota RAV4 rated 4.38 from 5069 owner ratings, LE from 33495 USD MSRP with a starting market average of 32766.12 USD. An unknown make, model or year is a charged not-found. ${ONE}.`,
+				description: "TrueCar's overview of one model",
 				routing: request('/api/v1/truecar/model'),
 			},
 			{
 				name: 'Get Models',
 				value: 'models',
 				action: 'Get truecar models',
-				description: `One make's models on ${NAME}, with name, slug (the model Search Vehicles takes), year, body styles, engine types, new and used inventory flags and an image. Captured 2026-11-26: Toyota had 47 models. An unknown make is a charged not-found. ${ONE}.`,
+				description: "One make's models on TrueCar",
 				routing: request('/api/v1/truecar/models'),
 			},
 			{
 				name: 'Get Owner Reviews',
 				value: 'reviews',
 				action: 'Get truecar owner reviews',
-				description: `Owner reviews of one model on ${NAME}, grouped by generation as TrueCar groups them (set Model Year for an earlier one), filtered by stars and words in the text, up to 100 a page in TrueCar's own order: the rating with star counts, total, total_pages, has_more and reviews (rating, sub-ratings, pros, cons, other text, date, purchase date, vehicle). Captured 2026-11-26: the Honda Civic rated 4.32 from 6185 owner ratings, 95 written reviews. No reviewer names, initials or states. An unknown make or model is a charged not-found. ${ONE}.`,
+				description: 'Owner reviews of one model on TrueCar, grouped by generation as TrueCar groups them',
 				routing: request('/api/v1/truecar/reviews'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get truecar suggestions',
-				description: `${NAME}'s own search suggestions for a text: did_you_mean, hint and suggestions with type (make, model, trim, body style), names and slugs (the make, model and trim Search Vehicles takes) and year. ${ONE}.`,
+				description: "TrueCar's own search suggestions for a text",
 				routing: request('/api/v1/truecar/suggestions'),
 			},
 			{
 				name: 'Search Vehicles',
 				value: 'search',
 				action: 'Search truecar vehicles',
-				description: `Search the new or used dealer inventory of ${FIRST} around a US ZIP, by make and model, 30 vehicles a page, with TrueCar's ten sorts and filters for radius, model year, price, maximum mileage, trim, body style, drivetrains, colours, fuel types, accident-free and certified pre-owned: total (capped at 10,000 by TrueCar), total_pages, has_more, filters_applied, ${LIST}, plus national (TrueCar's national price range, per-trim average listed price and counts by year). TrueCar also lists vehicles from far-away dealers offered with delivery: read distance_miles. Captured 2026-11-26: a used Toyota RAV4 around 10001 gave 2440 vehicles, the first a 2017 RAV4 Hybrid XLE at 16485 USD with 125334 miles, 5.8 miles away. ${NO_VIN} No keyword search, no mileage minimum, no private sellers. An unknown make or model is a charged not-found. ${ONE}.`,
+				description: 'Search the new or used dealer inventory of TrueCar around a US ZIP',
 				routing: request('/api/v1/truecar/search'),
 			},
 		],

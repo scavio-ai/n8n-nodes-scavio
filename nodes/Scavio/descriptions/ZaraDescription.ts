@@ -42,14 +42,6 @@ const LANGUAGE_OPS = [
 ];
 const PRODUCT_ID_OPS = ['materials', 'stock', 'storeStock'];
 
-const PRICES =
-	"Prices are numbers in the country's own currency, never converted: price, old_price (set only on a markdown) and discount_percent. No price history: schedule a workflow to track changes.";
-const IDS =
-	"References are global on Zara's international site; a colour's product ID is usually the same across countries but can differ, and China runs its own IDs, so match across countries with the reference.";
-const ITEM =
-	'items with product_id, reference, display_reference, title, URL, seo_slug, section, price, old_price, discount_percent, currency, availability, colors, tags and image, plus total, page and has_more';
-const CHARGE =
-	'Failed calls are not charged; a not-found is charged. China costs 1 credit per call.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const MARKETS: Array<{ name: string; value: string }> = [
@@ -279,84 +271,84 @@ export const zaraOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find zara stores',
-				description: `Zara stores near a point of the country, nearest first: store_id, address_lines, city, postal_code, lat, lng, distance_km, phones, opening_hours (7 dated days), sections, services, pickup and status. Pass store_id values to Get Store Stock. Every country except Angola and Iraq. ${CHARGE} Costs 2 credits.`,
+				description: 'Zara stores near a point of the country, nearest first',
 				routing: request('/api/v1/zara/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get zara categories',
-				description: `The category tree of a country in the request language: each category's ID, name, section, parent_id, level, leaf, redirect_id and key. Category IDs are shared across Zara's northern-hemisphere countries; Australia, South Africa and Brazil run their own. ${CHARGE} Costs 2 credits.`,
+				description: 'The category tree of a country in the request language',
 				routing: request('/api/v1/zara/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get zara category products',
-				description: `Every product of one category (a leaf ID from Get Categories), paged and sorted over the whole list: ${ITEM}, total_pages and on_sale_count. ${PRICES} ${IDS} ${CHARGE} Costs 2 credits.`,
+				description: 'Every product of one category, paged and sorted over the whole list',
 				routing: request('/api/v1/zara/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get zara deals',
-				description: `The country's SPECIAL PRICES category for a section (default woman), found live in its category tree: ${ITEM}, with old_price and discount_percent. Zara runs seasonal sales and lists special prices between them; where a country has no special-prices category for the section the response has no items and a note, not an error. ${PRICES} ${CHARGE} Costs 4 credits (2 when the country has no special-prices category).`,
+				description: "The country's SPECIAL PRICES category for a section, found live in its category tree",
 				routing: request('/api/v1/zara/deals'),
 			},
 			{
 				name: 'Get Materials',
 				value: 'materials',
 				action: 'Get zara materials',
-				description: `Composition, care and origin as the product page states them: composition, sustainable_materials, certifications, care, origin (the country of production as Zara states it) and, in France, traceability steps. Zara names no factories. ${CHARGE} Costs 2 credits.`,
+				description: 'Composition, care and origin as the product page states them',
 				routing: request('/api/v1/zara/materials'),
 			},
 			{
 				name: 'Get New Arrivals',
 				value: 'newArrivals',
 				action: 'Get zara new arrivals',
-				description: `The country's NEW ARRIVALS > THE NEW category for a section (default woman): ${ITEM}. Every country except Algeria. ${PRICES} ${CHARGE} Costs 4 credits.`,
+				description: "The country's NEW ARRIVALS > THE NEW category for a section",
 				routing: request('/api/v1/zara/new-arrivals'),
 			},
 			{
 				name: 'Get Prices by Country',
 				value: 'prices',
 				action: 'Get zara prices by country',
-				description: `One reference across up to 10 countries in one call: per country the currency, available, title, price, old_price, discount_percent, product_id and URL, plus not_sold (countries that do not sell it). Each price is in that country's own currency, never converted. ${IDS} Costs 2 credits per country that answered (1 for China); failed countries are not charged.`,
+				description: 'One reference across up to 10 countries',
 				routing: request('/api/v1/zara/prices'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a zara product',
-				description: `One product by link, product ID + slug, or reference: description, the prices, composition and every colour with its sizes and online availability per size (in_stock, out_of_stock, low_on_stock, coming_soon), promotions and images. No reviews (Zara shows none). ${PRICES} ${IDS} ${CHARGE} Costs 2 credits; 4 by reference or when the slug is another country's or language's; 6 for both.`,
+				description: 'One product by link, product ID and slug, or reference',
 				routing: request('/api/v1/zara/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get zara search suggestions',
-				description: `Search suggestions for what a shopper has typed, in the country's language: suggestions (text) and language_used (English where Zara has no suggestions in the request language). ${CHARGE} Costs 2 credits, 4 when the English fallback is used.`,
+				description: "Search suggestions for what a shopper has typed, in the country's language",
 				routing: request('/api/v1/zara/suggestions'),
 			},
 			{
 				name: 'Get Stock',
 				value: 'stock',
 				action: 'Get zara online stock',
-				description: `Online availability per size of one colour: skus (sku, availability), sizes_total and sizes_in_stock. Online stock, not store stock (use Get Store Stock). ${CHARGE} Costs 2 credits.`,
+				description: 'Online availability per size of one colour',
 				routing: request('/api/v1/zara/stock'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get zara store stock',
-				description: `Units of one colour in physical stores, per size (units, sales floor and stockroom), by up to 8 store IDs or the 8 stores nearest a point. Every country except Angola and Iraq. ${CHARGE} Costs 2 credits by store IDs, 4 by a point.`,
+				description: 'Units of one colour in physical stores, per size',
 				routing: request('/api/v1/zara/store-stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search zara products',
-				description: `Search one country's catalogue by keyword, or look up a reference (all its colours): ${ITEM}, facets and price_range; sorted by relevance or price and filtered by section, colour, size and price. ${PRICES} ${IDS} ${CHARGE} Costs 2 credits.`,
+				description: "Search one country's catalogue by keyword, or look up a reference",
 				routing: request('/api/v1/zara/search'),
 			},
 		],

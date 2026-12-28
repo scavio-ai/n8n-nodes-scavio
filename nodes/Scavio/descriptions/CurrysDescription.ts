@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const currysOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,21 +22,21 @@ export const currysOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find currys stores',
-				description: `Currys: Stores near a latitude / longitude: address, hours, services. ${BILL} Costs 1 credit.`,
+				description: 'Stores near a latitude / longitude',
 				routing: request('/api/v1/currys/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get currys categories',
-				description: `Currys: The category menu. ${BILL} Costs 1 credit.`,
+				description: 'The category menu',
 				routing: request('/api/v1/currys/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get currys category products',
-				description: `Currys: A category path, brand page or deals page, with the same filters as search. ${BILL} Costs 1 credit.`,
+				description: 'A category path, brand page or deals page, with the same filters as search',
 				routing: request('/api/v1/currys/category'),
 			},
 			{
@@ -46,28 +44,28 @@ export const currysOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a currys product',
 				description:
-					'Currys: One product by 8-digit ID or link: price, was price with its date window, specs, delivery rates. , Costs 1 credit.',
+					'One product by 8-digit ID or link',
 				routing: request('/api/v1/currys/product', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get currys reviews',
-				description: `Currys: A product's customer reviews with sort and paging (no reviewer names). ${BILL} Costs 1 credit.`,
+				description: "A product's customer reviews with sort and paging",
 				routing: request('/api/v1/currys/reviews', true),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get currys search suggestions',
-				description: `Currys: The search box suggestions: categories and products. ${BILL} Costs 1 credit.`,
+				description: 'The search box suggestions',
 				routing: request('/api/v1/currys/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search currys products',
-				description: `Currys: Search products: price, was price and save text as shown by Currys, rating, filters. ${BILL} Costs 2 credits.`,
+				description: 'Search Currys by keyword',
 				routing: request('/api/v1/currys/search'),
 			},
 		],

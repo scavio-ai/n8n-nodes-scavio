@@ -17,9 +17,6 @@ const request = (url: string, timeout = 120000) => ({
 // Comma-separated values sent as a list (one value or several, any of them matches).
 const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
-const GRID =
-	"48 products per page (at most 25 pages = 1,200 items), each with ID, title, brand, URL, image, sku_id, price and price_max (current), regular_price and regular_price_max, price_type (sale, clearance, original), percent_off, deal_label (BIG BUY!, CLEARANCE...), coupon_price with coupon_code (the price after today's coupon), rating, review_count, badge (Only at JCP, NEW, Few Left), availability_label (Same Day Pickup, Online Only...), colors with their SKU IDs, and is_marketplace with the seller for third-party items. Also returns total, page, total_pages, the sort applied, applied_filters and every facet (ID, label and values with their value, count and a selected flag; any of them works in Other Filters). Prices are product-level ranges: JCPenney does not expose a price per size or color. Average rating and review count here; review text is Get Reviews. Prices in USD.";
-
 // Grid options shared by Search Products, Get Category Products, Get Brand Products and
 // Get Deals (Get Brand Products has no Brands filter: the page is one brand; Get Deals has
 // no Deal Labels filter: the list is the deal).
@@ -136,7 +133,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find jcpenney stores',
 				description:
-					'JCPenney stores near a US or Puerto Rico ZIP code, a city and state or a point (latitude and longitude), within 25 miles by default (up to 100), paged: store_id, name, address, city, state, ZIP, phone, latitude and longitude, distance in miles, weekly opening hours, timezone, services (Curbside Pickup, salon, portrait studio, JCPenney Beauty...), curbside and in-store pickup directions, bookable appointments (Sephora, salon) and the store page URL. Costs 1 credit.',
+					'JCPenney stores near a US or Puerto Rico ZIP code',
 				routing: request('/api/v1/jcpenney/stores'),
 			},
 			{
@@ -144,9 +141,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'brand',
 				action: 'Get jcpenney brand products',
 				description:
-					"Every JCPenney product of one brand by name (Nike, St. John's Bay, Carter's...) or a brand page URL, with the same filters and sorts as Search Products. " +
-					GRID +
-					" Also returns the brand's name, facet value and URL. An unknown brand is an error. Costs 1 credit.",
+					'Every JCPenney product of one brand by name or a brand page URL',
 				routing: request('/api/v1/jcpenney/brand'),
 			},
 			{
@@ -154,9 +149,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get jcpenney category products',
 				description:
-					"Browse one JCPenney category by its path or URL (Dresses, Sheets, Women's Boots...), with the same filters and sorts as Search Products. The path needs its id=cat... part, the way jcpenney.com /g/ category links and a response's breadcrumbs carry it. " +
-					GRID +
-					" Also returns the category's name, ID, path, URL and breadcrumbs. A department page (dept...) lists no products by itself: it needs a deal or another filter. Costs 1 credit.",
+					'Browse one JCPenney category by its path or URL',
 				routing: request('/api/v1/jcpenney/category'),
 			},
 			{
@@ -164,7 +157,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'coupons',
 				action: 'Get jcpenney coupon codes',
 				description:
-					"Today's public JCPenney coupons: code (null for in-store offers that need none), channel (online, in store or both), headline and details of each offer, start and end dates, the full disclaimer with its exclusions, and the URL of the eligible products. Public codes only, no account offers or JCPenney Rewards balances. Costs 1 credit.",
+					"Today's public JCPenney coupons",
 				routing: {
 					request: { method: 'POST', url: '/api/v1/jcpenney/coupons', timeout: 120000, body: {} },
 				},
@@ -174,9 +167,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'deals',
 				action: 'Get jcpenney clearance and deals',
 				description:
-					'JCPenney deal listings across all products or one department: Clearance (default), Sale, Black Friday deals, Big Buy, Limited Time Special, Best Value, Gotta Have It, Closeout, Buy 1 Get 1, or any Deals & Promotions label, with the same filters and sorts as Search Products. ' +
-					GRID +
-					' Seasonal labels (Black Friday) list nothing once the event ends. To track clearance prices over time, poll and store your own: there is no price history. Costs 1 credit.',
+					'JCPenney deal listings across all products or one department',
 				routing: request('/api/v1/jcpenney/deals'),
 			},
 			{
@@ -184,7 +175,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a jcpenney product',
 				description:
-					'One jcpenney.com product by ID or URL, or up to 20 by Product IDs in one call: title, brand, description, features, category and breadcrumbs, product and item type, images, average rating, review_count, question and answer counts (review text and Q&A: Get Reviews and Get Questions), the price block (regular, sale and clearance min / max ranges, percent off, price type, deal label, the after-coupon price with its coupon code, and when the price window starts and ends), channel (Omnichannel / OnlineOnly), in-store pickup, marketplace flag, and every variant: SKU, UPC, color, size, all options, status, max per order and online_stock (high, low or out; single product only, a level, not a count). Prices are product-level ranges: JCPenney does not expose a price per size or color. A variants[].sku is what Get Store Availability takes. An unknown ID is an error; unknown IDs in a batch are listed in not_found. Costs 1 credit.',
+					'One jcpenney.com product by ID or URL, or up to 20 by Product IDs',
 				routing: request('/api/v1/jcpenney/product'),
 			},
 			{
@@ -192,7 +183,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'questions',
 				action: 'Get jcpenney product questions',
 				description:
-					"Customer questions and every answer for one jcpenney.com (US) product by ID or URL, up to 50 questions per call (default 10), newest answers first (JCPenney's order; there is no sort option). Returns total_questions and total_answers. Each question has ID, question, details, author, submitted_at, answer_count and helpful_votes; each answer has ID, text, author, author_type (brand for the manufacturer's product experts, retailer for JCPenney staff, ai for AI-generated answers, customer), ai_label (AI-Generated / AI-Assisted when JCPenney labels it), is_best_answer, submitted_at and helpful / unhelpful votes. Answerer IPs are never returned. Slower than the other JCPenney operations: usually 15-90s, up to about 3 minutes; failed calls are not charged. A product with no questions returns an empty list; an unknown product is an error. Costs 1 credit.",
+					'Customer questions and every answer for one jcpenney.com product by ID or URL',
 				routing: request('/api/v1/jcpenney/questions', 240000),
 			},
 			{
@@ -200,7 +191,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get jcpenney product reviews',
 				description:
-					"Real customer review text of one jcpenney.com (US) product by ID or URL, up to 98 per call (default 38), sorted most recent (default), most helpful, highest or lowest rating, or relevance, optionally only one star rating. Returns the product's review statistics: total_reviews (every language), displayed_reviews (the English reviews JCPenney lists and pages through, often fewer than total_reviews), average_rating, rating_distribution (1-5), recommended_percent, secondary_ratings_averages (Quality, Value, Apparel...), photo_count, and matching_reviews for the sort and filter. Each review has ID, rating, title, text, author nickname, location, submitted_at and updated_at, recommended, helpful and unhelpful votes, verified_purchaser and incentivized badges, syndicated with syndication_source (the brand site it came from, e.g. sharkninja.com), customer photos and videos, secondary ratings, the brand's public response (name, department, text, date) and the original product name. Reviewer age, gender and IP are never returned. Slower than the other JCPenney operations: usually 15-90s, up to about 3 minutes; failed calls are not charged. A product with no reviews returns an empty list; an unknown product is an error. Costs 1 credit.",
+					'Real customer review text of one jcpenney.com product by ID or URL',
 				routing: request('/api/v1/jcpenney/reviews', 240000),
 			},
 			{
@@ -208,7 +199,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get jcpenney search suggestions',
 				description:
-					'The jcpenney.com search-box suggestions for a partial query: keyword completions with their search URL and, where JCPenney offers them, department refinements (nike shoes women -> sneakers, running shoes...). Costs 1 credit.',
+					'The jcpenney.com search-box suggestions for a partial query',
 				routing: request('/api/v1/jcpenney/suggestions'),
 			},
 			{
@@ -216,7 +207,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'storeAvailability',
 				action: 'Get jcpenney store stock',
 				description:
-					"Real unit counts for one JCPenney SKU at the 5 nearest stores to a US or Puerto Rico ZIP code (or latitude and longitude): per store quantity, status (in_stock, low, out_of_stock, not_stocked), when the count was refreshed (updated_at), and the store's address, phone, distance and hours. Also returns how many of them have it (stores_with_stock) and total_quantity. In Stock Only drops the stores that have none. Take the SKU from Get Product (variants[].sku). Costs 1 credit.",
+					'Unit counts for one SKU at the 5 stores nearest a ZIP code',
 				routing: request('/api/v1/jcpenney/store-availability'),
 			},
 			{
@@ -224,9 +215,7 @@ export const jcpenneyOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search jcpenney products',
 				description:
-					'Search jcpenney.com (US) by keyword, filtered by brand, color, size, price range, deal label (SALE, CLEARANCE...) and any facet value (gender, store availability, rating, rise...), sorted by relevance, new arrivals, best sellers, rating or price. ' +
-					GRID +
-					" When the site autocorrects the keyword, corrected_query says so; when it sends a keyword to a deal or category listing (doorbusters), redirected_to says where and the items are that listing's. Use a result ID with Get Product. Costs 1 credit.",
+					'Search jcpenney.com by keyword',
 				routing: request('/api/v1/jcpenney/search'),
 			},
 		],
@@ -436,7 +425,7 @@ export const jcpenneyFields: INodeProperties[] = [
 			},
 		},
 		description:
-			'Up to 20 product IDs, separated by commas, in one call (still 1 credit). Unknown IDs are listed in not_found. Batch results carry no online stock.',
+			'Up to 20 product IDs, separated by commas, in one call. Unknown IDs are listed in not_found. Batch results carry no online stock.',
 	},
 
 	// -- Get Reviews / Get Questions --

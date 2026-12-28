@@ -16,15 +16,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Revolve's own US shop (revolve.com). Scavio is not affiliated with Revolve or Revolve Group.";
-const CREDITS = 'Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One shop: the United States, prices in US dollars.';
-const PRICES =
-	'Prices are as shown by Revolve in US dollars: the price it shows now and the earlier price it shows struck through during a sale, with its own price text. Savings are never computed.';
-const TIME = 'Usually 5 to 25 seconds; allow up to 60 seconds.';
-const LIST =
-	"sort, requested sort, page, page size, the site's total and page count, count, whether more pages follow, the items (style number, name, brand, department, URL, image, price and price text, earlier price and its text during a sale, color, category, the sizes in stock when the page shows them (the first 25 rows of page 1), pre-order-only flag, the style's other colors), the sorts the listing offers and notes";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const SORTS = [
@@ -69,21 +60,21 @@ export const revolveOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a revolve listing',
-				description: `One Revolve listing by its link or path: works on designer pages, sale pages and top-level listings (clothing, dresses, sale). 50 rows a page in the site's order or another sort (sale listings add Newest Markdowns): the store, country, currency, requested, path, URL, title, ${LIST}. A sort the listing does not offer answers in the site's order and says so in the notes. Send an item's style number to Get Product. Some sub-listings answer an unbilled error: "This Revolve listing cannot be read here (not charged). Use search, a designer page or a sale page instead." A listing Revolve does not have is a charged 404. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Revolve listing by its link or path',
 				routing: request('/api/v1/revolve/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a revolve product',
-				description: `One Revolve product by its style number or link: the store, country, currency, requested, and the product (style number, name, title, brand, department, category, URL, currency, price and price text, earlier price and its text during a sale, in-stock, pre-order-only and final-sale flags, the estimated delivery text the site shows, color, the style's colors, size count, the sizes not sold out, every size with its own price and earlier price and the site's sold-out, last-one, pre-order and final-sale flags, details, the size the model wears, product measurements, images) and notes. Revolve shows no unit counts. Not offered: ratings, reviews, store stock. A style number Revolve does not have is a charged 404. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Revolve product by its style number or link',
 				routing: request('/api/v1/revolve/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search revolve products',
-				description: `What the Revolve shop's search finds for the words typed, 50 rows a page in the site's order or another sort: the store, country, currency, query, ${LIST}. A sort the search does not offer answers in the site's order and says so in the notes. Send an item's style number to Get Product. No results is a charged empty answer. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "What the Revolve shop's search finds for the words typed",
 				routing: request('/api/v1/revolve/search'),
 			},
 		],

@@ -16,15 +16,6 @@ const request = (url: string) => ({
 
 const ITEM_OPS = ['product', 'reveal_brand'];
 
-const SITE = "T.J. Maxx (tjmaxx.tjx.com, the US off-price retailer's online store), US only, prices in USD.";
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are T.J. Maxx's online prices as its site shows them; the original price is the struck-through price T.J. Maxx shows on marked-down and clearance items and the Compare At price is the Compare At price as shown by T.J. Maxx (its own reference price), both returned as shown, and Scavio derives nothing from them. Online assortment only: no store prices, store stock or store pickup.";
-const ROW =
-	'position, style ID, color ID, URL, brand, brand-hidden flag, title, price and price text, original price and its text, Compare At price and its text, low-stock text as shown, colors (color ID, name), image and collection flag';
-const LIST = `up to 180 per page, with the total, total pages, the sort applied (as the site shows it), applied filters and facets (category, size, color, price; send a value's filter ID back in Filters); one row per item (${ROW}). Where the grid hides a brand, Reveal Brand or Get Product returns it`;
-const SLOW = 'Answers usually take 3 to 30 seconds; a search without results can take up to 60.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Refinement ids, one per line, sent as an array: the list is split on line breaks only (never on commas) and each
 // line is sent unchanged.
@@ -106,49 +97,49 @@ export const tjmaxxOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get tj maxx categories',
-				description: `T.J. Maxx's main menu: each top link with its category and URL and its menu groups with their links (send a category to Get Category). Takes no input. ${SLOW} ${SITE} ${ONE}`,
+				description: 'T.J. Maxx\'s category menu.',
 				routing: request('/api/v1/tjmaxx/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get tj maxx category items',
-				description: `One T.J. Maxx category listing by category path, N- ID or link (clearance, new arrivals and every menu category), sorted, refined and paged like Search Products, ${LIST}; plus the category (path, IDs, name, URL), breadcrumbs and the page's own shop-by-category links. ${PRICES} An unknown category is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One T.J. Maxx category\'s items.',
 				routing: request('/api/v1/tjmaxx/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a tj maxx product',
-				description: `One T.J. Maxx item by style ID or link: name, brand, title, URL, color ID, price and price text, price type (regular or markedDown), clearance flag, original price and its text, Compare At price and its text, the site's own explanation of its Compare At price, the page's own savings line verbatim (when shown), units shown as available online in total and per SKU (T.J. Maxx's own stock figures), mixed color and size price flags, shipping surcharge, colors, sizes, SKUs (ID, price, online units, color, size), details, style number, collection ID, breadcrumbs and images. A collection ID (starting COL) answers the collection and its items, each sold separately. ${PRICES} An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One T.J. Maxx product.',
 				routing: request('/api/v1/tjmaxx/product'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a tj maxx store',
-				description: `One T.J. Maxx store by store ID or store page link: name, address, business phone, hours, store features, latitude, longitude, URL and the page's own list of nearby stores. An unknown store is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One T.J. Maxx store.',
 				routing: request('/api/v1/tjmaxx/store'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get tj maxx stores',
-				description: `T.J. Maxx's store directory (every US store it lists, incl. Puerto Rico), filtered by state, city, ZIP code start and store features, with the directory total, total, page, has-more flag and per store its ID, name, address, business phone, hours, features and URL. Stores are in the directory's own order; there is no distance search, and store stock, store prices and pickup are not offered. ${SLOW} ${SITE} ${ONE}`,
+				description: 'T.J. Maxx\'s store directory, filtered by state, city or ZIP code.',
 				routing: request('/api/v1/tjmaxx/stores'),
 			},
 			{
 				name: 'Reveal Brand',
 				value: 'reveal_brand',
 				action: 'Reveal a tj maxx brand',
-				description: `The brand behind a T.J. Maxx grid tile whose brand is hidden (the brand-hidden flag, the site's "reveal designer" link), by style ID or product link. An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The brand behind a T.J. Maxx item listed without one.',
 				routing: request('/api/v1/tjmaxx/reveal-brand'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search tj maxx products',
-				description: `T.J. Maxx's own keyword search, sorted (relevance, newest, brand, price), refined (category, size, color, price range) and paged (pages up to 200), ${LIST}. A search without results is an empty answer (charged), not an error. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: 'Search T.J. Maxx by keyword.',
 				routing: request('/api/v1/tjmaxx/search'),
 			},
 		],

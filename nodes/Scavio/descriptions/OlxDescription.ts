@@ -80,34 +80,6 @@ const BR_STATE_OPTIONS = [
 	{ name: 'Tocantins (TO)', value: 'to' },
 ];
 
-const SCOPE =
-	'OLX Europe (olx.pl, olx.ro, olx.pt, olx.bg, olx.ua, olx.kz, olx.uz) and, on Search Ads and Get Ad only, OLX Brasil (olx.com.br, BRL); olx.in and other OLX-branded sites are not covered.';
-
-const BR_SEARCH =
-	'On Brazil (olx.com.br) only query (required), page (up to 100, 50 ads a page), sort, price range and state apply; items carry price in BRL, condition, params, category, location (city, district, state), listed_at and photos, with no seller.';
-
-const BR_OFFER =
-	'On Brazil (olx.com.br, by ad number with Country Brazil or by an olx.com.br link) the ad also carries pix_price (the price paying by Pix), vehicle on car ads (the FIPE reference value and the OLX price band of comparable ads) and the seller with sales_count and average_dispatch_time.';
-
-const PRICE =
-	'price (value, currency, negotiable, type price / free / exchange / budget, label as shown, previous_value when the seller lowered it; when the site converts a price, e.g. olx.uz y.e. to UZS, value is the converted figure and original_value with original_currency keep what the seller entered)';
-
-const ITEM =
-	'id, URL, title, description_snippet, ' +
-	PRICE +
-	', salary (jobs: from, to, period, currency, gross), condition, params (key, name, value, normalized_value), category_id, location (city, district, region with their IDs), created_at, refreshed_at, valid_to, status, is_promoted with promoted_position (the slot on the page), is_highlighted, is_business, olx_delivery, photos and seller (ID; business_name for business sellers only)';
-
-const GRID =
-	'Items with ' +
-	ITEM +
-	". Also total (the site's count; null on kz and uz once a search reaches 1000 ads), total_capped (true when there are more ads than the 1000 OLX lets anyone page through), total_pages, page, page_size, has_next_page, count, promoted_count, sort, applied_filters, country, language and currency.";
-
-const PRIVACY =
-	'A seller name is returned only for business sellers (business_name); private sellers come as an ID only. No phone numbers, emails, last-seen times, profile photos or map positions are returned, and phone numbers and emails in ad text are replaced with [phone removed] / [email removed].';
-
-const NOTE =
-	"Titles, parameters and labels come back in the site's language (Polish on Poland; Russian by default on Kazakhstan and Uzbekistan). Failed calls are not charged (they are retried automatically); a not-found is charged. Costs 1 credit.";
-
 const GRID_OPTIONS: INodeProperties[] = [
 	{
 		displayName: 'Category Filters (JSON)',
@@ -296,16 +268,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'offer',
 				action: 'Get an olx ad',
 				description:
-					'One OLX ad by ID or link: title, the full description as plain text, ' +
-					PRICE +
-					", salary for jobs, condition, every parameter (a car's VIN is never returned), category with breadcrumb, all photos, location (city, district, region with IDs), created_at, refreshed_at, valid_to, status, is_active, is_promoted, olx_delivery, is_job and the seller (ID, is_business, business_name for business sellers, member_since). An ad that does not exist and an ad that has ended answer the same 404 (not found or no longer active). No view counts, phone numbers or messaging. " +
-					SCOPE +
-					' ' +
-					BR_OFFER +
-					' ' +
-					PRIVACY +
-					' ' +
-					NOTE,
+					'One OLX ad by ID or link',
 				routing: request('/api/v1/olx/offer'),
 			},
 			{
@@ -313,8 +276,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get olx categories',
 				description:
-					"The OLX category tree of one site: ID, name, parent_id, level, path, URL, type and count (active ads), with children. Without Parent ID: the top-level categories and their direct children (children_count tells which go deeper); with Parent ID: that category's whole subtree. " +
-					NOTE,
+					'The OLX category tree of one site',
 				routing: request('/api/v1/olx/categories'),
 			},
 			{
@@ -322,8 +284,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'filters',
 				action: 'Get olx category filters',
 				description:
-					"The filters one OLX category offers, ready to send as Category Filters (JSON): each with key, label, type, kind (range or choice), unit, send_as (the keys to use), suggested range steps, and for choice filters every value with its label and the number of matching ads. Also the category's ad counts per region (or per city inside Region ID) and per category. Poland, Romania, Portugal, Bulgaria and Ukraine only. " +
-					NOTE,
+					'The filters one OLX category offers, ready to send as Category Filters',
 				routing: request('/api/v1/olx/filters'),
 			},
 			{
@@ -331,8 +292,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get olx search suggestions',
 				description:
-					'The suggestions the OLX search box shows for what a user typed: popular searches, each with the category it is most searched in (category_id, name and its parent categories). ' +
-					NOTE,
+					'The suggestions the OLX search box shows for what a user typed',
 				routing: request('/api/v1/olx/suggestions'),
 			},
 			{
@@ -340,10 +300,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'seller',
 				action: 'Get an olx seller',
 				description:
-					"One OLX seller by ID: is_business (from the seller's own ads), business_name (business sellers only; null otherwise), member_since, active_ads (the number of live ads; null on kz and uz from 1000 ads up) and ads_url (the seller's page on OLX). OLX shows no seller ratings or reviews, so none are returned. " +
-					PRIVACY +
-					' ' +
-					NOTE,
+					'One OLX seller by ID',
 				routing: request('/api/v1/olx/seller'),
 			},
 			{
@@ -351,12 +308,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'sellerAds',
 				action: 'Get olx seller ads',
 				description:
-					"One OLX seller's live ads, with the Search Ads sorts and filters and an optional query. " +
-					GRID +
-					' ' +
-					PRIVACY +
-					' ' +
-					NOTE,
+					"One OLX seller's live ads",
 				routing: request('/api/v1/olx/seller-ads'),
 			},
 			{
@@ -364,12 +316,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'similar',
 				action: 'Get olx similar ads',
 				description:
-					'The ads OLX recommends next to one ad (about 30), in the Search Ads item shape: ' +
-					ITEM +
-					'. Also offer_id, count, country, language and currency. Poland, Romania, Portugal, Bulgaria and Ukraine only. ' +
-					PRIVACY +
-					' ' +
-					NOTE,
+					'The ads OLX recommends next to one ad, in the Search Ads item shape',
 				routing: request('/api/v1/olx/similar'),
 			},
 			{
@@ -377,16 +324,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search olx ads',
 				description:
-					"Search OLX classifieds (used goods, cars, real estate, jobs, services) by keyword and / or category: sort by newest or price; filter by price range, condition, private or business seller, OLX delivery, photos, region / city / district with a radius, and the category's own filters (rooms, area, year, mileage ... from Get Category Filters). Up to 1000 results per query (OLX's own cap). Promoted ads are interleaved and flagged. A query with no exact match returns the closest ads, never an empty list. " +
-					SCOPE +
-					' ' +
-					BR_SEARCH +
-					' ' +
-					GRID +
-					' ' +
-					PRIVACY +
-					' ' +
-					NOTE,
+					'Search OLX classifieds by keyword and / or category',
 				routing: request('/api/v1/olx/search'),
 			},
 			{
@@ -394,8 +332,7 @@ export const olxOperations: INodeProperties[] = [
 				value: 'locations',
 				action: 'Search olx locations',
 				description:
-					'Place autocomplete for OLX location filters: cities and districts matching a name, with city_id, district_id and region_id to send to Search Ads, plus the municipality, county and region names. ' +
-					NOTE,
+					'Place autocomplete for OLX location filters',
 				routing: request('/api/v1/olx/locations'),
 			},
 		],

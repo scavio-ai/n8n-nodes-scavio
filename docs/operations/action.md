@@ -1,0 +1,65 @@
+# Action
+
+## Find Stores
+
+The 20 Action (action.com, the European non-food discount store) stores nearest a city, town, postcode or point, as Action's store finder lists them (they may cross a border: each store names its country_code): store_id, name, store (for Get Store), URL, address, coordinates, distance_km (coordinates input only), opening_date, closing_date and hours (7 dated days). Action does not publish store stock. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Brand Products
+
+One brand's products on Action (action.com, the European non-food discount store) (Get Own Brands slug or a product's brand_info.slug), with sorts, paging and filters: items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count, plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes). Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Categories
+
+Action (action.com, the European non-food discount store)'s category tree on one market (15 departments, about 300 categories in 3 levels): category_id, name, path (for Get Category Products), URL, level, child_count and children. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Category Products
+
+One Action (action.com, the European non-food discount store) category's products by path, with filters, sorts and paging: items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count, plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes). Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Collection Products
+
+One Action (action.com, the European non-food discount store) collection, a seasonal moment page (black-friday, kerst, sinterklaas, basics), with sorts, paging and filters: collection, collection_tag, items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count, plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes). An unknown slug is a charged not-found. Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get New Arrivals
+
+Action (action.com, the European non-food discount store)'s new products on one market (about 200), with sorts, paging and filters: items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count, plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes). Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Own Brands
+
+Action (action.com, the European non-food discount store)'s own brands (about 54 private labels, e.g. Max & More, Magic Village): total_brands and brands (name, slug for Get Brand Products, URL, image). Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Product
+
+One Action (action.com, the European non-food discount store) product in full on one market, by article number or link: the list item fields plus images, brand_info, long_description, highlights, specifications, aisle, category, sustainability, hazards, availability and related products. An article the market does not sell is a charged not-found. No EAN here (Get Webshop Product has it). Action does not publish store stock. Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Products by Article Number
+
+Up to 60 Action (action.com, the European non-food discount store) article numbers priced on one market in one call: requested, count, not_sold (codes the market does not sell) and items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count. To compare an article's price across markets, run once per country. None sold: a charged not-found. Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Reviews
+
+Customer reviews of one Action (action.com, the European non-food discount store) article, up to 100 per call with offset paging, on the four storefronts where Action publishes reviews (Netherlands, Germany, France, Poland): total, local_total, international_total, has_more and reviews (review_id, language, rating, title, text, reviewed_at, recommends, aspect_ratings, pros, cons). Scope Local (default) is the reviews written on that storefront, in its language; International the other three; All both (offset + limit up to 100). No reviewer identity. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Search Suggestions
+
+Action (action.com, the European non-food discount store)'s search suggestions for a partial query: suggestions (search terms), category_suggestion and up to 5 products. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Store
+
+One Action (action.com, the European non-food discount store) store by its reference (Find Stores store), link, slug or store ID: address, coordinates, opening_date, closing_date and hours (7 dated days). No phone or services. Action does not publish store stock. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Webshop Product
+
+One Action (action.com, the European non-food discount store) webshop product (shop.action.com, Netherlands and Belgium) by EAN or link: EAN, product_code, price, regular_price, stock_level (online stock, not store stock), order_limit, order_minimum, order_multiple, shipping_cost, availability (status, release_date, end_date), description, specifications, supplier and other_markets. An EAN the webshop does not sell is a charged not-found. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Weekly Deals
+
+This week's Action (action.com, the European non-food discount store) deals on one market (about 130 to 190, 23 a page): week_id (e.g. Promo2026Week47), label, valid_from and valid_to (ISO dates; a deal week runs Wednesday to Tuesday and the assortment changes weekly), loyalty_deals (Belgium: Action Plus card deals) and items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count; regular_price is the price outside the deal. plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes). Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Search Products
+
+Search Action (action.com, the European non-food discount store), 24 products a page: items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count, plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes). A search with no match answers total 0. Not available: store stock (Action does not publish it), price history, leaflets, checkout. Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Search Webshop
+
+Search the Action (action.com, the European non-food discount store) webshop (shop.action.com, Netherlands and Belgium) or list one webshop category: total, total_pages and items (EAN, product_code, title, price, regular_price, stock_level: online stock, not store stock, stock_label, order_limit, shipping_cost, is_deal, promo_label). Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.

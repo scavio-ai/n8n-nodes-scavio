@@ -31,19 +31,6 @@ const COUNTRY_OPTIONS = [
 	{ name: 'Slovakia (Allegro.sk, EUR, Slovak)', value: 'sk' },
 ];
 
-const ITEM =
-	"Items with offer_id (for Get Offer), product_id (for Get Product and Get Product Offers), title, URL, image, price and currency, buy_now_price (auctions), price_with_delivery (when the page shows it), free_delivery, delivery_text, condition, is_auction with auction_ends_in, discount_percent and lowest_price_30d, seller (ID, login, super_seller, positive_feedback_percent, is_business), rating and rating_count, sold_count ('x people bought recently' as a number; null on auctions) with sold_label, smart (Allegro Smart!), offers_count, stock, placement (regular, promoted, sponsored or featured) with is_sponsored, and source (allegro, or allegro_lokalnie for Allegro Lokalnie offers inside Poland results).";
-
-const GRID =
-	ITEM +
-	' Also total (exact), total_pages (at most 100), page, page_size (60 organic per page; sponsored slots come on top), sort, applied_filters, facets (every filter with its values and offer counts), country, language and currency.';
-
-const OMNIBUS =
-	'lowest_price_30d is the EU price disclosure Allegro shows next to a discount: the lowest price in the 30 days before the discount. It is null without a discount and is not a price history: to track prices, poll and store your own.';
-
-const NOTE =
-	"Titles, parameters and labels come back in the site's language (Polish on Poland). sk and hu calls can take up to about a minute. Failed calls are not charged (they are retried automatically); a not-found is charged. Costs 2 credits.";
-
 const SORT_OPTIONS = [
 	{ name: 'Ending Soonest (Auctions)', value: 'ending_soonest' },
 	{ name: 'Newest', value: 'newest' },
@@ -161,10 +148,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get allegro category offers',
 				description:
-					"One Allegro category's offers by ID or link, with the same sorts and filters as Search Offers and an optional query, plus the category (ID, name, URL, breadcrumb, subcategories or sibling categories with offer counts). " +
-					GRID +
-					' ' +
-					NOTE,
+					"One Allegro category's offers by ID or link",
 				routing: request('/api/v1/allegro/category'),
 			},
 			{
@@ -172,10 +156,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'offer',
 				action: 'Get an allegro offer',
 				description:
-					"One Allegro offer (one seller's listing) by number or link: title, condition, status, price, original_price and lowest_price_30d with discount_percent on a discount, price_with_delivery, stock, sold_count (null on auctions and on cz, sk and hu offers), auction state (current price, minimum next bid, bid step, end time, whether anyone has bid; no bid history) or buy now price, every parameter (EAN / GTIN, brand, model...), gtin, brand, the description as plain text, images, breadcrumb, delivery methods with price and estimated delivery, handling time, returns, warranty, the product's rating and offer count, and the seller (login, super seller, positive feedback percent and counts, is_business, company_name for business sellers). " +
-					OMNIBUS +
-					' ' +
-					NOTE,
+					'One Allegro offer by number or link',
 				routing: request('/api/v1/allegro/offer'),
 			},
 			{
@@ -183,8 +164,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get an allegro product',
 				description:
-					"One Allegro catalogue product (one item that groups many sellers' offers) by ID or link: title, brand, GTIN, parameters, images, breadcrumb, description, lowest_price and offer_count (every seller's offer is on Get Product Offers), the cheapest and fastest offers as the page highlights them, the featured (buy box) offer, how many people bought it recently, the rating (average, count, 1-5 star distribution), review aspects and the first 20 reviews as shown on the product page (rating, text, pros, cons, author as published, date, helpful votes, images, is_best). Not the full review history. " +
-					NOTE,
+					'One Allegro catalogue product by ID or link',
 				routing: request('/api/v1/allegro/product'),
 			},
 			{
@@ -192,8 +172,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'productOffers',
 				action: 'Get every seller offer for an allegro product',
 				description:
-					"Every seller's offer for one Allegro catalogue product: the price comparison page, for price monitoring across sellers. 60 offers per page, sortable by price or price with delivery and filterable by condition, price and Allegro Smart!. Each offer has price, price_with_delivery, delivery_text, condition, seller (login, super seller, positive feedback percent and count, is_business), smart, stock where shown, is_featured (the buy box offer) and the listing fields of Search Offers. Also total, total_pages, page and facets. " +
-					NOTE,
+					"Every seller's offer for one Allegro catalogue product",
 				routing: request('/api/v1/allegro/product-offers'),
 			},
 			{
@@ -201,8 +180,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'sellerFeedback',
 				action: 'Get allegro seller feedback',
 				description:
-					"One Allegro seller's buyer ratings: summary (recommended and not recommended counts, unique counts, positive_percent, received, excluded and removed ratings, member_since, super_seller) and 20 ratings per page, newest first, each with recommended yes / no, comment, the reasons given, date, the offers rated, and whether it was excluded from the score and why. No buyer identity is returned. " +
-					NOTE,
+					"One Allegro seller's buyer ratings",
 				routing: request('/api/v1/allegro/seller-feedback'),
 			},
 			{
@@ -210,10 +188,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'seller',
 				action: 'Get allegro seller offers',
 				description:
-					"One Allegro seller's offers by login, with the seller (ID, login, is_business, URL; the super seller status, feedback score and member since are on Get Seller Feedback), whether the seller is active, and the categories the seller sells in (with offer counts and a slug for Seller Category); search within the seller's offers with the search sorts and filters. No seller address or tax ID. " +
-					GRID +
-					' ' +
-					NOTE,
+					"One Allegro seller's offers by login",
 				routing: request('/api/v1/allegro/seller'),
 			},
 			{
@@ -221,12 +196,7 @@ export const allegroOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search allegro offers',
 				description:
-					'Search Allegro, the largest marketplace in Poland and Central Europe, by keyword: sort by price, price with delivery, popularity, ending soonest or newest; filter by price range, new or used, buy now or auction (Poland), Allegro Smart! and deals (Poland); optionally inside one category. Sponsored and promoted offers are flagged. Misspellings are not corrected. ' +
-					GRID +
-					' ' +
-					OMNIBUS +
-					' ' +
-					NOTE,
+					'Search Allegro by keyword',
 				routing: request('/api/v1/allegro/search'),
 			},
 		],

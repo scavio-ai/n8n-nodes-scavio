@@ -13,7 +13,7 @@ export const adsIntelOperations: INodeProperties[] = [
 				value: 'dossier',
 				action: 'Get a brand ad dossier',
 				description:
-					'Get all ads run BY a specific brand across Meta, TikTok, LinkedIn and Google in one call',
+					'Get all ads run BY a specific brand across Meta, TikTok, LinkedIn and Google',
 				routing: { request: { method: 'POST', url: '/api/v1/ads/dossier' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const adsIntelOperations: INodeProperties[] = [
 				value: 'resolveAdvertisers',
 				action: 'Resolve a brand to advertiser ids',
 				description:
-					'Resolve a brand name to its advertiser IDs on each platform. Returns IDs only, no ads.',
+					'Resolve a brand name to its advertiser IDs on each platform',
 				routing: { request: { method: 'POST', url: '/api/v1/ads/advertisers' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const adsIntelOperations: INodeProperties[] = [
 				value: 'searchAds',
 				action: 'Search ads across platforms',
 				description:
-					'Keyword search across Meta, TikTok, LinkedIn and Google ad libraries in one call',
+					'Keyword search across Meta, TikTok, LinkedIn and Google ad libraries',
 				routing: { request: { method: 'POST', url: '/api/v1/ads/search' } },
 			},
 		],

@@ -7,10 +7,6 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 // Comma-separated text -> string array, blanks dropped.
 const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
-// Fields every search and category result carries.
-const LISTING =
-	'price, list price and Repeat Delivery (autoship) price, rating, review count, brand, part number, cat_entry_id (for Get Store Inventory), pickup, same-day, autoship and in-store-only flags, and every size and flavor variation with its own prices, plus total results, facets and matching categories. 48 per page. Prices are national';
-
 // Listing options shared by Search Products and Get Category Products.
 const listingOptions: INodeProperties[] = [
 	{
@@ -66,7 +62,7 @@ export const petcoOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find petco stores',
 				description:
-					'Petco stores nearest a US ZIP code, up to 10: store ID (for Get Store Inventory), store number, name, address, phone, coordinates, distance in miles, in-store pickup and opening hours per weekday. Costs 1 credit.',
+					'Petco stores nearest a US ZIP code, up to 10',
 				// Answers can take 10-30 seconds, so the route carries a 120s timeout.
 				routing: { request: { method: 'POST', url: '/api/v1/petco/stores', timeout: 120000 } },
 			},
@@ -74,7 +70,7 @@ export const petcoOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get petco category products',
-				description: `Products in a Petco category, such as dog/dog-food/dry-dog-food: ${LISTING}. An unknown category is a 404. Can take 10-30 seconds. Costs 1 credit.`,
+				description: 'Products in a Petco category, such as dog/dog-food/dry-dog-food',
 				// Answers can take 10-30 seconds, so the route carries a 120s timeout.
 				routing: { request: { method: 'POST', url: '/api/v1/petco/category', timeout: 120000 } },
 			},
@@ -83,7 +79,7 @@ export const petcoOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a petco product',
 				description:
-					'One Petco product by part number or URL with every size and flavor: cat_entry_id, part number, SKU, UPC, price, list price, autoship price, first-autoship promo price, online quantity and status, fulfillment flags, ingredients, guaranteed analysis, directions, specifications, dimensions and images, plus brand, rating, review count and breadcrumbs. Prices are national. Can take 10-30 seconds. Costs 1 credit.',
+					'One Petco product by part number or URL with every size and flavor',
 				// Answers can take 10-30 seconds, so the route carries a 120s timeout.
 				routing: { request: { method: 'POST', url: '/api/v1/petco/product', timeout: 120000 } },
 			},
@@ -92,7 +88,7 @@ export const petcoOperations: INodeProperties[] = [
 				value: 'storeInventory',
 				action: 'Get petco store inventory',
 				description:
-					'Units on hand at one Petco store for up to 10 products: qty_available and alert_level (GREEN, YELLOW, RED) per cat_entry_id. Pass a Store ID, or a ZIP code to use the nearest store. Takes cat_entry_id values, not part numbers. Costs 1 credit.',
+					'Units on hand at one Petco store for up to 10 products',
 				// Answers can take 10-30 seconds, so the route carries a 120s timeout.
 				routing: {
 					request: { method: 'POST', url: '/api/v1/petco/store-inventory', timeout: 120000 },
@@ -102,7 +98,7 @@ export const petcoOperations: INodeProperties[] = [
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search petco products',
-				description: `Search Petco products: ${LISTING}. Costs 1 credit.`,
+				description: 'Search Petco products',
 				// Answers can take 10-30 seconds, so the route carries a 120s timeout.
 				routing: { request: { method: 'POST', url: '/api/v1/petco/search', timeout: 120000 } },
 			},

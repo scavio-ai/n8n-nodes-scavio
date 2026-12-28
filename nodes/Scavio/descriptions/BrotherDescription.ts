@@ -19,16 +19,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Brother International's own US online store. Scavio is not affiliated with Brother.";
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'The Brother USA Store (www.brother-usa.com), prices in USD; no other country.';
-const PRICES =
-	"Prices are in USD as shown on the Brother USA Store, before tax and shipping: the promotional price where the store shows one, with the list price it replaces as the struck regular price, else the list price. Tier prices are the store's list-price tiers by quantity. An item the store lists without an online price has no price and is marked as not sold online. Offers are the store's promotion lines as written, store-wide lines included. Savings are never computed.";
-const TIME = 'Usually 2 to 15 seconds; allow up to 60 seconds.';
-const ITEM =
-	"product ID, name, link, condition (New or Refurbished), price, struck regular price, whether it is sold online, the store's orderable flag, tier prices, the store's promotion lines and the item's options (e.g. Condition New or Refurbished) with their own prices";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const FILTERS =
 	'={{ (() => { const a = String($value ?? "").split(/,(?=\\s*c_[A-Za-z0-9_]+\\s*=)/).map((s) => s.trim()).filter(Boolean); return a.length ? a : undefined; })() }}';
@@ -45,14 +35,14 @@ export const brotherOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a brother usa store category',
-				description: `One page of a Brother USA Store category by its path (e.g. shop/printers/laser-printers, shop/printers/inkjet-printers, shop/ink-toner/toner, shop/label-makers-printers/office-home-label-makers, shop/sewing-embroidery/sewing, shop/cutting-crafting/cutting-machines, shop/deals/refurbished or outlet) or link, 15 products a page, in the store's recommended order or by price, narrowed by the store's own filters (condition, series, print technology, connectivity, features and more). Returns the store, country, currency, site, category, category ID, name, link, page, page count, products a page, the store's total, count, whether a further page exists, the sort and filters applied, the products (${ITEM}), the filter panel with its values and counts, the subcategories below the category, the category path and notes. Filter values without an ID are listed for information only. There is no keyword search: start from a category. A category with no products (or none for the filters) answers a total of 0 with no products. An unknown category, or a page past the last, is a charged 404. Send a product's ID or link to Get Product for its stock units, order quantity rules, every option, highlights, specs and box contents. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of a Brother USA Store category by its path or link',
 				routing: request('/api/v1/brother/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a brother usa store product',
-				description: `One Brother USA Store product by its link or product ID. Returns the store, country, currency, site, product ID, name, brand, link, primary category ID, condition, price, struck regular price, whether it is sold online, the store's orderable, backorderable and preorderable flags, stock level and units available to sell (the store's own stock figures for the item, exact units as its data holds them; many items read 1000, the highest figure seen), minimum and step order quantity, tier prices, the store's promotion lines, the option attributes with their values, every option of the item (condition, or color and yield for supplies) with its product ID, list price and orderable flag, bullet highlights, the spec table by group, box contents, launch date and notes. Send an option's product ID for its own price as shown and its stock units. Supplies show no spec table or box contents. Ratings, review texts and images are not returned. An unknown product is a charged 404. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Brother USA Store product by its link or product ID',
 				routing: request('/api/v1/brother/product'),
 			},
 		],

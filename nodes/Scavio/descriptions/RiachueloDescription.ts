@@ -13,13 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 300000;
 const PAGE_MS = 180000;
 
-const SITE =
-	'Riachuelo (riachuelo.com.br, the Brazilian fashion retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const GRID =
-	"24 per page, pages 1 to 500, in the site's sorts, filtered by the listing's own filters in Filters (JSON). Returns page, page_size, total (sold-out products included), total_pages, has_more, count, items (sku for Get Product, name, brand, URL, image, price, list_price, discount_percent, on_sale, price_varies, promo_tag with the coupon or campaign banner the listing shows and its campaign path for Get Deals, seller, colors, categories, sold_out, sizes_in_stock, variations with color, size, sku, the site's sold-out flag and the units it lists per size), filters (ID, label, multi_select, options with label, value and count), price_range, sort, filters_applied and notes.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -91,28 +84,28 @@ export const riachueloOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get riachuelo category products',
-				description: `One category listing of ${SITE}, by category path or link, sorted and filtered like search. ${GRID} Also category, title and breadcrumbs. An unknown category is a charged not-found. Captured 2026-11-27: feminino held 9006 products. ${ONE}`,
+				description: 'One category listing of Riachuelo',
 				routing: request('/api/v1/riachuelo/category', PAGE_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get riachuelo campaign deals',
-				description: `A campaign page of ${SITE}: by default the Black Friday page of a department, or another campaign page by path (promo_tag campaign of a listing item), sorted and filtered like search. Campaign pages are seasonal and carry no start or end dates; an unknown or ended campaign is a charged not-found. ${GRID} Also campaign, department, title and breadcrumbs. Captured 2026-11-27 (Black Friday week): the masculino Black Friday page held 627 products. ${ONE}`,
+				description: 'A campaign page of Riachuelo',
 				routing: request('/api/v1/riachuelo/deals', PAGE_MS, true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a riachuelo product',
-				description: `One product of ${SITE} by link or SKU: sku, sku_group, name, brand, color, URL, price, list_price, on_sale, discount_percent, sold_out (the site's flag for the whole product), availability, gender, department, subcategory, collection, composition, breadcrumbs, attributes, images, rating (average, count, histogram) and reviews (rating, title, text, size, color, date, sku: the reviews the product page itself shows, without reviewer names), reviews_has_more and notes. The product page lists no stock per size: listing items carry the per-size sold-out flag and units. Not available: more review pages, shipping quotes by CEP, store stock, search suggestions, price history. An unknown product is a charged not-found. Captured 2026-11-27: a pair of wide-leg trousers at 79.99 BRL (list 159.99), rated 5 from 11 ratings. ${ONE}`,
+				description: 'One product of Riachuelo by link or SKU',
 				routing: request('/api/v1/riachuelo/product', PAGE_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search riachuelo products',
-				description: `Search ${SITE} by keyword, across the whole site. ${GRID} Also query. No results is an empty answer (charged). Search suggestions are not offered. Keyword searches are slow at the source (5 to 90 seconds). Captured 2026-11-27: vestido matched 1204 products, the first a midi dress at 179.99 BRL (list 199.99) with 5 sizes in stock. ${ONE}`,
+				description: 'Search Riachuelo by keyword, across the whole site',
 				routing: request('/api/v1/riachuelo/search', SLOW_MS),
 			},
 		],

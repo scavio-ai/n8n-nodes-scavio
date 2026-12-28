@@ -27,7 +27,7 @@ export const xOperations: INodeProperties[] = [
 				value: 'community',
 				action: 'Get an X community',
 				description:
-					'Details for an X Community: name, description, creation date, member count, topic and rules. 1 credit; nothing found is free.',
+					'Details for an X Community',
 				routing: request('/api/v2/x/community'),
 			},
 			{
@@ -35,7 +35,7 @@ export const xOperations: INodeProperties[] = [
 				value: 'communityTweets',
 				action: 'Get X community tweets',
 				description:
-					'Posts in an X Community, newest first, with pagination. 1 credit; nothing found is free.',
+					'Posts in an X Community, newest first, with pagination',
 				routing: request(
 					'={{ ["Relevance"].includes(String($parameter.additionalOptions?.ranking ?? "")) ? "/api/v1/x/community/tweets" : "/api/v2/x/community/tweets" }}',
 				),
@@ -45,14 +45,14 @@ export const xOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get X trending topics',
 				description:
-					'Trending topics for a country, in rank order. 1 credit; nothing found is free.',
+					'Trending topics for a country, in rank order',
 				routing: request('/api/v2/x/trending'),
 			},
 			{
 				name: 'Get Tweet',
 				value: 'tweet',
 				action: 'Get a tweet',
-				description: 'Full details for a single tweet. 1 credit; nothing found is free.',
+				description: 'Full details for a single tweet',
 				routing: request('/api/v2/x/tweet'),
 			},
 			{
@@ -83,7 +83,7 @@ export const xOperations: INodeProperties[] = [
 				name: 'Get User',
 				value: 'user',
 				action: 'Get an X user',
-				description: 'Profile details for a user. 1 credit; nothing found is free.',
+				description: 'Profile details for a user',
 				routing: request('/api/v2/x/user'),
 			},
 			{
@@ -114,7 +114,7 @@ export const xOperations: INodeProperties[] = [
 				name: 'Get User Media',
 				value: 'userMedia',
 				action: 'Get X user media',
-				description: "A user's media tweets. 1 credit; nothing found is free.",
+				description: "A user's media tweets",
 				routing: request('/api/v2/x/user/media'),
 			},
 			{
@@ -134,14 +134,14 @@ export const xOperations: INodeProperties[] = [
 				value: 'userTweets',
 				action: 'Get X user tweets',
 				description:
-					"A user's tweets, with the pinned tweet on its own. 1 credit; nothing found is free.",
+					"A user's tweets, with the pinned tweet on its own",
 				routing: request('/api/v2/x/user/tweets'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search X',
-				description: 'Search tweets and people. 1 credit; nothing found is free.',
+				description: 'Search tweets and people',
 				routing: request('/api/v2/x/search'),
 			},
 			{
@@ -149,7 +149,7 @@ export const xOperations: INodeProperties[] = [
 				value: 'searchCommunities',
 				action: 'Search X communities',
 				description:
-					'Find X Communities by keyword, with member counts, topic and NSFW flag. Costs 1 credit.',
+					'Find X Communities by keyword, with member counts, topic and NSFW flag',
 				routing: {
 					request: {
 						method: 'POST',

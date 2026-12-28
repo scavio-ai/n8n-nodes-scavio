@@ -146,7 +146,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find home depot stores',
 				description:
-					'Find Home Depot stores near a ZIP code, city or address: store number, address, coordinates, distance, phone numbers, opening hours and in-store services. Use the store number with Get Availability and Get Delivery Quote. Home Depot Canada: near a postal code or city, or latitude and longitude, with 7 dated days of hours. Costs 2 credits, 1 for Canada.',
+					'Find Home Depot stores near a ZIP code, city or address',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/stores' } },
 			},
 			{
@@ -154,7 +154,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'availability',
 				action: 'Get home depot store availability',
 				description:
-					"One item's price, promotions and pickup stock at a store, and delivery options, dates and charges to a ZIP code; pass a Store ID, a ZIP code or both. Home Depot Canada: Store ID required, the store's price with exact units and aisle and bay; no delivery quotes. When Home Depot Canada has no store record for an item that exists, the answer is an unbilled 502. Costs 2 credits, 1 for Canada.",
+					"One item's store price, pickup stock and delivery options for a ZIP code",
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/availability' } },
 			},
 			{
@@ -162,7 +162,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get home depot canada categories',
 				description:
-					'Home Depot Canada only: the department tree (about 1,750 nodes) and the current event and collection pages. Each ID is a Category ID for Get Category Products and Search Products. Costs 1 credit.',
+					"Home Depot's departments and their categories (Canada only)",
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/categories' } },
 			},
 			{
@@ -170,7 +170,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get home depot canada category products',
 				description:
-					'Home Depot Canada only: one category or collection page by Category ID, priced at a store, with exact units at that store and aisle and bay. Prices in CAD. An unknown category or store is a charged 404. Costs 1 credit.',
+					'The products of one Home Depot category (Canada only)',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/category' } },
 			},
 			{
@@ -178,7 +178,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'clearance',
 				action: 'Get home depot store clearance',
 				description:
-					"United States only: one store's in-store clearance list, optionally in one category: each item's regular and clearance price at that store, percent and dollars off, units at the store, brand, model, rating and link. 24 items per page; only items with a clearance price at the store are returned. Shelf-only markdowns are not listed. An unknown store returns an empty list. Costs 2 credits.",
+					'Clearance items at one Home Depot store (US only)',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/clearance' } },
 			},
 			{
@@ -186,7 +186,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'shipping',
 				action: 'Get a home depot delivery quote',
 				description:
-					'United States only: every delivery option Home Depot quotes for an item to a ZIP code for a quantity: charge, free-shipping status, delivery dates, the delivery level on bulky items, and states it will not ship to. Not available for Home Depot Canada. Costs 4 credits.',
+					'Delivery options and charges for one item to a ZIP code (US only)',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/shipping' } },
 			},
 			{
@@ -194,7 +194,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a home depot product',
 				description:
-					'Get full Home Depot item detail: pricing and promotions, images and videos, spec table, dimensions, bullets, documents, return policy. It carries only a 10-review preview, so use Get Reviews for the paginated bodies. Home Depot Canada with a Store ID: price is that store\'s price and online_price the online price, which can differ. Costs 2 credits, 1 for Canada.',
+					'Get full Home Depot item detail',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/product' } },
 			},
 			{
@@ -202,7 +202,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get home depot product reviews',
 				description:
-					'Get one page of full Home Depot review bodies with the rating distribution, per-attribute ratings, photos and seller responses. Reviews come 30 per page and asking past total_pages returns a 404. Home Depot Canada: the first 8 reviews per language and the first page of questions. Costs 2 credits, 1 for Canada.',
+					'Get one page of full Home Depot review bodies',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/reviews' } },
 			},
 			{
@@ -210,7 +210,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get home depot canada search suggestions',
 				description:
-					'Home Depot Canada only: search-box keyword suggestions for typed text, plus the installation services the site suggests. Costs 1 credit.',
+					'Home Depot search suggestions for a partial query (Canada only)',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/suggestions' } },
 			},
 			{
@@ -218,7 +218,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'store',
 				action: 'Get a home depot canada store',
 				description:
-					'Home Depot Canada only: one store by number with address, phone, coordinates, services, 7 dated days of hours and nearby stores. An unknown store is a charged 404. Costs 1 credit.',
+					'One Home Depot store by store number (Canada only)',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/store' } },
 			},
 			{
@@ -226,7 +226,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'stock',
 				action: 'Get home depot canada store stock',
 				description:
-					'Home Depot Canada only: exact units of one item at every store near a postal code or city, in one call. No prices. When Home Depot Canada has no store record for an item that exists, the answer is an unbilled 502. Costs 1 credit.',
+					'Exact units of one item at nearby Home Depot stores (Canada only)',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/stock' } },
 			},
 			{
@@ -234,7 +234,7 @@ export const homeDepotOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search home depot products',
 				description:
-					'Search Home Depot: price and promotions, brand and model, ratings, badges, per-store pickup and delivery. Page size is fixed at 12 products, so paging is the only way to read further. Home Depot Canada: CAD prices at a store with exact units and aisle and bay, 1-40 per page. Costs 2 credits, 1 for Canada.',
+					'Search Home Depot',
 				routing: { request: { method: 'POST', url: '/api/v1/homedepot/search' } },
 			},
 		],
@@ -255,7 +255,7 @@ export const homeDepotFields: INodeProperties[] = [
 		],
 		displayOptions: show(['search', 'product', 'reviews', 'stores', 'availability']),
 		description:
-			"Home Depot (homedepot.com) or Home Depot Canada (homedepot.ca, The Home Depot's Canadian store: 182 stores in 10 provinces; prices in CAD, 1 credit per call)",
+			"Home Depot (homedepot.com) or Home Depot Canada (homedepot.ca, prices in CAD, 1 credit per call)",
 		routing: { request: { body: { country: '={{ $value === "ca" ? "ca" : undefined }}' } } },
 	},
 
@@ -493,7 +493,7 @@ export const homeDepotFields: INodeProperties[] = [
 				type: 'options',
 				default: 'best_match',
 				description:
-					'Result sort order. This list is closed because Home Depot answers an unknown sort with an empty page that still bills, and Newest is rejected on keyword search.',
+					'Result sort order. This list is closed because Home Depot answers an unknown sort with an empty page, and Newest is rejected on keyword search.',
 				options: [
 					{ name: 'Best Match', value: 'best_match' },
 					{ name: 'Price: High to Low', value: 'price_high' },

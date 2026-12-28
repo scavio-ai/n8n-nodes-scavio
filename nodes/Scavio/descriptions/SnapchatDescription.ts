@@ -24,7 +24,7 @@ export const snapchatOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get snapchat post',
 				description:
-					'One Spotlight video by link: text, hashtags, view and share counts, duration, date, author and media links. 1 credit; nothing found and failed calls are free.',
+					'One Spotlight video by link',
 				routing: request('/api/v1/snapchat/post'),
 			},
 			{
@@ -32,7 +32,7 @@ export const snapchatOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get snapchat profile',
 				description:
-					'A public Snapchat profile: name, bio, subscriber count, verification, category, website, images, related accounts, and how many lenses, highlights and Spotlight videos it shows. 1 credit; nothing found and failed calls are free.',
+					'A public Snapchat profile',
 				routing: request('/api/v1/snapchat/profile'),
 			},
 			{
@@ -40,7 +40,7 @@ export const snapchatOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get snapchat user posts',
 				description:
-					'The latest Spotlight videos on a profile in one answer, newest first, with description, date, media links and view counts where Snapchat shows them. 1 credit; nothing found and failed calls are free.',
+					'The latest Spotlight videos on a profile, newest first',
 				routing: request('/api/v1/snapchat/user/posts'),
 			},
 			{
@@ -48,7 +48,7 @@ export const snapchatOperations: INodeProperties[] = [
 				value: 'userStories',
 				action: 'Get snapchat user stories',
 				description:
-					"The snaps in a profile's current public story, with media and thumbnail links. Empty when the profile has no public story to show. 1 credit; nothing found and failed calls are free.",
+					"The snaps in a profile's current public story, with media and thumbnail links",
 				routing: request('/api/v1/snapchat/user/stories'),
 			},
 		],

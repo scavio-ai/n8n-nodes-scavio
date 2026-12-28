@@ -30,12 +30,6 @@ const COUNTRY_OPTIONS = [
 	{ name: 'United States (Fanatics.com, USD)', value: 'us' },
 ];
 
-const GRID =
-	"Items with ID (for Get Product and Get Reviews), title, brand, URL, image, price (current), regular_price, sale_price, clearance_price, with_code_price and code_percent_off (the price with the site's current promo code, when it applies), price_label (none, coupon or clearance; coupon means coupon-eligible, a null with_code_price means the code does not apply), percent_off, top_seller, customizable, ready_to_ship, ship_by, est_delivery, urgency signals and is_sponsored. Also returns total (the US site counts at most 9000: total_capped is true when the real number is 9000 or more), page, page_size, total_pages, the sort, every facet (ID, label, values with label, filter, value and count: any of them works in Other Filters), country, language, currency, site and data_as_of (when Fanatics built the page; listings can be a few minutes old).";
-
-const CHARGE =
-	'Failed calls are not charged (they are retried automatically); a not-found is charged. Costs 1 credit.';
-
 const idOption = (
 	displayName: string,
 	name: string,
@@ -164,10 +158,7 @@ export const fanaticsOperations: INodeProperties[] = [
 				value: 'browse',
 				action: 'Browse a fanatics listing',
 				description:
-					"Browse a Fanatics listing by its URL or by IDs: a team (Lakers 5,000+ products), a player (Mahomes), a league section (NFL hats), a department, a brand ('47, Nike, New Era) or a collection, with price band, on sale, gender and any facet as filters (sizes, color style, autographed). The facets list the listing's teams, departments, brands, collections and sizes with their IDs, plus players when the page lists them (e.g. Lakers). browse names the league, team, player, department, brand and collection the page shows. Send a URL or IDs, not both; a league alone is a landing page: combine it with another ID or a filter. " +
-					GRID +
-					' ' +
-					CHARGE,
+					'Browse a Fanatics listing by its URL or by IDs',
 				routing: request('/api/v1/fanatics/browse'),
 			},
 			{
@@ -175,10 +166,7 @@ export const fanaticsOperations: INodeProperties[] = [
 				value: 'deals',
 				action: 'Get fanatics deals',
 				description:
-					"Fanatics deal listings: Sale (default: the site's Sale listing, coupon-eligible items and clearance markdowns), Clearance (each sale page's clearance-priced items; total counts the whole sale listing) or Under 25 (items under 25 in the storefront's currency, by the site's lowest price; not in Japan), optionally for one league, team, department or brand. " +
-					GRID +
-					' No price history: to track jersey sale prices, poll and store your own. ' +
-					CHARGE,
+					'Sale, Clearance or Under 25, optionally for one league, team, department or brand',
 				routing: request('/api/v1/fanatics/deals'),
 			},
 			{
@@ -186,8 +174,7 @@ export const fanaticsOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a fanatics product',
 				description:
-					"One Fanatics product by ID or URL: title, brand, league, team, player, gender, categories, breadcrumb, description, details, images, the price block (price, regular_price, sale_price, clearance_price, with_code_price, code_percent_off, percent_off, price_label), on_sale (true for sale and clearance markdowns), the site's current promo code (code, percent_off, tiered, ends_on, applies_to_product), in_stock, every size (item_id, available, stock_level low / out, price, with_code_price, ship_by, estimated delivery window, promise_ship_days), every colorway, personalization (name / number fields with their rules and the team roster; the price already includes personalization), flags (jersey_assurance, non_returnable, exclusive, authentic for autographed / authenticated items), the rating (average, count, distribution, fit, value, quality), review_count and data_as_of. Stock is a level, never a unit count. " +
-					CHARGE,
+					'One Fanatics product by ID or URL',
 				routing: request('/api/v1/fanatics/product'),
 			},
 			{
@@ -195,7 +182,7 @@ export const fanaticsOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get fanatics product reviews',
 				description:
-					"Customer reviews of one Fanatics (fanatics.com, US) product by ID or URL, 1-50 per call (default 10), sorted highest rated (default, the site's order), lowest rated, most recent or most helpful, optionally only one star rating. Returns stats (review_count, rating_count, average, distribution, fit, quality and value averages), the site's own AI-written review summary (ai_summary) and the features reviewers mention. Each review has ID, product_id and product_title, rating, fit, quality, value, recommended, title, text, author nickname, submitted_at, updated_at, incentivized, helpful and unhelpful votes, features with sentiment and photos. Fanatics pools reviews across a style: the list (and matching_reviews) covers sibling products of the same cut, so check each review's product_id. Slow: usually 20-90 s, up to about 4 minutes when a call is retried; when busy it returns an error with Retry-After. Failed calls are not charged; an unknown product is a charged error. US only. Costs 1 credit.",
+					'Customer reviews of one Fanatics product by ID or URL',
 				routing: request('/api/v1/fanatics/reviews', 300000),
 			},
 			{
@@ -203,10 +190,7 @@ export const fanaticsOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search fanatics products',
 				description:
-					'Search Fanatics merchandise (jerseys, hats, fan gear, collectibles; product data, not odds) by keyword on 8 storefronts and 4 US league stores. Narrow by gender, league ID, department ID or any facet value through Other Filters (team, player, size, color style, autographed...). Sort by top sellers, price or newest. Misspellings come back corrected (corrected_query). ' +
-					GRID +
-					' Price filters are on Browse Listing and Get Deals (on a keyword search the site loosens the match). ' +
-					CHARGE,
+					'Search Fanatics merchandise by keyword on 8 storefronts and 4 US league stores',
 				routing: request('/api/v1/fanatics/search'),
 			},
 		],

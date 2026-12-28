@@ -11,19 +11,6 @@ const request = (url: string, body?: Record<string, unknown>) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(body ? { body } : {}) },
 });
 
-const SITE =
-	"QVC (qvc.com) and HSN (hsn.com), the video shopping networks of QVC Group; QVC markets us (USD), uk (GBP), de and it (EUR) and jp (JPY), HSN US only, in each storefront's language and currency";
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const QVC_PRICE =
-	"price is the current selling price; qvc_price is QVC's own everyday price; special_price names QVC's price code as given (TSV = Today's Special Value, SPB = Black Friday Sale) with its window when given; easy_pay lists Easy Pay instalments as given.";
-const HSN_PRICE =
-	"price is the current price; original_price is HSN's struck price; flexpay lists FlexPay instalments as given.";
-const QVC_ITEM =
-	'item_number (what Get Product, Get Products and Get Reviews take), title, brand, URL, image, currency, price, price_max, qvc_price, price with shipping (uk, as given), special_price (code, description, badge, starts_at, ends_at), comparison_price (it), easy_pay, shipping_charge, rating, review_count, added_to_cart_last_week (as given), stock (in_stock, sold_out or waitlist), promo_text, colors and last_on_air';
-const HSN_ITEM =
-	"item_number (what Get Product and Get Reviews take with Site HSN), SKU, title, brand, URL, image, currency, price, original_price, percent_off, flexpay, shipping_charge, note, flag (Customer Pick, Clearance, Today's Special...), todays_special (today, presale, post_sale), badge, on_air_today, available and categories";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -149,70 +136,70 @@ export const qvcOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get qvc category products',
-				description: `One category or collection grid of QVC (qvc.com, US), 96 a page: path, URL, title, page, total, total_pages, has_more, count, sort and items (item_number, title, URL, image, price, was_price, price_code such as TSV or SPB, easy_pay_count, promo_text, rating, review_count, added_to_cart_last_week). HSN categories are not offered yet: Search Products with Site HSN and a department covers HSN's departments. An unknown link is a charged not-found. Captured 2026-11-27: the QVC Clearance Sale collection held 8551 items over 90 pages. ${ONE}`,
+				description: 'One QVC or HSN category or collection, 96 a page',
 				routing: request('/api/v1/qvc/category'),
 			},
 			{
 				name: 'Get On Air Now',
 				value: 'onAir',
 				action: 'Get qvc on air now',
-				description: `What is on air now on each QVC channel (qvc.com, US: QVC, QVC2, QVC3, QVC Home; HSN has none): count and channels (channel_code, channel, item_number and the item's price summary, null when QVC gave none). Captured 2026-11-27: 4 channels, each with its item on air. ${ONE}`,
+				description: 'What is on air now on each QVC channel (US only, not HSN)',
 				routing: request('/api/v1/qvc/on-air', {}),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a qvc product',
-				description: `One product of ${SITE}, by item number or link. QVC: the search item fields plus description, bullets, retail_value with its reason as given, price excluding tax and tax (jp), shipping text, auto_delivery, first_available, sold_last_30_days (as given), max_order_quantity, categories, images, promotions, protection plans and variants (color, size, stock flag, buyable, price, qvc_price, retail_value, delivery_days); QVC publishes no unit counts. HSN: SKU, item code, price, original_price, flexpay and its options, flag, todays_special, sale_time_remaining (HSN's countdown as given), on_air_today, rating, review_count, has_warranty, primary_category, description, images and variants (color, size, plus_size, stock: available, low_inventory or sold_out, units_left when HSN shows it). ${QVC_PRICE} Captured 2026-11-27: the GE Profile Opal Mini Pro Nugget Ice Maker w/ Side Tank (K341654) at 279.98 USD against a QVC price of 379, a Today's Special Value to 2026-12-01. An unknown item is a charged not-found. ${ONE}`,
+				description: 'One QVC or HSN product',
 				routing: request('/api/v1/qvc/product'),
 			},
 			{
 				name: 'Get Products',
 				value: 'products',
 				action: 'Get qvc products',
-				description: `Up to 20 QVC products in one call (qvc.com US or qvc.it Italy; HSN has no batch): requested, count, items in the order asked (item_number, title, brand, URL, image, currency, price, price_max, qvc_price, retail_value, special_price, easy_pay, rating, review_count, stock) and not_found. A summary per item: Get Product has the variants and full detail. ${ONE}`,
+				description: 'Up to 20 QVC products in one call (US or Italy, not HSN)',
 				routing: request('/api/v1/qvc/products'),
 			},
 			{
 				name: 'Get Program Guide',
 				value: 'programGuide',
 				action: 'Get qvc program guide',
-				description: `The TV program guide of QVC (qvc.com, US) or HSN. QVC: one day for every channel (or one) in Eastern, Central, Mountain or Pacific time, 14 days back to 17 ahead: channels with shows (start, end, duration_hours, show_name, show_code, source_code, description). HSN: one day of HSN or HSN2, hourly, Eastern time: shows (time, start, hour, show_name, network, items_aired: the input for Get Recently Aired Items). Show names are as the guide lists them; on-air host and guest names are not included. Captured 2026-11-27: the QVC channel listed 14 shows on 2026-11-26; HSN listed 24 hourly shows. ${ONE}`,
+				description: 'The TV program guide of QVC or HSN',
 				routing: request('/api/v1/qvc/program-guide'),
 			},
 			{
 				name: 'Get Recently Aired Items',
 				value: 'recentlyAired',
 				action: 'Get hsn recently aired items',
-				description: `The items HSN (hsn.com) presented in one show hour of HSN or HSN2 (Eastern time; QVC is not offered here): date, hour, network, show (time, start, hour, show_name), count, items (${HSN_ITEM}) and shows (the day's other hours). Defaults to the latest show; an hour that has not aired yet can be empty. ${HSN_PRICE} Captured 2026-11-27: the 9 PM show listed 2 items, the first at 49.99 USD (was 59.99). ${ONE}`,
+				description: 'The items HSN presented in one show hour (HSN only)',
 				routing: request('/api/v1/qvc/recently-aired', { site: 'hsn' }),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get qvc product reviews',
-				description: `The first page of reviews of one QVC (qvc.com, US) or HSN product, as the product page shows it: QVC the 8 newest, HSN the 12 highest rated. First page only: no paging, sort or star filter. Returns total (written reviews), average_rating, review_count (rating-only reviews included), ratings_only_count, rating_distribution, recommended and not-recommended counts, reviews (review_id, rating, title, text, submitted_at, recommended, syndicated, syndicated_from, helpful votes, pros, cons, verified_purchaser, badges, secondary ratings, language, photo_count) and questions with answers. No reviewer names, nicknames or locations. Takes 20 to 60 s. Captured 2026-11-27: the Ninja Professional Plus Duo Blender (K82223) showed its 8 newest of 918 written reviews, 950 ratings averaging 4.67. ${ONE}`,
+				description: 'The first page of reviews of one QVC or HSN product',
 				routing: request('/api/v1/qvc/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get qvc search suggestions',
-				description: `The QVC search-box suggestions for a partial query (US, UK or Germany; HSN has none): query, count, suggestions (search terms) and products (the suggested items, with the search item fields). Captured 2026-11-27: blen on QVC US gave 7 suggestions and 4 products. ${ONE}`,
+				description: 'QVC search suggestions for a partial query (US, UK or Germany, not HSN)',
 				routing: request('/api/v1/qvc/suggestions'),
 			},
 			{
 				name: "Get Today's Special",
 				value: 'todaysSpecial',
 				action: 'Get qvc todays special',
-				description: `Today's special on QVC (qvc.com, US) or HSN. QVC: the Today's Special Value item with headline, subline, item_number, window (code, description, starts_at, ends_at in UTC as QVC gives it; QVC can extend TSV pricing past the TV day) and the full product. HSN: current (item_number, title, price, original_price, flexpay, sale_time_remaining), the current item in full, the Today's Specials list (about 9, each flagged today, presale or post_sale) and list_complete (false when the list could not be read this time). Captured 2026-11-27: QVC's Today's Special Value was the Diamonique Set of 5 Boxed Jewelry Gifts at 49.98 USD (QVC price 67) to 2026-12-05. ${ONE}`,
+				description: "Today's special on QVC or HSN",
 				routing: request('/api/v1/qvc/todays-special'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search qvc products',
-				description: `${SITE}: keyword search. QVC: 7 sorts, 1 to 96 a page (default 24), facet filters on us, uk and de; page, total, total_pages, has_more, count, sort, filters_applied, facets (ID, name, values with their filter tokens) and items (${QVC_ITEM}). HSN: 6 sorts, 60 a page, a department filter; the same paging fields, departments (code, name, count) and items (${HSN_ITEM}); no star rating in HSN results. ${QVC_PRICE} Captured 2026-11-27: blender on QVC US gave 102 results over 5 pages, the first at 99.98 USD against a QVC price of 159.99; ring on HSN gave 687 results over 12 pages. ${ONE}`,
+				description: 'Search QVC or HSN by keyword',
 				routing: request('/api/v1/qvc/search'),
 			},
 		],

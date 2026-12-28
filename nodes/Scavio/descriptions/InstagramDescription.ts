@@ -27,7 +27,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'commentReplies',
 				action: 'Get instagram comment replies',
 				description:
-					"Replies to one comment, by the post's media_id, URL or shortcode and the comment_id. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.",
+					'Replies to one comment on a post or reel',
 				routing: request('/api/v2/instagram/post/comments/replies'),
 			},
 			{
@@ -35,7 +35,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'highlightStories',
 				action: 'Get instagram highlight stories',
 				description:
-					'Every story saved in one highlight, with media URLs, links and duration. 2 credits. Nothing found and failed calls are free.',
+					'Every story saved in one highlight, with media URLs, links and duration',
 				routing: request('/api/v2/instagram/highlight/stories'),
 			},
 			{
@@ -43,7 +43,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'musicPosts',
 				action: 'Get instagram music posts',
 				description:
-					"Reels that use one audio track, plus the track's title, artist and total reel count. Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.",
+					"Reels that use one audio track, plus the track's title, artist and total reel count",
 				routing: request('/api/v2/instagram/music/posts'),
 			},
 			{
@@ -51,7 +51,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get an instagram post',
 				description:
-					'One Instagram post or reel by URL, shortcode or media_id: caption, counts, media URLs, hashtags, author and top comments. 2 credits. Nothing found and failed calls are free.',
+					'One Instagram post or reel by URL, shortcode or media_id',
 				routing: request('/api/v2/instagram/post'),
 			},
 			{
@@ -59,7 +59,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get instagram post comments',
 				description:
-					'Comments on a post or reel: text, likes, reply count, time and author. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.',
+					'Comments on a post or reel',
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.sort_order ?? "")) ? "/api/v1/instagram/post/comments" : "/api/v2/instagram/post/comments" }}',
 				),
@@ -69,7 +69,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'postLikers',
 				action: 'Get instagram post likers',
 				description:
-					'Accounts that liked a post (Instagram shows about 100) and its total like count. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.',
+					'Accounts that liked a post and its total like count',
 				routing: request('/api/v2/instagram/post/likers'),
 			},
 			{
@@ -77,7 +77,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get an instagram profile',
 				description:
-					'One Instagram account by username or user_id: name, bio, links, follower, following and post counts, verified, private and business flags, and recent posts (by username). 1 credit. Nothing found and failed calls are free.',
+					'One Instagram account by username or user_id',
 				routing: request('/api/v2/instagram/profile'),
 			},
 			{
@@ -85,7 +85,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userSimilar',
 				action: 'Get instagram similar accounts',
 				description:
-					'List accounts similar to an Instagram user. Available for most creator accounts; some brand accounts return none. Costs 2 credits.',
+					'List accounts similar to an Instagram user',
 				routing: {
 					request: {
 						method: 'POST',
@@ -98,7 +98,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userFollowers',
 				action: 'Get instagram user followers',
 				description:
-					'Accounts that follow an account, about 50 per page. Instagram shows only part of a large follower list. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.',
+					'Accounts that follow an account, about 50 per page',
 				routing: request('/api/v2/instagram/user/followers'),
 			},
 			{
@@ -106,7 +106,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userFollowings',
 				action: 'Get instagram user followings',
 				description:
-					'Accounts an account follows, about 50 per page. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.',
+					'Accounts an account follows, about 50 per page',
 				routing: request('/api/v2/instagram/user/followings'),
 			},
 			{
@@ -114,7 +114,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userHighlights',
 				action: 'Get instagram user highlights',
 				description:
-					"An account's story highlights: ID, title, cover and link. 2 credits. Nothing found and failed calls are free.",
+					"An account's story highlights",
 				routing: request('/api/v2/instagram/user/highlights'),
 			},
 			{
@@ -122,7 +122,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get instagram user posts',
 				description:
-					"An account's posts, newest first, about 30 per page: caption, counts, media URLs, carousel items, music and location. Page with next_cursor. 2 credits per page. Nothing found and failed calls are free.",
+					"An account's posts, newest first, about 30 per page",
 				routing: request('/api/v2/instagram/user/posts'),
 			},
 			{
@@ -130,7 +130,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userReels',
 				action: 'Get instagram user reels',
 				description:
-					"An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.",
+					"An account's Reels, 12 per page",
 				routing: request('/api/v2/instagram/user/reels'),
 			},
 			{
@@ -138,7 +138,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userStories',
 				action: 'Get instagram user stories',
 				description:
-					"An account's stories that are live now (posted in the last 24 hours), with media URLs. 2 credits. Nothing found and failed calls are free.",
+					"An account's stories that are live now, with media URLs",
 				routing: request('/api/v2/instagram/user/stories'),
 			},
 			{
@@ -146,7 +146,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'userTagged',
 				action: 'Get instagram user tagged posts',
 				description:
-					'List posts an Instagram user is tagged in. Costs 1 credit (2 the first time a username is looked up).',
+					'Posts an Instagram user is tagged in',
 				routing: {
 					request: {
 						method: 'POST',
@@ -159,7 +159,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'searchHashtags',
 				action: 'Search instagram hashtags',
 				description:
-					'Search Instagram hashtags by keyword. Costs 2 credits; a request with a cursor costs 8.',
+					'Search Instagram hashtags by keyword',
 				routing: {
 					request: {
 						method: 'POST',
@@ -172,7 +172,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'searchLocations',
 				action: 'Search instagram locations',
 				description:
-					'Search Instagram places by name: location ID, name, address and coordinates. Costs 2 credits.',
+					'Search Instagram places by name',
 				routing: {
 					request: {
 						method: 'POST',
@@ -185,7 +185,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'searchMusic',
 				action: 'Search instagram music',
 				description:
-					'Search Instagram audio tracks by song or artist; returns the music ID Get Music Posts takes. Costs 2 credits.',
+					'Search Instagram audio tracks by song or artist',
 				routing: {
 					request: {
 						method: 'POST',
@@ -198,7 +198,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'searchReels',
 				action: 'Search instagram reels',
 				description:
-					'Search Instagram Reels by keyword, with pagination. Costs 2 credits per page.',
+					'Search Instagram Reels by keyword, with pagination',
 				routing: {
 					request: {
 						method: 'POST',
@@ -211,7 +211,7 @@ export const instagramOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search instagram users',
 				description:
-					'Search Instagram users by keyword. Costs 2 credits; a request with a cursor costs 8.',
+					'Search Instagram users by keyword',
 				routing: {
 					request: {
 						method: 'POST',

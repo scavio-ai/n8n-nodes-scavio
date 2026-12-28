@@ -24,7 +24,7 @@ export const stackoverflowOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get stack overflow post',
 				description:
-					'One question with its full text, score, views, tags and the ID of the accepted answer. 1 credit; nothing found and failed calls are free.',
+					'One question with its full text, score, views, tags and the ID of the accepted answer',
 				routing: request('/api/v1/stackoverflow/post'),
 			},
 			{
@@ -32,7 +32,7 @@ export const stackoverflowOperations: INodeProperties[] = [
 				value: 'postAnswers',
 				action: 'Get stack overflow post answers',
 				description:
-					'The answers to a question with their full text, 20 a page, highest score first unless sort says otherwise. 9 credits; nothing found and failed calls are free.',
+					'The answers to a question',
 				routing: request('/api/v1/stackoverflow/post/answers'),
 			},
 			{
@@ -40,7 +40,7 @@ export const stackoverflowOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get stack overflow profile',
 				description:
-					'A user: reputation, gold, silver and bronze badges, location, website and when the account was created. 4 credits; nothing found and failed calls are free.',
+					'One Stack Overflow user',
 				routing: request('/api/v1/stackoverflow/profile'),
 			},
 			{
@@ -48,7 +48,7 @@ export const stackoverflowOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get stack overflow trending',
 				description:
-					'Questions that are hot now, or the top voted, newest, recently active, or hot this week or month, 20 a page. Can be limited to tags. 3 credits; nothing found and failed calls are free.',
+					'Questions that are hot now, or the top voted',
 				routing: request('/api/v1/stackoverflow/trending'),
 			},
 			{
@@ -56,7 +56,7 @@ export const stackoverflowOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search stack overflow',
 				description:
-					'Questions that match a keyword, 20 a page, with score, answer count, views and tags. Works on the other Stack Exchange sites too. The full question text is in the post endpoint. 3 credits; nothing found and failed calls are free.',
+					'Questions that match a keyword, 20 a page, with score, answer count, views and tags',
 				routing: request('/api/v1/stackoverflow/search'),
 			},
 		],

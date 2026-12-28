@@ -15,16 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 30000, body: {} },
 });
 
-const SITE =
-	"CanaKit's own online store for Raspberry Pi kits and boards, Arduino, electronic kits and parts. Scavio is not affiliated with CanaKit or Raspberry Pi.";
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	'Prices are as shown on canakit.com, before tax and shipping. Savings are never computed.';
-const TIME = 'Usually 1 to 5 seconds; allow up to 30 seconds.';
-const TILE =
-	'slug, name, link, the price as shown (flagged when the store shows it as a "From" price; empty where the tile shows none, most often a kit with several options) and the store\'s badge (e.g. BEST SELLER, NEW)';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const canakitOperations: INodeProperties[] = [
@@ -39,14 +29,14 @@ export const canakitOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a canakit category',
-				description: `A whole CanaKit category in one answer by its path (e.g. raspberry-pi-5, raspberry-pi/pi-pico, raspberry-pi/pi-4-kits, raspberry-pi/pi-500, arduino/boards, arduino/arduino-kits, accessories/cables, accessories/breadboards or electronic-kits/color-organs) or link, in the store's own order: the store shows no pages, sorting or filters for a category. Returns the store, country, currency, site, category, name, link, count, the products (${TILE}), the subcategories, the category path and notes. A parent category (raspberry-pi, arduino, electronic-kits, accessories, or categories for the whole catalog) lists its subcategories instead of products: send a subcategory's category as Category. Prices in USD only. Stock is not shown on a category: send a product's slug or link to Get Product for each option's price, orderable flag and the store's stock label. There is no keyword search: start from a category. An unknown category is a charged 404. ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "A whole CanaKit category by its path or link, in the store's own order",
 				routing: request('/api/v1/canakit/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a canakit product',
-				description: `One CanaKit product by its link or slug, in USD or, with Country Canada, in CAD (the store's own Canadian prices, not a conversion). Returns the store, country, currency, site, slug, name, link, brand, SKU, the price as shown (on a page with several options, that of the option listed at the top), the store's stock label (e.g. In Stock) where shown, whether an order option is shown, the option selector linking sibling pages (e.g. Select Memory Size, the current one selected), every option the page lists (e.g. memory size or kit contents) with its name, SKU, own page where the store links one, price, orderable flag and the store's label where it shows one instead (e.g. Sold Out), bullet features, the category path, the store's related items (${TILE}) and notes. Stock units, was or sale prices, ratings, review texts, descriptions and images are not returned. An unknown product is a charged 404. ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One CanaKit product by its link or slug, in USD or, with Country Canada, in CAD',
 				routing: request('/api/v1/canakit/product'),
 			},
 		],

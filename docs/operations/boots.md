@@ -1,0 +1,17 @@
+# Boots
+
+## Find Stores
+
+Boots stores near a UK postcode or a town (UK and Ireland), from Boots (boots.com, the UK health and beauty retailer with over 1,800 stores, and boots.ie in Ireland): store_number, store_id, name, address, coordinates, distance_miles and services, nearest first, plus the latitude and longitude of the place searched (what Get Store Stock takes on Ireland). Staff-only sites are left out. Captured 2026-11-26: 63 stores near SW11 1QN, the nearest London Battersea (868); 9 in Cork, the nearest Cork Patrick Street. Failed calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups). Costs 1 credit.
+
+## Get Product
+
+One product of Boots (boots.com, the UK health and beauty retailer with over 1,800 stores, and boots.ie in Ireland) by link or 8-digit product ID: name, brand, price, currency (GBP on UK, EUR on Ireland), was_price, saving (Boots' Save amount), size, unit price as Boots shows it, catentry_id and every shade or size with its item_code (what Get Store Stock takes), online stock, offers (with any promo code they name, e.g. SAVE20), the Advantage Card offers on the page, description, sections and ingredients. Not on the page: EAN, a price per shade or size, rating and reviews. Captured 2026-11-26: CeraVe AM Facial Moisturising Lotion SPF30 52ml (10331199) at 11.62 GBP on UK (was 15.50) and 13.50 EUR on Ireland (was 18). A product not sold on the market's site is a charged not-found. Boots search is not available yet: start from a Boots product link or its 8-digit product ID. Not available: category, brand and deal lists, reviews, ratings, type-ahead, stock counts, price history (poll and store the answers). Failed calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups). Costs 1 credit.
+
+## Get Store
+
+One store page of Boots (boots.com, the UK health and beauty retailer with over 1,800 stores, and boots.ie in Ireland) by page slug or link, store number (boots.com) or exact name: address, phone, coordinates, opening hours, pharmacy hours and services. Staff names are left out. Captured 2026-11-26: store 868, London Battersea, open 09:00 to 19:00 on Monday. Failed calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups). Costs 1 credit.
+
+## Get Store Stock
+
+Whether the Boots stores near a UK postcode or a latitude and longitude have one product (or one shade or size), from Boots (boots.com, the UK health and beauty retailer with over 1,800 stores, and boots.ie in Ireland): per store the name, address, phone, coordinates, distance_miles, availability (in_stock or out_of_stock), Boots' own words, whether it carries the line, and its hours, nearest first, with count, in_stock_count and stores_searched. In stock or out of stock per store: Boots shows no unit counts. When no store near the place has it, stores is empty and the answer is charged (Boots answers an unknown item code the same way, so take the item code from Get Product). Ireland takes a latitude and longitude (Find Stores returns them for a town). Captured 2026-11-26: CeraVe AM Facial Moisturising Lotion (10331199) near SW11 1QN in stock at 79 of 85 stores. Failed calls and refused inputs are not charged; a not-found is charged. A request answered on its second attempt costs 2 credits (3 for two-step lookups). Costs 1 credit.

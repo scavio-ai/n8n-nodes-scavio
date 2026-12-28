@@ -24,7 +24,7 @@ export const truthsocialOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get truth social post',
 				description:
-					'One post by link: text, author, like, repost and reply counts, hashtags and media links. 1 credit; nothing found and failed calls are free.',
+					'One post by link',
 				routing: request('/api/v1/truthsocial/post'),
 			},
 			{
@@ -32,7 +32,7 @@ export const truthsocialOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get truth social profile',
 				description:
-					'A Truth Social account: name, bio, website, location, verification, follower, following and post counts, and when it joined. 1 credit; nothing found and failed calls are free.',
+					'A Truth Social account',
 				routing: request('/api/v1/truthsocial/profile'),
 			},
 			{
@@ -40,7 +40,7 @@ export const truthsocialOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get truth social trending',
 				description:
-					'Posts trending on Truth Social now, 20 a page, with their authors and like, repost and reply counts. 1 credit; nothing found and failed calls are free.',
+					'Posts trending on Truth Social now, 20 a page',
 				routing: request('/api/v1/truthsocial/trending'),
 			},
 			{
@@ -48,7 +48,7 @@ export const truthsocialOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get truth social user posts',
 				description:
-					"An account's posts, newest first, 20 a page, with like, repost and reply counts, hashtags and media links. 1 credit; nothing found and failed calls are free.",
+					"An account's posts, newest first, 20 a page",
 				routing: request('/api/v1/truthsocial/user/posts'),
 			},
 			{
@@ -56,7 +56,7 @@ export const truthsocialOperations: INodeProperties[] = [
 				value: 'userReplies',
 				action: 'Get truth social user replies',
 				description:
-					'Replies an account wrote, up to 20 a page, each with the ID of the post it answers. These are not the replies other people left on its posts. 1 credit; nothing found and failed calls are free.',
+					'Replies an account wrote, up to 20 a page, each with the ID of the post it answers',
 				routing: request('/api/v1/truthsocial/user/replies'),
 			},
 		],

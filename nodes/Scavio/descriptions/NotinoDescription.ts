@@ -16,19 +16,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 250000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'Notino (notino.com, the Brno-based online perfume and cosmetics store with 27 country shops)';
-const NAME = 'Notino';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit, 2 on the United Kingdom storefront (credits_used says what was charged)`;
-const PAGED = `${CHARGE} Page 1, unsorted and unfiltered: 1 credit (2 on the United Kingdom storefront); any other page, sort or filter: 3 credits (4 on the United Kingdom storefront), because Notino's page 1 is read for the list's own IDs first (credits_used says what was charged)`;
-const LANG = "Names, labels and review texts are in the storefront's language, as Notino writes them.";
-const ITEM =
-	"items with product_id, master_id, URL, name, sub_name, brand, annotation, image, price, currency, rrp (as shown; listings rarely carry one), unit_price, stock_level (Notino's stock word, e.g. more_than_20, last_4, out_of_stock), in_stock, product_code, rating, review_count, is_new, sponsored (a paid placement Notino mixes into the list, kept in place), free_delivery, deal (voucher code, discount, discounted price with the code, basket condition, tags) and variants";
-const LIST =
-	'plus title, breadcrumbs, sort, page, page_size (24), total, total_pages, has_more, facets (send their value IDs in Filter IDs), price_range and selected_filters.';
-const NOT_AVAILABLE =
-	"Not available: per-store stock (pickup_store_count says how many Notino stores hold a variant), a postcode store search, cart or checkout prices, price history (schedule a workflow to track changes; lowest_price_30d is Notino's own 30-day low), reviewer names or identity.";
 const IS_URL = '/^https?:|^\\/|notino\\./i.test(String($value).trim())';
 const STORE_OPS = ['stores', 'store'];
 const MARKET_OPS = ['search', 'product', 'reviews', 'category', 'brand', 'promo', 'brands', 'suggestions'];
@@ -137,70 +124,70 @@ export const notinoOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find notino stores',
-				description: `${NAME}'s stores and pickup points in one storefront (Czech Republic, Slovakia, Poland, Austria, Hungary, Romania, Bulgaria, Croatia), optionally one city: stores with store (what Get Store takes), URL, name, place, address, latitude, longitude, opening_hours, open_now and status_changes_at, plus cities and total_stores. Listed by city; there is no postcode search. Captured 2026-11-26: 7 stores in the Czech Republic (Brno, Ostrava, Praha). ${CHARGE} Costs 1 credit.`,
+				description: "Notino's stores and pickup points in one storefront, optionally one city",
 				routing: request('/api/v1/notino/stores', true),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get notino brand products',
-				description: `One brand's products on a ${NAME} storefront, with page, sort and filters: ${ITEM}, ${LIST} Captured 2026-11-26: CeraVe on notino.de listed 44 products; Skin Renewing Peptide Cream 48 g at 27.90 EUR, 16.74 EUR with the Black Friday code black (40% off). ${LANG} ${PAGED}.`,
+				description: "One brand's products on a Notino storefront, with page, sort and filters",
 				routing: request('/api/v1/notino/brand'),
 			},
 			{
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get notino brands',
-				description: `A ${NAME} storefront's brand directory (1,765 brands on notino.de on 2026-11-26), filtered by text, first letter or featured: brands with name, slug (what Get Brand Products takes), URL, featured and letter, plus total_brands and matches. ${ONE}.`,
+				description: "A Notino storefront's brand directory, filtered by text, first letter or featured",
 				routing: request('/api/v1/notino/brands', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get notino category products',
-				description: `One ${NAME} category's products by path or link, with page, sort and filters: ${ITEM}, ${LIST} Captured 2026-11-26: /hautseren/ (face serums) on notino.de listed 2,549 products over 107 pages. ${LANG} ${PAGED}.`,
+				description: "One Notino category's products by path or link, with page, sort and filters",
 				routing: request('/api/v1/notino/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a notino product',
-				description: `One ${NAME} product with every variant (size, shade) by link or order code: name, brand (with manufacturer), annotation, collection, gender, description, fragrance_notes, breadcrumbs, category, rating, and variants with order_code, EAN, price, currency, VAT, rrp (where the storefront shows one, e.g. Spain), lowest_price_30d (the lowest price of the last 30 days Notino shows under EU price rules), unit_price, amount, availability (stock_level, max_order_quantity, pickup_store_count), shades, images, characteristics, ingredients, instructions and warnings; plus gift_campaigns, deliveries (carrier, price, free shipping, date, order-by time), alternate_sites (the same product on other storefronts) and related_product_ids. Voucher codes show on listings (items[].deal). Captured 2026-11-26: DIOR Sauvage Eau de Parfum 200 ml (order code CHD13588, EAN 3348901428545) at 180 EUR on notino.de with lowest_price_30d 170, and 805 PLN on notino.pl. A product the storefront does not sell is a charged not-found. ${LANG} ${NOT_AVAILABLE} ${ONE}.`,
+				description: 'One Notino product with every variant by link or order code',
 				routing: request('/api/v1/notino/product'),
 			},
 			{
 				name: 'Get Promo Products',
 				value: 'promo',
 				action: 'Get notino promo products',
-				description: `A ${NAME} promo list (default Black Friday) with its products and the terms its banner gives (as Notino writes them, e.g. the code and dates): ${ITEM}, ${LIST} Every item carries its own deal. Captured 2026-11-26: /black-friday/ on notino.de listed 12,000 products; its terms gave the code black, valid 23.11. to 29.11.2026. ${LANG} ${PAGED}.`,
+				description: 'A Notino promo list with its products and the terms its banner gives',
 				routing: request('/api/v1/notino/promo', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get notino reviews',
-				description: `Customer reviews of one ${NAME} product, 8 a page (up to page 8 per view), five sorts and a star filter: reviews with review_id, rating, title, text, created_at, likes, dislikes, verified_purchase, author_type, variant_id, from_shop, translated, source_language and the original text, plus average_rating, rating_count, total, rating_buckets, shops, variants and aspects (per-aspect ratings, on review-tab views). No reviewer name or identity. Captured 2026-11-26: DIOR Sauvage on notino.de averaged 4.8 from 77 ratings, with 54 written reviews from notino.de, notino.at and notino.ch. ${CHARGE} The newest 8 (page 1, no star filter): 1 credit (2 on the United Kingdom storefront; by order code 1, or 4 on the United Kingdom storefront). Any other page, sort or star filter: 1 credit on every storefront, slower (typically 10-45 seconds, up to about 4 minutes).`,
+				description: 'Customer reviews of one Notino product, 8 a page, five sorts and a star filter',
 				routing: request('/api/v1/notino/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a notino store',
-				description: `One ${NAME} store's page: name, description, open_now, status_changes_at, services (card payment, complaints, direct sale, order pickup, dermo shop), opening_hours (7 days from today, with public holidays), address, latitude, longitude, map_url, phone, email and images. Per-store stock is not offered. ${CHARGE} Costs 1 credit.`,
+				description: "One Notino store's page",
 				routing: request('/api/v1/notino/store'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get notino search suggestions',
-				description: `${NAME}'s search suggestions for typed text: sections (collections, brands ...) with text, kind and URL, and products with name, description, product_code, URL and image. ${ONE}.`,
+				description: "Notino's search suggestions for typed text",
 				routing: request('/api/v1/notino/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search notino products',
-				description: `Search ${FIRST} by text, with page, sort and filters: ${ITEM}, ${LIST} Notino sends brand names and some category words to that page (redirected_to). Sorted by relevance Notino stops the list near 500 products (total_capped true); any other sort lists the full set. Captured 2026-11-26: "vitamin c serum" on notino.de listed 499 products (capped). ${LANG} ${NOT_AVAILABLE} ${CHARGE} Costs 1 credit (2 on the United Kingdom storefront) with any page, sort or filter; a search Notino answers with a brand or category page that does not keep them: 3 credits (4 on the United Kingdom storefront).`,
+				description: 'Search Notino by text, with page, sort and filters',
 				routing: request('/api/v1/notino/search'),
 			},
 		],

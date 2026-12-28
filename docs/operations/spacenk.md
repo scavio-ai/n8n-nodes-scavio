@@ -1,0 +1,37 @@
+# Space NK
+
+## Get Brand Products
+
+One brand's products on Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) by brand ID (from Get Brands), with paging and sorts: items with product_id, sku (the shade or size the tile shows), name, brand, URL, image, price, list_price (struck-through price), currency, on_sale, discount_badge, promo_badges, badges, rating, review_count, in_stock, availability and stock_count (online stock of the shade or size shown), plus market, page, page_size (36), sort, total, total_pages, has_more and more_product_ids (the page's other products when Fill All Products is off). Captured 2026-11-26: medik8 listed 71 products. An unknown brand ID is a charged not-found. 1 credit with Fill All Products off (the first 12 of the 36-product page in full, the other 24 as IDs); on, all 36 are filled at up to 5 credits (one extra call per product filled; credits_used says what was charged). Failed calls and refused inputs are not charged; a not-found is charged.
+
+## Get Brands
+
+Every brand Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) lists, A-Z, or one letter: total and brands with ID (what Get Brand Products takes), name (what the Brand filter takes), URL and letter. Captured 2026-11-26: 245 brands on the UK site. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Category Products
+
+One category of Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) by category ID (black-friday is the Black Friday list), with paging, sorts and the Brand filter: items with product_id, sku (the shade or size the tile shows), name, brand, URL, image, price, list_price (struck-through price), currency, on_sale, discount_badge, promo_badges, badges, rating, review_count, in_stock, availability and stock_count (online stock of the shade or size shown), plus market, page, page_size (36), sort, total, total_pages, has_more and more_product_ids (the page's other products when Fill All Products is off). Captured 2026-11-26: black-friday listed 7,607 products on the UK site. An unknown category ID is a charged not-found. 1 credit with Fill All Products off (the first 12 of the 36-product page in full, the other 24 as IDs); on, all 36 are filled at up to 5 credits (one extra call per product filled; credits_used says what was charged). Failed calls and refused inputs are not charged; a not-found is charged.
+
+## Get Offers
+
+The gifts with purchase on the offers page of Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty), UK or Ireland: title, validity (the page's own line, e.g. Ends 30th November at 11.45pm (GMT)), terms_url and offers with brand, gift, condition, spend_threshold (amount, currency), brand_url and image. Captured 2026-11-26: 70 brand gifts on the UK site. The Netherlands and Australia offers pages show the UK offers in GBP, so they are not offered. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Product
+
+One product of Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) by product ID or shade / size ID: master_id, type, ean, name, brand, URL, price, list_price, currency, price_text, in_stock, availability, stock_count (online stock of one shade or size), orderable, button, size, short_description, description, key_benefits, how_to_use, kit_contents, ingredients, rating, review_count, images, variant_attribute (color or size), variant_counts, variants (ID, name, in_stock, availability, in_stock_date, swatch_colour), promotions, badges, category_path, skin_suitability, restricted_shipping, hazmat and coming_soon. Captured 2026-11-26: TAKAMI Vitamin B3+ Spot Serum (UK200064992, 30 ML) at 43.5 GBP (list_price 58), stock_count 57. An ID Space NK does not answer for is an uncharged error. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Reviews
+
+Customer reviews of one product on Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) (one English review pool shown on every market), by the product ID starting with M (not a shade / size ID): total, total_pages, has_more, rating_distribution and reviews with ID, rating, title, text, submitted_at, recommended, syndicated, syndication_source, helpful_votes, unhelpful_votes, context (skin_type, skin_tone, best_use, sensitive_skin) and tags. Reviewer names, locations and photos are not returned; a skin-type filter is not offered. Captured 2026-11-26: Charlotte Tilbury Airbrush Flawless Foundation (MUK200057800) had 269 reviews, 184 of them five-star. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Stores
+
+Space NK's UK stores nearest a postcode or point, for one product: store_id, name, address, city, region, postcode, country, latitude, longitude, phone, opening_hours, distance_miles, in_store_available (Space NK's in-store flag for the product, not a count), click_collect_available, click_collect_label (e.g. Click & Collect from Monday 7th December) and express_available. UK only. Captured 2026-11-26: 5 stores within 1.3 miles of W1D 1BS, nearest 0.3 miles away. Store stock counts are not available. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Suggestions
+
+What Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) suggests for what a shopper has typed: brands (name, URL), categories (name, URL), articles (IDs of editorial articles) and products (the same fields as a search tile). Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Search Products
+
+Search the products of Space NK (spacenk.com, the London-based luxury beauty retailer, owned by Ulta Beauty) by keywords, with paging (36 a page), Space NK's ten sorts and a Brand filter: items with product_id, sku (the shade or size the tile shows), name, brand, URL, image, price, list_price (struck-through price), currency, on_sale, discount_badge, promo_badges, badges, rating, review_count, in_stock, availability and stock_count (online stock of the shade or size shown), plus market, page, page_size (36), sort, total, total_pages, has_more and more_product_ids (the page's other products when Fill All Products is off). Markets: United Kingdom (GBP, default), Ireland (EUR), Netherlands (EUR, Dutch copy), Australia (AUD), each in its own currency as Space NK prices it. The US is not offered (Space NK's US path shows UK prices). Not available: the US market, a price filter (the site ignores it; sort by price instead), store stock counts, price history, cart or checkout. 1 credit with Fill All Products off (the first 12 of the 36-product page in full, the other 24 as IDs); on, all 36 are filled at up to 5 credits (one extra call per product filled; credits_used says what was charged). Failed calls and refused inputs are not charged; a not-found is charged. Captured 2026-11-26: "vitamin c" returned 367 products on the UK site, led by Augustinus Bader The Vitamin C Serum at 217.5 GBP (list_price 290, 25% OFF)

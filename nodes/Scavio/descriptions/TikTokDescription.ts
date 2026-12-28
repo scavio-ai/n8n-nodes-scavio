@@ -39,7 +39,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getCommentReplies',
 				action: 'Get tiktok comment replies',
 				description:
-					'Replies to one comment, up to 20 per page. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'Replies to one comment, up to 20 per page',
 				routing: request('/api/v2/tiktok/video/comments/replies'),
 			},
 			{
@@ -47,7 +47,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getHashtag',
 				action: 'Get a tiktok hashtag',
 				description:
-					'A TikTok hashtag by name or ID: description, video count, view count and cover. 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'A TikTok hashtag by name or ID',
 				routing: request('/api/v2/tiktok/hashtag'),
 			},
 			{
@@ -67,7 +67,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getMusic',
 				action: 'Get a tiktok sound',
 				description:
-					'A TikTok sound by ID: title, artist, album, duration, how many videos use it, original, commercial and copyright flags, play link and cover. 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'A TikTok sound by ID',
 				routing: request('/api/v2/tiktok/music'),
 			},
 			{
@@ -75,7 +75,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getMusicChart',
 				action: 'Get the tiktok sound chart',
 				description:
-					"TikTok's Top 50 or Viral 50 sound chart with each sound's details and trend. One global chart, no region filter. Costs 1 credit.",
+					"TikTok's Top 50 or Viral 50 sound chart with each sound's details and trend",
 				routing: {
 					request: {
 						method: 'POST',
@@ -88,7 +88,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getMusicVideos',
 				action: 'Get tiktok sound videos',
 				description:
-					'Videos that use a TikTok sound, up to 20 per page. Each video carries the same fields everywhere: ID, link, description, time, duration, counts, hashtags, sound and author. A short page is not the last one: has_more says when it is. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'Videos that use a TikTok sound, up to 20 per page',
 				routing: request('/api/v2/tiktok/music/videos'),
 			},
 			{
@@ -96,7 +96,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getPlaylistVideos',
 				action: 'Get tiktok playlist videos',
 				description:
-					'The videos in a TikTok playlist, in its order, up to 30 per page. Each video carries the same fields everywhere: ID, link, description, time, duration, counts, hashtags, sound and author. Deleted or private videos are left out. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'The videos in a TikTok playlist, in its order, up to 30 per page',
 				routing: request('/api/v2/tiktok/playlist/videos'),
 			},
 			{
@@ -104,7 +104,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getProfile',
 				action: 'Get a tiktok profile',
 				description:
-					'A TikTok account by username: display name, bio, link in bio, follower, following, like, video and friend counts, verified and private flags, avatar and creation date. 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'A TikTok account by username',
 				routing: request(
 					'={{ (!$parameter.username && !!$parameter.sec_user_id) ? "/api/v1/tiktok/profile" : "/api/v2/tiktok/profile" }}',
 				),
@@ -114,7 +114,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getSearchSuggestions',
 				action: 'Get tiktok search suggestions',
 				description:
-					'The related searches TikTok shows for a keyword, in its order. Long-tail keywords may return none. 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'The related searches TikTok shows for a keyword, in its order',
 				routing: request('/api/v2/tiktok/search/suggestions'),
 			},
 			{
@@ -122,7 +122,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getUserSimilar',
 				action: 'Get similar tiktok creators',
 				description:
-					'Creators similar to a TikTok user, about 30 per page, with follower, following, video and like counts, bio and verification. Costs 1 credit.',
+					'Creators similar to a TikTok user, about 30 per page',
 				routing: {
 					request: {
 						method: 'POST',
@@ -135,7 +135,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getTopAds',
 				action: 'Get tiktok top ads',
 				description:
-					'The top ads on TikTok in one country over 7, 30 or 180 days, about 20 per page: title, brand, industry, objective, budget level, click-through rank, likes, cover and video links. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'The top ads on TikTok in one country over 7, 30 or 180 days, about 20 per page',
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.industry ?? "")) || !["","1"].includes(String($parameter.additionalOptions?.page ?? "")) ? "/api/v1/tiktok/ads/top" : "/api/v2/tiktok/ads/top" }}',
 				),
@@ -145,7 +145,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getTrendingSearches',
 				action: 'Get tiktok trending searches',
 				description:
-					'The search terms trending on TikTok now, about 90 per call, US-weighted, no region filter. Costs 1 credit.',
+					'The search terms trending on TikTok now',
 				routing: {
 					request: {
 						method: 'POST',
@@ -158,7 +158,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getTrendingVideos',
 				action: 'Get tiktok trending videos',
 				description:
-					'A sample of videos trending on TikTok now, with author, stats, sound and hashtags. About 6 videos per call whatever Count says; run again for a fresh sample. No region filter. Costs 1 credit.',
+					'A sample of videos trending on TikTok now, with author, stats, sound and hashtags',
 				routing: {
 					request: {
 						method: 'POST',
@@ -183,7 +183,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getUserFollowings',
 				action: 'Get tiktok user followings',
 				description:
-					'The accounts a TikTok user follows, up to 20 per page, with bio, country and counts. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'The accounts a TikTok user follows, up to 20 per page, with bio, country and counts',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.min_time ?? "")) ? "/api/v1/tiktok/user/followings" : "/api/v2/tiktok/user/followings" }}',
 				),
@@ -193,7 +193,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getUserLive',
 				action: 'Get tiktok user live status',
 				description:
-					'Whether a TikTok account is live right now. When it is: room title, start time, current, peak and total viewers, likes, comments, shares, products and stream link. 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'Whether a TikTok account is live right now',
 				routing: request('/api/v2/tiktok/user/live'),
 			},
 			{
@@ -201,7 +201,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getUserPlaylists',
 				action: 'Get tiktok user playlists',
 				description:
-					"An account's playlists, up to 30 per page, with ID, title, video count and cover. Accounts without playlists return an empty list. 1 credit per page. Nothing found, refused inputs and failed calls are free.",
+					"An account's playlists, up to 30 per page, with ID, title, video count and cover",
 				routing: request('/api/v2/tiktok/user/playlists'),
 			},
 			{
@@ -209,7 +209,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getUserPosts',
 				action: 'Get tiktok user posts',
 				description:
-					"An account's videos by username, about 30 per page, newest first or most popular. Each video carries the same fields everywhere: ID, link, description, time, duration, counts, hashtags, sound and author. Paging works on the newest-first order only. 1 credit per page. Nothing found, refused inputs and failed calls are free.",
+					"An account's videos by username, about 30 per page, newest first or most popular",
 				routing: request(
 					'={{ (!$parameter.username && !!$parameter.sec_user_id) ? "/api/v1/tiktok/user/posts" : "/api/v2/tiktok/user/posts" }}',
 				),
@@ -219,7 +219,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getUserRegion',
 				action: 'Get tiktok user region',
 				description:
-					'The region a TikTok account is registered in (ISO country code, not nationality), plus its user ID and sec_user_id. An unknown username is a 404 and is not billed. Costs 1 credit.',
+					'The region a TikTok account is registered in, plus its user ID and sec_user_id',
 				routing: {
 					request: {
 						method: 'POST',
@@ -232,7 +232,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getVideo',
 				action: 'Get a tiktok video',
 				description:
-					'One TikTok video by ID. Each video carries the same fields everywhere: ID, link, description, time, duration, counts, hashtags, sound and author. 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'One TikTok video by ID',
 				routing: request('/api/v2/tiktok/video'),
 			},
 			{
@@ -240,7 +240,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getVideoComments',
 				action: 'Get tiktok video comments',
 				description:
-					'Comments on a TikTok video, up to 20 per page, with text, time, likes, reply count and author. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'Comments on a TikTok video, up to 20 per page',
 				routing: request('/api/v2/tiktok/video/comments'),
 			},
 			{
@@ -248,7 +248,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'getVideoTranscript',
 				action: 'Get tiktok video transcript',
 				description:
-					'The spoken words of a TikTok video as timed segments and full text, in the language it was spoken. has_transcript is false for videos with no captions (music, dance or muted clips). 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'The spoken words of a TikTok video as timed segments and full text',
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.language ?? "")) ? "/api/v1/tiktok/video/transcript" : "/api/v2/tiktok/video/transcript" }}',
 				),
@@ -270,7 +270,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'searchMusic',
 				action: 'Search tiktok sounds',
 				description:
-					'Search TikTok sounds by keyword: ID, title, artist, duration, usage count and play URL. Costs 1 credit.',
+					'Search TikTok sounds by keyword',
 				routing: {
 					request: {
 						method: 'POST',
@@ -283,7 +283,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search tiktok users',
 				description:
-					'Search TikTok accounts by keyword, 10 to 20 per page, with sec_user_id and counts. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'Search TikTok accounts by keyword, 10 to 20 per page, with sec_user_id and counts',
 				routing: request('/api/v2/tiktok/search/users'),
 			},
 			{
@@ -291,7 +291,7 @@ export const tiktokOperations: INodeProperties[] = [
 				value: 'searchVideos',
 				action: 'Search tiktok videos',
 				description:
-					'Search TikTok videos by keyword, about 10 to 20 per page. Each video carries the same fields everywhere: ID, link, description, time, duration, counts, hashtags, sound and author. 1 credit per page. Nothing found, refused inputs and failed calls are free.',
+					'Search TikTok videos by keyword, about 10 to 20 per page',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.sort_type ?? "")) || !["","0"].includes(String($parameter.additionalOptions?.publish_time ?? "")) ? "/api/v1/tiktok/search/videos" : "/api/v2/tiktok/search/videos" }}',
 				),

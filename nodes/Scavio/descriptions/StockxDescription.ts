@@ -9,8 +9,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 // A comma-separated text field sent as a list (one value: sent as a string).
 const LIST =
 	'={{ String($value).includes(",") ? String($value).split(",").map((v) => v.trim()).filter((v) => v) : String($value).trim() || undefined }}';
@@ -188,9 +186,6 @@ const listingOptions = (prefix: string, omit?: 'category' | 'brand'): INodePrope
 	return all.filter((p) => !omit || p.name !== `${prefix}${omit === 'brand' ? 'Brand' : 'Category'}`);
 };
 
-const LISTING =
-	'Forty per page, with lowest ask, highest bid, last sale, ask counts per shipping speed and annual / 90-day figures as shown by StockX (product-level, across all sizes, so a highest bid can be above the lowest ask).';
-
 export const stockxOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -203,42 +198,42 @@ export const stockxOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get stockx brand products',
-				description: `StockX: One brand's listing by slug (e.g. nike, adidas, new-balance), US market. ${LISTING} ${BILL} Costs 2 credits.`,
+				description: "One brand's listing by slug, US market",
 				routing: request('/api/v1/stockx/brand'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get stockx category products',
-				description: `StockX: One category's listing by slug (e.g. sneakers, apparel, trading-cards), US market. ${LISTING} ${BILL} Costs 2 credits.`,
+				description: "One category's listing by slug, US market",
 				routing: request('/api/v1/stockx/category'),
 			},
 			{
 				name: 'Get Filters',
 				value: 'filters',
 				action: 'Get stockx filters',
-				description: `StockX: The category tree, top brands, genders, conditions, colors and size labels with StockX's counts, for the whole catalogue or one category. ${BILL} Costs 2 credits.`,
+				description: 'The category tree, top brands, genders, conditions, colors and size labels',
 				routing: request('/api/v1/stockx/filters'),
 			},
 			{
 				name: 'Get Market by Size',
 				value: 'market',
 				action: 'Get stockx market by size',
-				description: `StockX: Per-size lowest ask, highest bid, last sale, ask counts per shipping speed, price with processing fee, annual and 90-day figures for one product and size type, US market, as shown by StockX. ${BILL} Costs 4 credits with a URL key or URL alone, 2 with a style ID; a second page of sizes +2.`,
+				description: 'Per-size asks, bids and last sales of one product',
 				routing: request('/api/v1/stockx/market'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a stockx product',
-				description: `StockX: One product's catalogue by URL key or link: details, traits, retail price and every size with its conversions and codes (market numbers come from Get Market by Size). ${BILL} Costs 2 credits.`,
+				description: "One product's catalogue by URL key or link",
 				routing: request('/api/v1/stockx/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search stockx products',
-				description: `StockX: Search by keywords or style ID, US market. ${LISTING} ${BILL} Costs 2 credits.`,
+				description: 'Search by keywords or style ID, US market',
 				routing: request('/api/v1/stockx/search'),
 			},
 		],

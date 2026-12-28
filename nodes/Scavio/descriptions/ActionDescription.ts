@@ -32,16 +32,6 @@ const MARKET_OPS = [
 ];
 const WEBSHOP_OPS = ['webshopSearch', 'webshopProduct'];
 
-const NAME = 'Action (action.com, the European non-food discount store)';
-const PRICES =
-	"Prices are numbers in the market's currency (EUR; CHF in Switzerland, PLN in Poland, CZK in Czechia, RON in Romania), never converted: price, regular_price (Action's struck-through price), unit_price, discount_percent (computed by Scavio) and price_note (e.g. the EU 30-day lowest price in Poland). Article numbers are the same in every market and prices are set per market. Titles and labels are in the storefront's language, as Action writes them. No price history: schedule a workflow to track changes.";
-const ITEM =
-	'items with product_code (the article number), title, URL, image, brand, price, regular_price, unit_price, discount_percent, price_note, is_new, is_deal, deal (validity label, valid_from, valid_to, Action Plus loyalty card), labels, rating and review_count';
-const LIST =
-	'plus total, total_pages, has_more, count and facets (category, price range, brand, new: each value is what the matching filter takes).';
-const NO_STOCK = 'Action does not publish store stock.';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const COST = 'Costs 1 credit.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const pageOption: INodeProperties = {
@@ -136,112 +126,112 @@ export const actionOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find action stores',
-				description: `The 20 ${NAME} stores nearest a city, town, postcode or point, as Action's store finder lists them (they may cross a border: each store names its country_code): store_id, name, store (for Get Store), URL, address, coordinates, distance_km (coordinates input only), opening_date, closing_date and hours (7 dated days). ${NO_STOCK} ${CHARGE} Costs 1 credit.`,
+				description: 'The 20 Action stores nearest a city, town, postcode or point',
 				routing: request('/api/v1/action/stores'),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get action brand products',
-				description: `One brand's products on ${NAME} (Get Own Brands slug or a product's brand_info.slug), with sorts, paging and filters: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${COST}`,
+				description: "One brand's products on Action, with sorts, paging and filters",
 				routing: request('/api/v1/action/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get action categories',
-				description: `${NAME}'s category tree on one market (15 departments, about 300 categories in 3 levels): category_id, name, path (for Get Category Products), URL, level, child_count and children. ${CHARGE} Costs 1 credit.`,
+				description: "Action's category tree on one market",
 				routing: request('/api/v1/action/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get action category products',
-				description: `One ${NAME} category's products by path, with filters, sorts and paging: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${COST}`,
+				description: "One Action category's products by path, with filters, sorts and paging",
 				routing: request('/api/v1/action/category'),
 			},
 			{
 				name: 'Get Collection Products',
 				value: 'collection',
 				action: 'Get action collection products',
-				description: `One ${NAME} collection, a seasonal moment page (black-friday, kerst, sinterklaas, basics), with sorts, paging and filters: collection, collection_tag, ${ITEM}, ${LIST} An unknown slug is a charged not-found. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One Action collection, a seasonal moment page, with sorts, paging and filters',
 				routing: request('/api/v1/action/collection'),
 			},
 			{
 				name: 'Get New Arrivals',
 				value: 'newArrivals',
 				action: 'Get action new arrivals',
-				description: `${NAME}'s new products on one market (about 200), with sorts, paging and filters: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${COST}`,
+				description: "Action's new products on one market, with sorts, paging and filters",
 				routing: request('/api/v1/action/new-arrivals', true),
 			},
 			{
 				name: 'Get Own Brands',
 				value: 'brands',
 				action: 'Get action own brands',
-				description: `${NAME}'s own brands (about 54 private labels, e.g. Max & More, Magic Village): total_brands and brands (name, slug for Get Brand Products, URL, image). ${CHARGE} Costs 1 credit.`,
+				description: "Action's own brands",
 				routing: request('/api/v1/action/brands', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an action product',
-				description: `One ${NAME} product in full on one market, by article number or link: the list item fields plus images, brand_info, long_description, highlights, specifications, aisle, category, sustainability, hazards, availability and related products. An article the market does not sell is a charged not-found. No EAN here (Get Webshop Product has it). ${NO_STOCK} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One Action product by article number or link',
 				routing: request('/api/v1/action/product'),
 			},
 			{
 				name: 'Get Products by Article Number',
 				value: 'products',
 				action: 'Get action products by article number',
-				description: `Up to 60 ${NAME} article numbers priced on one market in one call: requested, count, not_sold (codes the market does not sell) and ${ITEM}. To compare an article's price across markets, run once per country. None sold: a charged not-found. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Up to 60 Action article numbers priced on one market',
 				routing: request('/api/v1/action/products'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get action reviews',
-				description: `Customer reviews of one ${NAME} article, up to 100 per call with offset paging, on the four storefronts where Action publishes reviews (Netherlands, Germany, France, Poland): total, local_total, international_total, has_more and reviews (review_id, language, rating, title, text, reviewed_at, recommends, aspect_ratings, pros, cons). Scope Local (default) is the reviews written on that storefront, in its language; International the other three; All both (offset + limit up to 100). No reviewer identity. ${CHARGE} Costs 1 credit.`,
+				description: 'Customer reviews of one Action article, up to 100 per call',
 				routing: request('/api/v1/action/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get action search suggestions',
-				description: `${NAME}'s search suggestions for a partial query: suggestions (search terms), category_suggestion and up to 5 products. ${CHARGE} Costs 1 credit.`,
+				description: "Action's search suggestions for a partial query",
 				routing: request('/api/v1/action/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an action store',
-				description: `One ${NAME} store by its reference (Find Stores store), link, slug or store ID: address, coordinates, opening_date, closing_date and hours (7 dated days). No phone or services. ${NO_STOCK} ${CHARGE} Costs 1 credit.`,
+				description: 'One Action store by its reference, link, slug or store ID',
 				routing: request('/api/v1/action/store'),
 			},
 			{
 				name: 'Get Webshop Product',
 				value: 'webshopProduct',
 				action: 'Get an action webshop product',
-				description: `One ${NAME} webshop product (shop.action.com, Netherlands and Belgium) by EAN or link: EAN, product_code, price, regular_price, stock_level (online stock, not store stock), order_limit, order_minimum, order_multiple, shipping_cost, availability (status, release_date, end_date), description, specifications, supplier and other_markets. An EAN the webshop does not sell is a charged not-found. ${CHARGE} Costs 1 credit.`,
+				description: 'One Action webshop product by EAN or link',
 				routing: request('/api/v1/action/webshop-product'),
 			},
 			{
 				name: 'Get Weekly Deals',
 				value: 'weeklyDeals',
 				action: 'Get action weekly deals',
-				description: `This week's ${NAME} deals on one market (about 130 to 190, 23 a page): week_id (e.g. Promo2026Week47), label, valid_from and valid_to (ISO dates; a deal week runs Wednesday to Tuesday and the assortment changes weekly), loyalty_deals (Belgium: Action Plus card deals) and ${ITEM}; regular_price is the price outside the deal. ${LIST} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "This week's Action deals on one market",
 				routing: request('/api/v1/action/weekly-deals', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search action products',
-				description: `Search ${NAME}, 24 products a page: ${ITEM}, ${LIST} A search with no match answers total 0. Not available: store stock (Action does not publish it), price history, leaflets, checkout. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Search Action, 24 products a page',
 				routing: request('/api/v1/action/search'),
 			},
 			{
 				name: 'Search Webshop',
 				value: 'webshopSearch',
 				action: 'Search the action webshop',
-				description: `Search the ${NAME} webshop (shop.action.com, Netherlands and Belgium) or list one webshop category: total, total_pages and items (EAN, product_code, title, price, regular_price, stock_level: online stock, not store stock, stock_label, order_limit, shipping_cost, is_deal, promo_label). ${CHARGE} Costs 1 credit.`,
+				description: 'Search the Action webshop or list one webshop category',
 				routing: request('/api/v1/action/webshop-search'),
 			},
 		],

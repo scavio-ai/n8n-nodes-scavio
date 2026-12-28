@@ -22,7 +22,7 @@ export const googleOperations: INodeProperties[] = [
 				value: 'customSearch',
 				action: 'Search google in custom search format',
 				description:
-					'Search Google and return the Custom Search JSON API response (items, searchInformation, queries.nextPage), for workflows built on CSE',
+					'Search Google and return the Custom Search JSON API response',
 				routing: {
 					request: { method: 'POST', url: '/api/v1/google/customsearch' },
 				},
@@ -85,7 +85,7 @@ export const googleOperations: INodeProperties[] = [
 				name: 'Maps Search',
 				value: 'mapsSearch',
 				action: 'Search google maps',
-				description: 'Search Google Maps and return local business listings with ratings, reviews, and contact details',
+				description: 'Search Google Maps',
 				routing: {
 					request: { method: 'POST', url: '/api/v2/google/maps/search' },
 				},
@@ -94,7 +94,7 @@ export const googleOperations: INodeProperties[] = [
 				name: 'News Search',
 				value: 'newsSearch',
 				action: 'Search google news',
-				description: 'Search Google News by query, or browse a topic, section, story, publication, or entity',
+				description: 'Search Google News by query',
 				routing: {
 					request: { method: 'POST', url: '/api/v2/google/news' },
 				},

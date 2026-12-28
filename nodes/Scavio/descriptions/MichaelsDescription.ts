@@ -15,16 +15,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const NAME = 'Michaels (michaels.com, the US and Canada arts and crafts retailer)';
-const PRICES =
-	"Price and was_price as Michaels shows them (was_price_text keeps its own Reg. label); discount_percent is computed by Scavio from the two. Prices are national per country (USD or CAD): the store does not change them, it matters for stock.";
-const ITEM =
-	'items with sku (for Get Product, Get Store Stock and Get Store Inventory), name, URL, image, price, was_price, price_text, was_price_text, on_sale, discount_percent, unit_price, rating, review_count, seller_type (Michaels, Marketplace or Pro items mixed in the list), pickup and delivery flags, colors and promotions with Michaels\'s own start and end dates';
-const LIST =
-	'plus market, total, page, page_size, total_pages and facets (each key and value is what Filters takes).';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
-const CAT_COST = `${CHARGE} Costs 2 credits with a category code path, 4 with a /shop/ link or path (credits_used says what was charged)`;
 const STORE_HINT = 'A Michaels store number (e.g. 1040 Chicago IL, 4936 Toronto ON). Get Store Stock and Find Stores list them.';
 const SKU_HINT = 'A Michaels SKU (sku from a list, e.g. 10228177)';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
@@ -231,77 +221,77 @@ export const michaelsOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find michaels stores near a zip code',
-				description: `The ${NAME} stores near a US ZIP, a city or a point (United States; for Canada, Get Store Stock lists the stores near a postal code): store_id, name, address, phone, coordinates, distance_miles, hours (the 7 entries Michaels lists for the current week), open_now and services (custom framing, curbside pickup, same-day delivery, ...). ${TWO}.`,
+				description: 'The Michaels stores near a US ZIP, a city or a point',
 				routing: request('/api/v1/michaels/stores'),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get michaels brand products',
-				description: `One brand's products on ${NAME} (Michaels's Brand filter), optionally matching keywords or within a category, sorted, filtered and paged: ${ITEM}, ${LIST} ${PRICES} A brand with no products is a charged not-found. ${TWO}.`,
+				description: "One brand's products on Michaels",
 				routing: request('/api/v1/michaels/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get michaels categories',
-				description: `${NAME}'s departments, or one category's subcategories (United States): name, path (for Path), URL, code_path (the category input of Search Products, Get Category Products, Get Brand Products and Get Deals), leaf and children. An unknown path is a charged not-found. ${TWO}.`,
+				description: "Michaels' departments, or one category's subcategories",
 				routing: request('/api/v1/michaels/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get michaels category products',
-				description: `One ${NAME} category's products by /shop/ link or path or by code path, optionally matching keywords, sorted, filtered and paged: ${ITEM}, ${LIST} ${PRICES} With Country Canada the category is a code path. A wrong category is a charged not-found. ${CAT_COST}.`,
+				description: "One Michaels category's products by /shop/ link or path or by code path",
 				routing: request('/api/v1/michaels/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get michaels deals',
-				description: `${NAME}'s Sale, New, Clearance or Great Buy (United States) products matching keywords or within a category, sorted, filtered and paged: Michaels's own More Ways to Shop filters. ${ITEM}, ${LIST} ${PRICES} ${CAT_COST}.`,
+				description: 'Michaels sale, new, clearance or Great Buy products',
 				routing: request('/api/v1/michaels/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a michaels product',
-				description: `One ${NAME} product in full by SKU or link: price, was_price, was_price_text (Michaels's own Reg. label), discount_percent, variants (colours and sizes with price, sale price and UPC), promotions with Michaels's own start and end dates, online_stock (Michaels's online stock, not a store's), pro_pack unit price, specifications, breadcrumbs, seller_id for Marketplace items (no seller name), rating and review_count (no review text). ${PRICES} An unknown SKU is a charged not-found. ${TWO}.`,
+				description: 'One Michaels product in full by SKU or link',
 				routing: request('/api/v1/michaels/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get michaels search suggestions',
-				description: `The search suggestions ${NAME} shows as you type (United States): term, categories and brands per suggestion. ${TWO}.`,
+				description: 'The search suggestions Michaels shows as you type',
 				routing: request('/api/v1/michaels/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a michaels store',
-				description: `One ${NAME} store by store number (United States or Canada): name, address, phone, coordinates, time_zone, hours, services, open_date and closing dates. An unknown store number is a charged not-found. ${TWO}.`,
+				description: 'One Michaels store by store number',
 				routing: request('/api/v1/michaels/store'),
 			},
 			{
 				name: 'Get Store Inventory',
 				value: 'storeInventory',
 				action: 'Get michaels store inventory',
-				description: `Units of up to 30 SKUs at one ${NAME} store, as Michaels reports them: per SKU units, plus in_stock_count, total_units and not_reported (SKUs Michaels gave no units for). ${TWO}.`,
+				description: 'Units of up to 30 SKUs at one Michaels store',
 				routing: request('/api/v1/michaels/store-inventory'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get michaels store stock near a zip code',
-				description: `Units of one SKU at the ${NAME} stores near a US ZIP or a Canadian postal code, exactly as Michaels reports them for pickup: per store store_id, name, address, distance_miles, units, in_stock, pickup_text (Michaels's own pickup message), hours and virtual (pop-up stores, shown with 0 units), plus in_stock_count and total_units. Stock is as Michaels reports it, not a promise. ${TWO}.`,
+				description: 'Units of one SKU at the Michaels stores near a US ZIP or a Canadian postal code',
 				routing: request('/api/v1/michaels/store-stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search michaels products',
-				description: `Search ${NAME} by keywords, an item number or a UPC (a UPC answers with the product group's lead SKU), sorted, filtered (brand, price, rating, store pickup, same-day, ship to me, sale, new, clearance, great buy, seller, any facet) and paged (up to 100 a page): ${ITEM}, ${LIST} ${PRICES} Not available: review text, the weekly ad, coupons, classes and events, aisle locations, Marketplace seller names, price history, checkout. ${TWO}.`,
+				description: 'Search Michaels by keywords, an item number or a UPC, sorted, filtered and paged',
 				routing: request('/api/v1/michaels/search'),
 			},
 		],

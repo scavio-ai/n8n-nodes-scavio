@@ -13,7 +13,7 @@ export const glassdoorOperations: INodeProperties[] = [
 				value: 'company',
 				action: 'Get a glassdoor company profile',
 				description:
-					'Employer profile: ratings, star distribution, CEO approval, size and revenue bands, awards, the five server-rendered reviews, plus reviews_url and salaries_url. Chain those two back into Get Reviews and Get Salaries as the Glassdoor URL to halve the lookups. Costs 2 credits.',
+					'One Glassdoor employer profile',
 				routing: { request: { method: 'POST', url: '/api/v1/glassdoor/company' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const glassdoorOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get glassdoor reviews',
 				description:
-					'Up to THREE reviews per call: Glassdoor caps it there behind its login wall. Each carries per-axis scores, pros, cons, advice, job title, location, employment status and any employer response, alongside full rating statistics and per-job-title review counts. There is no page parameter, so move the window with Category and Employment Status and read filtered_review_count to see how many match. Costs 2 credits.',
+					'Employee reviews of one employer, up to 3 per call',
 				routing: { request: { method: 'POST', url: '/api/v1/glassdoor/reviews' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const glassdoorOperations: INodeProperties[] = [
 				value: 'salaries',
 				action: 'Get glassdoor salaries',
 				description:
-					'Salaries by job title, 10 titles per page: base-pay and total-pay percentiles P10-P90 with medians called out, sample counts, currency, pay period and last-reported date. These are Glassdoor estimates for the title, not individual reported salaries. Costs 2 credits.',
+					'Salaries by job title, 10 titles per page',
 				routing: { request: { method: 'POST', url: '/api/v1/glassdoor/salaries' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const glassdoorOperations: INodeProperties[] = [
 				value: 'companies',
 				action: 'Search glassdoor companies',
 				description:
-					'Start here. Resolves a company name to the employer ID that Get Company Profile, Get Reviews and Get Salaries all need, ranked by Glassdoor and de-duplicated. Costs 2 credits.',
+					'Find Glassdoor employers and their IDs by name',
 				routing: { request: { method: 'POST', url: '/api/v1/glassdoor/companies' } },
 			},
 		],
@@ -166,7 +166,7 @@ export const glassdoorFields: INodeProperties[] = [
 					{ name: 'Work Life Balance', value: 'work_life_balance' },
 				],
 				description:
-					'Rating axis the returned reviews are filtered on. Only these six are exposed because Glassdoor ignores an unknown value and serves the unfiltered set under a billed 200.',
+					'Rating axis the returned reviews are filtered on. Only these six are exposed because Glassdoor ignores an unknown value and serves the unfiltered set.',
 				routing: { request: { body: { category: '={{ $value }}' } } },
 			},
 			{
@@ -191,7 +191,7 @@ export const glassdoorFields: INodeProperties[] = [
 					{ name: 'Part Time', value: 'part_time' },
 				],
 				description:
-					'Employment status the returned reviews are filtered on. Only these four are exposed because Glassdoor ignores an unknown value and serves the unfiltered set under a billed 200.',
+					'Employment status the returned reviews are filtered on. Only these four are exposed because Glassdoor ignores an unknown value and serves the unfiltered set.',
 				routing: { request: { body: { employment_status: '={{ $value }}' } } },
 			},
 		],

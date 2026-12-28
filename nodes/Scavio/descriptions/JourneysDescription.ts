@@ -18,16 +18,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = 'Journeys and Journeys Kidz (journeys.com, the US store), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Price is the price as shown by Journeys and list price the list price it shows next to it; the sale flag is the site's own. Scavio computes no discount or saving.";
-const FIGURES =
-	"Quantity (the site's own stock quantity for the style, all sizes together) and times bought (the site's own popularity figure for the style) are Journeys' own figures exactly as its grid gives them, never derived or totalled by Scavio.";
-const ROW =
-	'style ID, name, brand, handle, URL, price, list price, sale flag, quantity, times bought, rating, review count, badges, minimum-advertised-price flag, genders, images and other colors with their prices';
-const GRID = `48 per page (the site's fixed page size), with the total, total pages, has more, the site's own echo of the filters it applied, the sorts and facets (attribute, label, options with value, label, count and selected; send an attribute and a value back in Filters exactly as given); one row per item (${ROW})`;
-const SLOW = 'Answers can take 20 seconds or more.';
 const PRODUCT_OPS = ['product', 'storeStock', 'reviews'];
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -137,63 +127,63 @@ export const journeysOperations: INodeProperties[] = [
 				name: 'Get Brand',
 				value: 'brand',
 				action: 'Get journeys brand products',
-				description: `The items of one brand page by slug or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${FIGURES} A brand without a page is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one brand page by slug or link',
 				routing: request('/api/v1/journeys/brand'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get journeys category products',
-				description: `The items of one category page (products, collections, women, men, or the Kidz section's pages) by path or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${FIGURES} A path that is not a category page is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one category page by path or link',
 				routing: request('/api/v1/journeys/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a journeys product',
-				description: `One product by handle or link as its page shows it: style ID, name, brand, department, color, material, handle, URL, price, list price, lowest and highest size price, promo text, badges, rating, review count, purchasable and no-longer-available flags, free shipping, returnable, minimum-advertised-price flag, attributes, feature bullets, images, related colors with their prices, and every size (SKU, size ID, size text, short size, size code, UPC, price, list price, in-stock units, warehouse units, on-order units, backorder date and availability). ${PRICES} The size units are the site's own inventory figures exactly as its product record gives them, never derived or totalled by Scavio. Send a size or its size ID to Get Store Stock. A dead handle is a charged 404. ${SITE} ${ONE}`,
+				description: 'One product by handle or link',
 				routing: request('/api/v1/journeys/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get journeys reviews',
-				description: `A product's review rollup (average rating, rating and review counts, the 1 to 5 star histogram, the recommended ratio, and the fit, comfort and quality histograms where shown; it can span every color of the style) and the reviews of the widget's first page only, the 5 newest (later pages are not offered): review ID, rating, headline, comments, date, bottom line, fit, comfort and quality, verified-buyer and staff flags, helpful and not-helpful votes and photo count. Reviewer names and locations are never returned. Ratings and texts are as shown by Journeys. ${SLOW} ${SITE} ${ONE}`,
+				description: "A product's review rollup and the reviews of the widget's first page only",
 				routing: request('/api/v1/journeys/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get journeys search suggestions',
-				description: `The search box's own suggestions for what has been typed, in its order: terms (send one to Search Products) and products (style ID, name, brand, handle, URL, price, list price, sale flag and image; send a handle to Get Product). The Kidz option asks the Journeys Kidz search box. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: "The search box's own suggestions for what has been typed, in its order",
 				routing: request('/api/v1/journeys/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a journeys store',
-				description: `One store by slug or link as its page shows it: store number, name, title, banner, slug, URL, mall, address, city, state, postal code, country, published phone, latitude, longitude, weekly hours as shown (holiday hours can differ) and image. A dead slug is a charged 404. ${SITE} ${ONE}`,
+				description: 'One store by slug or link',
 				routing: request('/api/v1/journeys/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get journeys store stock',
-				description: `The exact units of one size at the nearby stores the site's own pickup check shows for a US ZIP code, nearest first: per store its store number, name, banner, mall, address, published phone, latitude, longitude, distance in miles, units (the site's own figure for the size), pickup and ship-to-store flags and hours, with the size as the size picker shows it, its size ID and the number of stores with units. The site leaves out stores in Puerto Rico, Hawaii and Alaska from this check. A size the product does not offer is a charged 404 that lists its sizes. This check takes about 15 to 45 seconds and can take over a minute, and the site sometimes refuses its own store check: Scavio retries, otherwise the call fails and is not charged. ${SITE} ${ONE}`,
+				description: 'Units of one size at stores near a US ZIP code',
 				routing: request('/api/v1/journeys/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get journeys stores',
-				description: `Every store the site's directory lists for a state (Journeys, Journeys Kidz, SHI by Journeys and Underground by Journeys stores), in the site's own order: store number, name, banner, slug, URL, mall, address, city, state, postal code, country, published phone, latitude and longitude. Send a slug to Get Store for its hours. ${SITE} ${ONE}`,
+				description: "Every store the site's directory lists for a state, in the site's own order",
 				routing: request('/api/v1/journeys/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search journeys products',
-				description: `Keyword search with the site's five sorts (most relevant, new, best sellers, price), filters as facet names from an earlier answer and a Journeys Kidz switch, ${GRID}. A keyword the site answers with one of its category or brand pages returns that page's items, named in the answer. ${PRICES} ${FIGURES} ${SLOW} ${SITE} ${ONE}`,
+				description: "Keyword search with the site's five sorts",
 				routing: request('/api/v1/journeys/search'),
 			},
 		],

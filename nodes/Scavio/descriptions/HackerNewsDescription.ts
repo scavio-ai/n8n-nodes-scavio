@@ -24,7 +24,7 @@ export const hackernewsOperations: INodeProperties[] = [
 				value: 'ask',
 				action: 'Get hacker news ask',
 				description:
-					'Ask HN posts, newest first, 20 a page, with the text of the question. 3 credits; nothing found and failed calls are free.',
+					'Ask HN posts, newest first, 20 a page, with the text of the question',
 				routing: request('/api/v1/hackernews/ask'),
 			},
 			{
@@ -32,7 +32,7 @@ export const hackernewsOperations: INodeProperties[] = [
 				value: 'frontPage',
 				action: 'Get hacker news front page',
 				description:
-					'The stories on the Hacker News front page now, up to 30, in the order of the page. 4 credits; nothing found and failed calls are free.',
+					'The stories on the Hacker News front page now, up to 30, in the order of the page',
 				routing: request('/api/v1/hackernews/front-page'),
 			},
 			{
@@ -40,7 +40,7 @@ export const hackernewsOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get hacker news post comments',
 				description:
-					'The comments of a story in thread order, 100 a page. Each comment carries its depth and the item it answers. A story without comments answers an empty list. 10 credits; nothing found and failed calls are free.',
+					'The comments of a story in thread order, 100 a page',
 				routing: request('/api/v1/hackernews/post/comments'),
 			},
 			{
@@ -48,7 +48,7 @@ export const hackernewsOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get hacker news profile',
 				description:
-					'A Hacker News user: karma and the text of the profile. Usernames are case-sensitive. 1 credit; nothing found and failed calls are free.',
+					'A Hacker News user',
 				routing: request('/api/v1/hackernews/profile'),
 			},
 			{
@@ -56,7 +56,7 @@ export const hackernewsOperations: INodeProperties[] = [
 				value: 'show',
 				action: 'Get hacker news show',
 				description:
-					'Show HN posts, newest first, 20 a page, with the link that was submitted. 3 credits; nothing found and failed calls are free.',
+					'Show HN posts, newest first, 20 a page, with the link that was submitted',
 				routing: request('/api/v1/hackernews/show'),
 			},
 			{
@@ -64,7 +64,7 @@ export const hackernewsOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search hacker news',
 				description:
-					'Stories that match a keyword, 20 a page, by relevance or newest first, with points and comment count. Up to 50 pages. 3 credits; nothing found and failed calls are free.',
+					'Stories that match a keyword, 20 a page',
 				routing: request('/api/v1/hackernews/search'),
 			},
 		],

@@ -12,17 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const SITE =
-	'Ankorstore (ankorstore.com, the European wholesale marketplace where independent shops buy from brands; storefronts in English, French, German, Spanish and Italian)';
-const PRICES =
-	"Wholesale prices are not returned: Ankorstore shows them to signed-in retailers only, so wholesale_price is always null. retail_price is the MSRP Ankorstore lists; margin is its retail-to-wholesale price ratio band as given (2.0_2.5: retail is 2.0 to 2.5 times wholesale); pack_multiplier is the 'Sold by N' order multiple.";
-const ROW =
-	'ID, name, URL, images, description, product type, tags, retail_price, margin, pack_multiplier, out_of_stock, is_new, sponsored, variants (SKU, GTIN, options, retail price, stock flag) and brand (name, country, lead time, rating, the countries it ships to)';
-const LISTING = `market (language, country and currency as the page states them), total (capped by Ankorstore at 10,000), total_pages, has_more, count and products (${ROW})`;
-const BRAND =
-	'name, founding year, on Ankorstore since, minimum first order and reorder, lead time in days, location (city, region, country; no street or coordinates), the countries it ships to, made in, main category, product count and holiday mode';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const LANGUAGES = [
 	{ name: 'English', value: 'en' },
 	{ name: 'French', value: 'fr' },
@@ -105,35 +94,35 @@ export const ankorstoreOperations: INodeProperties[] = [
 				name: 'Get Brand',
 				value: 'brand',
 				action: 'Get an ankorstore brand',
-				description: `One brand's public profile on ${SITE} by slug-ID or link: ${BRAND}, and its story. The product list is not part of the answer: Search Products returns products with their brand. ${BILL} Costs 1 credit.`,
+				description: "One brand's public profile on Ankorstore by slug-ID or link",
 				routing: request('/api/v1/ankorstore/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get ankorstore categories',
-				description: `The shop tree of ${SITE} in one storefront language, up to 3 levels: ID, name, path (for Get Category Products in the same language; slugs are localized), URL, level, parent_id and children. ${BILL} Costs 1 credit.`,
+				description: 'The shop tree of Ankorstore in one storefront language, up to 3 levels',
 				routing: request('/api/v1/ankorstore/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get ankorstore category products',
-				description: `One category's products on ${SITE} for one visitor country, 99 a page plus sponsored tiles: category, ${LISTING}. ${PRICES} ${BILL} Typically 20-45 seconds. Costs 5 credits.`,
+				description: "One category's products on Ankorstore for one visitor country, 99 a page",
 				routing: request('/api/v1/ankorstore/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an ankorstore product',
-				description: `One product of ${SITE} by link: name, images, description, SKU, GTIN, retail_price, sold_by, pack_multiplier, availability, country of origin, category, attributes (dimensions, weight, ingredients ...), tags and the brand's profile (${BRAND}). ${PRICES} Product pages are priced for the storefront's default market. ${BILL} Costs 1 credit.`,
+				description: 'One product of Ankorstore by link',
 				routing: request('/api/v1/ankorstore/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search ankorstore products',
-				description: `Search the products of ${SITE} by keywords, in one storefront language, for one visitor country, 100 a page: ${LISTING}. ${PRICES} ${BILL} Typically 20-45 seconds. Costs 5 credits.`,
+				description: 'Search the products of Ankorstore by keywords, in one storefront language',
 				routing: request('/api/v1/ankorstore/search'),
 			},
 		],

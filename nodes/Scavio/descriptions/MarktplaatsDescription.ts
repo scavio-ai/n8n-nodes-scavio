@@ -14,13 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 
 const trimmed = '={{ String($value).trim() || undefined }}';
 
-const SITE =
-	"Marktplaats (marktplaats.nl, the Netherlands' largest classifieds marketplace) or its Belgian sites 2dehands.be (Dutch) and 2ememain.be (French); prices in EUR";
-const CARD =
-	'ID, title, description snippet, asking price and price type, condition, delivery, attributes, city, distance (with a postcode), posted label, image, category, reserved, paid placement flag, seller (ID, type, and the business name for business sellers only) and URL';
-const PII = "Private sellers' names, bidders, contact details, coordinates and licence plates are never returned.";
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const pageOption = (name: string): INodeProperties => ({
 	displayName: 'Page',
 	name,
@@ -80,56 +73,56 @@ export const marktplaatsOperations: INodeProperties[] = [
 				name: 'Browse Subcategory',
 				value: 'browse',
 				action: 'Browse a marktplaats subcategory',
-				description: `A subcategory's listing page on ${SITE}, with one facet value, keywords and paging, as the category page serves them: total, has_more, items (${CARD}), the page's stats (total and average asking price) and its facets. ${PII} ${BILL} Costs 1 credit.`,
+				description: "A subcategory's listings on Marktplaats, 2dehands or 2ememain",
 				routing: request('/api/v1/marktplaats/browse'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get marktplaats categories',
-				description: `The category tree of ${SITE}: the top-level categories, or with a category ID its subcategories with live listing counts. IDs are the same on all three sites; keys (the input of Browse Subcategory) are in each site's language. ${BILL} Costs 1 credit.`,
+				description: 'The category tree of Marktplaats, 2dehands or 2ememain',
 				routing: request('/api/v1/marktplaats/categories', true),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a marktplaats listing',
-				description: `One ad on ${SITE} by ID or link: title, description (phone numbers, emails and licence plates removed), asking price and price type, condition, bids (amounts and times only, never who bid), views, favorites, posted date, category, attributes, vehicle details for cars (never the plate), shipping options, city and the seller's type and membership. A sold or removed ad is a charged 404. ${PII} Costs 1 credit.`,
+				description: 'One ad on Marktplaats, 2dehands or 2ememain',
 				routing: request('/api/v1/marktplaats/listing'),
 			},
 			{
 				name: 'Get Price Guide',
 				value: 'priceGuide',
 				action: 'Get a marktplaats price guide',
-				description: `The asking-price range of current ads similar to a query on marktplaats.nl, as its search page shows it: low, mid and high bands with their price range, average asking price and number of similar ads. Asking prices of live ads, not sold prices or a market value; marktplaats.nl only. ${BILL} Costs 1 credit.`,
+				description: 'The asking-price range of current ads similar to a query on marktplaats.nl',
 				routing: request('/api/v1/marktplaats/price-guide'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get marktplaats search suggestions',
-				description: `The search box's suggestions on ${SITE} for typed text, each with its category. ${BILL} Costs 1 credit.`,
+				description: 'Search suggestions on Marktplaats, 2dehands or 2ememain',
 				routing: request('/api/v1/marktplaats/suggestions'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a marktplaats seller',
-				description: `One seller on ${SITE} by ID or link: type (private or business), the business name for business sellers only, member since, rating, review count, city, verified and live listings total. A business seller's address, phone, email, chamber-of-commerce number and staff are never returned; review texts are not returned. ${BILL} Costs 1 credit.`,
+				description: 'One seller on Marktplaats, 2dehands or 2ememain',
 				routing: request('/api/v1/marktplaats/seller'),
 			},
 			{
 				name: 'Get Seller Listings',
 				value: 'sellerListings',
 				action: 'Get marktplaats seller listings',
-				description: `A seller's live ads on ${SITE}, by seller ID or link, 30 a page: total, has_more and items (${CARD}). ${PII} ${BILL} Costs 1 credit; page 2 and later 2 when the link does not carry the seller's current link name.`,
+				description: "A seller's live ads on Marktplaats, 2dehands or 2ememain",
 				routing: request('/api/v1/marktplaats/seller-listings'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search marktplaats listings',
-				description: `Search live ads on ${SITE} by keywords and/or a top-level category, with condition, facet values, an asking-price range, a postcode and radius, and a sort, 30 a page: total, has_more, items (${CARD}), the paid block above the results and the facets. Sold listings and sold prices are not shown on the site. ${PII} ${BILL} Costs 1 credit.`,
+				description: 'Search live ads on Marktplaats, 2dehands or 2ememain',
 				routing: request('/api/v1/marktplaats/search'),
 			},
 		],

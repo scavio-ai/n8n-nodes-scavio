@@ -13,12 +13,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const ITEM =
-	"items with item_number, URL, title, brand, category, department, size, condition, price, estimated_retail (the estimated original retail: thredUP's estimate, or the seller's on Direct Listing items), percent_off (computed from the price and the estimated retail), promo, clearance, final_sale, seller_type (thredup, direct_listing, dropship), status (available, reserved, sold), colors, materials and pictures";
-const LIST =
-	"sort (the order applied), total (thredUP's approximate count; it caps at 10,000: total_capped true means 10,000+), has_more and count. 119 items per page, pages 1 to 21 (about 2,500 items per query and filter combination).";
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
-
 const DEPARTMENTS: Array<[string, string]> = [
 	['Accessories', 'accessories'],
 	['Boys', 'boys'],
@@ -273,84 +267,84 @@ export const thredupOperations: INodeProperties[] = [
 				name: 'Get Brand Listings',
 				value: 'brand',
 				action: 'Get thredup brand listings',
-				description: `One brand's items in a department (default women): ${ITEM}, plus ${LIST} An unknown brand answers 0 items. ${CHARGE} Costs 1 credit.`,
+				description: "One brand's items in a department",
 				routing: request('/api/v1/thredup/brand'),
 			},
 			{
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get thredup brands',
-				description: `The thredUP brand directory per department: brands matching a term, every brand under one letter (paged), or the letter groups (50 brands each). Each brand's name is the Brand input of the other operations. ${CHARGE} Costs 1 credit.`,
+				description: 'The thredUP brand directory per department',
 				routing: request('/api/v1/thredup/brands', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get thredup categories',
-				description: `One department's categories and filter values: category tags, sizing IDs, conditions, colours, materials, patterns and price ranges, the inputs of the list operations. ${CHARGE} Costs 1 credit.`,
+				description: "One department's categories and filter values",
 				routing: request('/api/v1/thredup/categories', true),
 			},
 			{
 				name: 'Get Category Listings',
 				value: 'category',
 				action: 'Get thredup category listings',
-				description: `One department's category. Pass a category tag from Get Categories. Answers ${ITEM}, plus ${LIST} ${CHARGE} Costs 1 credit.`,
+				description: "One department's category",
 				routing: request('/api/v1/thredup/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get thredup deals',
-				description: `The thredUP deal collections. Clearance, Under $10 (matched on the base price), New Arrivals (newest first) and Price Drops (recently discounted first) answer ${ITEM}, plus ${LIST} ${CHARGE} Costs 1 credit.`,
+				description: 'The thredUP deal collections',
 				routing: request('/api/v1/thredup/deals'),
 			},
 			{
 				name: 'Get Item',
 				value: 'product',
 				action: 'Get a thredup item',
-				description: `One item in full by item number or link: price, estimated_retail, percent_off, condition, condition_notes (the flaws thredUP noted), size_detail, measurements, characteristics, materials, pictures, authentication, direct_listing (shipping cost, buyer protection; Direct Listings only) and similar_brands. Sold items still answer. No seller or consignor names or IDs. ${CHARGE} Costs 1 credit.`,
+				description: 'One item in full by item number or link',
 				routing: request('/api/v1/thredup/product'),
 			},
 			{
 				name: 'Get Rescue Boxes',
 				value: 'rescueBoxes',
 				action: 'Get thredup rescue boxes',
-				description: `The thredUP Rescue boxes (mystery bundles of items): each box with its bundles (item count, price, currency, state: listed = on sale now, sizes). ${CHARGE} Costs 1 credit.`,
+				description: 'The thredUP Rescue boxes',
 				routing: request('/api/v1/thredup/rescue-boxes', true),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get thredup search suggestions',
-				description: `The thredUP search suggestions for a partial query (women, girls or boys): text, query, department, brand, category and free_text. Each suggestion is a ready filter set for Search Items. ${CHARGE} Costs 1 credit.`,
+				description: 'The thredUP search suggestions for a partial query',
 				routing: request('/api/v1/thredup/suggestions'),
 			},
 			{
 				name: 'Get Similar Items',
 				value: 'similar',
 				action: 'Get thredup similar items',
-				description: `The first 120 items thredUP shows as similar to one item (no paging): ${ITEM}. An unknown item is a charged 404. ${CHARGE} Costs 1 credit.`,
+				description: 'The first 120 items thredUP shows as similar to one item',
 				routing: request('/api/v1/thredup/similar'),
 			},
 			{
 				name: 'Get Sold Listings',
 				value: 'sold',
 				action: 'Get thredup sold listings',
-				description: `Sold listings by filters only (Brand and / or Category; thredUP answers no sold items for free text): ${ITEM}, every one status sold, price being the price the item last listed at; plus ${LIST} thredUP shows no sold date. ${CHARGE} Costs 1 credit.`,
+				description: 'Sold listings by filters only',
 				routing: request('/api/v1/thredup/sold'),
 			},
 			{
 				name: 'Get Trending Searches',
 				value: 'trending',
 				action: 'Get thredup trending searches',
-				description: `Trending searches on thredUP for women, girls or boys: text, query, department, brand, category and free_text. ${CHARGE} Costs 1 credit.`,
+				description: 'Trending searches on thredUP for women, girls or boys',
 				routing: request('/api/v1/thredup/trending', true),
 			},
 			{
 				name: 'Search Items',
 				value: 'search',
 				action: 'Search thredup items',
-				description: `Search thredUP's US store: ${ITEM}, plus ${LIST} Free text is matched loosely (semantic): use the Brand option for one brand. Not available: product reviews (thredUP shows none), seller shops, sold dates, men's clothing, price history. ${CHARGE} Costs 1 credit.`,
+				description: "Search thredUP's US store",
 				routing: request('/api/v1/thredup/search'),
 			},
 		],

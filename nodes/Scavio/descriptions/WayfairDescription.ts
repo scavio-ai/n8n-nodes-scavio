@@ -17,13 +17,6 @@ const ALL_OPS = ['search', 'product', 'category', 'deals'];
 const SITE_OPS = ['search', 'product', 'category'];
 const GRID_OPS = ['search', 'category'];
 
-const PRICES =
-	"Prices are in the market's currency, never converted. was_price is Wayfair's strikethrough price, which Wayfair's terms define as the manufacturer's suggested price or the highest price Wayfair offered or sold the item at in the past; the Sale label means a discount against a price in the previous 90 days. Wayfair shows no price history, so poll price, sale_price, was_price and badge to build one.";
-const ITEM =
-	'sku, name, brand (ID, name), URL, image, price, sale_price, was_price, price_label, discount_percent, per_item_price, prices, badge, rating, review_count, stock_status, stock_text, open_box_price, option_counts and sponsored';
-const GRID = `count, total (approximate), page, page_size, total_pages, sort, applied_filters, facets and items with ${ITEM}.`;
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
-
 export const wayfairOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -36,28 +29,28 @@ export const wayfairOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get wayfair category products',
-				description: `One Wayfair category's products (48 per page) by category ID or URL, with the search sorts and filters. Returns category (ID, name, URL, breadcrumbs) and ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "One Wayfair category's products by category ID or URL",
 				routing: request('/api/v1/wayfair/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a wayfair product',
-				description: `One Wayfair product by SKU or product URL: price, sale_price, was_price, price_label, percent_off, badge, limited_time_deal, stock_status, max_quantity, options (choices with option_id; choices carry no price, so read each option with Option ID), dimensions, specifications, features, description, images, documents, returns, rating, review_count, rating_histogram, review_summary, review_aspects and the 5 reviews the page shows (no review paging). With a ZIP / postal code (United States and Canada only): delivery estimates. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One Wayfair product by SKU or product URL',
 				routing: request('/api/v1/wayfair/product'),
 			},
 			{
 				name: 'Get Sale Events',
 				value: 'deals',
 				action: 'Get wayfair sale events',
-				description: `The market's current Wayfair sale events (the Daily Sales list): event_id, slug, title, URL and image per event. Events are listed, not expanded: for sale, closeout or open-box products use Search Products or Get Category Products with On Sale Only, Closeout Only or Open Box Only. ${CHARGE} Costs 1 credit.`,
+				description: "The market's current Wayfair sale events",
 				routing: request('/api/v1/wayfair/deals'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search wayfair products',
-				description: `Search Wayfair products by keyword (30 per page). A keyword that matches a category returns that category's grid (48 per page) and says so in redirected_to. Returns query and ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Search Wayfair products by keyword',
 				routing: request('/api/v1/wayfair/search'),
 			},
 		],

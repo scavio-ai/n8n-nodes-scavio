@@ -24,17 +24,6 @@ const COUNTRY_OPTIONS = [
 	{ name: 'Romania (RON, Romanian)', value: 'ro' },
 ];
 
-const GRID =
-	"Items with EAN (for Get Product, Get Reviews and Get Store Availability), title, brand, URL, image, type (product or marketplace), sponsored, price (regular price), unit_price with unit and unit_price_label (price per kg / L), packaging, format, nutriscore (A-E), ecoscore, rating, review_count, available, low_stock, promotion (type, label, loyalty_only: the price needs the Carrefour loyalty card, seen_in_catalogue, discounted_price, initial_price, discount_amount, quantity, starts_at, ends_at; on multi-buy deals such as 'Le 2ème à -50%' the prices cover quantity items and discounted_price is null when the site does not price the deal), seller (marketplace items) and category. Also total, total_pages, page, page_size, every facet (ID, label, values with label, count and selected), store, price_scope, country, language and currency.";
-
-const SCOPE =
-	"Prices: without Store Ref, carrefour.fr's national online price; with Store Ref, that store's shelf price and assortment (they differ by store: Nutella 400 g was 3.99 national, 3.69 at two stores and 4.61 at another). The response says which (store, price_scope). Titles and labels come in French on France, as the site writes them.";
-
-const CHARGE =
-	'Failed calls are not charged (they are retried automatically); a not-found is charged.';
-const C1 = CHARGE + ' Costs 1 credit.';
-const CM = CHARGE + ' Costs 1 credit (2 on Belgium).';
-
 const STORE_REF: INodeProperties = {
 	displayName: 'Store Ref',
 	name: 'store',
@@ -165,8 +154,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find carrefour stores',
 				description:
-					"Carrefour stores in France near a postal code or a point, nearest first (up to 20 per page), optionally only those with one service (drive, home delivery, fuel station...). Each store has ID, store_ref and pickup_refs (use either as Store Ref on Search Products, Get Product, Get Category Products or Get Promotions for that store's prices), name, banner, format, distance_km, address, lat, lng, open_today and today's opening hours, slug (for Get Store) and store_url. France only. " +
-					C1,
+					'Carrefour stores in France near a postal code or a point',
 				routing: request('/api/v1/carrefour/stores'),
 			},
 			{
@@ -174,12 +162,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get carrefour category products',
 				description:
-					"A carrefour.fr category (aisle) grid by URL or path (/r/cremerie, /r/epicerie-sucree/petit-dejeuner), with the same filters and sorts as Search Products and the category's label, path, URL and breadcrumb. A product's breadcrumb[].url is a valid path. " +
-					GRID +
-					' ' +
-					SCOPE +
-					' France only. ' +
-					C1,
+					'A carrefour.fr category grid by URL or path',
 				routing: request('/api/v1/carrefour/category'),
 			},
 			{
@@ -187,10 +170,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a carrefour product',
 				description:
-					'One Carrefour product by EAN or URL. On France: title, brand, description, key features, breadcrumb, categories, images, packaging, format, origin, Nutri-Score, Eco-Score, regulated name, ingredients, allergens (as written in capitals in the ingredients), nutrition per 100 g / ml and per portion (with daily value %), storage and advice, characteristics (non-food), weights, the price block (price, unit price, tax note, promotion with loyalty_only), availability, the marketplace seller and every offer, and the rating (average, count, distribution). ' +
-					SCOPE +
-					' Argentina (by EAN or URL), Romania and Belgium (by URL only) return title, brand, price, list price, promotion, unit price, availability, description, images and categories as their site gives them. ' +
-					CM,
+					'One Carrefour product by EAN or URL',
 				routing: request('/api/v1/carrefour/product'),
 			},
 			{
@@ -198,12 +178,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'promotions',
 				action: 'Get carrefour promotions',
 				description:
-					"carrefour.fr items on promotion: all (default), catalogue (seen in the printed catalogue, Vu en catalogue), immediate (Remises immédiates), loyalty (Avantage Fidélité: loyalty-card offers, i.e. member prices) or festive (the site's seasonal Sélection festive), optionally for one aisle, with the search filters and sorts. Each promotion carries type, label, loyalty_only, discounted_price and initial_price (discounted_price is null when the site does not price the deal, as on some multi-buy offers), and its start and end dates. " +
-					GRID +
-					' ' +
-					SCOPE +
-					' Not the printed leaflet itself and no price history: to track promotions over time, poll and store your own. France only. ' +
-					C1,
+					'Carrefour.fr items on promotion',
 				routing: request('/api/v1/carrefour/promotions'),
 			},
 			{
@@ -211,8 +186,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get carrefour product reviews',
 				description:
-					'Verified-purchase customer reviews of one carrefour.fr product by EAN, 1-50 per call (default 10), sorted most recent (default), oldest, highest or lowest rated, optionally only one star rating, with offset paging: total, has_more and per review author (public first name and last initial, as published), rating, title, text, reviewed_at, purchased_at and source (the verified-review provider). Review text is in French. France only. ' +
-					C1,
+					'Verified-purchase customer reviews of one carrefour.fr product by EAN',
 				routing: request('/api/v1/carrefour/reviews'),
 			},
 			{
@@ -220,8 +194,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get carrefour search suggestions',
 				description:
-					'carrefour.fr search box suggestions for a partial query: suggestions (text, URL) and category suggestions (category, text, URL), in French. France only. ' +
-					C1,
+					'Carrefour.fr search box suggestions for a partial query',
 				routing: request('/api/v1/carrefour/suggestions'),
 			},
 			{
@@ -229,8 +202,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'store',
 				action: 'Get a carrefour store',
 				description:
-					'One Carrefour store in France by slug or URL: name, banner, format, type, status, address, lat, lng, phone, services, weekly opening hours and drive hours, the next pickup slots as shown, delivery and express delivery flags, nearby stores and, at stores with a fuel station, fuel prices per litre (Gazole, SP95, SP95-E10, SP98, E85, GPLc) with their update times (fuel is null elsewhere). No delivery-slot booking. France only. ' +
-					C1,
+					'One Carrefour store in France by slug or URL',
 				routing: request('/api/v1/carrefour/store'),
 			},
 			{
@@ -238,8 +210,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'storeAvailability',
 				action: 'Get carrefour store availability',
 				description:
-					"Whether the Carrefour stores around a French postal code carry one product (EAN): count, available_count and per store available yes / no, distance_km and the store (ID, ref, pickup_refs, name, banner, format, address, lat, lng, phone, weekly opening hours and drive hours, slug, store_url). Availability only, no price and no unit count: for a store's price run Search Products or Get Product with Store Ref set to stores[].store.ref. France only. " +
-					C1,
+					'Whether the Carrefour stores around a French postal code carry one product',
 				routing: request('/api/v1/carrefour/store-availability'),
 			},
 			{
@@ -247,12 +218,7 @@ export const carrefourOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search carrefour products',
 				description:
-					"Search Carrefour grocery and household products by keyword: carrefour.fr with every filter (brand, promotion, Nutri-Score, organic, Carrefour brands, price range), sorts by price, unit price or rating, and store-scoped prices; also the Argentina (ARS), Romania (RON) and Belgium (EUR, French or Dutch) sites, which return the fields their site carries (no facets or store scope). Misspellings come back corrected (corrected_query); when nothing matches the site returns loosely related items and results_type is 'fallback'. " +
-					GRID +
-					' ' +
-					SCOPE +
-					' ' +
-					CM,
+					'Search Carrefour grocery and household products by keyword',
 				routing: request('/api/v1/carrefour/search'),
 			},
 		],

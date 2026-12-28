@@ -13,14 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 300000;
 const FAST_MS = 180000;
 
-const SITE =
-	'C&A Brasil (cea.com.br, the Brazilian arm of the C&A fashion chain), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const SIZES =
-	"sizes (sku, size, color, available, available_quantity as the site's capped online figure: a round 100, 10000 or 99999 means plenty, 0 none, not a store's units; price, list_price, discount_percent, pix_price)";
-const GRID = `Returns page, page_size, total, total_pages (the site pages at most 50 pages deep), has_more, count, sort, items (product_id for Get Product, name, brand, labels as the site's Marcas values, reference, URL, image, available, price as the lowest price among the sizes in stock, list_price, discount_percent, pix_price as the Pix price (Pix is Brazil's instant payment), best_installment, colors, ${SIZES}, categories, collection_ids as the promotion collections the product is in, release_date) and notes. No results is an empty answer.`;
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -106,77 +98,77 @@ export const ceaOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get c and a brasil brand products',
-				description: `One brand's products on ${SITE}, by the brand value of the site's Marcas filter (C&A's own labels such as Palomino, Clock House, Yessica, Angelo Litrico, and partner brands), sorted like search. ${GRID} Also brand. Captured 2026-11-27: palomino held 20216 products. ${ONE}`,
+				description: "One brand's products on C&A Brasil",
 				routing: request('/api/v1/cea/brand', SLOW_MS),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get the c and a brasil department tree',
-				description: `The department tree of ${SITE}: count, node_count and categories (category_id, name, path, URL, children) over three levels. Use path as Category in Get Category Products and Get Facets. Captured 2026-11-27: 8 departments, 363 nodes. ${ONE}`,
+				description: 'The department tree of C&A Brasil',
 				routing: request('/api/v1/cea/categories', FAST_MS, true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get c and a brasil category products',
-				description: `One department, category or subcategory listing of ${SITE}, by category path, sorted like search. ${GRID} Also category and URL. Captured 2026-11-27: moda-feminina/roupas held 93575 products. ${ONE}`,
+				description: 'One department, category or subcategory of C&A Brasil',
 				routing: request('/api/v1/cea/category', SLOW_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get c and a brasil promotion collection products',
-				description: `One promotion collection of ${SITE}, by collection ID (collection_ids of a listing, e.g. a Black Friday or free-shipping collection), with list price, sale price and discount_percent; the Discount sort puts the deepest discounts first. ${GRID} Also collection_id. Collections are given by ID only. Captured 2026-11-27: collection 19727 sorted by discount held 1302 products, the first a skirt at 39.99 BRL (list 139.99, 71% off). ${ONE}`,
+				description: 'One C&A Brasil promotion collection by collection ID',
 				routing: request('/api/v1/cea/deals', SLOW_MS),
 			},
 			{
 				name: 'Get Facets',
 				value: 'facets',
 				action: 'Get c and a brasil filter values',
-				description: `The filter values of ${SITE} for a query, or one category, brand or collection: count and facets (key, label, param, values with value, label, count and selected, or price ranges) for department, category, subcategory, type, gender, size, color, Marcas, material, price range and more, with product counts. param names the request field a value goes back into: category values make a category path, marcas values go into Brand. Send a query, and at most one of Category, Brand or Collection ID. Captured 2026-11-27: vestido returned 13 facets. ${ONE}`,
+				description: 'The filter values of C&A Brasil for a query, or one category, brand or collection',
 				routing: request('/api/v1/cea/facets', FAST_MS, true),
 			},
 			{
 				name: 'Get Pickup Points',
 				value: 'stores',
 				action: 'Get c and a brasil pickup points near a cep',
-				description: `The pickup points near a CEP on ${SITE}, nearest first: cep, total (the site's count of pickup entries near the CEP, of which the nearest are listed), count and stores (store_code, pickup_point_ids, name, type as cea_store or partner_point, partner, active, distance_km, address, latitude, longitude, phone, opening hours). The list includes third-party pickup lockers and counters (Clique Retire) next to the C&A stores. Which of them can hand a given size over: Get Shipping. Captured 2026-11-27: CEP 01310-100 listed 18 pickup points, 17 C&A stores and 1 Clique Retire point. ${ONE}`,
+				description: 'The pickup points near a CEP on C&A Brasil, nearest first',
 				routing: request('/api/v1/cea/stores', FAST_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a c and a brasil product',
-				description: `One product of ${SITE} by product ID, size SKU, slug or link: product_id, name, brand, labels, reference, model_id, URL, images, available, price, list_price, discount_percent, pix_price, best_installment, installments (each payment method's longest plan, e.g. C&A Pay), colors, ${SIZES} with each size's seller, categories, specifications (material, fit, sleeve, made in...), collection_ids and release_date. The reviews and the rating summary come from Get Reviews. Not available: marketing description, EAN (the site leaves it empty), Q&A, store units, price history. An unknown product is a charged not-found. Captured 2026-11-27: an oversized cotton t-shirt at 99.99 BRL in 5 sizes, payable in 3 interest-free C&A Pay installments of 33.33. ${ONE}`,
+				description: 'One product of C&A Brasil by product ID, size SKU, slug or link',
 				routing: request('/api/v1/cea/product', FAST_MS),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get c and a brasil product reviews',
-				description: `The customer reviews of one product of ${SITE}, by product ID, as the product page shows them: product_id, page, per_page, sort, filter, rating_filter, total (the reviews matching the request, from the rating summary), has_more, count, product_name, rating (average, count, histogram per star), review_counts (total, positive as ratings 3 to 5, negative as ratings 1 to 2, with_photos), reviews (ID, rating, title, text, date, purchase_date as the date of the order the review is linked to, recommends, helpful_votes, unhelpful_votes, photos, attributes as the store's follow-up questions such as size, fit and height, store_reply, imported, influencer, purchased as the size SKU, size and colour bought where the review carries it) and notes. Sorted newest (default) or most helpful; filtered positive (ratings 3 to 5), negative (ratings 1 to 2) or with photos, or one star rating (one or the other); up to 100 per page. Reviews can lag the product page by up to 4 hours. Review text is the customer's own; reviewer names are never returned. No questions and answers. A product ID the reviews do not know answers with no reviews (count 0, charged), or a charged not-found. Captured 2026-11-28: a white low-top sneaker rated 4.5 from 1189 reviews, 854 of them five-star. ${ONE}`,
+				description: 'Customer reviews of one C&A Brasil product',
 				routing: request('/api/v1/cea/reviews', FAST_MS),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get c and a brasil search suggestions',
-				description: `The search box of ${SITE}: for the start of a search, suggestions (term, count, and for some the department or category they point to) and top_searches (term, count); with no query, the top searches alone. Captured 2026-11-27: the top search was vestido, searched 190040 times. ${ONE}`,
+				description: 'C&A Brasil search suggestions for a partial query',
 				routing: request('/api/v1/cea/suggestions', FAST_MS, true),
 			},
 			{
 				name: 'Get Shipping',
 				value: 'shipping',
 				action: 'Get a c and a brasil delivery quote',
-				description: `The delivery quote of ${SITE} for one size (SKU) and a CEP, as the product page gives it: availability, price, list_price, can_deliver, can_pick_up, delivery_options (name, price with 0 = free, list_price before a shipping promotion, estimate, business_days, estimated_date), pickup_stores (the stores near the CEP that can hand this size over, nearest first, with distance_km, address, price and estimate) and messages (e.g. the site's cannot-be-delivered notice). The quote is for 1 unit; nothing is added to a cart or ordered. An unknown SKU is a charged not-found. Captured 2026-11-27: free delivery to CEP 01310-100 in 6 business days, and 5 nearby stores could hand the size over. ${ONE}`,
+				description: 'The delivery quote of C&A Brasil for one size and a CEP',
 				routing: request('/api/v1/cea/shipping', FAST_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search c and a brasil products',
-				description: `Search ${SITE} by keyword, in the site's sorts (price, best sellers, newest, discount, name), up to 24 per page. ${GRID} Also query. Captured 2026-11-27: vestido matched 13549 products, the first a midi dress at 219.99 BRL (list 239.99). ${ONE}`,
+				description: "Search C&A Brasil by keyword, in the site's sorts, up to 24 per page",
 				routing: request('/api/v1/cea/search', SLOW_MS),
 			},
 		],

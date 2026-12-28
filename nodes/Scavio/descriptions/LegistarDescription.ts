@@ -13,7 +13,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'bodies',
 				action: 'Get legistar committees and bodies',
 				description:
-					'List committees, councils and boards for any municipality. Filter by active status. Requires Bootstrap plan or above.',
+					"List a municipality's committees, councils and boards (Bootstrap plan and up)",
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/bodies' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'eventItems',
 				action: 'Get legistar event agenda items',
 				description:
-					'Get the agenda items for a specific meeting/event, including any linked legislation. Requires Bootstrap plan or above.',
+					'The agenda items of one meeting (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/event/items' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'events',
 				action: 'Get legistar events and meetings',
 				description:
-					'Search council meetings, committee hearings and other events. Filter by committee and date range. Requires Bootstrap plan or above.',
+					'Search council meetings, hearings and other events (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/events' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'matterAttachments',
 				action: 'Get legistar matter attachments',
 				description:
-					'Get all documents attached to a specific piece of legislation: fiscal notes, signed ordinances, supporting documents. Requires Bootstrap plan or above.',
+					'The documents attached to one piece of legislation (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/matter/attachments' } },
 			},
 			{
@@ -45,7 +45,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'matterHistory',
 				action: 'Get legistar matter history',
 				description:
-					'Get the full legislative action trail for a piece of legislation: committee referrals, votes, council passage, mayoral signature. Requires Bootstrap plan or above.',
+					'The action history of one piece of legislation (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/matter/history' } },
 			},
 			{
@@ -53,7 +53,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'matterSponsors',
 				action: 'Get legistar matter sponsors',
 				description:
-					'Get the sponsors (authors/co-sponsors) of a specific piece of legislation. Requires Bootstrap plan or above.',
+					'The sponsors of one piece of legislation (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/matter/sponsors' } },
 			},
 			{
@@ -61,7 +61,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'matters',
 				action: 'Search legistar legislation',
 				description:
-					'Search legislation, ordinances, resolutions and other matters across any Legistar-powered municipality. Requires Bootstrap plan or above.',
+					"Search a municipality's legislation (Bootstrap plan and up)",
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/matters' } },
 			},
 			{
@@ -69,7 +69,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'persons',
 				action: 'Get legistar officials',
 				description:
-					'Look up elected officials and staff for any municipality. Filter by name or active status. Requires Bootstrap plan or above.',
+					"A municipality's elected officials and staff (Bootstrap plan and up)",
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/persons' } },
 			},
 			{
@@ -77,7 +77,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'staffDetails',
 				action: 'Get legistar staff details',
 				description:
-					'Full details for a single official or staff member: contact info, title, all committee memberships with roles and term dates. Requires Bootstrap plan or above.',
+					'One official or staff member in full (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/staff-details' } },
 			},
 			{
@@ -85,7 +85,7 @@ export const legistarOperations: INodeProperties[] = [
 				value: 'validate',
 				action: 'Validate legistar agency ID',
 				description:
-					'Check whether an agency ID is valid on Legistar. Returns the agency URL if valid. Requires Bootstrap plan or above.',
+					'Check whether an agency ID is valid on Legistar (Bootstrap plan and up)',
 				routing: { request: { method: 'POST', url: '/api/v1/legistar/validate' } },
 			},
 		],

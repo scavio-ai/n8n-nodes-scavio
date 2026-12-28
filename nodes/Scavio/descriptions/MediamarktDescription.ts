@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const mediamarktOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,21 +22,21 @@ export const mediamarktOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find mediamarkt stores',
-				description: `MediaMarkt: The store directory of a storefront, by region. ${BILL} Costs 1 credit; Spain 2.`,
+				description: 'The store directory of one storefront',
 				routing: request('/api/v1/mediamarkt/stores', true),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get mediamarkt brand products',
-				description: `MediaMarkt: A brand's own page, or a search filtered by the brand. ${BILL} Costs 1 credit; Spain 2.`,
+				description: "A brand's own page, or a search filtered by the brand",
 				routing: request('/api/v1/mediamarkt/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get mediamarkt categories',
-				description: `MediaMarkt: The storefront's category navigation. ${BILL} Costs 1 credit; Spain 2.`,
+				description: "The storefront's category navigation",
 				routing: request('/api/v1/mediamarkt/categories', true),
 			},
 			{
@@ -46,35 +44,35 @@ export const mediamarktOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get mediamarkt category products',
 				description:
-					"MediaMarkt: One category's products by ID or link, with sort and page. , Costs 1 credit; Spain 2.",
+					"One category's products by ID or link, with sort and page",
 				routing: request('/api/v1/mediamarkt/category', true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get mediamarkt deals',
-				description: `MediaMarkt: A campaign page and its collections, or one campaign's products with filters. ${BILL} Costs 1 credit; Spain 2.`,
+				description: "A campaign page and its collections, or one campaign's products with filters",
 				routing: request('/api/v1/mediamarkt/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a mediamarkt product',
-				description: `MediaMarkt: One product: price, strike price as shown, availability, specs, rating. ${BILL} Costs 1 credit; Spain 2.`,
+				description: 'One product on a MediaMarkt, Saturn or MediaWorld storefront',
 				routing: request('/api/v1/mediamarkt/product', true),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a mediamarkt store',
-				description: `MediaMarkt: One store: address, phone, opening hours, services. ${BILL} Costs 1 credit; Spain 2.`,
+				description: 'One store of a MediaMarkt, Saturn or MediaWorld storefront',
 				routing: request('/api/v1/mediamarkt/store', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search mediamarkt products',
-				description: `MediaMarkt: Search products with sort, brand, seller, campaign, refurbished, price and site filters. ${BILL} Costs 1 credit; Spain 2.`,
+				description: 'Search one storefront by keyword',
 				routing: request('/api/v1/mediamarkt/search'),
 			},
 		],

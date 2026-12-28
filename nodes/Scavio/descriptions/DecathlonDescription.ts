@@ -13,7 +13,7 @@ export const decathlonOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a decathlon product',
 				description:
-					'Full Decathlon product detail by URL or product ID: description, images, SKU, GTIN, color, price (cents), list price, availability, offers/variants, rating, review count, category and breadcrumbs. Supports FR, ES, IT, IN, UK, PT and NET domains. Costs 2 credits.',
+					'Full Decathlon product detail by URL or product ID',
 				routing: { request: { method: 'POST', url: '/api/v1/decathlon/product' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const decathlonOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search decathlon products',
 				description:
-					'Search Decathlon products by keyword across 7 country domains (FR, ES, IT, IN, UK, PT, NET). Returns product name, brand, price (cents), currency, availability, rating, review count and image. Costs 2 credits.',
+					'Search Decathlon products by keyword across 7 country domains',
 				routing: { request: { method: 'POST', url: '/api/v1/decathlon/search' } },
 			},
 		],

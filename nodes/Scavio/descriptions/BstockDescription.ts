@@ -10,13 +10,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000 },
 });
 
-const SITE =
-	'B-Stock (bstock.com, the liquidation marketplace where retailers and brands sell customer returns and overstock by the pallet or truckload), as a visitor who is not signed in sees it';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const MONEY =
-	"Amounts are in each listing's currency (USD for most lots; EUR or GBP for Amazon Europe lots). Bids move live: current_bid, bids and end_time are as of the fetch. retail_value is the seller's stated total retail of the lot. No bidder identities are returned.";
-
 const text = (displayName: string, name: string, wire: string, placeholder: string, description: string): INodeProperties => ({
 	displayName,
 	name,
@@ -39,28 +32,28 @@ export const bstockOperations: INodeProperties[] = [
 				name: 'Get Filters',
 				value: 'filters',
 				action: 'Get b stock filters',
-				description: `The search filters of ${SITE} with B-Stock's counts of open listings: total_open_listings, categories, subcategories, conditions, inventory_types, buying_formats, shipment_types, regions, manufacturers (the top 500), listing_types and deals (value and count each) and storefront_count. Each value is the input of the Search Lots field of the same name. Captured 2026-11-28: 18 categories and 111 subcategories over 735 open listings. ${ONE}`,
+				description: "The search filters of B-Stock with B-Stock's counts of open listings",
 				routing: request('/api/v1/bstock/filters'),
 			},
 			{
 				name: 'Get Lot',
 				value: 'lot',
 				action: 'Get a b stock lot',
-				description: `One lot of ${SITE} by listing ID or link: title, status, storefront, currency, auction (state, start_price, current_bid, next_minimum_bid, bids, unique_bidders, end_time, extended, buy_now), views, deal, retail_value, units, pallets, condition, categories, manufacturers, models, description, location, shipping, images and manifest (items_total and the public preview: up to 10 rows with description, quantity, unit_retail and ext_retail; the full manifest needs a signed-in buyer account). A make-an-offer listing or an unknown ID is a charged not-found. ${MONEY} Captured 2026-11-28: 2 pallets of insulated work boots (218 units, stated retail 61,522 USD) at a 1,508 USD bid after 21 bids. ${ONE}`,
+				description: 'One lot of B-Stock by listing ID or link',
 				routing: request('/api/v1/bstock/lot'),
 			},
 			{
 				name: 'Get Storefronts',
 				value: 'storefronts',
 				action: 'Get b stock storefronts',
-				description: `The retailer and brand marketplaces of ${SITE} with open listings right now: count, total_open_listings and storefronts (ID, name, value, open_listings, lot_source). ID, value or name is the Storefront input of Search Lots. Captured 2026-11-28: 37 storefronts, 735 open listings. ${ONE}`,
+				description: 'The retailer and brand marketplaces of B-Stock with open listings right now',
 				routing: request('/api/v1/bstock/storefronts'),
 			},
 			{
 				name: 'Search Lots',
 				value: 'search',
 				action: 'Search b stock lots',
-				description: `Search the open liquidation lots of ${SITE} by keyword (or none: every open lot), filtered by storefront, category, subcategory, condition, inventory type, buying format, region, shipment type and manufacturer, sorted recommended, end_time or relevance, 20 per call by default (up to 200), paged with offset. Returns total, count, has_more and listings (listing_id for Get Lot, title, URL, storefront, currency, current_bid, bids, retail_value, buy_now, end_time, condition, inventory_type, categories, units, pallets, shipment_type, has_manifest, deal, location, image). Closed and sold lots are not available. ${MONEY} Captured 2026-11-28: laptop matched 20 open lots. ${ONE}`,
+				description: 'Search the open liquidation lots of B-Stock by keyword',
 				routing: request('/api/v1/bstock/search'),
 			},
 		],

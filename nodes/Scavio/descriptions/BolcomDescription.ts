@@ -25,16 +25,6 @@ const ALL_OPS = [
 	'campaign',
 ];
 
-const ITEM =
-	'items with product_id (a string), title, URL, brand (brand_id, name), category, rating (average, count), offer (the buy box: offer_id, price, reference_price, reference_price_type, discount_percent, condition, seller_id, seller_name, sold_by_bol, delivery_text, delivery_date, low_stock, labels with campaign_id), cheapest_second_hand and cheapest_refurbished when bol shows them, energy_label, image and sponsored (a paid placement), plus total, page, max_page, has_more, sort, facets and filters_ignored. List items carry no EAN: Get Product has it';
-const PRICES =
-	"Prices are numbers in euros. reference_price is the price bol shows next to the price: reference_price_type rrp (the supplier's recommended price) or most_shown_price (bol's most-shown non-promotional price over the last 90 days); discount_percent is against it. bol shows no price history and no 30-day lowest price.";
-const IDS =
-	'Product, EAN, category, seller and offer IDs are the same on every storefront; prices, offers and stock can differ between the Netherlands and Belgium.';
-const BEFR =
-	"On Belgium in French, bol's own texts are French, some partner titles stay Dutch, review_topics (topic and summary) come back in Dutch as bol serves them, and review texts are bol's translation (is_translated).";
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
-
 const searchSort = {
 	displayName: 'Sort',
 	name: 'sort',
@@ -242,63 +232,63 @@ export const bolcomOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get bol com brand products',
-				description: `Products of one brand by brand ID (items[].brand.brand_id, e.g. 5070005 = Apple) or link, paged and sorted (default Popularity): brand (brand_id, name, premium_brand) and ${ITEM}. ${PRICES} ${IDS} An unknown brand is a charged not-found. ${CHARGE} Costs 2 credits.`,
+				description: 'Products of one brand by brand ID or link, paged and sorted',
 				routing: request('/api/v1/bolcom/brand'),
 			},
 			{
 				name: 'Get Campaign Products',
 				value: 'campaign',
 				action: 'Get bol com campaign products',
-				description: `The products of one bol.com promotion (a Black Friday deal list, the day deal) by campaign ID or link, paged and sorted (default Popularity): campaign (campaign_id, name, description, type, ends_at) and ${ITEM}. Each item's offer is the product's buy box, which does not always carry this campaign's label. ${PRICES} An ended or unknown campaign is a charged not-found. ${CHARGE} Costs 2 credits.`,
+				description: 'The products of one bol.com promotion by campaign ID or link, paged and sorted',
 				routing: request('/api/v1/bolcom/campaign'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get bol com category products',
-				description: `Products in one category, paged, sorted (default Popularity) and filtered like Search Products, deeper than search (up to page 500): category (category_id, name, URL, breadcrumbs) and ${ITEM}. ${PRICES} ${IDS} ${BEFR} An unknown category is a charged not-found. ${CHARGE} Costs 2 credits.`,
+				description: 'Products in one category',
 				routing: request('/api/v1/bolcom/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get bol com deals',
-				description: `Today's bol.com deals: day_deal (title, campaign_id, URL on the selected storefront, ends_at, highlighted_product) and category_deals (products with product_id, title, URL, image and offer with price, reference price and discount; seller_id only). Open the day deal with Get Campaign Products. ${PRICES} ${CHARGE} Costs 2 credits.`,
+				description: "Today's bol.com deals",
 				routing: request('/api/v1/bolcom/deals'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get bol com offers',
-				description: `The lowest-priced 10 offers for one product, for price comparison and price monitoring: counts (new, refurbished, second_hand: all of the product's offers) and offers (up to 10, lowest price first: offer_id, price, reference price, condition with refurbished_grade or second_hand_state, shipping_cost, delivery_text, delivery_date, seller with seller_id, name, rating out of 10 and top_seller, labels), has_more (true when bol has more offers than the 10 returned: the higher-priced ones are not returned and there is no paging). The list does not mark the buy box: Get Product's buy_box.offer_id names it. ${PRICES} ${IDS} An unknown product is a charged not-found. ${CHARGE} Costs 2 credits.`,
+				description: 'The lowest-priced 10 offers for one product',
 				routing: request('/api/v1/bolcom/offers'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a bol com product',
-				description: `One product by product ID, link or EAN (competitor prices): EAN, specifications, category_path, buy_box (price, reference price and type, discount, seller with rating out of 10, shipping_cost, delivery promise), offer_count, cheapest_new, fastest_new, cheapest_second_hand, refurbished grades, rating with 1-5 distribution, review_topics and review_summary (bol's own AI summaries) and the first 10 reviews (pooled across the product family, no reviewer names). No review paging, price history, pickup points or Select member prices. ${PRICES} ${IDS} ${BEFR} An unknown product is a charged not-found. ${CHARGE} Costs 2 credits; 4 by EAN.`,
+				description: 'One product by product ID, link or EAN',
 				routing: request('/api/v1/bolcom/product'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a bol com seller',
-				description: `A seller's public profile by seller ID or link: rating out of 10 with up to four sub-ratings (product_info, delivery_time, shipping, service; some sellers have fewer), rating_method (recent_reviews: the last 3 months; all_reviews: all of the seller's reviews), positive_percent (bol's positive percentage over those reviews), review totals, product_count and business (company_name, city, country, registration_number, vat_number as bol publishes them; no street address). No review texts. An unknown seller is a charged not-found. ${CHARGE} Costs 2 credits.`,
+				description: "A seller's public profile by seller ID or link",
 				routing: request('/api/v1/bolcom/seller'),
 			},
 			{
 				name: 'Get Seller Products',
 				value: 'sellerProducts',
 				action: 'Get bol com seller products',
-				description: `The products a seller sells, by seller ID or link, paged and sorted (default Popularity): seller (seller_id, name) and ${ITEM}. Each item's offer is the product's buy box, which may be another seller's. ${PRICES} ${CHARGE} Costs 2 credits.`,
+				description: 'The products of one seller by seller ID or link',
 				routing: request('/api/v1/bolcom/seller-products'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search bol com products',
-				description: `Search bol.com by keyword: ${ITEM}, dominant_category. Up to page 10 (about 280 results). Filters for price, condition, deals, Select deals, delivery, category, brand facet and any facet value. Sponsored items are flagged. ${PRICES} ${IDS} ${BEFR} ${CHARGE} Costs 2 credits.`,
+				description: 'Search bol.com by keyword',
 				routing: request('/api/v1/bolcom/search'),
 			},
 		],

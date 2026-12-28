@@ -22,19 +22,6 @@ const splitList =
 const trimmed = '={{ String($value).trim() || undefined }}';
 const isUrl = '/^https?:/i.test(String($value).trim())';
 
-const FIRST =
-	"PC Express (Loblaw's online grocery for Real Canadian Superstore, No Frills, Loblaws, Zehrs, Fortinos, Valu-mart, Your Independent Grocer, Wholesale Club, Provigo and Maxi; Loblaw operates 2,504 stores per its 2025 annual report)";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const STORE =
-	"Prices are for the banner's default online store; choosing a store is not offered. The store field (store_id, banner, requested false) says which store priced the answer. The same product code is priced per banner: captured 2026-11-26, No Name Large Size Eggs 12 Pack (20812144001_EA) was 3.93 CAD at Real Canadian Superstore's default store 1033 and 4.17 at Maxi's default store 8976.";
-const DEAL =
-	'Deals carry the end date as shown (expiry_date), no start date; pc_optimum_points is the PC Optimum offer as shown; member_only_price is the price the site shows publicly on the item, not a price behind a login.';
-const TILE =
-	'products with code, name, brand, size, unit_price, price, was_price, member_only_price, deal, pc_optimum_points, badges, stock_status, rating and review_count, plus total, total_pages, has_more, the store and facets (Include Facets)';
-const NOT_AVAILABLE =
-	'Not available: choosing a store, review text (rating and count only), the printed flyer, Shoppers Drug Mart, Atlantic Superstore, City Market and T&T, cart or checkout, PC Optimum prices behind a login, price history (poll and store the answers). For national brands at Walmart.ca use the Walmart resource with the Walmart.ca (Canada) domain.';
-const SLOWER = 'Answers can take up to 2 minutes.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -161,49 +148,49 @@ export const pcexpressOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find pc express stores',
-				description: `The pickup stores one banner of ${FIRST} lists, filtered by city, postal code start or province, or nearest a latitude and longitude: store_id, name, banner, address, city, province, postal_code, phone, coordinates, today's hours, shoppable, departments and distance_km. Store IDs do not change prices (priced operations use the banner's default store). Captured 2026-11-26: Real Canadian Superstore in Winnipeg, 8 of 120 stores. ${SLOWER} ${CHARGE} Costs 1 credit.`,
+				description: 'The pickup stores one banner of PC Express lists',
 				routing: request('/api/v1/pcexpress/stores', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get pc express category products',
-				description: `Browse one category of ${FIRST} by category ID or link, with paging, sorts and filters: the category (category_id, name, type, breadcrumbs, children) and ${TILE}. A department page lists its products in carousels (sections) and its sub-categories. ${STORE} ${DEAL} ${CHARGE} Costs 1 credit.`,
+				description: 'Browse one category of PC Express by category ID or link',
 				routing: request('/api/v1/pcexpress/category'),
 			},
 			{
 				name: 'Get Collection',
 				value: 'collection',
 				action: 'Get a pc express collection',
-				description: `One collection page of ${FIRST} (deals-centre, black-friday, no-name, pc-value, new-arrivals ...): ${TILE}, in sections. Captured 2026-11-26: deals-centre on No Frills listed 329 products. ${STORE} ${DEAL} ${CHARGE} Costs 1 credit.`,
+				description: 'One collection page of PC Express',
 				routing: request('/api/v1/pcexpress/collection'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a pc express product',
-				description: `One product of ${FIRST} by code or link: GTIN, name, brand, description, size, price, was_price, member_only_price, comparison_prices, unit_price, deal, promotions, deposit, stock_status as given, ingredients, nutrition, images and the store. When the product page does not answer, the item comes from the search listing (source search: price, deal, unit price, badges; no GTIN, ingredients or nutrition) at 1 credit. ${STORE} ${DEAL} An unknown code is a charged not-found. ${SLOWER} ${CHARGE} Costs 5 credits; 1 from the search listing.`,
+				description: 'One product of PC Express by code or link',
 				routing: request('/api/v1/pcexpress/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get pc express search suggestions',
-				description: `The search terms ${FIRST} suggests for what a shopper has typed, in its order. ${SLOWER} ${CHARGE} Costs 1 credit.`,
+				description: 'The search terms PC Express suggests for what a shopper has typed, in its order',
 				routing: request('/api/v1/pcexpress/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a pc express store',
-				description: `One store of ${FIRST} by store ID: address, phones, 7 dated days of store, pharmacy, clinic, optical and holiday hours, and services. Owner and manager names are left out. An unknown store is a charged not-found. ${SLOWER} ${CHARGE} Costs 5 credits.`,
+				description: 'One store of PC Express by store ID',
 				routing: request('/api/v1/pcexpress/store'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search pc express products',
-				description: `Search the products of ${FIRST} on one banner by keywords or an article number, with paging (48 a page), five sorts and the site's filters: query, redirected_to (when PC Express sends the term to a collection or category) and ${TILE}. ${STORE} ${DEAL} ${NOT_AVAILABLE} ${CHARGE} Costs 1 credit.`,
+				description: 'Search the products of PC Express on one banner by keywords or an article number',
 				routing: request('/api/v1/pcexpress/search'),
 			},
 		],

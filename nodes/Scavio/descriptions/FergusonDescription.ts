@@ -14,13 +14,6 @@ const request = (url: string, timeout: number) => ({
 const LIST_MS = 240000;
 const PRODUCT_MS = 180000;
 
-const SITE =
-	'Ferguson (ferguson.com, the US plumbing, HVAC and waterworks distributor), US only, prices in USD as ferguson.com shows them to a visitor who is not signed in (never Pro or account pricing)';
-const BILL =
-	'Failed calls and refused inputs are not charged; a not-found is charged (2 credits). credits_used says what was charged.';
-const GRID =
-	'Returns total, page, total_pages, has_more, count and items (item for Get Product, name, brand, collection, URL, part_number, manufacturer_part_number, rating, unit_of_measure, price_shown, availability shipping flags). Results carry no prices: Get Product has the price. Store pickup counts are not returned.';
-
 const listOptions = (prefix: string, operation: string): INodeProperties => ({
 	displayName: 'Additional Options',
 	name: `${prefix}Options`,
@@ -65,21 +58,21 @@ export const fergusonOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get ferguson category products',
-				description: `One category of ${SITE} by category path, 24 products a page, Best Match or Best Selling, with name, breadcrumbs and subcategories (name, path, count). ${GRID} An unknown category is a charged not-found. Captured 2026-11-28: water-heaters/tankless-water-heaters held 138 products. Costs 2 credits. ${BILL}`,
+				description: 'One category of Ferguson by category path',
 				routing: request('/api/v1/ferguson/category', LIST_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a ferguson product',
-				description: `One product of ${SITE} by item number or link: price, list_price, price_per_unit, call_for_pricing, note (why price is null), unit_of_measure, order_multiple, package_quantities (Each, Inner Pack, Case, Pallet), variants, specs, certifications, documents (specification, installation, warranty sheets), UPC and part numbers. Items Ferguson prices for signed-in customers only answer price null with a note. Ferguson prices by region, so the same item can read a different price on another read. Captured 2026-11-28: a 1/2 in. brass ball valve at 33.24 USD each. Costs 4 credits (2 when the page names no price). ${BILL}`,
+				description: 'One product of Ferguson by item number or link',
 				routing: request('/api/v1/ferguson/product', PRODUCT_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search ferguson products',
-				description: `Search ${SITE} by keyword, 24 products a page, Best Match or Best Selling. ${GRID} categories lists the matching categories (path for Get Category Products); a keyword Ferguson sends to a category answers that category with redirected_to. Captured 2026-11-28: pex tubing matched 253 products. Costs 2 credits (4 when a keyword Ferguson sends to a category is asked for a later page or Best Selling). ${BILL}`,
+				description: 'Search Ferguson by keyword, 24 products a page, Best Match or Best Selling',
 				routing: request('/api/v1/ferguson/search', LIST_MS),
 			},
 		],

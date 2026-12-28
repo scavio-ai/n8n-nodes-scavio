@@ -18,14 +18,14 @@ export const shopeeOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get shopee categories',
-				description: 'The category tree of one Shopee store in its own language, about 250 to 400 categories with ID, level and parent. Costs 1 credit. Nothing found, refused inputs and failed calls are free.',
+				description: 'The category tree of one Shopee store in its own language',
 				routing: request('categories'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a shopee product',
-				description: 'One Shopee product by link or IDs: title, description, price, currency, rating, review count, image, shop and variants. Shopee hides the price of some products; price is then null. Not available for Taiwan: use the specs there. Costs 3 credits. Nothing found, refused inputs and failed calls are free.',
+				description: 'One Shopee product by link or IDs',
 				routing: request('product'),
 			},
 			{
@@ -33,14 +33,14 @@ export const shopeeOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get shopee product reviews',
 				description:
-					'Reviews of one Shopee product, 20 per page: stars, text, date, variant bought, photos and video, seller reply, and separate ratings for quality, service and delivery. Not available for Indonesia. Costs 20 credits per page. Nothing found, refused inputs and failed calls are free.',
+					'Reviews of one Shopee product, 20 per page',
 				routing: request('reviews'),
 			},
 			{
 				name: 'Get Product Specs',
 				value: 'productSpecs',
 				action: 'Get shopee product specs',
-				description: 'What a Shopee product is, by link or IDs: description, brand, category path, every image, variations and SKUs with stock yes or no, attributes, where it ships from, and the shop profile. No price. Costs 1 credit. Nothing found, refused inputs and failed calls are free.',
+				description: "One Shopee product's specifications by link or IDs",
 				routing: request('product/specs'),
 			},
 			{
@@ -48,7 +48,7 @@ export const shopeeOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get shopee search suggestions',
 				description:
-					'The suggestions Shopee shows while someone types a search, in its order. Costs 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'The suggestions Shopee shows while someone types a search, in its order',
 				routing: request('suggestions'),
 			},
 			{
@@ -56,7 +56,7 @@ export const shopeeOperations: INodeProperties[] = [
 				value: 'shop',
 				action: 'Get a shopee shop',
 				description:
-					'One Shopee shop: rating with good, neutral and bad counts, followers, number of products, response rate and time, cancellation rate, official shop or not, opening date and last active time. Costs 1 credit. Nothing found, refused inputs and failed calls are free.',
+					'One Shopee shop',
 				routing: request('shop'),
 			},
 			{
@@ -64,14 +64,14 @@ export const shopeeOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get shopee trending searches',
 				description:
-					"What people search for now on one Shopee store, 10 to 35 keywords in Shopee's order. Not available for Brazil. Costs 1 credit. Nothing found, refused inputs and failed calls are free.",
+					"What people search for now on one Shopee store, 10 to 35 keywords in Shopee's order",
 				routing: request('trending'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search shopee products',
-				description: 'Search one Shopee store: up to 100 products with title, price, currency, shop and item ID, image, link and, where Shopee shows them, original price, discount, rating, units sold and location. There is no second page. Costs 10 credits per 20 products returned. Nothing found, refused inputs and failed calls are free.',
+				description: 'Search one Shopee store',
 				routing: request('search'),
 			},
 		],

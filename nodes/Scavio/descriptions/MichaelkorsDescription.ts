@@ -17,19 +17,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	"Michael Kors' own shop (michaelkors.com and its country shops). Scavio is not affiliated with Michael Kors.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Shops: United States (default, USD, English or Spanish), Canada (CAD, English or French), United Kingdom (GBP), Germany (EUR, German) or France (EUR, French), each in its own language and currency.';
-const PRICES =
-	"Prices are as shown by Michael Kors in the shop's currency: the price it shows now (the lowest when it shows a range across colors or sizes, with the highest beside it) and the price it shows struck through, with the site's own price text, discount text and offer callouts as shown (an extra reduction a callout names is not applied to the price). Savings are never computed.";
-const LINE =
-	'The line is the one Michael Kors names on the item (Michael Kors Collection, MICHAEL Michael Kors, Michael Kors Outlet, Michael Kors); outlet items are sold on the same shop.';
-const TIME = 'Usually 2 to 10 seconds (the UK, German and French shops up to 20 seconds); allow up to 60 seconds.';
-const LIST =
-	"sort, filters sent, price range sent, filter values the site did not apply, page, page size, the site's total, page count, count, has more, the items (ID, style ID, name, line, URL, image, price, highest price, price text, was price, was price text, discount text, offer callouts, the other colors of the style with ID and name), the site's filters (ID, name, options with value, name, group, count and selected), the sorts and notes";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -142,21 +129,21 @@ export const michaelkorsOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a michael kors category',
-				description: `One category of a Michael Kors shop by its ID or link (e.g. women's crossbody bags, outlet totes, sale, men's watches), with the same filters, price range and sorts as Search Products: the store, country, language, currency, requested, category ID, title, ${LIST}. Shops: United States (default, USD, English or Spanish) and Canada (CAD, English or French) only; for the other shops use Search Products. A link is read on the United States shop in English; for the other shops and languages send the category ID (the same IDs serve every United States and Canada shop language). A category the shop does not have is a charged 404. ${PRICES} ${LINE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One category of a Michael Kors shop by its ID or link',
 				routing: request('/api/v1/michaelkors/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a michael kors product',
-				description: `One Michael Kors product by its ID or link: the store, country, language, currency, requested, color or size values the site did not apply, and the product (ID, style ID, type, name, line, UPC once a variant is picked, URL, currency, price, highest price, price text, was price, was price text, the site's discount figure, available and ready-to-order flags, availability messages, in-stock date, preorder, coming soon and final sale flags, the site's store pickup flag (no store stock is returned), the selected color and size, every color and size with the site's selectable and in-stock flags, offer callouts, details such as materials and measurements, images, and the review average with its count) and notes. Pick a variant with Color ID and Size ID. ${MARKETS} Not offered: store stock, stores, review texts. A product the shop does not have is a charged 404. ${PRICES} ${LINE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Michael Kors product by its ID or link',
 				routing: request('/api/v1/michaelkors/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search michael kors products',
-				description: `What the Michael Kors search finds for the words typed (handbags, wallets, watches, jewelry, shoes, clothing and outlet items), up to 48 items a page: the store, country, language, currency, query, ${LIST}. Narrow by the site's filters (color, category, size, gender, bag group and more) and a price range; the shop's own sorts. Send an item's ID to Get Product. ${MARKETS} ${PRICES} ${LINE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'What the Michael Kors search finds for the words typed, up to 48 items a page',
 				routing: request('/api/v1/michaelkors/search'),
 			},
 		],

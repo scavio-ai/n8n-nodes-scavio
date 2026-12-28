@@ -10,17 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = 'ThriftBooks (thriftbooks.com, the US online used-book seller), prices in USD';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRICES =
-	"Prices are ThriftBooks' own in USD as shown to a visitor who is not signed in (no member or cart prices).";
-const QTY = 'A New copy quantity of 500 is the most ThriftBooks shows: 500 means 500 or more.';
-const TABLE =
-	'format_count, in_stock, low_price, high_price and formats (format, format_id, in_stock, low and high price, default edition, and per condition New, Like New, Very Good, Good and Acceptable: in_stock, price, list_price, quantity, edition_id, copy_id, ISBN, EAN, ex-library, no dust jacket, no CD, thrift deal, promotion, ReadingRewards bonus points shown on the copy, shipping surcharge, estimated days to ship), plus notes. A row with in_stock false has no copy for sale now (price null).';
-const COPY =
-	'copy_id, edition_id, condition, condition_id, price, quantity, ex_library, no_dust_jacket, no_cd and backorder';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -101,56 +90,56 @@ export const thriftbooksOperations: INodeProperties[] = [
 				name: 'Get Copies',
 				value: 'copies',
 				action: 'Get thriftbooks edition copies',
-				description: `Every copy for sale of one ${SITE} edition, one row per condition and copy type (ex-library, no dust jacket, no CD): edition_id, count and copies (${COPY}), plus notes. An empty list means no copy is in stock (or no edition has the ID). ${QTY} ${PRICES} Captured 2026-11-27: edition 4587405 had 1 copy, Good with no dust jacket at 9.29 USD. ${ONE}`,
+				description: 'Every copy for sale of one ThriftBooks edition, one row per condition and copy type',
 				routing: request('/api/v1/thriftbooks/copies'),
 			},
 			{
 				name: 'Get Edition',
 				value: 'edition',
 				action: 'Get a thriftbooks edition',
-				description: `One edition of a book on ${SITE}: edition_id, title, authors (as given), format, ISBN, ISBN-13, UPC, publisher, release_date, pages, book_language, large_print, age and grade range, list_price, in_stock, buy_now (price, condition, copy_id), low and high price, lowest new and used price, has new or used copies, available_copies, backorder, sales rank, description (the start of the overview the page shows, about 300 characters), image and copies (${COPY}), plus notes. ${QTY} ${PRICES} Captured 2026-11-27: edition 49364660, the Project Hail Mary hardcover, New at 23.92 USD against a list price of 32. An unknown edition is a charged not-found. ${ONE}`,
+				description: 'One edition of a book on ThriftBooks',
 				routing: request('/api/v1/thriftbooks/edition'),
 			},
 			{
 				name: 'Get Editions',
 				value: 'editions',
 				action: 'Get thriftbooks editions',
-				description: `All editions of one ${SITE} work, 25 a page, filtered by format and condition, in stock only (default) or every edition, sorted bestselling, newest, oldest or by price: work_id, sort, in_stock_only, applied_filters, page, per_page, total, total_pages, count, editions (edition_id, title, edition description, authors, format, ISBN, EAN, UPC, publisher, release_date, pages, language, large print, age and grade range, list_price, in_stock, low_price, others_watching, image, copies with thrift deal) and top_formats, plus notes. ${QTY} ${PRICES} Captured 2026-11-27: work 246187 had 33 editions in stock over 2 pages. ${ONE}`,
+				description: 'All editions of one ThriftBooks work',
 				routing: request('/api/v1/thriftbooks/editions'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get thriftbooks reviews',
-				description: `ThriftBooks customer reviews of one ${SITE} work, 10 a page in the site's order: work_id, page, per_page, has_next, count and reviews (review_id, rating, headline, text, date, verified_purchase, likes, dislikes), plus notes. No reviewer names. Captured 2026-11-27: work 26830049 (Project Hail Mary) gave 10 reviews on page 1 with another page after it. ${ONE}`,
+				description: "ThriftBooks customer reviews of one ThriftBooks work, 10 a page in the site's order",
 				routing: request('/api/v1/thriftbooks/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get thriftbooks search suggestions',
-				description: `${SITE}: the search-box suggestions, title and author completions for a partial query, as given: query, count and suggestions. Captured 2026-11-27: hunger gave 6 suggestions, the first The Hunger Games. ${ONE}`,
+				description: 'ThriftBooks search suggestions for a partial query',
 				routing: request('/api/v1/thriftbooks/suggestions'),
 			},
 			{
 				name: 'Get Work Prices',
 				value: 'work',
 				action: 'Get thriftbooks work prices',
-				description: `The format x condition table of one ${SITE} work: for each format (Hardcover, Paperback, Audio CD, ...) the price, quantity and copy details of each condition, as the work's page shows them. Returns work_id, ${TABLE} ${QTY} ${PRICES} Captured 2026-11-27: work 246187 (The Hunger Games) had 4 formats from 7.19 to 34.59 USD. An unknown work is a charged not-found. ${ONE}`,
+				description: 'The format x condition table of one ThriftBooks work',
 				routing: request('/api/v1/thriftbooks/work'),
 			},
 			{
 				name: 'Look Up ISBN',
 				value: 'isbn',
 				action: 'Look up a thriftbooks isbn',
-				description: `Look a book up on ${SITE} by ISBN-10 or ISBN-13 (check digit verified): the work and edition ThriftBooks matches, then the work's format x condition table. Returns isbn, isbn13, isbn10, work_id, edition_id, ${TABLE} requested_edition marks the rows of the matched edition. ${QTY} ${PRICES} Captured 2026-11-27: ISBN 9780593135204 matched work 26830049, 4 formats from 17.25 to 23.92 USD, the hardcover New at 23.92 USD with quantity 500. An ISBN ThriftBooks does not carry is a charged not-found; a bad check digit is refused, not charged. ${ONE}`,
+				description: 'Look a book up on ThriftBooks by ISBN-10 or ISBN-13',
 				routing: request('/api/v1/thriftbooks/isbn'),
 			},
 			{
 				name: 'Search Books',
 				value: 'search',
 				action: 'Search thriftbooks',
-				description: `${SITE} search: keywords or the whole catalog, with the presets Bestsellers, Deals and New Releases, filters for format, condition, language, genre, price, collectible, signed, first edition and large print, and the site's 7 sorts; up to 50 works a page. Returns query, list, sort, page, page_size, total, total_pages, did_you_mean, applied_filters, count, items (work_id for Get Work Prices, Get Editions and Get Reviews, title, authors, series, in_stock, buy_now with the copy the result puts up for sale, low and high price across editions and conditions, list_price, available_copies, edition_count, collectible count and low price, thrift_deal, backorder, language, rating, review_count, images) and facets (genre, age range, product type, format, condition and language IDs to send back as filters), plus notes. Page x Page Size must stay within 10000. An ISBN query is refused: use Look Up ISBN. ${QTY} ${PRICES} Captured 2026-11-27: project hail mary gave 3 works, the first with 27 editions from 17.25 to 29.99 USD. ${ONE}`,
+				description: 'Search ThriftBooks by keyword',
 				routing: request('/api/v1/thriftbooks/search', true),
 			},
 		],

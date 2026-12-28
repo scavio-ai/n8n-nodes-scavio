@@ -25,7 +25,7 @@ export const linkedinOperations: INodeProperties[] = [
 				name: 'Get Ad Detail',
 				value: 'getAdDetail',
 				action: 'Get linked in ad detail',
-				description: 'Get full detail for a single LinkedIn ad including advertiser, creative, and targeting',
+				description: 'Get full detail for a single LinkedIn ad',
 				routing: { request: { method: 'POST', url: '/api/v1/linkedin/ads/detail' } },
 			},
 			{

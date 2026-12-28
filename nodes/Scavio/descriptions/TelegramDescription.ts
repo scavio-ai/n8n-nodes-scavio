@@ -24,7 +24,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'channel',
 				action: 'Get telegram channel',
 				description:
-					'A public Telegram channel: name, description, avatar, subscriber count, how many photos, videos and links it has posted, and whether it is verified. 1 credit; nothing found and failed calls are free.',
+					'A public Telegram channel',
 				routing: request('/api/v1/telegram/channel'),
 			},
 			{
@@ -32,7 +32,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'channelPosts',
 				action: 'Get telegram channel posts',
 				description:
-					'The 20 newest posts of a public Telegram channel, newest first, with text, view count, media and link preview. There are no further pages: use channel/search to reach older posts. 1 credit; nothing found and failed calls are free.',
+					'The 20 newest posts of a public Telegram channel, newest first',
 				routing: request('/api/v1/telegram/channel/posts'),
 			},
 			{
@@ -40,7 +40,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'group',
 				action: 'Get telegram group',
 				description:
-					'A public Telegram group or channel: numeric ID, type, title, description, member count, members online, creation date, and the verified, scam and fake marks. It does not list members. 1 credit; nothing found and failed calls are free.',
+					'A public Telegram group or channel',
 				routing: request('/api/v1/telegram/group'),
 			},
 			{
@@ -48,7 +48,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get telegram post',
 				description:
-					'One post of a public Telegram channel: text, view count, date, media, link preview, reactions, author signature and where it was forwarded from. 1 credit; nothing found and failed calls are free.',
+					'One post of a public Telegram channel',
 				routing: request('/api/v1/telegram/post'),
 			},
 			{
@@ -56,7 +56,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get telegram post comments',
 				description:
-					'Comments under a post of a public Telegram channel, newest first, up to 50 a page, with reactions, and the total number of comments. Empty when the channel has comments turned off. 1 credit; nothing found and failed calls are free.',
+					'Comments under a post of a public Telegram channel, newest first, up to 50 a page',
 				routing: request('/api/v1/telegram/post/comments'),
 			},
 			{
@@ -64,7 +64,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'user',
 				action: 'Get telegram user',
 				description:
-					'The public profile of a Telegram bot or account: name, bio, avatar, links in the bio, and the verified, scam and fake marks. Bots also carry their monthly user count. 1 credit; nothing found and failed calls are free.',
+					'The public profile of a Telegram bot or account',
 				routing: request('/api/v1/telegram/user'),
 			},
 			{
@@ -72,7 +72,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search telegram',
 				description:
-					'Posts of public Telegram channels that match a keyword, 20 a page, with view count and reactions. Filter by post date: a dated search is slower and can take over a minute. 1 credit; nothing found and failed calls are free.',
+					'Posts of public Telegram channels that match a keyword, 20 a page',
 				routing: request('/api/v1/telegram/search'),
 			},
 			{
@@ -80,7 +80,7 @@ export const telegramOperations: INodeProperties[] = [
 				value: 'channelSearch',
 				action: 'Search telegram channel posts',
 				description:
-					'Posts of one public Telegram channel that contain a keyword, across its whole history, newest first, 20 a page. 1 credit; nothing found and failed calls are free.',
+					'Posts of one public Telegram channel that contain a keyword, across its whole history',
 				routing: request('/api/v1/telegram/channel/search'),
 			},
 		],

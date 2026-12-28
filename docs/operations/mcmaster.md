@@ -1,0 +1,13 @@
+# McMaster-Carr
+
+## Get Categories
+
+The top level of the catalogue of McMaster-Carr (mcmaster.com, the US industrial-supply catalog), United States, prices in USD as the site shows them to a visitor who is not signed in, as the home page lists it: count and categories (name, slug, URL). slug is the Category Slug input of Search Products, which returns the deeper levels. Captured 2026-11-28: 27 categories. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Get Product
+
+One part of McMaster-Carr (mcmaster.com, the US industrial-supply catalog), United States, prices in USD as the site shows them to a visitor who is not signed in by part number or part link: title, product_family, unit_of_measure (Each or Pack of N), package_quantity, price and price_text (one order unit), package_price, unit_price (the price of one piece), price_levels (quantity breaks when listed), delivery_message (the delivery promise shown; no stock counts are published), discontinued, replacement_part_number, specifications, compliance (country of origin, DFARS, ECCN, Schedule B, RoHS, REACH, USMCA), images, breadcrumbs and compatible_products. McMaster-Carr sells under its own part numbers: no manufacturer part numbers, UPCs, reviews, stores or deals. A part number the site does not know is not answered (an unbilled error after about 2 minutes). Captured 2026-11-28: a socket head screw at 12.42 USD per pack of 50 (0.25 USD per piece). Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).
+
+## Search Products
+
+A keyword page or a category page of McMaster-Carr (mcmaster.com, the US industrial-supply catalog), United States, prices in USD as the site shows them to a visitor who is not signed in: heading, total (the products the site counts), rows_on_page, offset, per_page, count, has_more, items (part_number for Get Product, presentation, groups, price, price_basis Pkg. or Each, package_quantity, package_price, unit_price, specs), breadcrumbs, product_families (name, product_count, slug for the next call), related_categories and facets. Search-box suggestions are not returned. Large families can take up to about 4 minutes: narrow them with a family or facet slug. McMaster-Carr sells under its own part numbers: no manufacturer part numbers, UPCs, reviews, stores or deals. Captured 2026-11-28: hose clamps counted 6,125 products in 39 families. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).

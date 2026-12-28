@@ -10,15 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE =
-	'KaBuM! (kabum.com.br, the Brazilian computer and electronics retailer, part of Magalu), Brazil only, Portuguese text, prices in BRL';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRICES =
-	'Prices are as KaBuM! shows them to a visitor who is not signed in, never a Prime-member price: price is the card price, cash_price the Pix (Brazil\'s instant payment) / boleto price, list_price the regular price when a lower one applies.';
-const GRID =
-	'page, page_size, sort, total, total_pages, has_more, count, items (position, product_id for Get Product, name, URL, image, brand, category_path, price, cash_price, list_price, cash_discount_percent, installment_text, offer with start, end and units left, available, stock in units, buy_limit, seller with sold_by, is_marketplace, seller_id, company, CNPJ and state, rating, review_count, stamps, free_shipping, open_box, pre_order), facets (key, label, type, values; send back in Filters) and filters_applied.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -131,49 +122,49 @@ export const kabumOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get kabum categories',
-				description: `The ${SITE} departments (slug, path, URL; about 30), or with Department that department's category tree (slug, path for Get Category Products, URL, children). An unknown department is a charged not-found. Captured 2026-11-27: the hardware department held 14 top categories. ${ONE}`,
+				description: "The KaBuM! departments, or with Department that department's category tree",
 				routing: request('/api/v1/kabum/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get kabum category products',
-				description: `One ${SITE} category by path, sorted and filtered like Search Products: category, URL, breadcrumb and ${GRID} ${PRICES} An unknown category is a charged not-found. Captured 2026-11-27: hardware/placa-de-video-vga held 459 products. ${ONE}`,
+				description: 'One KaBuM! category by path, sorted and filtered like Search Products',
 				routing: request('/api/v1/kabum/category'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get kabum offers',
-				description: `The products of one ${SITE} offer campaign: campaign (slug, name, title, starts_at, ends_at, rules_url), total, total_pages and items (product_id, name, URL, brand, department, category, price, cash_price, list_price, discount_percent, installment_text, offer_id, offer_units_left, offer_units_sold, stock, starts_at, ends_at, available, seller, stamp, free_shipping, open_box, rating, review_count), up to 100 a page. ${PRICES} A campaign that is not running is a charged not-found. Captured 2026-11-27: blackfriday held 620 products, the first the Mesa Gamer Husky Snow at 349.99 BRL Pix (29% off) with 28 offer units left. ${ONE}`,
+				description: 'The products of one KaBuM! offer campaign',
 				routing: request('/api/v1/kabum/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a kabum product',
-				description: `One ${SITE} product by product code or link: product_id, name, URL, brand, categories, images, price, cash_price, list_price, cash_discount_percent, installment_text, offer, payment_methods (boleto, Pix, card and NuPay plans with every installment), available, discontinued, stock (units), buy_limit, pre_order, open_box, free_shipping, weight_grams, warranty, rating, review_count, stamps, seller (type 1P, 2P or 3P, sold_by, is_marketplace, seller_id, company, CNPJ, state and the seller's score: rating, NPS, delivery rating, orders over 30 days), specs and the Anatel and Inmetro codes. ${PRICES} A discontinued product returns available false and stock 0. An unknown product is a charged not-found. Captured 2026-11-27: the Cadeira Gamer Husky Storm 100 at 389.99 BRL by Pix or boleto, rated 4.8 from 159 reviews. ${ONE}`,
+				description: 'One KaBuM! product by product code or link',
 				routing: request('/api/v1/kabum/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get kabum reviews',
-				description: `Customer reviews of one ${SITE} product, newest or oldest first, up to 50 a page, filtered by stars: average_rating, total_reviews, total (matching), total_pages, has_more, summary (KaBuM!'s own summary, as given, or null) and reviews (review_id, rating, title, text, date, likes, media). No reviewer names. Captured 2026-11-27: product 311424 averaged 4.8 from 156 reviews. ${ONE}`,
+				description: 'Customer reviews of one KaBuM! product',
 				routing: request('/api/v1/kabum/reviews'),
 			},
 			{
 				name: 'Get Shipping Quote',
 				value: 'shipping',
 				action: 'Get a kabum shipping quote',
-				description: `The delivery options for one unit of a ${SITE} product to a Brazilian CEP (postal code), as KaBuM! quotes them: the CEP's address (state, city, district, street), sold_by, available and options (name, type, price in BRL, max_days, arrival_date, arrival_text, arrives_tomorrow, carrier, flash, seller). Marketplace sellers quote their own options. An invalid CEP is refused (not charged); an unknown product is a charged not-found. Captured 2026-11-27: product 311424 to CEP 01310-100 had 4 options, the lowest 34.59 BRL by 2026-12-15. ${ONE}`,
+				description: 'The delivery options for one unit of a KaBuM! product to a Brazilian CEP',
 				routing: request('/api/v1/kabum/shipping'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search kabum products',
-				description: `${SITE} keyword search, up to 100 a page, sorted and filtered by brand, any facet, running offers, KaBuM!-sold or a price range: query, site_category, ${GRID} ${PRICES} A keyword with no products returns total 0. Captured 2026-11-27: cadeira gamer gave 648 results, the first the Cadeira Gamer Husky Storm 100 at 433.32 BRL card / 389.99 BRL Pix with 35 offer units left. ${ONE}`,
+				description: 'KaBuM! keyword search',
 				routing: request('/api/v1/kabum/search'),
 			},
 		],

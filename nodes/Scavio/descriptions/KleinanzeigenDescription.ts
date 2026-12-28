@@ -14,19 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 90000, body: {} },
 });
 
-const SITE =
-	"Kleinanzeigen (kleinanzeigen.de), Germany's classifieds marketplace, formerly eBay Kleinanzeigen. Scavio is not affiliated with Kleinanzeigen or eBay.";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	'Germany only: prices in EUR, values (titles, categories, attributes, places) in German as Kleinanzeigen gives them.';
-const PRICES =
-	"Prices are as shown on Kleinanzeigen: the price type is negotiable (VB, Verhandlungsbasis), fixed or give_away (Zu verschenken) and the price text is the page's own wording (VB alone: the seller names no amount). The earlier price is the seller's own earlier price as the page shows it, never a discount claim. Savings are never computed.";
-const PRIVACY =
-	"Privacy: private sellers' names are never returned. A private seller is a Kleinanzeigen user ID and seller type only; a commercial seller adds its Kleinanzeigen shop name and link where the page shows a shop. Phone numbers, email addresses and IBANs written into titles and descriptions are replaced with [phone removed] / [email removed] / [iban removed].";
-const TIME = 'Usually 15 to 25 seconds; allow up to 90 seconds.';
-const ROW =
-	'ID, URL, title, short description as shown, price, price type, price text, earlier price and its text, currency, wanted flag, postcode, town, distance in km, date as shown, top-ad flag, shipping possible, buy now, attributes, images and seller (type, user ID, shop name, shop URL)';
-
 const RADII = [5, 10, 20, 30, 50, 100, 150, 200];
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -43,28 +30,28 @@ export const kleinanzeigenOperations: INodeProperties[] = [
 				name: 'Get Ad',
 				value: 'ad',
 				action: 'Get a kleinanzeigen ad',
-				description: `One ad by ID or link. Returns the site, country, language, currency, requested ID, ID, URL, title, price, price type, price text, earlier price and its text, ad type (offered or wanted), condition, every attribute of the ad's detail list (name, value; cars, homes and jobs included), the ticked features, the category (ID, name, parent ID, path with IDs), the place (postcode, town, district, state, location ID), the date shown, the description, the photos, the shipping (possible, the line as shown, the cost it names), buy now (Direkt kaufen; null where the page shows no purchase option), the seller (type, user ID, business name, shop URL) and notes. View counts and a sold or reserved state are not returned. An ad that was removed or expired is a charged not-found. ${MARKET} ${PRICES} ${PRIVACY} ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'One ad by ID or link',
 				routing: request('/api/v1/kleinanzeigen/ad'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get kleinanzeigen categories',
-				description: `Kleinanzeigen's own category list, in German: the site, country, language, currency, count, every top category (Auto, Rad & Boot, Immobilien, Elektronik, Jobs and more) with its sub-categories, each with the ID to send to Search Ads as Category ID, its link and the ad count the page shows, and notes. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: "Kleinanzeigen's own category list, in German",
 				routing: request('/api/v1/kleinanzeigen/categories'),
 			},
 			{
 				name: 'Get Locations',
 				value: 'locations',
 				action: 'Get kleinanzeigen locations',
-				description: `The places Kleinanzeigen suggests for a town, district or postcode, as the site names them: the site, country, language, currency, query, count, the places (ID, name), each ID to send to Search Ads as Location ID, and notes. ${MARKET} ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'The places Kleinanzeigen suggests for a town, district or postcode',
 				routing: request('/api/v1/kleinanzeigen/locations'),
 			},
 			{
 				name: 'Search Ads',
 				value: 'search',
 				action: 'Search kleinanzeigen ads',
-				description: `Ads for the words typed and a category, place and radius, with Kleinanzeigen's filters (offered or wanted ads, private or commercial sellers, shipping possible or pickup only, Direkt kaufen, a price range in EUR) and sorts (relevance, newest, price low or high): about 25 ads a page, pages 1 to 50 (Kleinanzeigen shows at most 50 pages per search). Returns the site, country, language, currency, the query and filters sent, sort, page, total (the result count the page states), has more, the search link, count, the ads (${ROW}) and notes. Ads come in the order Kleinanzeigen shows them, top ads included as the page places them; the distance is given for a search with a Location ID and a Radius. Not offered: facet counts, a distance sort, carrier and per-category filters, other countries. ${MARKET} ${PRICES} ${PRIVACY} ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'Ads for the words typed and a category, place and radius',
 				routing: request('/api/v1/kleinanzeigen/search'),
 			},
 		],

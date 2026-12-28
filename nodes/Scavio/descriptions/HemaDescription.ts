@@ -19,17 +19,6 @@ const MARKET_OPS = ['search', 'product', 'category', 'categories', 'newArrivals'
 const STORE_OPS = ['storeStock', 'stores'];
 const LOCATION_OPS = ['storeStock', 'stores'];
 
-const NAME = 'HEMA (hema.com, the Dutch variety store)';
-const PRICES =
-	"Prices are numbers in EUR: price, was_price (HEMA's struck-through price), price_from (a from-price across sizes or colours), discount_percent (computed by Scavio from was_price) and promotion (HEMA's promotion text as it writes it, e.g. 2+1 gratis). Article numbers are the same in every market and prices are set per market; HEMA notes that online prices can differ from store prices. Names and labels are in the market's language, as HEMA writes them. No price history: schedule a workflow to track changes.";
-const ITEM =
-	'items with sku (the article number), name, URL, image, price, was_price, price_from, discount_percent, promotion, labels, product_type, colour, sizes, stock_status, online stock flags and rating';
-const LIST =
-	'plus redirected_to, list_type, total, total_pages, has_more, count and facets (each facet key and value is what Filters takes).';
-const STOCK =
-	"per store the sellable units HEMA's store service reports and the stock level (full, regular or limited), shelf locations, address, hours and distance. Stock as HEMA reports it, not a promise that the shelf has it.";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const COST = 'Costs 1 credit.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const pageOption: INodeProperties = {
@@ -157,91 +146,91 @@ export const hemaOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find hema stores',
-				description: `${NAME} stores of one country (about 570 in the Netherlands, 111 Belgium, 69 France, 17 Germany, 5 Austria, 4 Luxembourg), or the ones near a city, postcode or coordinates: store_id (for Get Store), name, status, operator, address, coordinates, distance_km, phone, hours, special_hours, closed_dates and services. ${CHARGE} Costs 1 credit.`,
+				description: 'HEMA stores of one country, or the ones near a city, postcode or coordinates',
 				routing: request('/api/v1/hema/stores', true),
 			},
 			{
 				name: 'Get Campaign Products',
 				value: 'campaign',
 				action: 'Get hema campaign products',
-				description: `A ${NAME} campaign page with its products and promotion texts: christmas (every market), sinterklaas (Netherlands and Belgium) or a campaign slug: campaign, slug, ${ITEM}, carousels, ${LIST} ${PRICES} ${CHARGE} ${COST}`,
+				description: 'A HEMA campaign page with its products and promotion texts',
 				routing: request('/api/v1/hema/campaign'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get hema categories',
-				description: `${NAME}'s category menu on one market (13 to 18 departments, 3 levels): name, path (for Get Category Products), URL, level, child_count and children. ${CHARGE} Costs 1 credit.`,
+				description: "HEMA's category menu on one market",
 				routing: request('/api/v1/hema/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get hema category products',
-				description: `One ${NAME} category's products by path or link, with filters, sorts and paging: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${COST}`,
+				description: "One HEMA category's products by path or link, with filters, sorts and paging",
 				routing: request('/api/v1/hema/category'),
 			},
 			{
 				name: 'Get New Arrivals',
 				value: 'newArrivals',
 				action: 'Get hema new arrivals',
-				description: `${NAME}'s new collection on one market (about 550 to 1,100 products), with sorts, paging and filters: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${COST}`,
+				description: "HEMA's new collection on one market, with sorts, paging and filters",
 				routing: request('/api/v1/hema/new-arrivals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a hema product',
-				description: `One ${NAME} product in full on one market, by article number or link: EAN, description, specifications, colour / size variants with stock flags, price, was_price, unit_price, promotion (label, valid_from, valid_to), price_schedule (HEMA's dated prices, upcoming promotions included), online_stock, sellable_in_store and order_limit. An article number HEMA does not have is a charged not-found. ${PRICES} ${CHARGE} ${COST}`,
+				description: 'One HEMA product by article number or link',
 				routing: request('/api/v1/hema/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get hema reviews',
-				description: `Customer reviews of one ${NAME} article, from HEMA's own product reviews, pages 1 to 5 (8, then 30 more a page): review_pool (the Netherlands, France and Germany read the shared Dutch pool; Belgium its own), total_text_reviews, total_ratings, average_rating, rating_distribution and reviews (review_id, language, rating, title, text, submitted_at, recommends, verified_purchaser). No reviewer identity. Slower than the other operations (15 to 70 s). ${CHARGE} ${COST}`,
+				description: 'Customer reviews of one HEMA article',
 				routing: request('/api/v1/hema/reviews'),
 			},
 			{
 				name: 'Get Sale Products',
 				value: 'sale',
 				action: 'Get hema sale products',
-				description: `${NAME}'s sale page (Netherlands) or outlet page (Belgium, Germany), with sorts, paging and filters: ${ITEM}, ${LIST} France has no sale page. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "HEMA's sale page or outlet page, with sorts, paging and filters",
 				routing: request('/api/v1/hema/sale', true),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get hema search suggestions',
-				description: `${NAME}'s search suggestions for a partial query: phrases, categories, up to 5 products, terms and content links. ${CHARGE} Costs 1 credit.`,
+				description: "HEMA's search suggestions for a partial query",
 				routing: request('/api/v1/hema/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a hema store',
-				description: `One ${NAME} store by ID, in any HEMA country: address, coordinates, phone, hours, special hours, services and status, plus one article's stock (sellable units, stock level, shelf locations) when an article number is given. An unknown store ID is a charged not-found. ${CHARGE} ${COST}`,
+				description: 'One HEMA store by ID, in any HEMA country',
 				routing: request('/api/v1/hema/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get hema store stock',
-				description: `HEMA store stock: up to 12 ${NAME} articles in the stores near a city, postcode or coordinates (or across a country) in the Netherlands, Belgium, France, Germany, Luxembourg and Austria: summary (stores with stock per article) and ${STOCK} Pair it with Get Product for the article's dated promotion. ${CHARGE} Costs 1 credit.`,
+				description: 'Store stock of up to 12 HEMA articles near a place or across a country',
 				routing: request('/api/v1/hema/store-stock'),
 			},
 			{
 				name: 'Get Weekly Offers',
 				value: 'offers',
 				action: 'Get hema weekly offers',
-				description: `${NAME}'s weekly offers page (Netherlands, Belgium): label (HEMA's validity text as shown, e.g. geldig t/m 22 november), valid_to (ISO date), week (HEMA's offer week) and sections of promotion cards with the category path of each promotion's product list (for Get Category Products). The page lists promotion cards, not products. ${CHARGE} ${COST}`,
+				description: "HEMA's weekly offers page",
 				routing: request('/api/v1/hema/offers', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search hema products',
-				description: `Search ${NAME}, 24 products a page: ${ITEM}, ${LIST} A keyword HEMA sends to a landing page (e.g. kerst) comes back as that page's carousels. Not available: price history, brands (HEMA sells its own brand), checkout, the photo service and cake ordering. ${PRICES} ${CHARGE} ${COST}`,
+				description: 'Search HEMA, 24 products a page',
 				routing: request('/api/v1/hema/search'),
 			},
 		],
@@ -436,7 +425,7 @@ export const hemaFields: INodeProperties[] = [
 		placeholder: 'Utrecht',
 		displayOptions: show(LOCATION_OPS, { hemaStoresBy: ['place'] }),
 		routing: { request: { body: { query: '={{ $value }}' } } },
-		description: "A city, town or postcode (HEMA's own store finder places it; a place it cannot find is a charged not-found)",
+		description: "A city, town or postcode (HEMA's own store finder places it; a place it cannot find is a not-found)",
 	},
 	{
 		displayName: 'Latitude',

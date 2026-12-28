@@ -17,17 +17,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	'American Eagle and Aerie (ae.com: jeans, clothing, intimates and activewear). Scavio is not affiliated with American Eagle Outfitters.';
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Markets: United States (default, USD, English), Canada (CAD, English or French) or Mexico (MXN, Spanish or English), each in its own currency. Mexico has its own catalog: a US product ID can be a not-found there.';
-const PRICES =
-	"Prices are as shown by American Eagle in the market's currency: the price it asks now and the higher list price it shows next to a sale price. The site's offer texts are returned as shown and never change a price. Savings are never computed.";
-const NO_SEARCH =
-	"Keyword search and search suggestions are not offered: list by category and narrow with the site's filters and sorts.";
-const TIME = 'Usually 2 to 12 seconds; allow up to 60 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -46,21 +35,21 @@ export const americaneagleOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get the american eagle store menu',
-				description: `The main menu of American Eagle or Aerie (chosen with Brand): the store, country, language, currency, brand, count, the menu's sections and, under each, the links of its columns (name, URL, ID, whether it is a listing, the column's title). Send a listing's ID to Get Category; links without a product grid come with their URL only. ${MARKETS} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'The main menu of American Eagle or Aerie',
 				routing: request('/api/v1/americaneagle/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an american eagle category',
-				description: `One listing of American Eagle or Aerie by its ID or link, such as women's jeans, Aerie bras, new arrivals or clearance: the store, country, language, currency, ID, name, brand, sort, filters sent, filter values the site did not apply, the site's total for the whole listing, count, the first 30 items in the site's order (ID, name, brand, URL, price, list price, clearance, sold-out and coming-soon flags, the site's labels and offer texts, image, the style's other colors), the site's filters with counts (ID, name, options with value, name, group, count and selected), its five sorts, sub-listings, breadcrumbs and notes. There are no further pages: narrow with Filter or Sort to reach other items. Send an item's ID to Get Product. ${NO_SEARCH} A listing the store does not have is a charged 404. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One listing of American Eagle or Aerie by its ID or link',
 				routing: request('/api/v1/americaneagle/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an american eagle product',
-				description: `One American Eagle or Aerie product by its ID or link, one color of a style: the store, country, language, currency, requested, ID, style ID, color ID, name, brand, gender, color, URL, the price asked now and the list price during a sale, the lowest and highest price over its sizes, clearance, sold-out, coming-soon and online-only flags, the site's labels and offer texts, description, details, materials, fit notes, category, breadcrumbs, the style's other colors, images, size count, sizes not sold out, every size (SKU, size, size code, price, list price, online-only flag and the site's own online stock level as shown: available, few left for Only a Few Left Online, or sold out; no unit counts) and notes. Not offered: store pickup or store stock, reviews. A product the store does not have is a charged 404. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One American Eagle or Aerie product by its ID or link, one color of a style',
 				routing: request('/api/v1/americaneagle/product'),
 			},
 		],

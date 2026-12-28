@@ -13,21 +13,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'Dermstore (dermstore.com, the US skincare and beauty retailer, shipping to the US and Canada)';
-const NAME = 'Dermstore';
-const PRICES =
-	"Prices are Dermstore's for a visitor without an account, in the market's currency (ca: Dermstore's own Canadian dollar prices, not converted). rrp is Dermstore's RRP as given; discount_percent is computed by Scavio from price and rrp, only when the RRP is above the price. offer is Dermstore's own promotion text (code, gift, end date inside the text), as given; code rates differ by brand.";
-const ITEM =
-	'items with sku (what Get Product takes), name, brand, URL, image, price, rrp, discount_percent, price_from (the lowest variant price when below price), currency, in_stock, rating, review_count, offer (title, description, free_gift, URL), variants_count and options';
-const LIST =
-	'plus market, total, total_pages, page, page_size, has_more, filters_applied and, with Include Facets, facets (Dermstore\'s filter counts).';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NOT_AVAILABLE =
-	'Not available: a full review feed or review paging (Get Product returns the 10 latest reviews only), Q&A, member (VIP) prices, cart or checkout prices, price history, offer start dates. For the same product at Sephora, Ulta or Amazon use those resources (match on UPC, or brand + name + size).';
-const FILTERS =
-	'sorted (relevance, popularity, price, name, newest, discount) and filtered (brand, skin type, concern, SPF band, key ingredient, preference, gender, price range, minimum rating, discount range), up to 200 a page';
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 const ALL_OPS = ['search', 'list', 'product', 'suggestions', 'offers', 'brands', 'categories'];
 
@@ -109,7 +94,7 @@ const listOptions = (prefix: string): INodeProperties[] =>
 			name: `${prefix}IncludeFacets`,
 			type: 'boolean',
 			default: false,
-			description: "Whether to also return Dermstore's filter counts for the results (still 1 credit)",
+			description: "Whether to also return Dermstore's filter counts for the results",
 			routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 		},
 	]);
@@ -126,49 +111,49 @@ export const dermstoreOperations: INodeProperties[] = [
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get dermstore brands',
-				description: `The A-Z brand directory of ${FIRST} (about 235 brands), or one letter: total_brands and brands with name, path (what Get List Page takes), URL and letter. ${ONE}.`,
+				description: 'The A-Z brand directory of Dermstore, or one letter',
 				routing: request('/api/v1/dermstore/brands', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get dermstore categories',
-				description: `The category tree of ${FIRST}, as its site navigation shows it: categories with name, path (what Get List Page takes), URL and children. ${ONE}.`,
+				description: 'The category tree of Dermstore',
 				routing: request('/api/v1/dermstore/categories', true),
 			},
 			{
 				name: 'Get List Page',
 				value: 'list',
 				action: 'Get a dermstore list page',
-				description: `The products of any ${NAME} list page by path or link: a category (/skin-care), brand (/brands/eltamd), sale (/sale), offer (/shop/black-friday/30-off), gift sets (/gift-sets) or ingredient page (/ingredient/retinol), ${FILTERS}: ${ITEM}, ${LIST} An editorial page without a product list is listed through its view-all page (listed_path). ${PRICES} An unknown path is a charged not-found. ${ONE}.`,
+				description: 'The products of any Dermstore list page by path or link',
 				routing: request('/api/v1/dermstore/list'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get dermstore offers',
-				description: `The current offers of ${FIRST}, as its coupon-codes page lists them: title, description, code (when the offer text names one), gift, threshold (the spend the text states), ends (Dermstore's end time, ISO 8601 UTC), URL and list_path (what Get List Page takes, for the products). Dermstore gives no start date. Captured 2026-11-25: "Enjoy 25% off jane iredale with code JOY" plus a gift over $75 on the brand, ending 2026-12-01T08:00:00.000Z. ${ONE}.`,
+				description: 'The current offers of Dermstore',
 				routing: request('/api/v1/dermstore/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a dermstore product',
-				description: `One ${NAME} product by SKU or link: price, rrp, discount_percent, currency, in_stock, upc (as Dermstore gives it; null for sets), option_type and option, variants (shades, sizes or strengths, each with its own price, rrp, stock, UPC and loyalty points), description, key_benefits, directions, ingredients, at_a_glance, volume, faq, images, offer (Dermstore's promotion banner, as given), auto_replenish (Dermstore's subscribe-and-save discounts), loyalty_points, hsa_fsa, rating, review_count and recent_reviews (the 10 latest: rating, date, text; no reviewer names). Captured 2026-11-25: Medik8 Crystal Retinal 20 30ml (SKU 13806521) at 123 USD with 6 strength variants priced on their own and the offer "30% Off With Code JOY + Gift". ${PRICES} An unknown SKU is a charged not-found. ${ONE}.`,
+				description: 'One Dermstore product by SKU or link',
 				routing: request('/api/v1/dermstore/product'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get dermstore search suggestions',
-				description: `${FIRST} search-box suggestions for typed text: terms (suggested searches), corrections and up to 5 products with sku, name, URL, price, rrp, discount_percent, rating and review_count. ${ONE}.`,
+				description: 'Dermstore search-box suggestions for typed text',
 				routing: request('/api/v1/dermstore/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search dermstore products',
-				description: `Search the catalogue of ${FIRST} by keywords or a Dermstore SKU, ${FILTERS}: ${ITEM}, ${LIST} A keyword Dermstore maps to one of its pages (a brand such as eltamd, an ingredient such as retinol, a category such as sunscreen) returns that page's products, as Dermstore's own search does, with resolved_from (type, path, listed_path, URL, title). Captured 2026-11-25: EltaMD UV Clear Broad-Spectrum SPF 46 (1.7 fl. oz., SKU 11370303) at 46 USD (us) and 65.78 CAD (ca). ${PRICES} ${NOT_AVAILABLE} ${ONE}.`,
+				description: 'Search the catalogue of Dermstore by keywords or a Dermstore SKU',
 				routing: request('/api/v1/dermstore/search'),
 			},
 		],

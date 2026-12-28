@@ -15,19 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 45000, body: {} },
 });
 
-const SITE = 'HMV, the UK music, film and pop-culture retailer. Scavio is not affiliated with HMV.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One market: the United Kingdom, prices in GBP.';
-const PRICES =
-	'Prices are as shown on hmv.com: the price, the offer badge the site prints (e.g. 3 For £50 4K Ultra HD) with its promotion page, and the Was price only where the badge prints one (Was £14.99 Now £7.99). Savings are never computed.';
-const TIME = 'Usually 3 to 9 seconds; allow up to 45 seconds.';
-const ITEM =
-	'product ID, SKU number, name, artist, link, department, format (vinyl, CD, 4K Ultra HD Blu-ray, merchandise), release date where the card shows one, image, price, availability (InStock, OutOfStock, PreOrder, BackOrder) and the sold-out line as shown, the countries it ships to, the offer badge with its promotion page, and the Was price where the badge prints one';
-const LISTING_RETURNS = `Returns the store, country, currency, site, the page type, the listing name, category path, link, page, items per page, sort, the site's total, page count, count, whether there is a next page, the items (${ITEM}) and notes.`;
-const LISTING_LIMITS =
-	"24 items a page and at most 500 pages; the total is the site's own count of matching items. The site's filters are not offered. Send an item's link to Get Product for the barcode, the Details list, the alternative formats and the track listing.";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 type ListingOp = 'search' | 'category';
@@ -85,21 +72,21 @@ export const hmvOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an hmv category',
-				description: `One HMV listing page by its path or link (an artist page such as artists/oasis, the music pre-orders list, a promotion list such as coloured vinyl): the items it lists, sorted by the site's own order (default), best sellers, price or release date. ${LISTING_RETURNS} ${LISTING_LIMITS} An item's promotion page is a listing link to send here. A path without a product list, or a page past the last, is a charged not-found. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One HMV listing page by its path or link',
 				routing: request('/api/v1/hmv/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an hmv product',
-				description: `One HMV item by link or path. Returns the store, country, currency, site, product ID, SKU number, name, artist, link, department, format, price, availability (in stock, out of stock, pre-order, back order), release date and the date as shown (pre-orders included), the countries it ships to, the offer badge, the Was price where the badge prints one, barcode, the Details list (released, category, studio or label, format, certification, barcode, region, duration, extras), the alternative formats the page links with their prices, the track listing by disc where the page shows it, images and notes. Review texts and prices per destination are not returned. An unknown item is a charged not-found. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One HMV item by link or path',
 				routing: request('/api/v1/hmv/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search hmv products',
-				description: `One page of HMV search results for keywords (a title, an artist, a film or a kind of item), sorted by the site's own order (default), best sellers, price or release date. ${LISTING_RETURNS} ${LISTING_LIMITS} Where the site opens an artist page for a keyword, the answer is that page's list with the page type artist. A search that matches nothing is an empty answer (charged); a page past the last is a charged not-found. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of HMV search results for keywords',
 				routing: request('/api/v1/hmv/search'),
 			},
 		],

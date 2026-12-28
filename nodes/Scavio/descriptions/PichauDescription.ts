@@ -13,16 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 300000;
 const FAST_MS = 120000;
 
-const SITE =
-	"Pichau (pichau.com.br, Brazil's PC-parts store), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const ITEM =
-	"items (product_id, sku, url_key for Get Product, URL, name, brand, brand_slug, category, category_path, image, price as the card price, pix_price as the Pix price (Pix is Brazil's instant payment), list_price, discount_percent, pix_discount_percent, installment, available, stock_status, only_x_left, on_promotion, offer with the campaign, ends_at, promo_price, units_left and units_sold, open_box, open_box_state, pre_order, free_shipping, labels, EAN, warranty, product_type, rating, rating_percent, review_count)";
-const GRID = `36 per page, in the site's order, by price or by name, filtered by the listing's own facets in Filters (JSON). Returns URL, page, page_size, sort, total, total_pages, has_more, count, ${ITEM}, facets (key, label, values with value, label and count) and filters_applied.`;
-const NOT_BUILT =
-	"Not available: shipping by CEP (Pichau quotes it in the cart), stores (one physical store, no per-store data), stock unit counts (a running promotion's units left are given) and the PC builder.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -112,77 +102,77 @@ export const pichauOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get pichau brand products',
-				description: `One brand's products on ${SITE} by brand slug. ${GRID} Adds brand_info (brand_id, name, slug). An unknown brand is a charged not-found. Captured 2026-11-27: corsair held 875 products. ${ONE}`,
+				description: "One brand's products on Pichau by brand slug",
 				routing: request('/api/v1/pichau/brand', SLOW_MS),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get the pichau category menu',
-				description: `The category menu of ${SITE}: count, departments and categories (category_id, name, path, level, children) as the site's menu shows them; All Nodes adds the campaign and partner pages the site keeps out of its menu. Send a path to Get Category Products. Captured 2026-11-27: 18 departments, 119 categories. ${ONE}`,
+				description: 'The category menu of Pichau',
 				routing: request('/api/v1/pichau/categories', SLOW_MS, true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get pichau category products',
-				description: `One category of ${SITE} by category path. ${GRID} Adds category_info (category_id, name, path, product_count, breadcrumbs). An unknown category is a charged not-found. Captured 2026-11-27: hardware/placa-de-video held 948 products. ${ONE}`,
+				description: 'One category of Pichau by category path',
 				routing: request('/api/v1/pichau/category', SLOW_MS),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get pichau coupons',
-				description: `The coupons of ${SITE}, as the coupons page lists them: coupons (code, percent, kind as the site's own type, applies_to as product or category, valid_until, null when the site shows no end, status, image) and upcoming (announced, not active yet). The page does not say which products a coupon covers. Captured 2026-11-27: 18 active coupons. ${ONE}`,
+				description: 'The coupons of Pichau',
 				routing: request('/api/v1/pichau/coupons', SLOW_MS, true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get pichau deals',
-				description: `The deal listings of ${SITE}: Black Friday (the Black Friday 2026 campaign page), Open Box or another campaign by slug. ${GRID} Adds campaign_info (campaign_id, slug, title, state, starts_at, ends_at) on a campaign; each item's offer is its countdown (ends_at, units_left, units_sold). An unknown campaign is a charged not-found. Captured 2026-11-27: Black Friday held 1467 products, the first a Ryzen 7 9800X3D processor at 2149.99 BRL by Pix with 85 units left. ${ONE}`,
+				description: 'The deal listings of Pichau',
 				routing: request('/api/v1/pichau/deals', SLOW_MS, true),
 			},
 			{
 				name: 'Get Installments',
 				value: 'installments',
 				action: 'Get pichau installment plans',
-				description: `Every card plan of one ${SITE} product, by product ID and price (fast) or by URL key or link (the product page is read first for its ID and price): installments (count, amount, total, discount_percent, discount_value, interest_free, label; Pichau discounts short card plans too), price and product. Pix is priced separately (the product's pix_price). Captured 2026-11-27: 12 plans at 3717.64 BRL, from 1 payment of 3345.88 (10% off) to 12 interest-free installments of 309.80. ${ONE}`,
+				description: 'Every card installment plan of one Pichau product',
 				routing: request('/api/v1/pichau/installments', SLOW_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a pichau product',
-				description: `One product of ${SITE} by URL key or link: product_id (for Get Reviews and Get Installments), sku, MPN, EAN, NCM, name, URL, brand, category, categories, images, price (card), pix_price, pix_discount_percent, list_price, discount_percent, installment, available, stock_status, only_x_left, on_promotion, offer (campaign, ends_at in Brasilia time, promo_price, discount_percent, units_left, units_sold), open_box, open_box_state, open_box_condition, pre_order, free_shipping, labels, warranty, distribution_center, club_exclusive, product_type (simple, bundle), rating, rating_percent, review_count and specs. ${NOT_BUILT} An unknown product is a charged not-found. Captured 2026-11-27: an INNO3D RTX 5060 card at 3159.99 BRL by Pix (3717.64 by card, list 3835.28), in a Black Friday offer ending 2026-11-30 with 2 units left. ${ONE}`,
+				description: 'One product of Pichau by URL key or link',
 				routing: request('/api/v1/pichau/product', SLOW_MS),
 			},
 			{
 				name: 'Get Product Live',
 				value: 'product_live',
 				action: 'Get a pichau product page as loaded',
-				description: `One product page of ${SITE} as a visitor sees it, by URL key or link: product_id, sku, name, product_type, available, stock_status, only_x_left, price, pix_price, list_price, installment, on_promotion, offer (live units left and sold), benchmark (overall, CPU and GPU scores and FPS per game at Full HD, 1080p ultra, Quad HD and 4K, the UL benchmark the site shows on PCs; an FPS of 0 is the site's 'under 20 FPS'), components (a prebuilt PC's or kit's parts per group: the selected part and the choices offered), rating and review_count. Slower than Get Product. An unknown product is a charged not-found. Captured 2026-11-27: a Pichau prebuilt PC listed 22 component groups and FPS for 14 games, with 48 Black Friday units left. ${ONE}`,
+				description: 'One Pichau product read live from its page',
 				routing: request('/api/v1/pichau/product-live', SLOW_MS),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get pichau reviews',
-				description: `Customer reviews of one ${SITE} product by product ID, newest first, 10 per page, filtered by stars or media: average_rating (0-5), rating_percent (0-100), total_reviews, breakdown per star, page, total_pages, has_more, count and reviews (title, text, rating, date, verified_purchase, media). No reviewer names. Captured 2026-11-27: a processor had 57 reviews, average 5. ${ONE}`,
+				description: 'Customer reviews of one Pichau product by product ID',
 				routing: request('/api/v1/pichau/reviews', FAST_MS),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get pichau search suggestions',
-				description: `What the search box of ${SITE} suggests for what a shopper typed: terms (term, count of matching products), categories (name, path, URL) and products (name, url_key, URL, image, price as the box shows it, available, pre_order), up to 10. Captured 2026-11-27: rtx 5070 suggested 10 products. ${ONE}`,
+				description: 'What the search box of Pichau suggests for what a shopper typed',
 				routing: request('/api/v1/pichau/suggestions', SLOW_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search pichau products',
-				description: `Search ${SITE} by keyword. ${GRID} Some keywords are sent by the site to one of its categories (e.g. cadeira gamer to cadeiras/gamer): the answer is then that category's grid, as the site shows it, with redirected_to (category, URL). Captured 2026-11-27: rtx 5060 matched 1385 products, the first a Gainward RTX 5060 card at 3179.99 BRL by Pix (3741.17 by card). ${ONE}`,
+				description: 'Search Pichau by keyword',
 				routing: request('/api/v1/pichau/search', SLOW_MS),
 			},
 		],

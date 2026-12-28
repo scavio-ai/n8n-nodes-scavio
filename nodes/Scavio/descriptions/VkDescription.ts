@@ -24,7 +24,7 @@ export const vkOperations: INodeProperties[] = [
 				value: 'community',
 				action: 'Get vk community',
 				description:
-					'A public VK community: name, description, subscriber count, avatar and cover image. 1 credit; nothing found and failed calls are free.',
+					'A public VK community',
 				routing: request('/api/v1/vk/community'),
 			},
 			{
@@ -32,7 +32,7 @@ export const vkOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get vk user posts',
 				description:
-					'Posts on the public wall of a VK community or user, up to 20, with like, comment, repost and view counts. A pinned post comes first, then the newest. There is no second page. 4 credits; nothing found and failed calls are free.',
+					'Posts on the public wall of a VK community or user, up to 20',
 				routing: request('/api/v1/vk/user/posts'),
 			},
 		],

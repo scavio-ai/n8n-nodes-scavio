@@ -24,7 +24,7 @@ export const lemmyOperations: INodeProperties[] = [
 				value: 'communityComments',
 				action: 'Get lemmy community comments',
 				description:
-					'Comments on the posts of one community, 10 a page. Each comment carries its votes, its depth and the post it belongs to. sort orders the posts the comments are taken from. 1 credit; nothing found and failed calls are free.',
+					'Comments on the posts of one community, 10 a page',
 				routing: request('/api/v1/lemmy/community/comments'),
 			},
 			{
@@ -32,7 +32,7 @@ export const lemmyOperations: INodeProperties[] = [
 				value: 'communityPosts',
 				action: 'Get lemmy community posts',
 				description:
-					'Posts of one community, 20 a page, with score, votes and comment count. 1 credit; nothing found and failed calls are free.',
+					'Posts of one community, 20 a page, with score, votes and comment count',
 				routing: request('/api/v1/lemmy/community/posts'),
 			},
 			{
@@ -40,7 +40,7 @@ export const lemmyOperations: INodeProperties[] = [
 				value: 'feed',
 				action: 'Get lemmy feed',
 				description:
-					'Posts from all communities a Lemmy server knows, 20 a page. 1 credit; nothing found and failed calls are free.',
+					'Posts from all communities a Lemmy server knows, 20 a page',
 				routing: request('/api/v1/lemmy/feed'),
 			},
 			{
@@ -48,7 +48,7 @@ export const lemmyOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search lemmy',
 				description:
-					'Posts that match a keyword, as seen from one Lemmy server, 20 a page, with score, votes and comment count. 1 credit; nothing found and failed calls are free.',
+					'Posts that match a keyword, as seen from one Lemmy server, 20 a page',
 				routing: request('/api/v1/lemmy/search'),
 			},
 		],

@@ -18,14 +18,6 @@ const request = (url: string, emptyBody = false) => ({
 const MARKET_OPS = ['search', 'product', 'collection'];
 const PRODUCT_OPS = ['product', 'reviews', 'similar'];
 
-const PRICES =
-	"Prices are numbers in the storefront's currency, never converted: price (the lowest size price), compare_at (the site's struck-through price), percent_off (computed by Scavio from the two), on_sale, price_with_code (the price with Fashion Nova's current code as the page computes it, 40% off compare_at), code_lowers_price (false when that code price is not below price: the code does not lower it; null without a code price) and final_sale. badge is the site's label; percent_off is computed, so the two can differ. In the 27 EEA countries (at, be, cy, cz, de, dk, ee, es, fi, fr, gr, hu, ie, is, it, lt, lu, lv, mt, nl, no, pl, pt, ro, se, si, sk) Fashion Nova shows VAT-inclusive prices and no compare-at price, so compare_at and percent_off are null there. No price history: schedule a workflow to track changes.";
-const ITEM =
-	'items with product_id, handle, color, color_slug, title, URL, price, compare_at, percent_off, on_sale, currency, price_with_code, code_lowers_price, final_sale, badge, in_stock, sizes_in_stock, sizes (size, quantity, available, low_stock), image and colors';
-const LIST =
-	"plus total, total_pages (approximate), has_more, count and facets (the filter inputs the list offers). A facet the list does not offer matches nothing and is listed in unrecognized_filters.";
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
-
 const MARKETS: Array<{ name: string; value: string }> = [
 	{ name: 'Aland Islands (EUR)', value: 'ax' },
 	{ name: 'Albania (ALL)', value: 'al' },
@@ -267,49 +259,49 @@ export const fashionnovaOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get fashion nova categories',
-				description: `The Fashion Nova navigation for Women, Men or Curve as collection handles (name, handle, URL, sections) for Get Collection Products, plus the site's trending searches. The same handles work in every storefront. ${CHARGE} Costs 1 credit.`,
+				description: 'The Fashion Nova navigation tree',
 				routing: request('/api/v1/fashionnova/categories', true),
 			},
 			{
 				name: 'Get Collection Products',
 				value: 'collection',
 				action: 'Get fashion nova collection products',
-				description: `One collection by handle or link (sale, best-sellers, new, new-this-week, back-in-stock, jeans ...), pages 1 to 166 of 60 (a collection lists up to about 10,000 products; consecutive pages can repeat a few products, so dedupe by product_id + color): ${ITEM}, ${LIST} There is no clearance collection; sale is the markdown collection. An unknown handle is a charged 404. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "One collection's products by handle or link, 60 a page",
 				routing: request('/api/v1/fashionnova/collection'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a fashion nova product',
-				description: `One style in one colour by handle (plus colour) or link: price, compare_at, percent_off, price_with_code, code_lowers_price, promo, final_sale, sizes (size, SKU, price, compare_at, quantity, available, low_stock), every colour with its own sizes, rating (average, count, histogram, fit), the first 3 reviews, site_ai_review_summary (Fashion Nova's own AI summary of its reviews), size_guide, delivery, attributes and materials. Quantities are the stock the page shows per size. An unknown handle or colour is a charged 404. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One style in one colour by handle or link',
 				routing: request('/api/v1/fashionnova/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get fashion nova reviews',
-				description: `One style's reviews, 10 per page, pages 1 to 8, sorted and filtered by star: total (as returned), rating and reviews (rating, title, body, date, verified_buyer, votes, fit, size_purchased and usual_size (the reviewer's own text), color_purchased, language, topics). Reviews are per style, not per colour, in one pool shared by every storefront and mostly English, so there is no country. No reviewer names. Takes 20 to 60 seconds. ${CHARGE} Costs 1 credit.`,
+				description: 'Reviews of one style, 10 per page',
 				routing: request('/api/v1/fashionnova/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get fashion nova search suggestions',
-				description: `Search suggestions for a partial query (Women, Men or Curve): suggested searches, products (no prices: use Get Product) and collections. The same for every storefront. ${CHARGE} Costs 1 credit.`,
+				description: 'Search suggestions for a partial query',
 				routing: request('/api/v1/fashionnova/suggestions'),
 			},
 			{
 				name: 'Get Similar Products',
 				value: 'similar',
 				action: 'Get fashion nova similar products',
-				description: `Up to 24 styles Fashion Nova recommends as similar to one style, from the US store in USD: ${ITEM}. An unknown product is a charged 404. ${CHARGE} Costs 1 credit.`,
+				description: 'Up to 24 styles Fashion Nova recommends as similar to one style',
 				routing: request('/api/v1/fashionnova/similar'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search fashion nova products',
-				description: `Search one Fashion Nova storefront for sale prices and sizes in stock: ${ITEM}, ${LIST} The search is semantic: its total moves between calls, a later page can repeat a few items, and it shows its first 18 pages of 60 (6 under a sort other than Featured). Narrow with filters, or use Get Collection Products for more depth. Not available: stores, a brand directory or brand filter (brand is the store's vendor field; collab and licensed brand names appear in titles), price history, gift cards, new-arrival dates. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Search one Fashion Nova storefront for sale prices and sizes in stock',
 				routing: request('/api/v1/fashionnova/search'),
 			},
 		],
@@ -342,7 +334,7 @@ export const fashionnovaFields: INodeProperties[] = [
 		displayOptions: show(MARKET_OPS),
 		routing: { request: { body: { language: '={{ $value === "en" ? undefined : $value }}' } } },
 		description:
-			'Spanish titles, descriptions and attributes are served in 67 countries (not the United States); elsewhere Spanish answers 400 before anything is charged',
+			'Spanish titles, descriptions and attributes are served in 67 countries (not the United States); elsewhere Spanish answers 400',
 	},
 
 	// -- Keywords --

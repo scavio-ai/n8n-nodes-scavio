@@ -13,16 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const LIST_MS = 300000;
 const FAST_MS = 240000;
 
-const SITE =
-	'Lojas Renner (lojasrenner.com.br, the Brazilian fashion retailer), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const GRID = `48 per page, pages 1 to 200, in the site's sorts, filtered by refinement IDs: category, sold by (Lojas Renner or its partner stores), brand, size, colour, gender and the states with stock. Returns page, page_size, total, total_pages, has_more, count, items (product_id for Get Product, name, brand, URL, image, color, default_sku, price, list_price, discount_percent, on_sale, installment, stock_level as the unit count the site lists for the product, stock_status, sold_last_15_days, marketplace, seller as Lojas Renner or a partner store, gender, categories, colors, sizes), refinements (name, label, multi_select, values with label, count and the filter ID), applied, search_terms, sort, filters_applied and notes.`;
-const INSTALLMENTS =
-	'installments (store_card as the Cartao Renner plan, credit_card as the plan for other cards)';
-const FLAGS =
-	'available, purchasable, out_of_stock, omni_stock, back_order, pre_order, pre_launch, discontinued, max_quantity';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -113,49 +103,49 @@ export const rennerOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get lojas renner category products',
-				description: `One category listing of ${SITE}, by navigation ID (4zo6za is Feminino) or a /c/ link, sorted and filtered like search. ${GRID} Also category. An unknown category is a charged not-found. Captured 2026-11-27: 4zo6za (Feminino) held 82688 products. ${ONE}`,
+				description: 'One category listing of Lojas Renner',
 				routing: request('/api/v1/renner/category', LIST_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get lojas renner deals',
-				description: `A product list of ${SITE}: the list of every discounted product (default) or another list by navigation ID or /lista/ link, sorted and filtered like search. The site publishes no start or end dates for its deals. ${GRID} Also list. An unknown list is a charged not-found. Captured 2026-11-27: the discounted-products list held 106896 products. ${ONE}`,
+				description: 'A Lojas Renner promotion list',
 				routing: request('/api/v1/renner/deals', LIST_MS, true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a lojas renner product',
-				description: `One product of ${SITE} by product ID or link, optionally a SKU to pick the colour and size: product_id, requested_sku, sku, sku_matched, name, brand, URL, color, size, price, list_price, on_sale, discount_percent, ${INSTALLMENTS}, rating, review_count, ${FLAGS}, marketplace, seller, gender, categories, breadcrumbs, composition, details, images, colors with their sizes and SKUs, size_count, sizes_available and sizes (the sizes of the colour shown, with the site's availability flags: flags, not unit counts). rating is the aggregate; the reviews themselves come from Get Reviews. Not available: shipping quotes by CEP, the marketing description. An unknown product is a charged not-found. Captured 2026-11-27: a pair of trousers at 199.90 BRL (list 219.90), 6 interest-free Cartao Renner installments of 33.32, rated 4.4 from 21 reviews. ${ONE}`,
+				description: 'One product of Lojas Renner by product ID or link',
 				routing: request('/api/v1/renner/product', FAST_MS),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get lojas renner product reviews',
-				description: `The customer reviews of one product of ${SITE}, by product ID or link, as the product page shows them: product_id, page, per_page, sort, filter, rating_filter, total (the product's review count; null with a filter or star rating, which the store gives no count for), has_more, count, product_name, rating (average and count; the store shows no star histogram), reviews (ID, rating, title, text, date, purchase_date as the date of the order the review is linked to, recommends, helpful_votes, unhelpful_votes, photos, attributes as the store's follow-up questions such as size and fit, store_reply, imported, influencer) and notes. Sorted newest (default) or most helpful; filtered positive (ratings 3 to 5), negative (ratings 1 to 2) or with photos, or one star rating (one or the other); up to 100 per page. Reviews can lag the product page by up to 4 hours. Review text is the customer's own; reviewer names are never returned. No questions and answers. A product ID the reviews do not know is a charged not-found, or an empty answer (count 0, charged). Captured 2026-11-28: a satin shirt rated 4.6 from 742 reviews. ${ONE}`,
+				description: 'Customer reviews of one Lojas Renner product',
 				routing: request('/api/v1/renner/reviews', FAST_MS),
 			},
 			{
 				name: 'Get SKU Price',
 				value: 'sku_price',
 				action: 'Get the price of a lojas renner size',
-				description: `Price and stock flags for one size of ${SITE}, by product ID (or link) and SKU: product_id, sku, name, color, size, price, list_price, on_sale, discount_percent, ${INSTALLMENTS}, ${FLAGS} and image (flags, not unit counts). An unknown SKU, or a SKU of another product, is a charged not-found. Captured 2026-11-27: size 36 of product 931758127 at 199.90 BRL, available, order limit 100. ${ONE}`,
+				description: 'Price and stock flags for one size, by product ID and SKU',
 				routing: request('/api/v1/renner/sku-price', FAST_MS),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get lojas renner stores for a cep',
-				description: `The physical stores of ${SITE}: the store locator's list for a CEP's city or region: cep, cep_state, count, stores (store_number, name, address, phone as the chain's shared number where you enter the store_number, hours), excluded_count and notes. Stores outside the CEP's state that the site returns are left out and reported in a note. In the site's order; no coordinates or distances. Captured 2026-11-27: CEP 01310-100 (SP) listed 5 stores. ${ONE}`,
+				description: 'The physical stores of Lojas Renner',
 				routing: request('/api/v1/renner/stores', FAST_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search lojas renner products',
-				description: `Search ${SITE} by keyword. ${GRID} Also query. No results is an empty answer (charged). Captured 2026-11-27: camiseta matched 9468 products, the first a seamless t-shirt at 69.90 BRL (list 79.90) with 17 units listed and 163 sold in the last 15 days. ${ONE}`,
+				description: 'Search Lojas Renner by keyword',
 				routing: request('/api/v1/renner/search', LIST_MS),
 			},
 		],

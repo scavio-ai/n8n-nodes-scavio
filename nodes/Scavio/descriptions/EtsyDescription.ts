@@ -13,7 +13,7 @@ export const etsyOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get an etsy listing',
 				description:
-					'Full details for one listing: description, price, availability, material, category path, ship-from, all images, buyer-selectable variations, aggregate rating and the first page of reviews, plus the shop',
+					'Full details for one listing',
 				routing: { request: { method: 'POST', url: '/api/v1/etsy/product' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const etsyOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get etsy shop reviews',
 				description:
-					'A shop reviews, paginated across all its listings (~14 per page). Each review carries rating, author, date, text, reviewer avatar and the source listing.',
+					'A shop reviews, paginated across all its listings',
 				routing: { request: { method: 'POST', url: '/api/v1/etsy/reviews' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const etsyOperations: INodeProperties[] = [
 				value: 'shop',
 				action: 'Get an etsy shop profile',
 				description:
-					'A shop profile and stats: headline, location, logo and banner, year opened, sales and admirer counts, rating, review and listing counts, star-seller flag, announcement, about and sections',
+					'A shop profile and stats',
 				routing: { request: { method: 'POST', url: '/api/v1/etsy/shop' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const etsyOperations: INodeProperties[] = [
 				value: 'shopProducts',
 				action: 'Get etsy shop listings',
 				description:
-					'A page of a shop listings, same card shape as search. Paginated by page.',
+					'A page of a shop listings, same card shape as search',
 				routing: { request: { method: 'POST', url: '/api/v1/etsy/shop/products' } },
 			},
 			{
@@ -45,7 +45,7 @@ export const etsyOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search etsy products',
 				description:
-					'Search Etsy listings: title, price with discounts, image, shop, per-listing rating and review count, ad and free-shipping flags',
+					'Search Etsy listings',
 				routing: { request: { method: 'POST', url: '/api/v1/etsy/search' } },
 			},
 		],

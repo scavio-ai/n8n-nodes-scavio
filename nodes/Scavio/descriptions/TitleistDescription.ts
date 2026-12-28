@@ -19,23 +19,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Titleist (titleist.com and the brand's own stores in Canada, the UK, Germany, Japan and Korea).";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const MARKETS =
-	"United States (USD), Canada (CAD), United Kingdom (GBP), Germany (EUR, German), Japan (JPY, Japanese) or Korea (KRW, Korean), chosen with Country; each is the store's own catalog, prices and product IDs.";
-const PRICES =
-	"Prices are as shown by Titleist in the store's currency, with the price as the site writes it and the unit it writes after it (such as /dozen or /Iron), the struck price where the site shows one, and the site's own badges and promotion callouts as written; Scavio computes no saving. Items Titleist sells to signed-in Team Titleist members only carry a members-only flag and no price figure, only the price text the site shows.";
-const ROW =
-	'product ID, name, URL, category, price, price text, price unit, struck price and its text, badges, members-only flag and tier, colors available and swatches (variant ID, name, color, members-only flag)';
-const GRID =
-	"the store, country, language, currency, sort and the sort the site reports it used, page, page size, total (the site's own count), has more, count, the filters and price band sent, the facets (the site's own filters such as ball feel, flight and spin, family, color, category and price band, each with options carrying value, name, the site's own count, selected flag and, for the price band, its lowest and highest price; send a facet's ID and option values back in Filters exactly as given), the sorts and notes";
-const PRODUCT =
-	"price, price text, price unit, struck price and its text, availability (in stock or out of stock), the site's own availability words, the shipping estimate as written, badges, promotions (text, details), members-only flag and tier, subscription flag, options (attribute, label, the selected value and its name, and every value with its name, selected and selectable flags, note and members-only flag), play numbers (value, available flag, note) and custom options (ID, label and every value with its name, selected flag, brand, upcharge and upcharge text)";
-const NO_MORE = 'Titleist shows no unit counts; no reviews, store stock or images are returned.';
-const GRID_TIME = 'Usually 1 to 10 seconds.';
-const PAGE_TIME = 'Usually 1 to 12 seconds.';
-const CALL_TIME = 'Usually 1 to 6 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_OBJECT =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -119,42 +102,42 @@ export const titleistOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a titleist category',
-				description: `One category page by path (such as /golf-balls/ or /golf-clubs/golf-drivers/, as breadcrumbs link it) or link, 24 items a page: ${GRID}, with the path and URL, and the items (${ROW}). Sorts on every store: featured, best sellers, newest (not on the Japanese store) and price. ${MARKETS} ${PRICES} A path the store does not have is a charged 404. ${GRID_TIME} ${SITE} ${CREDITS}`,
+				description: 'One category page by path or link, 24 items a page',
 				routing: request('/api/v1/titleist/category'),
 			},
 			{
 				name: 'Get Fitters',
 				value: 'fitters',
 				action: 'Get titleist fitters',
-				description: `Club fitting centers, fitting partners, fitting events and, when asked, retail partners near a ZIP or postal code, or a city and state, as the Titleist fitter locator lists them: the store, country, language, currency, location, radius, distance unit, types, sort, total, count, the locator's own counts per type, and each place (ID, business name, address with street, city, region, postal code and country, distance, latitude, longitude, the site's own flags, fitting features, location attributes, rating, the business's website and booking page where the locator lists them, event count and event dates as written) and notes. Distances are in miles in the US and the UK and in km in Canada. Contacts are never returned: no phone, e-mail or contact name. Offered for the United States, Canada and the United Kingdom only (the German, Japanese and Korean stores have no locator). ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'Club fitting centers',
 				routing: request('/api/v1/titleist/fitters'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a titleist product',
-				description: `One product by ID or link as its page gives it: the store, country, language, currency, requested, product ID of the variant shown, master ID, SKU, name, currency, ${PRODUCT}, URL, category, breadcrumbs (name, URL), the product family (product ID, name, URL, selected flag), the design-your-own page where the site offers one and notes. For clubs, the custom options are the build choices (hand, loft, shaft maker, shaft model) with the upcharge the site shows for each, such as 375 and (+$375), returned as shown and never added into a price. For another variant, use Get Variant. ${NO_MORE} ${MARKETS} ${PRICES} A product the store does not offer is a charged 404. ${PAGE_TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/titleist/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get titleist search suggestions',
-				description: `What the search box suggests for the words typed so far: the store, country, language, currency, query, count, its top products (product ID, name, URL and the price text it shows; no price figure, since the box does not mark members-only items), the term lists it shows (heading, terms) and notes. Send a product ID to Get Product. ${MARKETS} ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'What the search box suggests for the words typed so far',
 				routing: request('/api/v1/titleist/suggestions'),
 			},
 			{
 				name: 'Get Variant',
 				value: 'variant',
 				action: 'Get a titleist variant',
-				description: `One variant of a product, by variant ID or by master ID with options, as its page shows it when that color, size, hand or play number is picked: the store, country, language, currency, requested, its own product ID, master ID, SKU, name, currency, ${PRODUCT} and notes. The price is the variant's own (a play number can cost more than the standard one). ${NO_MORE} ${MARKETS} ${PRICES} A selection the store does not offer is a charged 404. ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'One variant of a product by variant or master ID',
 				routing: request('/api/v1/titleist/variant'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search titleist products',
-				description: `The product results of the site's search box for the words typed, 12 items a page: ${GRID}, with the query, the items (${ROW}), the categories it links (name, URL) and, when the site sends the search to one of its own pages without products, an empty list with that page as the redirect URL. Sorts are offered on search in Canada, the UK and Germany only. A tile shows one price per product: Get Product and Get Variant give each variant's own price and availability. ${MARKETS} ${PRICES} ${GRID_TIME} ${SITE} ${CREDITS}`,
+				description: "The product results of the site's search box for the words typed, 12 items a page",
 				routing: request('/api/v1/titleist/search'),
 			},
 		],

@@ -14,19 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'CarGurus (cargurus.com, the car marketplace run by CarGurus, Inc., in the US, Canada and the UK)';
-const NAME = 'CarGurus';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit, also when a make or model name is resolved with a first page (credits_used says what was charged)`;
-const DEAL =
-	"deal_rating (GREAT_PRICE, GOOD_PRICE, FAIR_PRICE, POOR_PRICE, OVERPRICED, OUTLIER, NA) with deal_rating_label and deal_score, and expected_price with expected_price_difference (expected minus asking), are CarGurus' own price analysis as CarGurus labels it.";
-const PRIVATE =
-	"No VINs, stock numbers or private-seller details are returned; dealer names, addresses, phones and ratings are CarGurus' public dealer details. Reviews carry no reviewer names.";
-const TILE =
-	'listings with listing_id, title, name, year, make, make_id, model, model_id, trim, trim_id, body_type, condition, price (null when the listing shows no price), price_text, currency, original_price, msrp, price_with_fees, expected_price, expected_price_difference, deal_rating, deal_rating_label, deal_score, price_drop, days_on_market, mileage, mileage_unit, colours, transmission, drivetrain, engine, fuel_type, mpg, doors, options, highlights, safety_rating, ulez_compliant (uk), photo, placement, sponsored, distance, seller_type, dealer (dealer_id, name, city, region, postal code, phone, franchise, rating, URL) and URL';
-const NO_DETAIL =
-	'There is no listing detail operation: each listing already carries the price, expected price, deal rating, mileage, options and specs.';
 const MARKETS =
 	"Data comes in the market's language and currency: us (cargurus.com, USD, miles), us-es (its Spanish pages), ca (cargurus.ca, CAD, km), ca-fr (its French pages), uk (cargurus.co.uk, GBP, miles).";
 const IS_URL = '/^https?:/i.test(String($value).trim())';
@@ -76,7 +63,7 @@ const distanceField = (name: string, description: string): INodeProperties => ({
 	},
 });
 const DISTANCE =
-	'Radius around the ZIP / postal code, as the site offers it: us / uk 10, 25, 50, 75, 100, 150, 200, 500 miles; ca 25, 50, 75, 100, 250, 500 km; or nationwide. Another value is a 400, not charged.';
+	'Radius around the ZIP / postal code, as the site offers it: us / uk 10, 25, 50, 75, 100, 150, 200, 500 miles; ca 25, 50, 75, 100, 250, 500 km; or nationwide. Another value is a 400.';
 
 const zipField = (name: string, operation: string): INodeProperties => ({
 	displayName: 'ZIP or Postal Code',
@@ -88,7 +75,7 @@ const zipField = (name: string, operation: string): INodeProperties => ({
 	displayOptions: show([operation]),
 	routing: { request: { body: { zip: '={{ String($value).trim() }}' } } },
 	description:
-		'Where to search around: a 5-digit US ZIP code (us, us-es), a Canadian postal code (ca, ca-fr, e.g. M5V 2T6) or a UK postcode (uk, e.g. M1 1AE). A malformed code answers 400, not charged.',
+		'Where to search around: a 5-digit US ZIP code (us, us-es), a Canadian postal code (ca, ca-fr, e.g. M5V 2T6) or a UK postcode (uk, e.g. M1 1AE). A malformed code answers 400.',
 });
 
 const text = (displayName: string, name: string, field: string, placeholder: string, description: string): INodeProperties => ({
@@ -104,7 +91,7 @@ const text = (displayName: string, name: string, field: string, placeholder: str
 const MAKE =
 	'A make as CarGurus names it (Toyota, Ford, Mercedes-Benz) or its make_id (m7, from Get Makes). IDs differ per site (Ford is m2 on the US and Canadian sites, m273 on the UK site): names resolve to the market\'s ID.';
 const MODEL =
-	"A model as CarGurus names it (RAV4, F-150) or its model_id (d306, from Get Models). Needs Make. A model name is resolved from the make's models on a first CarGurus page (same 1 credit).";
+	"A model as CarGurus names it (RAV4, F-150) or its model_id (d306, from Get Models). Needs Make. A model name is resolved from the make's models on a first CarGurus page.";
 
 const numberField = (displayName: string, name: string, field: string, description: string, maxValue?: number): INodeProperties => ({
 	displayName,
@@ -247,56 +234,56 @@ export const cargurusOperations: INodeProperties[] = [
 				name: 'Find Dealers',
 				value: 'dealers',
 				action: 'Find cargurus dealers',
-				description: `The dealers with listings around a US ZIP code on ${FIRST}, optionally for one make / model: count, total_listings and dealers with dealer_id (what Get Dealer takes), name, rating, distance, city, region, listing_count and URL (up to 150, as CarGurus' own dealer filter lists them). US site only (us, us-es): the Canadian and UK search pages carry no dealer list. Captured 2026-11-26: around 10001 (New York, NY, 25 miles) 150 dealers listed with 50252 listings in all. ${ONE}.`,
+				description: 'Dealers with listings around a US ZIP code (US only)',
 				routing: request('/api/v1/cargurus/dealers'),
 			},
 			{
 				name: 'Get Dealer',
 				value: 'dealer',
 				action: 'Get a cargurus dealer',
-				description: `One dealer on ${FIRST} by dealer ID or link: the dealer (address, sales and service phones, website, 7 days of hours, rating, review_count, social), the reviews CarGurus embeds in the page (rating, date, content, purchase status, dealer response; CarGurus has no review paging, sort or star filter; no reviewer names), the dealer's inventory paged, sorted and filtered like Search Listings, and nearby_dealers. Captured 2026-11-26: dealer 316651 in Rockville Centre, NY with 410 listings. An unknown dealer is a charged not-found. ${DEAL} ${ONE}.`,
+				description: 'One dealer on CarGurus by dealer ID or link',
 				routing: request('/api/v1/cargurus/dealer'),
 			},
 			{
 				name: 'Get Expert Reviews',
 				value: 'expert-reviews',
 				action: 'Get cargurus expert reviews',
-				description: `CarGurus' expert (editorial) car reviews on ${FIRST}, 24 a page: total, page_count, has_more and reviews with title, vehicle, rating, updated_at, summary, image, author (CarGurus editors), research_id (what Get Research Page takes) and URL. Markets us, ca, uk. Captured 2026-11-26: 1683 reviews on the US site, 995 on the Canadian, 781 on the UK. ${ONE}.`,
+				description: "CarGurus' expert car reviews, 24 a page",
 				routing: request('/api/v1/cargurus/expert-reviews', true),
 			},
 			{
 				name: 'Get Makes',
 				value: 'makes',
 				action: 'Get cargurus makes',
-				description: `Every make the market's site of ${FIRST} lists in its search: count and makes with make_id, name and popular. IDs are per site (the UK site's differ). Captured 2026-11-26: 119 makes on the US site, 67 on the Canadian, 101 on the UK. ${ONE}.`,
+				description: "Every make the market's site of CarGurus lists in its search",
 				routing: request('/api/v1/cargurus/makes', true),
 			},
 			{
 				name: 'Get Models',
 				value: 'models',
 				action: 'Get cargurus models',
-				description: `The models of one make on ${FIRST} with ${NAME}' listing counts nationwide (or around a ZIP / postal code): make (ID, name), location, count and models with model_id, name, count and popular. Captured 2026-11-26: Toyota (m7) with 73 models on the US site. An unknown make ID is a charged not-found. ${ONE}.`,
+				description: "One make's models on CarGurus with nationwide listing counts",
 				routing: request('/api/v1/cargurus/models'),
 			},
 			{
 				name: 'Get Price Trends',
 				value: 'price-trends',
 				action: 'Get cargurus price trends',
-				description: `CarGurus' used-car price trends on ${FIRST}, for the market (the CarGurus Index, makes, body styles, market movers), a make or a model: groups (index, makes, models, model_years, body_styles) with average_price, average_price_with_fees and the change against 30, 90 and 365 days ago, series of CarGurus' daily averages, market_movers, faqs (CarGurus' text) and date_range. Markets us, ca, uk. Captured 2026-11-26: the US CarGurus Index stood at 28289 USD (28732 with fees), -1.21% against 30 days earlier. ${ONE}.`,
+				description: "CarGurus' used-car price trends for the market, a make or a model",
 				routing: request('/api/v1/cargurus/price-trends', true),
 			},
 			{
 				name: 'Get Research Page',
 				value: 'research',
 				action: 'Get a cargurus research page',
-				description: `A model-year research page on ${FIRST} (US site), by research ID / link, or by year with make and model: trims (MSRP, engine, horsepower, drivetrain, fuel economy, seating, cargo space), pricing (original MSRP range, average listing price today, a month and a year ago, the CarGurus Index), price_series, the CarGurus test-drive review (scores, pros, cons) and owner_reviews (average rating, counts by rating, CarGurus' own summary as given, reviews without reviewer names). Captured 2026-11-26: the 2022 Toyota 4Runner (c31935), average listing 38579 USD today against 40019 a year earlier. An unknown ID is a charged not-found. ${ONE}.`,
+				description: 'One CarGurus model-year research page by ID, link or year (US only)',
 				routing: request('/api/v1/cargurus/research', true),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search cargurus listings',
-				description: `Search the car listings of ${FIRST} around a ZIP / postal code / postcode with a radius, by make, model and trim (names or IDs), sorted by any of CarGurus' 11 sorts and filtered by year, price, mileage, drivetrain, colour, body type, condition, seller type, CarGurus deal rating, fuel, transmission, single owner, no accidents and recent price drops, 24 tiles a page up to page 500: location (resolved place, distance), applied_filters, total, page_count, has_more, ${TILE}, trims (with a model) and, with Include Facets, facets. Sponsored placements are inserted by CarGurus out of the requested order and flagged. ${DEAL} Captured 2026-11-26: Toyota RAV4 around 10001 resolved to New York, NY with 1107 listings; a 2024 RAV4 LE AWD at 27000 USD against an expected 27763 was rated Good Deal. ${PRIVATE} ${NO_DETAIL} ${MARKETS} ${ONE}.`,
+				description: 'Search the car listings of CarGurus around a ZIP / postal code / postcode',
 				routing: request('/api/v1/cargurus/search'),
 			},
 		],
@@ -381,7 +368,7 @@ export const cargurusFields: INodeProperties[] = [
 		options: sorted([
 			...listingOptions('cargurusSearch'),
 			distanceField('cargurusSearchDistance', DISTANCE),
-			flag('Include Facets', 'cargurusSearchIncludeFacets', 'include_facets', "Whether to also return CarGurus' filters with counts for this search (still 1 credit)"),
+			flag('Include Facets', 'cargurusSearchIncludeFacets', 'include_facets', "Whether to also return CarGurus' filters with counts for this search"),
 		]),
 	},
 	{

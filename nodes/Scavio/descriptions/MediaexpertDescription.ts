@@ -13,15 +13,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const PRICES =
-	"Prices are numbers in PLN: price, old_price (Media Expert's struck-through price), omnibus_lowest_30d (the lowest price of the last 30 days that Media Expert shows next to a promotion, under the EU Omnibus Directive), code_price (price with a discount code, the code, valid_from and valid_to), discount_shown (Media Expert's own figure) and discount_percent (computed by Scavio). Names and labels are in Polish, as Media Expert writes them. No price history: schedule a workflow to track changes.";
-const ITEM =
-	'items with product_id, offer_id, sku, EAN, name, brand, URL, price, old_price, omnibus_lowest_30d, code_price, discount_percent, discount_shown, availability, rating, review_count, seller (name, slug, marketplace: true for third-party marketplace sellers), in_store, energy_class, category and labels';
-const LIST =
-	'plus total (Media Expert stops counting at 5,000: total_capped), total_pages (up to 100), has_more, count and facets (each value carries the filter to send back in Filters).';
-const LIST_CREDITS = 'Costs 1 credit unsorted, 3 credits with a sort or when Media Expert loads the list lazily (one more lookup for the rest of the page).';
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
-
 const pageOption: INodeProperties = {
 	displayName: 'Page',
 	name: 'mePage',
@@ -100,91 +91,91 @@ export const mediaexpertOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get media expert brand products',
-				description: `One brand's products (brands[].slug), optionally inside a category path, with filters, sorts and paging: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${LIST_CREDITS}`,
+				description: "One brand's products, optionally inside a category path",
 				routing: request('/api/v1/mediaexpert/brand'),
 			},
 			{
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get media expert brands',
-				description: `Media Expert's brand directory (about 16,000 brands), by name or first letter: total_brands, matches, featured and brands (brand_id, name, slug for Get Brand Products, URL). ${CHARGE} Costs 1 credit.`,
+				description: "Media Expert's brand directory",
 				routing: request('/api/v1/mediaexpert/brands', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get media expert categories',
-				description: `Media Expert's category tree (24 departments, about 5,000 categories) or one category's subtree: category_id, name, path (for Get Category Products), URL, product_count, child_count and children. ${CHARGE} Costs 2 credits.`,
+				description: "Media Expert's category tree or one category's subtree",
 				routing: request('/api/v1/mediaexpert/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get media expert category products',
-				description: `One category's products by path, with filters, sorts and paging (a parent category answers kind subcategories with product counts): ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${LIST_CREDITS}`,
+				description: "One category's products by path, with filters, sorts and paging",
 				routing: request('/api/v1/mediaexpert/category'),
 			},
 			{
 				name: 'Get Marketplace Seller',
 				value: 'seller',
 				action: 'Get a media expert marketplace seller',
-				description: `A marketplace seller on Media Expert (third-party sellers next to Media Expert's own stock): seller (name, slug, URL, rating with recommended percent, min_shipping_price, delivery_info, categories) and its offers: ${ITEM}, ${LIST} ${PRICES} ${CHARGE} ${LIST_CREDITS}`,
+				description: 'A marketplace seller on Media Expert',
 				routing: request('/api/v1/mediaexpert/seller'),
 			},
 			{
 				name: 'Get Outlet',
 				value: 'outlet',
 				action: 'Get media expert outlet',
-				description: `Media Expert's outlet (ex-display, returned and end-of-line items at outlet prices): without a group path, the outlet's groups with product counts; with one, its subgroups or products (${ITEM}, ${LIST}). old_price is the price before the outlet price. ${PRICES} ${CHARGE} ${LIST_CREDITS}`,
+				description: "Media Expert's outlet products",
 				routing: request('/api/v1/mediaexpert/outlet', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a media expert product',
-				description: `One product by product ID or link: the list item fields plus EANs, description, images, key attributes, specifications, variants, delivery (delivery, store pickup and parcel locker labels as Media Expert words them, collect_in_1h, min_shipping_price), installments (the instalment line Media Expert shows), seller with rating, preorder, renewed, first_listed_at, rating_summary, breadcrumbs and related products. A product Media Expert no longer lists is a charged 404. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One product by product ID or link',
 				routing: request('/api/v1/mediaexpert/product'),
 			},
 			{
 				name: 'Get Promotions',
 				value: 'promotions',
 				action: 'Get media expert promotions',
-				description: `Media Expert promotion lists, Black Weeks included: without a list, the lists its promotions page links (list, list_id, name, URL, black_weeks). With a list, that list's products (${ITEM}, ${LIST}) ${PRICES} ${CHARGE} Costs 1 credit for the lists; a list's products cost 1 credit unsorted, 3 with a sort or a lazily loaded list.`,
+				description: 'Media Expert promotion lists, Black Weeks included',
 				routing: request('/api/v1/mediaexpert/promotions', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get media expert reviews',
-				description: `Media Expert's own reviews of one product by SKU (items[].sku), product ID or link, up to 100 per page with every review reachable, six sorts, a star range and a verified-purchase filter: total (none with a star range), average_rating, recommendations, verified_purchases, features and reviews (rating, title, text, created_at, verified_purchase, incentivized: the review came from a Media Expert promotional campaign, feature ratings, helpful counts). Review text is in Polish. No reviewer identity. Marketplace offers have no Media Expert reviews (charged 404). ${CHARGE} Costs 1 credit.`,
+				description: "Media Expert's own reviews of one product",
 				routing: request('/api/v1/mediaexpert/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get media expert search suggestions',
-				description: `Media Expert's search suggestions for a partial query: phrase, searches (Media Expert's count of how often shoppers searched it), average_results, plus matching categories. ${CHARGE} Costs 1 credit.`,
+				description: "Media Expert's search suggestions for a partial query",
 				routing: request('/api/v1/mediaexpert/suggestions'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get media expert store stock',
-				description: `One product's stock indicator at the Media Expert stores nearest a Polish city, town or postcode (up to 40, nearest first; small towns list the nearest stores and pickup points): count, in_stock_count, collect_in_1h_count and stores (name, type store or pickup_point, address, phone, distance_km, hours, stock_level, in_stock, collect_in_1h: Media Expert's "Odbierz za godzinę", order_to_store_day when it is not on the shelf, availability_label). stock_level is Media Expert's stock indicator, a bucket (seen: 0, 2, 9, 20), not a unit count. Send items[].product_id, not the offer ID (refused before anything is charged); an unknown product ID is a charged 404; a marketplace item is never stocked in stores (a charged 400). ${CHARGE} Costs 2 credits.`,
+				description: "One product's stock indicator at the Media Expert stores nearest a Polish city",
 				routing: request('/api/v1/mediaexpert/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get media expert stores',
-				description: `Every Media Expert store (about 640) or the stores of one city (address, coordinates, hours, closed_today, next_open_day, services such as the ME Box parcel locker), or one store's page by its reference (stores[].store) with phone, events and alerts. No stock: use Get Store Stock. ${CHARGE} Costs 1 credit.`,
+				description: 'Every Media Expert store or the stores of one city',
 				routing: request('/api/v1/mediaexpert/stores', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search media expert products',
-				description: `Search Media Expert for prices, old prices, the Omnibus 30-day low and code prices, 30 per page by default (up to 50), up to page 100: ${ITEM}, ${LIST} Many single words are answered with a category page (redirected_to). Not available: a price filter, Q&A (Media Expert has none), leaflets, price history, unit counts, checkout prices, other countries or languages. ${PRICES} ${CHARGE} Costs 3 credits for a search page (Media Expert loads search lists lazily), 1 credit when Media Expert answers with a full category page.`,
+				description: 'Search Media Expert by keyword',
 				routing: request('/api/v1/mediaexpert/search'),
 			},
 		],

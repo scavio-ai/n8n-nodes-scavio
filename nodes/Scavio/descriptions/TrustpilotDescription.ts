@@ -59,7 +59,7 @@ export const trustpilotOperations: INodeProperties[] = [
 				value: 'business',
 				action: 'Get a trustpilot business profile',
 				description:
-					'A Trustpilot business profile by domain or Trustpilot URL: TrustScore, rating distribution, review languages, categories, contact details, claimed and verification status, reply rate and days to reply on negative reviews, consumer alerts, the AI review summary and topics (when Trustpilot has them for the chosen language), similar businesses and the 20 newest reviews. Costs 2 credits.',
+					'A Trustpilot business profile by domain or Trustpilot URL',
 				routing: { request: { method: 'POST', url: '/api/v1/trustpilot/business' } },
 			},
 			{
@@ -67,7 +67,7 @@ export const trustpilotOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get trustpilot categories',
 				description:
-					'The full Trustpilot category tree (22 top-level categories and their subcategories), or the categories matching a name. Every category ID works with Get Category Businesses. Costs 2 credits.',
+					'The full Trustpilot category tree, or the categories matching a name',
 				routing: { request: { method: 'POST', url: '/api/v1/trustpilot/categories' } },
 			},
 			{
@@ -75,7 +75,7 @@ export const trustpilotOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get trustpilot category businesses',
 				description:
-					'Businesses ranked in a Trustpilot category for one country, 20 per page, with TrustScore, review count, location, website, email and phone. Sort by relevance, review count or latest review, set a minimum TrustScore, or keep claimed profiles only. Costs 2 credits.',
+					'Businesses ranked in a Trustpilot category for one country, 20 per page',
 				routing: { request: { method: 'POST', url: '/api/v1/trustpilot/category' } },
 			},
 			{
@@ -83,7 +83,7 @@ export const trustpilotOperations: INodeProperties[] = [
 				value: 'review',
 				action: 'Get a trustpilot review',
 				description:
-					"One Trustpilot review by ID: rating, title, full text, dates, verification, the reviewer's public profile summary, the business reply and the business it is about. Costs 2 credits.",
+					'One Trustpilot review by ID',
 				routing: { request: { method: 'POST', url: '/api/v1/trustpilot/review' } },
 			},
 			{
@@ -91,7 +91,7 @@ export const trustpilotOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get trustpilot reviews',
 				description:
-					'One page of 20 Trustpilot reviews for a business, filtered by stars, language, date range, topics, text search, verified only and with replies, sorted by recency or relevance. Returns the filtered total, so a date range doubles as review velocity. Up to 10 pages (200 reviews) per filter combination; slice by stars, language, date range, topics or text search to reach more. Costs 2 credits.',
+					'One page of 20 Trustpilot reviews for a business',
 				routing: { request: { method: 'POST', url: '/api/v1/trustpilot/reviews' } },
 			},
 			{
@@ -99,7 +99,7 @@ export const trustpilotOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search trustpilot businesses',
 				description:
-					'Search Trustpilot businesses by keyword in one country, up to 100 per page: name, domain, TrustScore, stars, review count, categories, website and address, plus email and phone when the business published them. Costs 2 credits.',
+					'Search Trustpilot businesses by keyword in one country, up to 100 per page',
 				routing: { request: { method: 'POST', url: '/api/v1/trustpilot/search' } },
 			},
 		],

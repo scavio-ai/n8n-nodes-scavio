@@ -20,21 +20,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 30000, body: {} },
 });
 
-const SITE =
-	'OnBuy, a UK online marketplace where business sellers list their products. Scavio is not affiliated with OnBuy.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Storefronts: the United Kingdom in GBP (default) and Ireland in EUR, with its own listings. A link on /gb/ or /ie/ sets the storefront by itself.';
-const PRICES =
-	"Prices are as shown on onbuy.com: the was price and saving label are the site's own, returned where the site shows them. Savings are never computed.";
-const TIME = 'Usually 1 to 5 seconds; allow up to 30 seconds.';
-const ITEM =
-	"product ID, listing ID, OnBuy product code, name, brand, link, image, price, was price and saving label as shown, condition, delivery label, free delivery flag and delivery price, stars, the site's badges (e.g. Hot), whether it has options, and the category path with its IDs";
-const LISTING_RETURNS = `Returns the store, country, currency, site, the query, category or brand sent, the listing name and breadcrumb, link, page, products per page, sort, the filters sent, total, total label, page count, count, whether there is a next page, the products (${ITEM}), the site's filters with their counts (each with the request field its values go in), the site's price span for the listing and notes.`;
-const LISTING_LIMITS =
-	'Up to 60 products a page and at most 10 pages. The total is the site\'s own figure where it shows an exact one; where the site shows "600+", the total is empty and the total label carries the text as shown: that is the most the site lists for one request, not a count of matching products. Send a product\'s link or ID to Get Product for every seller\'s offer.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const LIST =
 	'={{ (() => { const a = String($value ?? "").split(/[\\s,|]+/).map((s) => s.trim()).filter(Boolean); return a.length ? a : undefined; })() }}';
@@ -190,28 +175,28 @@ export const onbuyOperations: INodeProperties[] = [
 				name: 'Get Brand',
 				value: 'brand',
 				action: 'Get an onbuy brand page',
-				description: `One brand's page on OnBuy (e.g. Sony, LEGO, Russell Hobbs) by its page name or link: the products the brand page shows, in the site's own order or sorted by price, optionally narrowed by the site's own filters (category, condition, price, stars, delivery time, Hot and features such as colour), with the brand's name and ID. ${LISTING_RETURNS} ${LISTING_LIMITS} An unknown brand page is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "One brand's page on OnBuy by its page name or link",
 				routing: request('/api/v1/onbuy/brand'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an onbuy category',
-				description: `One OnBuy category (e.g. Kettles, Headphones, Toy Building Sets) by its name, ID or link: the products the category page shows, in the site's own order or sorted by price, optionally narrowed by the site's own filters (brand, condition, price, stars, delivery time, Hot and features such as colour), with the category name and breadcrumb. ${LISTING_RETURNS} ${LISTING_LIMITS} An unknown category is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One OnBuy category by its name, ID or link',
 				routing: request('/api/v1/onbuy/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an onbuy product',
-				description: `One OnBuy product by its link or ID, for new (default) or refurbished. Returns the store, country, currency, site, product ID, OnBuy product code, name, link, brand and brand page, image, GTIN, MPN, category path and breadcrumb, the buy box (condition, stock label, availability, price, was price and saving label as shown, delivery label and price, the delivery line, returns, cashback label, the selling store with its orders figure and stars), the condition tabs with their "from" prices, the number of sellers, every seller the site lists for the condition (the store, its stars and reviews figure as shown, dispatch country, condition notes, warranty, returns, price, delivery charge, estimated delivery, total and the site's Recommended tag), the option selectors, the rating with its count and breakdown by stars, features, details, tags and notes. Sellers are business stores; store names that read like a person's name are withheld. Review texts are not returned. An unknown product is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One OnBuy product by its link or ID, for new or refurbished',
 				routing: request('/api/v1/onbuy/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search onbuy products',
-				description: `One page of OnBuy search results for keywords, in the site's own order or sorted by price, optionally narrowed by the site's own filters (brand, category, condition, price, stars, delivery time, Hot and features such as colour or material). ${LISTING_RETURNS} ${LISTING_LIMITS} A search that matches nothing with the chosen filters is an empty page (charged). ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of OnBuy search results for keywords',
 				routing: request('/api/v1/onbuy/search'),
 			},
 		],

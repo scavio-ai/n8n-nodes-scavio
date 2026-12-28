@@ -18,16 +18,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Dell's own online store. Scavio is not affiliated with Dell, XPS or Alienware.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Markets: United States (default, USD), Canada (CAD), United Kingdom (GBP), Germany (EUR, German store), France (EUR, French store), Australia (AUD) and Japan (JPY, Japanese store), each in its own currency and language.';
-const PRICES =
-	"Prices are as shown by Dell: the price asked now and, when Dell shows one, the struck-through compare price with Dell's own label for it (Estimated Value in the US store) and the saving Dell shows. Savings are never computed. The price is empty when Dell shows no price for an item (some business systems); tax wording is as Dell shows it.";
-const TIME = 'Usually 4 to 15 seconds; allow up to 60 seconds.';
-const ITEM =
-	"ID, name, link, model code, image, price, compare price, Dell's label for it, savings, savings percent, price excluding tax, tax note, availability (available or out of stock as Dell marks it), deal flag, rating, review count, key specs, promo text as shown";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const dellOperations: INodeProperties[] = [
@@ -42,21 +32,21 @@ export const dellOperations: INodeProperties[] = [
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get dell store deals',
-				description: `The items of one of Dell's own deals pages in the US store, in Dell's order, up to 36: the deals home or laptop, desktop, gaming PC, monitor, PC accessory or business deals. Returns the store, country, currency, category, page title, Dell's total for the page (it can be higher than the items listed), count, the items (${ITEM}) and notes. Send an item's link to Get Product. US store only (USD); use Search Products in other countries. ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "The items of one of Dell's own deals pages in the US store, in Dell's order, up to 36",
 				routing: request('/api/v1/dell/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a dell store product',
-				description: `One Dell product page by its link (an item's link from Search Products or Get Deals; the market is read from the link). A computer page is one configuration: the configurations the page shows with their price, compare price, savings, deal flag, promo text and spec lines, and the number of configurations Dell offers for the model (it can be more than the page shows). An accessory, monitor or other-brand item comes with its GTIN and manufacturer part number. Both with the store, country, currency, ID, kind (system or accessory), name, brand, model, model code, link, category path, price, compare price, Dell's label for it, savings, price excluding tax, availability, Dell's own stock state and hot-deal flag, rating, rating count, review count, the newest reviews the page carries (up to 10: title, text, rating, date and Dell's verified-buyer mark; no reviewer names), tech specs, images and notes. A configuration Dell no longer offers, or an item it does not list, is a charged 404. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Dell product page by its link',
 				routing: request('/api/v1/dell/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search dell store products',
-				description: `One page of Dell's own store search for the words typed: Dell computers, monitors, accessories and the other brands Dell sells, 12 items a page, pages 1 to 50, in Dell's relevance order or by price, narrowed by Dell's own filters. Returns the store, country, currency, query, sort, filters, page, page size, page count, Dell's total, count, no match (true when Dell matches nothing for the words, with no items), the items (${ITEM}; a computer appears once per configuration), every filter of the page with its value counts, the sorts and notes. The total is Dell's figure and can differ from one page to the next. Send an item's link to Get Product. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "One page of Dell's own store search for the words typed",
 				routing: request('/api/v1/dell/search'),
 			},
 		],

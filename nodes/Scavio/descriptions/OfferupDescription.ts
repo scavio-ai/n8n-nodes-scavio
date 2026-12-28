@@ -14,18 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'OfferUp (offerup.com, the US local marketplace for buying and selling used items, cars and trucks)';
-const NAME = 'OfferUp';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const PRIVATE =
-	'Private sellers: no seller names (a dealer or business account\'s name only), usernames, avatars, phone numbers, emails, street addresses, coordinates or VINs are returned; phone numbers, emails and VIN-like codes inside titles and descriptions read "[removed]". Locations are city and state. Prices are asking prices in USD, not sold prices.';
-const FEED =
-	"listings with listing_id (what Get Listing takes), title, price (asking price, USD), call_for_price, city, state, URL, image, firm_price, sponsored (a promoted OfferUp listing), local_pickup and vehicle_miles, plus location (zip, resolved: the area OfferUp named for the ZIP, radius_miles), filters_applied, filters_not_applied (filters OfferUp did not apply to this feed), has_more and count. 44-50 listings a page, no total count; listings carry no posted date or condition (Get Listing does)";
-const NOT_AVAILABLE =
-	'Not available: sold listings or sold prices (OfferUp does not show them publicly), shipping (OfferUp ended nationwide shipping in 2025: listings are local pickup), search suggestions, a total result count, a seller\'s listings past the first 20, messaging or offers.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -40,7 +28,7 @@ const zipField = (name: string, operation: string): INodeProperties => ({
 	displayOptions: show([operation]),
 	routing: { request: { body: { zip: '={{ String($value).trim() }}' } } },
 	description:
-		'A 5-digit US ZIP code: OfferUp lists local items, so results are around this ZIP. An unknown ZIP answers 400, not charged.',
+		'A 5-digit US ZIP code: OfferUp lists local items, so results are around this ZIP. An unknown ZIP answers 400.',
 });
 
 const RADII = [5, 10, 20, 25, 30, 50, 80, 100, 200, 1500];
@@ -176,35 +164,35 @@ export const offerupOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get offerup categories',
-				description: `The category tree of ${FIRST}: 14 top-level categories, 151 in all, each with ID, name, slug, URL and children. Slugs and IDs are what Get Category Listings' Category takes; IDs are what Search Listings' Category ID takes. ${ONE}.`,
+				description: 'The category tree of OfferUp',
 				routing: request('/api/v1/offerup/categories', true),
 			},
 			{
 				name: 'Get Category Listings',
 				value: 'category',
 				action: 'Get offerup category listings',
-				description: `Browse one category of ${FIRST} by slug or ID around a US ZIP, with a radius, sorted (newest by default, distance, price; cars-and-trucks also newest model year and lowest mileage; no best match order) and filtered like Search Listings: the category (ID, name, slug, parent) and ${FEED}. ${PRIVATE} An unknown category is a charged not-found. ${ONE}.`,
+				description: 'Browse one category of OfferUp by slug or ID around a US ZIP',
 				routing: request('/api/v1/offerup/category'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get an offerup listing',
-				description: `One ${NAME} listing by ID or link: price, original_price, firm_price, status, condition (OfferUp's grade), posted_at, updated_at, description, photos, category, attributes, vehicle details (make, model, year, mileage, trim, body, drivetrain, fuel, transmission and more; no VIN), city, state, local_pickup and the seller's public numbers (ID, seller_type, business_name for dealer and business accounts only, rating, rating_count, items_sold, joined, response_time, last_active). Captured 2026-11-25: a dealer's 2021 Toyota Tacoma SR Double Cab in Fort Worth, TX at 27224 USD with 65692 miles. ${PRIVATE} An unknown ID is a charged not-found. ${CHARGE} Costs 1 credit, or 2 when the listing needs a second, costlier fetch (credits_used says which).`,
+				description: 'One OfferUp listing by ID or link',
 				routing: request('/api/v1/offerup/listing'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get an offerup seller',
-				description: `A seller's public profile on ${FIRST} by seller ID (the seller ID Get Listing returns): seller_type, business_name (dealer and business accounts only), rating, rating_count, rating_attributes, items_sold, items_purchased, followers, joined, city, state, response_time, last_active, verified_badges, website and opening hours (dealer and business accounts only), and the first 20 listings the profile shows. ${PRIVATE} An unknown ID is a charged not-found. ${ONE}.`,
+				description: "A seller's public profile on OfferUp by seller ID",
 				routing: request('/api/v1/offerup/seller'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search offerup listings',
-				description: `Search the listings of ${FIRST} by keywords around a US ZIP, with a radius, sorted (best match, newest, distance, price, and for vehicles newest model year and lowest mileage), filtered (asking price, condition, category, and for cars and trucks dealer or private seller, make, model year, mileage) and paged up to page 50: ${FEED}. The same keyword in two ZIPs gives the asking prices in two US metros (captured 2026-11-25: 98101 resolved to Seattle, 60601 to Chicago). ${PRIVATE} ${NOT_AVAILABLE} ${ONE}.`,
+				description: 'Search the listings of OfferUp by keywords around a US ZIP',
 				routing: request('/api/v1/offerup/search'),
 			},
 		],
@@ -238,7 +226,7 @@ export const offerupFields: INodeProperties[] = [
 		displayOptions: show(['category']),
 		routing: { request: { body: { category: '={{ String($value).trim() }}' } } },
 		description:
-			'A category slug (e.g. furniture, cars-and-trucks) or ID (e.g. 2.1) from Get Categories. An unknown slug is a charged not-found.',
+			'A category slug (e.g. furniture, cars-and-trucks) or ID (e.g. 2.1) from Get Categories. An unknown slug is a not-found.',
 	},
 	zipField('offerupCategoryZip', 'category'),
 

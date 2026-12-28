@@ -6,9 +6,6 @@ import { DEFAULT_POLL_SECONDS, DEFAULT_WAIT_SECONDS, MAX_WAIT_SECONDS, waitForJo
 // background job. Each item is billed exactly like the single call when it
 // runs; failed and skipped items, creating, polling and cancelling are free.
 
-const CAPS =
-	'Items per batch: Free 25, PAYG 2,000, Hobby 1,000, Project 2,000, Bootstrap 5,000, Startup and above 10,000';
-
 const show = (operation: string[], extra: Record<string, unknown[]> = {}) => ({
 	show: { resource: ['batch'], operation, ...extra },
 });
@@ -45,14 +42,14 @@ export const batchOperations: INodeProperties[] = [
 				value: 'cancel',
 				action: 'Cancel a batch',
 				description:
-					'Stop a queued or running batch. Items not started are skipped and never billed; running items finish. Returns 409 if the batch already finished. Free.',
+					'Stop a queued or running batch',
 				routing: { request: { method: 'DELETE' } },
 			},
 			{
 				name: 'Create',
 				value: 'create',
 				action: 'Create a batch',
-				description: `Run many calls to any data endpoint as one background job: a list of requests, a matrix (every product at every store), or both. Each item costs what the single call costs; failed items are free. ${CAPS}.`,
+				description: 'Run many calls to any data endpoint as one background job',
 				routing: {
 					request: { method: 'POST', url: '/api/v1/batch' },
 					output: { postReceive: [waitForJob('batch', '/api/v1')] },
@@ -63,14 +60,14 @@ export const batchOperations: INodeProperties[] = [
 				value: 'get',
 				action: 'Get batch status and results',
 				description:
-					'Live progress (succeeded, failed, skipped, queued, running, credits used) and the items in input order with each endpoint\'s full response, paged with next_cursor. Kept 7 days. Free.',
+					'Live progress and the items in input order',
 				routing: { request: { method: 'GET' } },
 			},
 			{
 				name: 'List',
 				value: 'list',
 				action: 'List batches',
-				description: 'Your 50 most recent batches, newest first, without their items. Free.',
+				description: 'Your 50 most recent batches, newest first, without their items',
 				routing: { request: { method: 'GET', url: '/api/v1/batch' } },
 			},
 		],

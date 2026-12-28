@@ -13,16 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 240000;
 const FAST_MS = 120000;
 
-const SITE =
-	"Enjoei (enjoei.com.br, Brazil's second-hand fashion marketplace), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in";
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRIVACY = 'Seller names, avatars and cities are never returned: the seller is its @handle.';
-const LIST =
-	"page, total (Enjoei's count stops at 10000: total_capped), count, has_more, next_cursor (send it back in Cursor for the next page), items (id for Get Product, URL, title, brand, price, original_price before the seller's discount, discount_percent, condition new or used, size, sizes, shipping free and type, department, category, subcategory, image, tags, bundle_allowed, seller_handle for the shop operations), page_size, facets (brands with counts, departments, subcategories, sizes and store kinds, with the slugs the options take) and notes.";
-const FILTERS =
-	'4 sorts; brand, clothing, waist and shoe sizes, a price range in BRL, condition, listing age, store kind and a discount range. Listings cover sellers who ship to all of Brazil. There is no colour filter: put the colour in the query.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -148,63 +138,63 @@ export const enjoeiOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get enjoei categories',
-				description: `The ${SITE} category tree: count, node_count and departments (name, slug, URL, params with the department, category and subcategory Get Category Listings takes, children), three levels deep. Captured 2026-11-27: 5 departments and 190 nodes. ${ONE}`,
+				description: 'The Enjoei category tree',
 				routing: request('/api/v1/enjoei/categories', FAST_MS, true),
 			},
 			{
 				name: 'Get Category Listings',
 				value: 'category',
 				action: 'Get enjoei category listings',
-				description: `One ${SITE} department, category or subcategory by the slugs Get Categories lists, optionally with keywords, sorted and filtered like Search Listings: ${FILTERS} Returns department, category, subcategory, query, sort, filters and ${LIST} A category slug outside its department is refused before anything is charged. ${PRIVACY} Captured 2026-11-27: feminino / feminino-roupas / feminino-roupas-vestidos reached the 10000 cap. ${ONE}`,
+				description: 'One Enjoei department, category or subcategory',
 				routing: request('/api/v1/enjoei/category', SLOW_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an enjoei product',
-				description: `One ${SITE} listing by product ID or link: title, description, status, available, price, list_price, discount_percent, installments_text, promo_text (a new-buyer coupon line when shown), offer (whether the seller accepts offers, with the min and max offer), bundle_allowed, size, sizes, brand (name, slug, verified), condition, weight_kg, hand_delivery, single_piece, photos, category_slug, breadcrumb, seller (ID and handle), price_detail and notes. Shipping cost and type are shown to signed-in buyers only. ${PRIVACY} Not available: shipping quotes by CEP, product comments, coupons. An unknown product is a charged not-found. Captured 2026-11-27: a used FARM one-shoulder dress at 75 BRL (list 90), offers accepted from 45 to 74 BRL. ${ONE}`,
+				description: 'One Enjoei listing by product ID or link',
 				routing: request('/api/v1/enjoei/product', FAST_MS),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get enjoei search suggestions',
-				description: `The ${SITE} search suggestions for what a shopper has typed: query, count and suggestions (text, query, department slug a suggestion narrows to). Captured 2026-11-27: vestido gave 10 suggestions. ${ONE}`,
+				description: 'The Enjoei search suggestions for what a shopper has typed',
 				routing: request('/api/v1/enjoei/suggestions', SLOW_MS),
 			},
 			{
 				name: 'Get Shop',
 				value: 'shop',
 				action: 'Get an enjoei shop',
-				description: `A seller's shop on ${SITE} by handle: handle, seller_id, URL, joined_at, on_vacation, business, badge, counters (listings, sold, likes, followers, following), rating (0 to 5), review_count, recent_deliveries (on_time, delayed, cancelled), average_shipping_time and notes. Names, avatars, header images, cities and the shop's own description are never returned. An unknown handle is a charged not-found. Captured 2026-11-27: utstore, 706 listings, 2008 sold, rated 4.7 from 809 reviews. ${ONE}`,
+				description: "A seller's shop on Enjoei by handle",
 				routing: request('/api/v1/enjoei/shop', FAST_MS),
 			},
 			{
 				name: 'Get Shop Listings',
 				value: 'shop_listings',
 				action: 'Get enjoei shop listings',
-				description: `The listings on sale in one shop on ${SITE} by handle, in the order the shop page shows them, 20 on page 1 and 30 on later pages: handle, seller_id and ${LIST} Next pages: send next_cursor in Cursor. An unknown handle is a charged not-found. ${PRIVACY} Captured 2026-11-27: utstore had 706 listings on sale. ${ONE}`,
+				description: 'The listings on sale in one shop on Enjoei by handle',
 				routing: request('/api/v1/enjoei/shop-listings', SLOW_MS),
 			},
 			{
 				name: 'Get Shop Reviews',
 				value: 'shop_reviews',
 				action: 'Get enjoei shop reviews',
-				description: `Buyer reviews of a shop on ${SITE} by handle or shop ID, all, positive or negative, 20 a page by cursor: handle, seller_id, filter, page_size, count, has_more, next_cursor, items (score 1 to 5, date, text, feedback_tags), summary (score, total, stars, feedbacks) and notes. Reviewer names and photos are never returned. An unknown handle is a charged not-found. Captured 2026-11-27: utstore scored 4.7 from 809 reviews. ${ONE}`,
+				description: 'Buyer reviews of a shop on Enjoei by handle or shop ID, all, positive or negative',
 				routing: request('/api/v1/enjoei/shop-reviews', FAST_MS),
 			},
 			{
 				name: 'Get Shop Sold Listings',
 				value: 'shop_sold',
 				action: 'Get enjoei shop sold listings',
-				description: `A shop's sold listings on ${SITE} by handle and page: handle, page, page_size (40), total, total_pages, has_more, count, items (ID, URL, title, the listed price, currency, image, status) and notes. Enjoei shows no sold date, and at most 50 pages (2,000 sold listings) per shop. An unknown handle is a charged not-found. Captured 2026-11-27: utstore showed 1998 sold listings over 50 pages. ${ONE}`,
+				description: "A shop's sold listings on Enjoei by handle and page",
 				routing: request('/api/v1/enjoei/shop-sold', FAST_MS),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search enjoei listings',
-				description: `${SITE} listing search: ${FILTERS} Returns query, sort, filters and ${LIST} No results is an empty, charged answer. ${PRIVACY} Captured 2026-11-27: vestido farm reached the 10000 cap, the first a used FARM linen midi dress at 199 BRL. ${ONE}`,
+				description: 'Enjoei listing search',
 				routing: request('/api/v1/enjoei/search', SLOW_MS),
 			},
 		],

@@ -27,7 +27,7 @@ export const redditOperations: INodeProperties[] = [
 				value: 'commentReplies',
 				action: 'Get reddit comment replies',
 				description:
-					"Replies to a comment, including replies to replies, by the comment's reply_cursor. 1 credit; nothing found is free.",
+					'Replies to one comment, by its reply_cursor',
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/post/comments/replies" : "/api/v2/reddit/post/comments/replies" }}',
 				),
@@ -36,7 +36,7 @@ export const redditOperations: INodeProperties[] = [
 				name: 'Get Popular',
 				value: 'popular',
 				action: 'Get reddit popular feed',
-				description: 'The site-wide popular feed. 1 credit; nothing found is free.',
+				description: 'The site-wide popular feed',
 				routing: request('/api/v2/reddit/popular'),
 			},
 			{
@@ -44,7 +44,7 @@ export const redditOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get a reddit post',
 				description:
-					'Full details for a single post, by ID, link or share link. 1 credit; nothing found is free.',
+					'Full details for one post by ID, link or share link',
 				routing: request('/api/v2/reddit/post'),
 			},
 			{
@@ -52,7 +52,7 @@ export const redditOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get reddit post comments',
 				description:
-					"Comments on a post, in Reddit's own order. Each comment carries a reply_cursor for its replies. 1 credit; nothing found is free.",
+					"Comments on a post, in Reddit's own order",
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/post/comments" : "/api/v2/reddit/post/comments" }}',
 				),
@@ -61,7 +61,7 @@ export const redditOperations: INodeProperties[] = [
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get reddit search suggestions',
-				description: 'Autocomplete suggestions for a query. 1 credit; nothing found is free.',
+				description: 'Autocomplete suggestions for a query',
 				routing: request('/api/v2/reddit/search/suggestions'),
 			},
 			{
@@ -69,14 +69,14 @@ export const redditOperations: INodeProperties[] = [
 				value: 'subreddit',
 				action: 'Get a reddit subreddit',
 				description:
-					'Metadata for a subreddit: members, weekly visitors, description, type, icon and creation date. 1 credit; nothing found is free.',
+					'Metadata for a subreddit',
 				routing: request('/api/v2/reddit/subreddit'),
 			},
 			{
 				name: 'Get Subreddit Posts',
 				value: 'subredditPosts',
 				action: 'Get reddit subreddit posts',
-				description: "A subreddit's post feed. 1 credit; nothing found is free.",
+				description: "A subreddit's post feed",
 				routing: request(
 					'={{ ["CONTROVERSIAL"].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/subreddit/posts" : "/api/v2/reddit/subreddit/posts" }}',
 				),
@@ -85,14 +85,14 @@ export const redditOperations: INodeProperties[] = [
 				name: 'Get Trending',
 				value: 'trending',
 				action: 'Get reddit trending searches',
-				description: 'Current trending search queries. 1 credit; nothing found is free.',
+				description: 'Current trending search queries',
 				routing: request('/api/v2/reddit/trending'),
 			},
 			{
 				name: 'Get User',
 				value: 'user',
 				action: 'Get a reddit user',
-				description: "A redditor's profile and karma. 1 credit; nothing found is free.",
+				description: "A redditor's profile and karma",
 				routing: request('/api/v2/reddit/user'),
 			},
 			{
@@ -111,7 +111,7 @@ export const redditOperations: INodeProperties[] = [
 				name: 'Get User Posts',
 				value: 'userPosts',
 				action: 'Get reddit user posts',
-				description: "A redditor's submitted posts. 1 credit; nothing found is free.",
+				description: "A redditor's submitted posts",
 				routing: request(
 					'={{ ["CONTROVERSIAL"].includes(String($parameter.additionalOptions?.sort ?? "")) ? "/api/v1/reddit/user/posts" : "/api/v2/reddit/user/posts" }}',
 				),
@@ -121,7 +121,7 @@ export const redditOperations: INodeProperties[] = [
 				value: 'searchComments',
 				action: 'Search reddit comments',
 				description:
-					'Search Reddit comments by keyword. Each result carries the comment text, author, score and date, plus the post and subreddit it was left on. Costs 1 credit.',
+					'Search Reddit comments by keyword',
 				routing: {
 					request: {
 						method: 'POST',
@@ -133,7 +133,7 @@ export const redditOperations: INodeProperties[] = [
 				name: 'Search Posts',
 				value: 'search',
 				action: 'Search reddit posts',
-				description: "Search Reddit posts, with each post's text. 1 credit; nothing found is free.",
+				description: "Search Reddit posts, with each post's text",
 				routing: request('/api/v2/reddit/search'),
 			},
 			{
@@ -141,7 +141,7 @@ export const redditOperations: INodeProperties[] = [
 				value: 'searchSubreddits',
 				action: 'Search subreddits',
 				description:
-					'Find subreddits by keyword, with subscriber counts, descriptions and NSFW flags. Costs 1 credit.',
+					'Find subreddits by keyword, with subscriber counts, descriptions and NSFW flags',
 				routing: {
 					request: {
 						method: 'POST',

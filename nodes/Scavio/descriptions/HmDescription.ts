@@ -18,13 +18,6 @@ const ARTICLE_OPS = ['product', 'production'];
 const ALL_MARKET_OPS = ['search', 'stock', 'category', 'deals', 'newArrivals', 'suggestions', 'production'];
 const LANGUAGE_OPS = ['search', 'product', 'stock', 'category', 'deals', 'newArrivals', 'suggestions'];
 
-const PRICES =
-	"Prices are numbers in the country's currency: price (what a non-member pays now), regular_price, sale_price, member_price (H&M's member price as shown to signed-in members), discount_percent and prior_price (the earlier price H&M shows next to an EU markdown). No price history: schedule a workflow to track changes.";
-const CODES =
-	'Article codes are global: the same 10-digit code in every country, so one code compares a price across countries with one call per country.';
-const ITEM =
-	'items with article_code, product_code, title, URL, the prices, currency, colors, sizes with online stock, in_stock, new_arrival, category (H&M\'s category ID) and image, plus count, total, page, total_pages, facets, on_sale_count and price_range';
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ $value ? String($value).split(",").map(s => s.trim()).filter(Boolean) : undefined }}';
 
 const MARKETS: Array<{ name: string; value: string }> = [
@@ -178,63 +171,63 @@ export const hmOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find H&M stores',
-				description: `H&M stores of a country: store_code, name, status, store_class, address, city, postal_code, lat, lng, phone, opening_hours, opening_hour_exceptions and departments; filtered by city, postal code or a radius around a point. Pass a store_code to Search Products as Store. Every country except Macau. ${CHARGE} Costs 1 credit.`,
+				description: 'H&M stores of a country',
 				routing: request('/api/v1/hm/stores'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get H&M category products',
-				description: `One category grid by H&M's category ID (the same IDs in every country, e.g. ladies_dresses, men_jeans): ${ITEM}. A category returns everything H&M files under that ID, which can be more than the site's curated page. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "One category grid by H&M's category ID",
 				routing: request('/api/v1/hm/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get H&M deals',
-				description: `A department's sale grid (default women): every marked-down item with sale_price, regular_price and discount_percent. Returns ${ITEM}. H&M runs sales in seasons, so the grid may be empty between sales. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "A department's sale grid",
 				routing: request('/api/v1/hm/deals'),
 			},
 			{
 				name: 'Get New Arrivals',
 				value: 'newArrivals',
 				action: 'Get H&M new arrivals',
-				description: `A department's new-arrivals grid (default women). Returns ${ITEM}. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "A department's new-arrivals grid",
 				routing: request('/api/v1/hm/new-arrivals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an H&M product',
-				description: `One article by article code or link: description, composition, materials, care, fit attributes, the prices with price_disclosure, every colourway with its own prices, sizes with online stock and few_left, rating and the latest reviews H&M shows (up to 10, with fit feedback; no full review list). Not served on Macau, Taiwan or the shared EU store. Can take up to about a minute. ${PRICES} ${CODES} ${CHARGE} Costs 2 credits.`,
+				description: 'One article by article code or link',
 				routing: request('/api/v1/hm/product'),
 			},
 			{
 				name: 'Get Production Info',
 				value: 'production',
 				action: 'Get H&M production info',
-				description: `Where an article is made, as H&M publishes it: production_countries and countries (suppliers and factories with name, city and workers range; no street addresses). The same in every country. ${CHARGE} Costs 1 credit.`,
+				description: 'Where an article is made',
 				routing: request('/api/v1/hm/production'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get H&M search suggestions',
-				description: `Search suggestions for what a shopper has typed, in the country's language: suggestions (text, type query or content, URL for content pages). ${CHARGE} Costs 1 credit.`,
+				description: "Search suggestions for what a shopper has typed, in the country's language",
 				routing: request('/api/v1/hm/suggestions'),
 			},
 			{
 				name: 'Get Stock',
 				value: 'stock',
 				action: 'Get H&M online stock',
-				description: `Online stock per size for every colour of a product, by article or product code: colors (article_code, name, sizes with in_stock and few_left), sizes_total and sizes_in_stock. Online stock, not store stock (H&M publishes no per-size store stock). ${CODES} ${CHARGE} Costs 1 credit.`,
+				description: 'Online stock per size for every colour of a product',
 				routing: request('/api/v1/hm/stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search H&M products',
-				description: `Search one country's catalog by keyword or article code: ${ITEM}, plus departments and did_you_mean; sorted and filtered by department, store assortment, colour, size, material, fit, product type and on sale. ${PRICES} ${CODES} ${CHARGE} Costs 1 credit.`,
+				description: "Search one country's catalog by keyword or article code",
 				routing: request('/api/v1/hm/search'),
 			},
 		],

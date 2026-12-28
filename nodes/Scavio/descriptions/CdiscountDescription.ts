@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const cdiscountOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -25,35 +23,35 @@ export const cdiscountOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get cdiscount category products',
 				description:
-					"Cdiscount: One category's products by ID or link, with the same filters as search. , Costs 2 credits.",
+					"One category's products by ID or link, with the same filters as search",
 				routing: request('/api/v1/cdiscount/category', true),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get cdiscount offers',
-				description: `Cdiscount: Every offer on a product from Cdiscount and marketplace sellers, low to high, with delivery options. ${BILL} Costs 5 credits.`,
+				description: 'Every offer on a product from Cdiscount and marketplace sellers, low to high',
 				routing: request('/api/v1/cdiscount/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a cdiscount product',
-				description: `Cdiscount: One product: price and taxes, strike price as shown, seller, shipping, offers summary, specs, rating, five reviews (no names). ${BILL} Costs 2 credits.`,
+				description: 'One Cdiscount product',
 				routing: request('/api/v1/cdiscount/product', true),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a cdiscount seller',
-				description: `Cdiscount: One marketplace seller: rating, sales, legal form, and the shop's listing. ${BILL} Costs 2 credits.`,
+				description: 'One marketplace seller',
 				routing: request('/api/v1/cdiscount/seller', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search cdiscount products',
-				description: `Cdiscount: Search products: price, strike price with Cdiscount's own label, condition, seller, rating, filter counts. ${BILL} Costs 2 credits.`,
+				description: 'Search Cdiscount by keyword',
 				routing: request('/api/v1/cdiscount/search'),
 			},
 		],

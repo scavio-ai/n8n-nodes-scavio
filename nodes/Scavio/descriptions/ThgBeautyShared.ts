@@ -32,27 +32,18 @@ export interface ThgBeautyConfig {
 	/** Resource value and URL segment. */
 	id: 'lookfantastic' | 'cultbeauty';
 	name: string;
-	first: string;
 	/** Markets, the first is the default. */
 	markets: ThgBeautyMarketOption[];
 	/** One sentence on the markets, for the Market description (no final period). */
 	marketsNote: string;
 	filters: ThgBeautyFilterOption[];
-	/** Named filters in prose (brand, skin type, ...). */
-	filtersProse: string;
 	/** Example list paths, in prose. */
 	listExamples: string;
 	listPlaceholder: string;
-	landingSuffix: string;
 	host: string;
-	/** Extra Get Offers sentence (markets without a voucher-codes page), with a trailing space. */
-	offersNote: string;
-	captured: { search: string; product: string; offers: string; brands: string };
 	examples: { query: string; sku: string; suggest: string; letter: string };
 }
 
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 const ALL_OPS = ['search', 'list', 'product', 'suggestions', 'offers', 'brands', 'categories'];
 
@@ -66,17 +57,10 @@ export function thgBeautyDescriptions(cfg: ThgBeautyConfig): {
 	operations: INodeProperties[];
 	fields: INodeProperties[];
 } {
-	const { id, name: N, first: FIRST } = cfg;
+	const { id, name: N } = cfg;
 	const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 		show: { resource: [id], operation, ...extra },
 	});
-	const PRICES = `Prices are ${N}'s for a visitor without an account, in the currency asked (each site and currency has its own price list; nothing converted by Scavio). rrp is ${N}'s RRP as given; discount_percent is computed by Scavio from price and rrp, only when the RRP is above the price. offer is ${N}'s own promotion text, as given. Cart-only code discounts are not included.`;
-	const ITEM =
-		'items with sku (what Get Product takes), name, brand, URL, image, price, rrp, discount_percent, price_from (the lowest variant price when below price), currency, in_stock, rating, review_count, offer (title, description, free_gift, URL), variants_count and options';
-	const LIST = `plus market (market, site, language, currency, shipping_destination), total, total_pages, page, page_size, has_more, filters_applied and, with Include Facets, facets (${N}'s filter counts, whose facet names Other Filters takes).`;
-	const NOT_AVAILABLE =
-		'Not available: full review paging (Get Product returns the 10 latest reviews only), cart or checkout prices, price history, offer start dates.';
-	const FILTERS = `sorted (relevance, popularity, price, name, newest, discount) and filtered (${cfg.filtersProse}, price range, minimum rating, discount range, and any other of the site's filters)`;
 	const base = `/api/v1/${id}`;
 	const defaultMarket = cfg.markets[0].code;
 
@@ -164,7 +148,7 @@ export function thgBeautyDescriptions(cfg: ThgBeautyConfig): {
 				name: `${prefix}IncludeFacets`,
 				type: 'boolean',
 				default: false,
-				description: `Whether to also return ${N}'s filter counts for the results (still 1 credit)`,
+				description: `Whether to also return ${N}'s filter counts for the results`,
 				routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 			},
 		]);
@@ -181,49 +165,49 @@ export function thgBeautyDescriptions(cfg: ThgBeautyConfig): {
 					name: 'Get Brands',
 					value: 'brands',
 					action: `Get ${N.toLowerCase()} brands`,
-					description: `The A-Z brand directory of ${FIRST} for the site asked, or one letter: total_brands and brands with name, path (what Get List Page takes), URL and letter. ${cfg.captured.brands} ${ONE}.`,
+					description: `The A-Z brand directory of ${N}`,
 					routing: request(`${base}/brands`, true),
 				},
 				{
 					name: 'Get Categories',
 					value: 'categories',
 					action: `Get ${N.toLowerCase()} categories`,
-					description: `The category tree of ${FIRST}, as the site navigation shows it, in the site's language: categories with name, path (what Get List Page takes), URL and children. ${ONE}.`,
+					description: `The category tree of ${N}`,
 					routing: request(`${base}/categories`, true),
 				},
 				{
 					name: 'Get List Page',
 					value: 'list',
 					action: `Get a ${N.toLowerCase()} list page`,
-					description: `The products of any ${N} list page by path or link: ${cfg.listExamples}, ${FILTERS}, up to 200 a page: ${ITEM}, ${LIST} An editorial page without a product list is listed through its ${cfg.landingSuffix} page (listed_path). ${PRICES} An unknown path is a charged not-found. ${ONE}.`,
+					description: `Products of any ${N} list page by path or link`,
 					routing: request(`${base}/list`),
 				},
 				{
 					name: 'Get Offers',
 					value: 'offers',
 					action: `Get ${N.toLowerCase()} offers`,
-					description: `The current offers of ${FIRST}, as its voucher-codes page lists them: title, description, code (when the offer text names one), gift, threshold (the spend the text states), ends (${N}'s end time, ISO 8601 UTC), URL and list_path (what Get List Page takes, for the products). ${N} gives no start date. ${cfg.offersNote}${cfg.captured.offers} ${ONE}.`,
+					description: `The current offers of ${N}`,
 					routing: request(`${base}/offers`, true),
 				},
 				{
 					name: 'Get Product',
 					value: 'product',
 					action: `Get a ${N.toLowerCase()} product`,
-					description: `One ${N} product by SKU or link, for the site and currency asked: price, rrp, discount_percent, currency, in_stock, availability_message, barcode (EAN-13 or UPC, as given; null for sets), option_type and option (shade or size), variants (each with its own price, rrp, stock, barcode and loyalty points), subtitle, description, key_benefits, directions, ingredients, at_a_glance, volume, faq, images, offer (the site's promotion banner, as given), loyalty_points, rating, review_count, recent_reviews (the 10 latest: rating, date, text; no reviewer names) and breadcrumbs. Text is in the site's language. ${cfg.captured.product} ${PRICES} An unknown SKU is a charged not-found. ${ONE}.`,
+					description: `One ${N} product by SKU or link`,
 					routing: request(`${base}/product`),
 				},
 				{
 					name: 'Get Suggestions',
 					value: 'suggestions',
 					action: `Get ${N.toLowerCase()} search suggestions`,
-					description: `${FIRST} search-box suggestions for typed text, in the site's language: terms (suggested searches), corrections and up to 5 products with sku, name, URL, price, rrp, discount_percent, rating and review_count. ${ONE}.`,
+					description: `${N}'s search suggestions for a partial query`,
 					routing: request(`${base}/suggestions`),
 				},
 				{
 					name: 'Search Products',
 					value: 'search',
 					action: `Search ${N.toLowerCase()} products`,
-					description: `Search the catalogue of ${FIRST} by keywords (in the site's language) or a ${N} SKU, ${FILTERS}, up to 40 a page: ${ITEM}, ${LIST} A keyword ${N} maps to one of its pages (a brand, a category, many generic terms) returns that page's products, as ${N}'s own search does, with resolved_from (type, path, listed_path, URL, title). ${cfg.captured.search} ${PRICES} ${NOT_AVAILABLE} ${ONE}.`,
+					description: `Search ${N} by keywords or SKU`,
 					routing: request(`${base}/search`),
 				},
 			],

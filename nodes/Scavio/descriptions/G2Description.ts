@@ -13,7 +13,7 @@ export const g2Operations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search g2 products',
 				description:
-					'Search G2, the B2B software review site, and return ranked products with star rating, review count, vendor, categories and logo. Every row carries the product ID and slug that Get Product and Get Reviews take. Costs 5 credits.',
+					'Search G2 for B2B software',
 				routing: { request: { method: 'POST', url: '/api/v1/g2/search' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const g2Operations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a g2 product',
 				description:
-					'Full G2 profile for one product: rating with per-star histogram, vendor, pricing editions with parsed amounts, feature groups, integrations, alternatives, head-to-head comparisons and the AI-derived pros and cons. Carries NO review text at all, G2 loads review bodies in a separate frame, so use Get Reviews for those. Costs 5 credits.',
+					'Full G2 profile for one product',
 				routing: { request: { method: 'POST', url: '/api/v1/g2/product' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const g2Operations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get g2 reviews',
 				description:
-					'A page of G2 reviews with rating, title, likes and dislikes, problems solved, reviewer job title, industry and company size, plus what the profile page has no form of: exact per-star counts, pros and cons with per-theme counts, and company size, role, industry, region and category facets with counts. Fixed at 10 reviews per page. Costs 5 credits.',
+					'A page of G2 reviews',
 				routing: { request: { method: 'POST', url: '/api/v1/g2/reviews' } },
 			},
 		],

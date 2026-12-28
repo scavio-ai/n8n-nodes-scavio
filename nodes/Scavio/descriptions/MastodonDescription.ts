@@ -24,7 +24,7 @@ export const mastodonOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get mastodon profile',
 				description:
-					'Looks up a Mastodon account: display name, full handle, server and profile link. Follower counts and the bio are not included. 1 credit; nothing found and failed calls are free.',
+					'One Mastodon account',
 				routing: request('/api/v1/mastodon/profile'),
 			},
 			{
@@ -32,7 +32,7 @@ export const mastodonOperations: INodeProperties[] = [
 				value: 'timeline',
 				action: 'Get mastodon timeline',
 				description:
-					'The newest public posts a server sees, its own and those of other servers, 20 a page. Some servers, mastodon.social among them, keep this timeline closed and return nothing. 1 credit; nothing found and failed calls are free.',
+					'The newest public posts a server sees, its own and those of other servers, 20 a page',
 				routing: request('/api/v1/mastodon/timeline'),
 			},
 			{
@@ -40,7 +40,7 @@ export const mastodonOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get mastodon trending',
 				description:
-					'Posts trending on a Mastodon server now, up to 20 a page, with like, reblog and reply counts. 1 credit; nothing found and failed calls are free.',
+					'Posts trending on a Mastodon server now, up to 20 a page',
 				routing: request('/api/v1/mastodon/trending'),
 			},
 			{
@@ -48,7 +48,7 @@ export const mastodonOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get mastodon user posts',
 				description:
-					"An account's posts, newest first, 20 a page, with like, reblog and reply counts. Reblogs of other accounts are marked is_reblog and carry no text or counts. 1 credit; nothing found and failed calls are free.",
+					"An account's posts, newest first, 20 a page, with like, reblog and reply counts",
 				routing: request('/api/v1/mastodon/user/posts'),
 			},
 		],

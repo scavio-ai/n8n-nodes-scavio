@@ -15,15 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Victoria's Secret (victoriassecret.com), for Victoria's Secret or PINK.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS = 'United States (default, USD), Canada (CAD) or Germany (EUR).';
-const PRICES =
-	"Prices are as shown by Victoria's Secret in the market's currency: the price it asks now and the original price it shows next to a sale price (empty when it shows only one), with the site's own price text. Savings are never computed. Badges and callouts are the site's own labels and texts as it shows them.";
-const TIME = 'Usually 2 to 10 seconds; allow up to 60 seconds.';
-const ROW =
-	"ID, style ID, color code, name, collection, label, URL, price, original price, price text, original price text, multi-buy text, clearance flag, rating, review count, colors, image and badges";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -71,35 +62,35 @@ export const victoriassecretOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get victoriassecret categories',
-				description: `The brand's main menu on the US store: the store, brand, country, count, categories (name, URL, ID, listing flag, children with their group) and notes. A node with the listing flag has an ID to send to Get Category; the same IDs work for Canada and Germany where the site carries the listing. ${TIME} ${SITE} ${CREDITS}`,
+				description: "The brand's main menu on the US store",
 				routing: request('/api/v1/victoriassecret/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a victoriassecret category',
-				description: `One listing by ID or link, such as push-up bras, new arrivals or sale: the store, brand, country, currency, ID, sort, filters sent, filters the site did not apply, the site's total, its sections (ID, name, total, offset, count, next offset, and up to 100 items each: ${ROW}, plus color, new flag and callouts), the facets (ID, name, options with value, name, available and selected), the seven sorts and notes. More of one section with a Section ID and Offset. ${MARKETS} ${PRICES} A listing the site does not have is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One listing by ID or link, such as push-up bras, new arrivals or sale',
 				routing: request('/api/v1/victoriassecret/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a victoriassecret product',
-				description: `One product by ID or link: the store, country, currency, requested, ID, brand, collection, name, category, class, URL, new, out-of-stock and gift-card flags, the site's own callouts, size labels (e.g. Band and Cup), the featured style and color, the price range, and every style (style ID, name, label, description, fabric) with its colors (code, name, color, title, images, badges) and every size (size, band, cup, variant ID, price, original price, price text, price type, clearance flag, the site's own status and availability, the size's online stock figure as the site's product data carries it, callouts), and notes. Rating and reviews are not on the product (search and category carry rating and review count). Models' names and measurements are never returned. ${MARKETS} ${PRICES} A product the site does not have is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/victoriassecret/product'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get victoriassecret stores',
-				description: `The Victoria's Secret and PINK stores near a US ZIP code, a place or a point, nearest first (up to 15), as the site's own store locator lists them: the query, the point searched from, count, and each store's ID, name, banner, address, published store phone, distance in miles, map point, regular weekly hours (holiday hours not included), what the store carries, its services and URL, and notes. Store stock is not offered. ${TIME} ${CREDITS}`,
+				description: "The Victoria's Secret and PINK stores near a US ZIP code, a place or a point",
 				routing: request('/api/v1/victoriassecret/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search victoriassecret products',
-				description: `What the site finds for the words typed, up to 100 items a page: the store, brand, country, currency, query, sort, filters sent, filters the site did not apply, the site's total, count, next page token, has more, the items (${ROW}), the facets with counts (ID, name, options with value, name, count and selected), the five sorts and notes. Send an item's ID to Get Product. For Canada and Germany a price sort follows the site's US prices, so local prices can be a little out of order (the notes say so). ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'What the site finds for the words typed, up to 100 items a page',
 				routing: request('/api/v1/victoriassecret/search'),
 			},
 		],

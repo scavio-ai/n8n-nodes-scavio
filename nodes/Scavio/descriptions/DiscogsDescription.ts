@@ -13,12 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRIVACY =
-	'Sellers come by their public Discogs username and ID with their rating; never avatars, locations, seller terms, or buyer, reviewer or contributor usernames.';
-const OFFERS =
-	"Each offer is priced in the seller's own currency, with the USD figure Discogs shows next to it, as shown by Discogs.";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const MAX_PAGE = 2000;
@@ -197,70 +191,70 @@ export const discogsOperations: INodeProperties[] = [
 				name: 'Get Artist',
 				value: 'artist',
 				action: 'Get a discogs artist',
-				description: `One artist by ID or link: profile, real name, aliases, groups, members, discography stats and the first 25 main releases only, oldest first, with the discography total. ${BILL} Costs 1 credit.`,
+				description: 'One artist by ID or link',
 				routing: request('/api/v1/discogs/artist'),
 			},
 			{
 				name: 'Get Label',
 				value: 'label',
 				action: 'Get a discogs label',
-				description: `One label by ID or link: profile, the business contacts Discogs lists, parent and sub-labels and the first 25 releases only by catalogue number, with the releases total. ${BILL} Costs 1 credit.`,
+				description: 'One label by ID or link',
 				routing: request('/api/v1/discogs/label'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a discogs listing',
-				description: `One marketplace listing by ID or link: price in the seller's currency, shipping, media and sleeve condition, comments, the release and the seller's rating and recent feedback. ${PRIVACY} A sold or removed listing is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One marketplace listing by ID or link',
 				routing: request('/api/v1/discogs/listing'),
 			},
 			{
 				name: 'Get Master Release',
 				value: 'master',
 				action: 'Get a discogs master release',
-				description: `One master release (all versions of a recording) by ID or link: tracklist, have / want, rating, the lowest price and for-sale count as shown by Discogs, and the first 40 versions only, oldest first, with the versions total. ${BILL} Costs 1 credit.`,
+				description: 'One master release by ID or link',
 				routing: request('/api/v1/discogs/master'),
 			},
 			{
 				name: 'Get Release',
 				value: 'release',
 				action: 'Get a discogs release',
-				description: `One release by ID or link: tracklist, formats, labels and catalogue numbers, identifiers, credits, have / want, rating, and the Statistics box (last sold, lowest, median and highest sold, lowest for sale, for-sale count) as shown by Discogs. The full sales history needs a Discogs login and is not returned. ${BILL} Costs 1 credit.`,
+				description: 'One release by ID or link',
 				routing: request('/api/v1/discogs/release'),
 			},
 			{
 				name: 'Get Release Listings',
 				value: 'releaseListings',
 				action: 'Get discogs release listings',
-				description: `The marketplace offers for one release, as its For Sale page lists them: price, media and sleeve condition, ships from and the seller, with sorts and ships from, condition and currency filters, 25 to 250 per page. ${OFFERS} ${PRIVACY} ${BILL} Costs 1 credit.`,
+				description: 'The marketplace offers for one release',
 				routing: request('/api/v1/discogs/release-listings'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a discogs seller',
-				description: `A seller's storefront by username: rating, payment methods, ships from, the business seller block (business name and registration ID) when Discogs shows it, and the listings with sorts and format, genre and style filters. ${OFFERS} No avatar, location or seller terms. An unknown seller is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A seller's storefront by username",
 				routing: request('/api/v1/discogs/seller'),
 			},
 			{
 				name: 'Get Seller Feedback',
 				value: 'sellerFeedback',
 				action: 'Get discogs seller feedback',
-				description: `A seller's feedback by username, 50 per page: counts, 3, 6 and 12 month figures, and rows with rating, comment, order and feedback dates. Filter by rating; there is no period filter. Buyer usernames are never returned. An unknown seller is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A seller's feedback by username, 50 per page",
 				routing: request('/api/v1/discogs/seller-feedback'),
 			},
 			{
 				name: 'Search Database',
 				value: 'search',
 				action: 'Search the discogs database',
-				description: `Search releases, masters, artists and labels by keywords and Discogs' format, genre, style, country, year and decade filters, 25 per page with facets. Search rows carry no prices. Send a query or at least one filter. ${BILL} Costs 1 credit.`,
+				description: 'Search Discogs releases, masters, artists and labels',
 				routing: request('/api/v1/discogs/search'),
 			},
 			{
 				name: 'Search Marketplace',
 				value: 'marketplaceSearch',
 				action: 'Search the discogs marketplace',
-				description: `Items for sale from every seller by keywords, format, condition, ships from and style: the first 25 listings only, with the total, facets and price buckets. Later pages are not available; use Get Release Listings for every offer on one release. Send a query or at least one filter. ${OFFERS} ${PRIVACY} ${BILL} Costs 1 credit.`,
+				description: 'Items for sale from every seller by keywords, format, condition, ships from and style',
 				routing: request('/api/v1/discogs/marketplace-search'),
 			},
 		],

@@ -11,14 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
 });
 
-const NAME = 'Academy Sports + Outdoors';
-const ONE =
-	'A not-found is charged; failed calls and refused inputs are not. Costs 1 credit (credits_used says what was charged).';
-
-const ITEM =
-	"position, ID, part_number (what Get Store Availability takes), name, brand, slug and URL (what Get Product takes), image, price and price_max (current), was_price, saving and percent_off (the tile's default variant, as Academy lists them), price_in_cart (Academy shows the lowest price only in the cart), promotion (message, promo_price), rating, review_count, badges (Academy's deal tags: Hot Deal, Clearance, New...), color_count, ecom_code (Academy's selling code as given), special_order, ships_to_store, same_day_delivery, free_shipping and default_variant";
-const GRID = `Up to 29 organic results per page, each with ${ITEM}. Also returns page, page_size, total, total_pages, has_more, count, sort, sponsored (paid placements, flagged apart from the organic items), facets (ID, label, values with value, label, count, selected; any of them works in Facets), subcategories, title, filters_applied and notes. Prices in USD, the same at every store.`;
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 
@@ -99,35 +91,35 @@ export const academyOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find academy stores',
-				description: `${NAME} stores near a US ZIP code or coordinates, nearest first, within 50 miles by default (up to 250): store_id, name, address, neighborhood, phone, coordinates, distance_miles, status, today, next_change, hours, hours_by_day, services, pickup, ship-to-store, special-order and DoorDash flags, temporarily_closed, future_store and nearby_store_ids. Academy has stores in 21 states; a place with none in range is an empty list. ${ONE}`,
+				description: 'Academy Sports + Outdoors stores near a US ZIP code or coordinates',
 				routing: request('/api/v1/academy/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get academy categories',
-				description: `The ${NAME} category navigation as the site's header shows it: departments (name, path, URL, ID, children groups with their links) with count, group_count and link_count. Any path works in Get Category Products. ${ONE}`,
+				description: 'The Academy Sports + Outdoors category navigation',
 				routing: request('/api/v1/academy/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get academy category products',
-				description: `Browse one ${NAME} category by path or link (Coolers, Men's Running Shoes...), sorted and filtered like Search Products. ${GRID} An unknown category is a charged not-found. ${ONE}`,
+				description: 'Browse one Academy Sports + Outdoors category by path or link',
 				routing: request('/api/v1/academy/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get academy deals',
-				description: `${NAME} deal listings: Hot Deals, Clearance, Black Friday (and one of its sub-shops) or the Flash Sale, sorted and filtered like Search Products. ${GRID} Also type, sub_shop, sub_shops and site_banner (the schedule of the banner the page shows, as the site gives it). Listings carry no end date per item; there is no price history (poll and store). ${ONE}`,
+				description: 'Academy Sports + Outdoors deal listings',
 				routing: request('/api/v1/academy/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an academy product',
-				description: `One ${NAME} product by slug or link with every variant: ID, part_number, name, brand, description, breadcrumbs, images, rating, review_count, price range, badges, ecom_code, product_type, is_firearm, is_ammo, returnable, shippable, notices and warnings (Academy's own text, as given), rebate, promotion, option axes, features, specifications, what's in the box and variants (sku_id, item_id, SKU, UPC, attributes, price, was_price, saving, percent_off, unit_price_text, price_valid_until, availability, clearance, pickup and ship-to-store eligibility, online_units, online_status). Review text is not available (rating and count only). An unknown product is a charged not-found. ${ONE}`,
+				description: 'One Academy Sports + Outdoors product by slug or link with every variant',
 				routing: request('/api/v1/academy/product'),
 			},
 			{
@@ -135,21 +127,21 @@ export const academyOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get academy search suggestions',
 				description:
-					', search-box suggestions for a partial query: keyword completions, products (the same item fields as Search Products) and, optionally, popular searches. ,.',
+					'Academy search suggestions for a partial query',
 				routing: request('/api/v1/academy/suggestions'),
 			},
 			{
 				name: 'Get Store Availability',
 				value: 'storeAvailability',
 				action: 'Get academy store availability',
-				description: `Per-variant stock of one ${NAME} product at one store: variants_in_stock_at_store, in_store_units_total and per variant (item_id, sku_id) store_status, store_message, fulfillment (BOPIS, STS or LSI), in_store_units (exact units at the store for pickup), ship_to_store_units, available_today_units, nearest_store_with_stock, online_units and online_status. Match variants to Get Product by item_id. An unknown part number is a charged not-found. ${ONE}`,
+				description: 'Per-variant stock of one Academy Sports + Outdoors product at one store',
 				routing: request('/api/v1/academy/store-availability'),
 			},
 			{
 				name: 'Get Store Details',
 				value: 'store',
 				action: 'Get academy store details',
-				description: `1 to 20 ${NAME} stores by ID, in the order asked, with the same fields as Find Stores (distance excepted) and not_found for IDs Academy does not know. When none is found it is a charged not-found. ${ONE}`,
+				description: '1 to 20 Academy Sports + Outdoors stores by ID, in the order asked',
 				routing: request('/api/v1/academy/store'),
 			},
 			{
@@ -157,7 +149,7 @@ export const academyOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search academy products',
 				description:
-					'Search , (academy.com, US) by keyword, sorted by relevance, best selling, newest, top rated or price, filtered by any facet (brand, product type, color, deals, size...) and a price range. , ,.',
+					'Search Academy Sports + Outdoors by keyword',
 				routing: request('/api/v1/academy/search'),
 			},
 		],

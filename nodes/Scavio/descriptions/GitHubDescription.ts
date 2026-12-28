@@ -47,14 +47,14 @@ export const githubOperations: INodeProperties[] = [
 				name: 'Get Repo Dossier',
 				value: 'getRepoDossier',
 				action: 'Get github repo dossier',
-				description: 'Composite profile: metadata, README excerpt, releases, top issues, languages, contributors',
+				description: 'A combined profile of one repository',
 				routing: { request: { method: 'POST', url: '/api/v1/github/repo/dossier' } },
 			},
 			{
 				name: 'Get Repo Issues',
 				value: 'getRepoIssues',
 				action: 'Get github repo issues',
-				description: "Get a repository's issues (PRs filtered out by default)",
+				description: "Get a repository's issues",
 				routing: { request: { method: 'POST', url: '/api/v1/github/repo/issues' } },
 			},
 			{
@@ -82,14 +82,14 @@ export const githubOperations: INodeProperties[] = [
 				name: 'Get User Email',
 				value: 'getUserEmail',
 				action: 'Get github user email',
-				description: 'Resolve a username to public commit email(s) via commit-metadata OSINT',
+				description: "A user's email as published in their public commits",
 				routing: { request: { method: 'POST', url: '/api/v1/github/user/email' } },
 			},
 			{
 				name: 'Get User Profile Velocity',
 				value: 'getUserProfileVelocity',
 				action: 'Get github profile velocity',
-				description: "A user's public-activity velocity: event counts, active days, events/week",
+				description: 'How active one user has been in public lately',
 				routing: { request: { method: 'POST', url: '/api/v1/github/user/profile-velocity' } },
 			},
 			{

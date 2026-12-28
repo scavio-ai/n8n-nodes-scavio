@@ -33,11 +33,6 @@ const RANKING_OPS = ['rankings'];
 const PRODUCT_REF_OPS = ['product', 'reviews', 'questions', 'coupons', 'delivery'];
 const ALL_OPS = [...ALL_MARKET_OPS, ...RANKING_OPS, 'deals', 'coupons'];
 
-const PRICES =
-	"Prices are in the market's currency. Each international storefront has its own price list, not a currency conversion of the Turkish price; items there are sold by Trendyol itself or by other sellers (see buy_box and other_sellers on Get Product). original_price is the crossed-out price; lowest_price_badge is the site's 'lowest price of the last N days' tag (a day count only). Trendyol publishes no numeric 30-day lowest price and no price history.";
-const GRID =
-	"36 items per page (at most 138 pages): count (organic), sponsored_count, total (capped at 100000: total_capped), page, total_pages, sort and items with content_id, listing_id, name, brand, category, URL, images, price, original_price, discount_percent, rrp, plus_price, lowest_price_badge, badges, rating, review_count, favourites and orders (the site's rounded text), seller (ID) and sponsored (flagged, kept, repeating across pages).";
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const MARKETS: Array<{ name: string; value: string }> = [
@@ -227,7 +222,7 @@ const filterOptions = (exclude: string[] = []) =>
 			type: 'boolean' as const,
 			default: false,
 			description:
-				'Whether to also return facets (filter groups with option values and counts). Still 1 credit.',
+				'Whether to also return facets (filter groups with option values and counts)',
 			routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 		},
 		{
@@ -368,84 +363,84 @@ export const trendyolOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get trendyol brand products',
-				description: `One brand's products by brand ID or link, with the search sorts and filters. Returns brand (ID, name, URL) and ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "One brand's products by brand ID or link, with the search sorts and filters",
 				routing: request('/api/v1/trendyol/brand'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get trendyol category products',
-				description: `One category's products by category ID or link (IDs are the same on every market), with the search sorts and filters. Returns category (ID, name, URL) and ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "One category's products by category ID or link, with the search sorts and filters",
 				routing: request('/api/v1/trendyol/category'),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get trendyol coupons',
-				description: `The collectable coupons on one product's listing (the buy box, or another seller's with Seller ID): discount, discount_type, min_basket, max_discount, valid_until (Turkey time), issued_by, seller_id, mega_coupon, plus_members_only, plus product (name, seller, price). Coupons belong to each seller's listing: the buy box often has none while another seller has some. Turkey only. ${CHARGE} Costs 1 credit.`,
+				description: "The collectable coupons on one product's listing",
 				routing: request('/api/v1/trendyol/coupons'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get trendyol deals',
-				description: `Flash deals (slots plus the live or a chosen slot's items) or Super Firsatlar super discounts, with the search sorts and filters. Returns ${GRID} ${PRICES} Turkey only. ${CHARGE} Costs 1 credit.`,
+				description: 'Flash deals or Super Firsatlar super discounts, with the search sorts and filters',
 				routing: request('/api/v1/trendyol/deals'),
 			},
 			{
 				name: 'Get Delivery Estimate',
 				value: 'delivery',
 				action: 'Get a trendyol delivery estimate',
-				description: `Delivery estimate for one product variant from every seller listing it: time_zone and listings (listing_id, seller, buy_box, delivery start and end, ships_by, ships_in_days, cutoffs, rush_delivery_hours, local_delivery, carriers). In Turkey, City ID and District ID narrow it to an address (Istanbul 133, Sisli 54; there is no city list). No pickup points. ${CHARGE} Costs 1 credit.`,
+				description: 'Delivery estimate for one product variant from every seller listing it',
 				routing: request('/api/v1/trendyol/delivery'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a trendyol product',
-				description: `One product by content ID or link, with the buy-box seller and every other seller's offer: prices, lowest_price_badge, stock, variants (with barcode), attributes, images, rating, review_count, favourite_count, category_rankings, buy_box (seller ID, name, score out of 10, badges, city; listing_id, prices, free_shipping, rush_delivery_hours, has_coupon), other_sellers (each seller's price, score, badges, lowest_price_badge, promotions), promotions, returnable, max_installments and vat_percent. Trendyol's developer FAQ says the buy box is chosen by algorithm metrics, not price alone. No seller e-mail, tax number or address. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One product by content ID or link',
 				routing: request('/api/v1/trendyol/product'),
 			},
 			{
 				name: 'Get Questions',
 				value: 'questions',
 				action: 'Get trendyol seller questions',
-				description: `A product's answered seller questions: questions (text, date, verified_buyer, answer with text and seller), topics, total, page and total_pages. Askers are not named. ${CHARGE} Costs 1 credit.`,
+				description: "A product's answered seller questions",
 				routing: request('/api/v1/trendyol/questions'),
 			},
 			{
 				name: 'Get Rankings',
 				value: 'rankings',
 				action: 'Get trendyol rankings',
-				description: `A category's top-100 list (best sellers, most favourited, most rated or top viewed), 20 per page: items (rank, content_id, name, brand, prices, lowest_price_badge, rating, review_count, in_stock, seller), total, page and total_pages. Not on the 15 English-language EU storefronts, which have no ranking lists. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "A category's top-100 list, 20 per page",
 				routing: request('/api/v1/trendyol/rankings'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get trendyol reviews',
-				description: `A product's reviews: rating, rating_count, rating_histogram, topics (with positive / negative counts), sizes, review_summary (Trendyol's own) and reviews (rating, text, date, likes, author as the site shows it, already masked, verified_buyer, seller, size, fit, photos), page and total_pages. ${CHARGE} Costs 1 credit.`,
+				description: "A product's reviews",
 				routing: request('/api/v1/trendyol/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get trendyol search suggestions',
-				description: `Search-box suggestions for a partial query: text, type (keyword, category, brand, store), URL, category_ids, seller_id, brand_id and image. ${CHARGE} Costs 1 credit.`,
+				description: 'Search-box suggestions for a partial query',
 				routing: request('/api/v1/trendyol/suggestions'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a trendyol seller',
-				description: `A seller's store profile by seller ID or store link: score out of 10, product_count, follower_count, badges, city, on_trendyol_for, average_shipping_time, question_response_time, average ratings, metrics, logo and store_url, plus (with Include Products) the seller's products as a grid. No e-mail, tax number, address or legal name. ${CHARGE} Costs 1 credit.`,
+				description: "A seller's store profile by seller ID or store link",
 				routing: request('/api/v1/trendyol/seller'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search trendyol products',
-				description: `Search Trendyol by keyword, sorted by recommended, price, newest, best seller, most favourited or most rated and filtered by price, brand, category, seller, rating, free shipping, rush delivery, discount, lowest-price badge, seller type, flash sale, coupon or any facet. Returns ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Search Trendyol by keyword',
 				routing: request('/api/v1/trendyol/search'),
 			},
 		],
@@ -563,7 +558,7 @@ export const trendyolFields: INodeProperties[] = [
 		default: false,
 		displayOptions: show(['seller']),
 		routing: { request: { body: { include_products: '={{ $value || undefined }}' } } },
-		description: "Whether to also return the seller's products as a grid. Still 1 credit.",
+		description: "Whether to also return the seller's products as a grid",
 	},
 
 	// -- Get Deals --
@@ -710,7 +705,7 @@ export const trendyolFields: INodeProperties[] = [
 				type: 'boolean',
 				default: false,
 				description:
-					"Whether to also return the seller's description (text and HTML). Still 1 credit.",
+					"Whether to also return the seller's description (text and HTML)",
 				routing: { request: { body: { include_description: '={{ $value || undefined }}' } } },
 			},
 		],

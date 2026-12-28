@@ -18,15 +18,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = 'PacSun (pacsun.com, the US store), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Price is the price as shown by PacSun and list price the struck-through list price it shows beside it; the sale flag only says the site shows the price as reduced. Promotions and badges are PacSun's own lines and tags, returned verbatim as shown (any end date in them is the site's text, not a claim by Scavio). Scavio computes no saving.";
-const LIKES = "Likes is the site's own like count, exactly as shown.";
-const ROW =
-	"product ID, name, brand, URL, color, color code, price, price text, list price, list price text, sale flag, the site's price label, promotions, badges, likes, category, the tile's sizes and other colors, and image";
-const GRID = `up to 48 per page (48 by default), with the total, total pages, has more, the site's own echo of the filters it applied and the facets (attribute, label, options with value, label, count and selected; send an attribute and a value back in Filters exactly as given); one row per item (${ROW}). A tile's sizes do not say which are in stock: Get Product has per-size stock`;
-const SLOW = 'Answers can take 20 seconds or more.';
 const PRODUCT_OPS = ['product', 'storeStock'];
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -151,63 +142,63 @@ export const pacsunOperations: INodeProperties[] = [
 				name: 'Get Brand',
 				value: 'brand',
 				action: 'Get pacsun brand products',
-				description: `The items of one brand page by slug, optionally its mens, womens or kids page, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${LIKES} A brand without that page is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one brand page by slug',
 				routing: request('/api/v1/pacsun/brand'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get pacsun category products',
-				description: `The items of one listing page (a category, collection or brand page as the site's menu links it) by path or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${LIKES} A path that is not a listing page is a charged 404; filters that match nothing answer an empty page. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one listing page by path or link',
 				routing: request('/api/v1/pacsun/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a pacsun product',
-				description: `One product by product ID, variant ID or link as its page shows it: product ID, name, brand, brand URL, URL, color, color code, price, price text, list price, list price text, sale flag, promotions, badges, likes, breadcrumbs, features, images, colors (with selected and in-stock flags), and every size of this color (size, size code, variant ID, and the size picker's own in-stock, selectable and availability flags: stock words, never unit counts). ${PRICES} ${LIKES} Each color is its own product ID on PacSun. Send a variant ID to Get Store Stock. A dead product ID is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One product by product ID, variant ID or link',
 				routing: request('/api/v1/pacsun/product'),
 			},
 			{
 				name: 'Get Sale',
 				value: 'sale',
 				action: 'Get pacsun sale products',
-				description: `The items of the site's sale page (all, mens, womens or kids), sorted, filtered and paged like Search Products, ${GRID}. Without a department the whole sale page is returned. ${PRICES} ${LIKES} ${SITE} ${ONE}`,
+				description: "The items of the site's sale page",
 				routing: request('/api/v1/pacsun/sale'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get pacsun search suggestions',
-				description: `The search box's own suggestions for what has been typed: terms (send one to Search Products) and products (${ROW}; send a product ID to Get Product). Both are in the box's own order. ${PRICES} ${LIKES} ${SITE} ${ONE}`,
+				description: "The search box's own suggestions for what has been typed",
 				routing: request('/api/v1/pacsun/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a pacsun store',
-				description: `One store by slug or link as its page shows it: store ID, name, title, slug, URL, address, city, state, postal code, country, published phone, latitude, longitude, the page's own in-store pickup line and weekly hours as shown (holiday hours can differ). A dead slug is a charged 404. ${SITE} ${ONE}`,
+				description: 'One store by slug or link',
 				routing: request('/api/v1/pacsun/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get pacsun store stock',
-				description: `The site's own in-store pickup status of one size at the nearby stores its pickup check lists for a US ZIP code, nearest first: per store its store ID, name, address, city, state, postal code, published phone, distance in miles, status (the site's own word for the size at that store, such as Available or Out of Stock), an available flag and hours, with the product, color, size, size code, variant ID and the number of stores whose status reads Available. A status only: there are no unit counts. A size the product does not offer is a charged 404 that lists its sizes. ${SLOW} ${SITE} ${ONE}`,
+				description: 'Pickup status of one size at stores near a US ZIP code',
 				routing: request('/api/v1/pacsun/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get pacsun stores',
-				description: `The stores the site's own store finder lists near a US ZIP code (searched from its center point) or a point, nearest first, within 15, 30, 50, 100 or 300 miles: store ID, name, slug, URL, address, city, state, postal code, published phone, latitude, longitude, distance in miles and hours as listed. Send a slug to Get Store for one store's page. ${SITE} ${ONE}`,
+				description: "The stores the site's own store finder lists near a US ZIP code or a point",
 				routing: request('/api/v1/pacsun/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search pacsun products',
-				description: `Keyword search with the site's five sorts (featured, newest, best sellers, price) and filters as refinement IDs from an earlier answer, ${GRID}. Results are the site's own matches, which are fuzzy: a keyword with no real match can still return items. A keyword the site answers with one of its own pages returns that page's items, named in the answer. ${PRICES} ${LIKES} ${SITE} ${ONE}`,
+				description: 'Search PacSun by keyword',
 				routing: request('/api/v1/pacsun/search'),
 			},
 		],

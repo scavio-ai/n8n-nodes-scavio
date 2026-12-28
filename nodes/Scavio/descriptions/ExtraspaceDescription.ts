@@ -11,15 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = 'Extra Space Storage (extraspace.com, the US self-storage REIT)';
-const NAME = 'Extra Space';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged).`;
-const PRICES =
-	'Prices are monthly USD and labelled as the facility pages label them: in_store_price (IN STORE) and web_rate (WEB RATE); a price Extra Space does not give is null.';
-const CARD =
-	'facilities with store_id (what Get Facility and Get Reviews take), store number, name, URL, address, coordinates, distance in miles, phone, promotion, Starting at prices by size class (small, medium, large, parking), rating, review count, hours, features, unit sizes available, coming-soon and grand-opening flags, and the best prices the card highlights (size, dimensions, features, promotions, in-store price, web rate)';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -67,35 +58,35 @@ export const extraspaceOperations: INodeProperties[] = [
 				name: 'Get City Prices',
 				value: 'cityPrices',
 				action: 'Get extra space city prices',
-				description: `Self-storage prices in a US city as ${NAME}'s city page gives them: the page's own price sentences, price stats per category (store count, lowest, average, highest and their historical values), rating, review count and the city's ${CARD}. Captured 2026-11-26: Dallas, TX listed 120 facilities, and the page said "105 self storage facilities near Dallas, TX have small 5' x 5' units available now, starting at $7 and averaging $24 per month." City pages are large: allow up to 3 minutes. A city with no page is a charged not-found. ${ONE}`,
+				description: 'Self-storage prices in a US city',
 				routing: request('/api/v1/extraspace/city-prices'),
 			},
 			{
 				name: 'Get Facility',
 				value: 'facility',
 				action: 'Get an extra space facility',
-				description: `One ${NAME} facility in full by ID or link: address, coordinates, phones, time zone, hours by type, 24-hour access, rating, review count, promotion, Starting at prices, price stats per category (lowest, average, highest and their historical values, as Extra Space's page data gives them), kiosk and new-build flags, description, directions, images, unit class counts and units (size class, dimensions, square feet, parking, features, available count, first come, limited, promotions, in-store price, web rate), and the nearest locations. ${PRICES} Captured 2026-11-26: facility 1934 in Knoxville, TN, rated 4.9 from 699, with 14 of 43 unit classes available; a 10' x 15' climate-controlled indoor unit was 98 USD a month web rate against 172 in store. An unknown ID is a charged not-found. ${ONE}`,
+				description: 'One Extra Space facility in full by ID or link',
 				routing: request('/api/v1/extraspace/facility'),
 			},
 			{
 				name: 'Get Locations',
 				value: 'locations',
 				action: 'Get extra space locations',
-				description: `The US cities ${NAME} lists for its place search (about 1,700 in 44 states and DC), optionally narrowed by state or by the start of a city name; city and state are what Get City Prices takes. Captured 2026-11-26: 1700 cities in all, 125 of them in TX. ${ONE}`,
+				description: 'The US cities Extra Space lists for its place search',
 				routing: request('/api/v1/extraspace/locations'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get extra space reviews',
-				description: `The Google reviews shown on an ${NAME} facility page, sorted (recent, oldest, highest or lowest rating), filtered by stars and paged by Scavio over the facility's full set: rating, rating count, review count, histogram, total, pages, has_more and reviews with rating, text, date, source and Extra Space's reply (the reviewer's name reads [name]). Captured 2026-11-26: facility 1934 in Knoxville had 485 reviews over 25 pages of 20; 1-star only gave 6. No reviewer name is returned. An unknown ID is a charged not-found. ${ONE}`,
+				description: 'The Google reviews shown on an Extra Space facility page',
 				routing: request('/api/v1/extraspace/reviews'),
 			},
 			{
 				name: 'Search Facilities',
 				value: 'search',
 				action: 'Search extra space facilities',
-				description: `Self-storage facilities on ${FIRST} near a ZIP code, "City, ST", place or point: up to 120 facilities, nearest first (Extra Space has no further pages), filtered by climate control, drive-up, indoor, RV parking, enclosed vehicle storage, 24-hour access and unit sizes, sorted by distance or Starting at price. Returns search center, did_you_mean (an ambiguous place: send one of them as the term), total and ${CARD}. ${PRICES} Captured 2026-11-26: ZIP 90012 gave 120 facilities, the nearest at 0.44 miles starting at 69 USD a month, rated 4.8 from 524 reviews. A place with no match is a charged not-found. ${ONE}`,
+				description: 'Self-storage facilities on Extra Space Storage near a ZIP code',
 				routing: request('/api/v1/extraspace/search'),
 			},
 		],

@@ -15,22 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = "TaylorMade's own online store (taylormadegolf.com and taylormadegolf.co.uk).";
-const US_SITE = "TaylorMade's own US online store (taylormadegolf.com), the only store this operation covers.";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const MARKETS =
-	"United States (USD) or United Kingdom (GBP), chosen with Country; each is the store's own catalog and prices.";
-const PRICES =
-	"Prices are as shown by TaylorMade in the store's currency, with the struck price where the site shows one and the site's own texts as written; Scavio computes no saving. An item whose price the store does not show on the page (such as See Price in Cart) carries no price, a price-hidden flag and the store's message; a separate price for signed-in members is flagged and never returned.";
-const PRICE =
-	'price, highest price, price text, struck price and its text, price-hidden flag, price message and member-price flag';
-const ROW = `product ID, name, URL, ${PRICE}, badges, promotions and colors (value, name)`;
-const GRID =
-	"the store, country, language, currency, sort and the sort the site reports it used, page, page size, total (the site's own count), has more, count, the filters and price band sent, the facets (the site's own filters, each with options carrying value, label, selected flag and, for the price band, its lowest and highest price, with no count per option; send a facet's ID and option values back in Filters exactly as given), the sorts and notes";
-const GROUP =
-	'An item without a price can be a page that groups several products. Lists show no stock or ratings: use Get Product.';
-const TIME = 'Usually 5 to 70 seconds, up to about 180 seconds with a retry, so allow up to 180 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_OBJECT =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -99,35 +83,35 @@ export const taylormadeOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a taylormade category',
-				description: `One category page by path (such as /drivers/, /irons/ or /putters/, as breadcrumbs link it) or link, 24 items a page: ${GRID}, with the path, URL and title, and the items (${ROW}). Filters include family, player type, hand, flex, price band and sale. ${GROUP} ${MARKETS} ${PRICES} A path without a product list is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One category page by path or link, 24 items a page',
 				routing: request('/api/v1/taylormade/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a taylormade product',
-				description: `One product by ID or link as its page gives it: the store, country, language, currency, requested, redirected flag, product ID, master ID, name, brand, URL, ${PRICE}, the site's stock text and available flag as the page opens, badges, loyalty points, breadcrumbs (name, URL), options (hand, shaft, flex, loft, color or size, each value with its selected and selectable flags), custom options (the custom-build choices, each value with its upcharge and upcharge text), rating (average and count, US store) and notes. Upcharges, such as 420 and +$420.00 for a shaft, are returned as shown and never added into a price; the custom options are empty for a product without them, and can be empty when the page had not finished loading them. No unit counts, stock per variant or store stock. ${MARKETS} ${PRICES} A product the store does not offer is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/taylormade/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get taylormade product reviews',
-				description: `The first 8 reviews of a product by ID or link, in the site's order, with the site's own totals: the store, country, language, currency, requested, count, name, review product ID, total ratings, listed reviews, average rating, rating distribution, recommended and not-recommended counts, the reviews (ID, rating, highest rating, title, text, date, recommended flag, product reviewed, language, helpful and unhelpful votes, verified-purchaser, incentivized and syndicated flags, secondary ratings, photo count, TaylorMade's own reply, pros, cons and the site's loyalty-points badge) and notes. Later pages of reviews are not available. Reviewer names, nicknames, IDs and locations are never returned. A product the store does not offer is a charged 404. ${TIME} ${US_SITE} ${CREDITS}`,
+				description: "The first 8 reviews of a product by ID or link, in the site's order",
 				routing: request('/api/v1/taylormade/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get taylormade search suggestions',
-				description: `What the search box suggests for the words typed so far, at least 3 characters: the store, country, language, currency, query, count, product count, term count, up to 3 products (product ID, name, URL), the searches it proposes and notes. The box shows no prices. Send a product ID to Get Product (some IDs open a page that groups several products). ${TIME} ${US_SITE} ${CREDITS}`,
+				description: 'What the search box suggests for the words typed so far, at least 3 characters',
 				routing: request('/api/v1/taylormade/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search taylormade products',
-				description: `The results of the site's search box for the words typed, 24 items a page: ${GRID}, with the query, the landing URL and the items (${ROW}). TaylorMade answers some words (such as tp5 or headcover) with one of its own pages: the landing URL names it and its items are returned; with a sort, filter, price band or later page such a search is a charged 404 that names the page to send to Get Category. ${GROUP} ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "The results of the site's search box for the words typed, 24 items a page",
 				routing: request('/api/v1/taylormade/search'),
 			},
 		],

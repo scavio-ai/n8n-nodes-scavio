@@ -14,6 +14,8 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 
 ## Operations
 
+What each operation returns, costs and needs: [operation details](https://github.com/scavio-ai/n8n-nodes-scavio/tree/main/docs/operations), one page per resource.
+
 ### Search, retail, and marketplaces
 
 | Resource | Credits | Operations |
@@ -415,6 +417,13 @@ In n8n: **Settings -> Community Nodes -> Install** -> enter `n8n-nodes-scavio`.
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.138.1
+
+**Shorter descriptions, so the node fits n8n Cloud's 1 MB limit on description data.** Every operation now has one line of at most 100 characters. No resource, operation or parameter was renamed, added or removed, and no default or request changed: existing workflows keep working as they are.
+
+- What each operation returns, costs and needs is now in the [operation details](https://github.com/scavio-ai/n8n-nodes-scavio/tree/main/docs/operations), one page per resource.
+- Notes on credits were removed from fields that do not change the price. Fields that do still say so.
 
 ## What changed in 0.138.0
 

@@ -14,22 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, body: {} },
 });
 
-const SITE = "ASICS' online store in the UK and EU (asics.com).";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits.';
-const MARKETS =
-	"United Kingdom (GBP, English), Germany (EUR, German), France (EUR, French), Italy (EUR, Italian), Spain (EUR, Spanish) or the Netherlands (EUR, Dutch); each is that storefront's own products, prices and text. The US storefront is not available.";
-const PRICES =
-	"Prices are as shown by ASICS in the storefront's currency; the list price is the higher price the site shows next to it, null when it shows none.";
-const NO_RATINGS = 'Ratings and reviews are not available.';
-const PRICE = 'price, list price and their texts';
-const COLORS = "the style's other colors (product ID, color, in-stock flag, URL)";
-const ROW = `product ID, style, name, type, URL, ${PRICE}, members-only and in-stock flags, color, badges, image and ${COLORS}`;
-const GRID =
-	"the store, country, language, currency, category name and URL, URL, sort, page, page size, total (the site's own count), total pages, has more, count, the facets (the site's filter values with counts; filtering by them is not available) and notes";
-const LISTS =
-	"Each color is its own item. The in-stock flag is the site's own, for ordering online. Outlet products are not in the list. An item ASICS sells to members only is flagged and has no price.";
-const TIME = 'Usually 2 to 20 seconds; allow up to 120 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const listOptions = (prefix: string): INodeProperties['options'] => [
@@ -70,28 +54,28 @@ export const asicsOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get asics categories',
-				description: `The product categories in the site's menu, named in the storefront's language: the store, country, language, currency, count, categories (name, parents and the URL to send to Get Category) and notes. The outlet is left out, and a few entries have no products. ${MARKETS} ${TIME} ${SITE} ${CREDITS}`,
+				description: "The product categories in the site's menu, named in the storefront's language",
 				routing: request('/api/v1/asics/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an asics category',
-				description: `One category by its link, 24 items a page: ${GRID}, with the items (${ROW}). ${LISTS} ${NO_RATINGS} ${MARKETS} ${PRICES} A link without a product list is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One category by its link, 24 items a page',
 				routing: request('/api/v1/asics/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an asics product',
-				description: `One product (one color of a style) by ID or link: the store, country, language, currency, product ID, style, name, type, gender, URL, ${PRICE}, in-stock flag, online units, color, size label, sizes (size, width, EAN, price, in-stock flag), ${COLORS}, badges, pre-order, back-order, members-only and app-only flags, specs (surface, cushioning, support, heel drop, weight), features, categories, images and notes. Online units are the site's online stock of this color over all its sizes, null when the page gives no clear figure; there is no unit count per size and no store stock, and the EU storefronts share one stock. Sizes are UK sizes in the United Kingdom and EU sizes elsewhere. ${NO_RATINGS} ${MARKETS} ${PRICES} A product ASICS sells to members or in its app only is flagged and has no price. A product the storefront does not have is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/asics/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search asics products',
-				description: `Keyword search, 24 items a page: ${GRID}, with the query and the items (${ROW}). For some keywords ASICS shows a category instead: the items are then that category's and the category URL names it. When it shows another page, such as a product, the list is empty and the URL is that page. ${LISTS} ${NO_RATINGS} ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'Keyword search, 24 items a page',
 				routing: request('/api/v1/asics/search'),
 			},
 		],

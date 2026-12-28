@@ -15,13 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	"Prices, shipping and totals are Reverb's own, converted to the chosen currency for a buyer in the shipping region.";
-const PRIVACY =
-	'Private sellers come by shop ID and storefront slug only: shop name, city and description are returned for business shops only, and feedback authors, recipients and reviewers are never returned.';
-const PG = "Values are Reverb's estimated value, as shown by Reverb's Price Guide (not Scavio's).";
-
 const CURRENCIES = ['USD', 'GBP', 'EUR', 'JPY', 'AUD', 'CAD'];
 const CONDITIONS = [
 	{ name: 'B-Stock', value: 'b-stock' },
@@ -200,105 +193,105 @@ export const reverbOperations: INodeProperties[] = [
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get reverb brands',
-				description: `Reverb's brand directory, A to Z (about 995 makes): name, slug (the Make filter of Search Listings) and URL, optionally filtered by name. ${BILL} Costs 1 credit.`,
+				description: "Reverb's brand directory, A to Z",
 				routing: request('/api/v1/reverb/brands'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get reverb categories',
-				description: `Reverb's category tree with live listing counts for the shipping region (counts depend on the region): slug (the Product Type or Category of Search Listings), name, count and subcategories. ${BILL} Costs 1 credit.`,
+				description: "Reverb's category tree with live listing counts for the shipping region",
 				routing: request('/api/v1/reverb/categories'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a reverb listing',
-				description: `One listing by ID or link: price in the chosen currency, condition, make, model, finish, specs, description (e-mail addresses and phone numbers removed), shipping, views, watchers, Price Guide ID, images and the shop. A sold or ended listing answers live false with its title, images and the catalog product Reverb now shows (no price; 1 credit). ${MARKET} ${PRIVACY} ${BILL} Costs 2 credits (1 for a sold or ended listing).`,
+				description: 'One listing by ID or link',
 				routing: request('/api/v1/reverb/listing'),
 			},
 			{
 				name: 'Get Price Guide',
 				value: 'priceGuide',
 				action: 'Get a reverb price guide',
-				description: `Reverb's estimated value for one Price Guide ID: low, middle and high per used condition, now and 30 days ago (estimates_shown false when Reverb shows none). ${PG} ${BILL} Costs 1 credit.`,
+				description: "Reverb's estimated value for one Price Guide ID",
 				routing: request('/api/v1/reverb/price-guide'),
 			},
 			{
 				name: 'Get Price Guide History',
 				value: 'priceGuideHistory',
 				action: 'Get reverb price guide history',
-				description: `Monthly sales count and average price for one Price Guide ID, as Reverb's Price Guide chart shows them (months without sales are absent). ${PG} ${BILL} Costs 1 credit.`,
+				description: 'Monthly sales count and average price for one Price Guide ID',
 				routing: request('/api/v1/reverb/price-guide-history'),
 			},
 			{
 				name: 'Get Price Guide Transactions',
 				value: 'priceGuideTransactions',
 				action: 'Get reverb price guide transactions',
-				description: `Completed sales in Reverb's Price Guide for one Price Guide ID, newest first: date, condition and item price as shown (shipping and tax excluded). Rows carry no buyer or seller. ${PG} ${BILL} Costs 1 credit.`,
+				description: "Completed sales in Reverb's Price Guide for one Price Guide ID, newest first",
 				routing: request('/api/v1/reverb/price-guide-transactions'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a reverb product',
-				description: `One catalog product (Reverb's product page) by slug or link: product ID, brand, model, finishes, year, made in, categories, specs, Price Guide IDs, review count and average rating, images. ${BILL} Costs 1 credit.`,
+				description: 'One catalog product by slug or link',
 				routing: request('/api/v1/reverb/product'),
 			},
 			{
 				name: 'Get Product Listings',
 				value: 'productListings',
 				action: 'Get reverb product listings',
-				description: `Live listings of one catalog product by slug or link, 30 per page, with condition counts; condition all, new, used or one condition; Reverb's own order or by price. ${MARKET} ${PRIVACY} ${BILL} Costs 1 credit.`,
+				description: 'Live listings of one catalog product by slug or link, 30 per page',
 				routing: request('/api/v1/reverb/product-listings'),
 			},
 			{
 				name: 'Get Product Reviews',
 				value: 'productReviews',
 				action: 'Get reverb product reviews',
-				description: `Reviews of one catalog product by product ID, slug or link, 5 per page in Reverb's order: title, text, rating, date, helpful votes and verified purchase, with the rating distribution. Reviewer names and avatars are never returned. ${BILL} Costs 1 credit by product ID, 2 by slug or URL.`,
+				description: 'Reviews of one catalog product by product ID, slug or link',
 				routing: request('/api/v1/reverb/product-reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get reverb search suggestions',
-				description: `The search suggestions Reverb shows for the start of a search, each with a few live listing IDs Reverb pairs with it. ${BILL} Costs 1 credit.`,
+				description: 'Reverb search suggestions for a partial query',
 				routing: request('/api/v1/reverb/suggestions'),
 			},
 			{
 				name: 'Get Seller Feedback',
 				value: 'sellerFeedback',
 				action: 'Get reverb seller feedback',
-				description: `Feedback a shop's owner received, newest first, by shop slug or link: rating (1-5), message, date, item title and role (seller or buyer), with the rating percent and feedback count. Author and recipient names and the seller's replies are never returned. ${BILL} Costs 2 credits.`,
+				description: "Feedback a shop's owner received, newest first",
 				routing: request('/api/v1/reverb/seller-feedback'),
 			},
 			{
 				name: 'Get Shop',
 				value: 'shop',
 				action: 'Get a reverb shop',
-				description: `One shop by storefront slug or link: shop ID, country, business, physical store, Preferred Seller, quick shipper and responder badges, vacation, feedback count and rating percent (Reverb's own figures), return policy and live listings that ship to the shipping region; business shops also name, city, region and description. ${PRIVACY} ${BILL} Costs 2 credits.`,
+				description: 'One shop by storefront slug or link',
 				routing: request('/api/v1/reverb/shop'),
 			},
 			{
 				name: 'Get Shop Listings',
 				value: 'shopListings',
 				action: 'Get reverb shop listings',
-				description: `A shop's listings by slug or link, 45 per page: live (default), sold (sold and ended) or all, as the shop page lists them. The sold view is Reverb's own mixed page, and sold rows carry the list price as shown with no sale date. ${MARKET} ${BILL} Costs 1 credit.`,
+				description: "A shop's listings by slug or link, 45 per page",
 				routing: request('/api/v1/reverb/shop-listings'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search reverb listings',
-				description: `Listings by keywords and / or filters, with Reverb's sorts and its condition, make, category, price, year, seller location, country of origin, deal, shipping and offer filters, plus filter tokens from facets; 60 per page, up to 166 pages (about 9,960 results per search, as on Reverb). Promoted rows are flagged; Sold lists listings Reverb shows as sold with their list price as shown and no sale date. ${MARKET} ${PRIVACY} ${BILL} Costs 1 credit.`,
+				description: 'Listings by keywords and / or filters',
 				routing: request('/api/v1/reverb/search'),
 			},
 			{
 				name: 'Search Price Guide',
 				value: 'priceGuideSearch',
 				action: 'Search the reverb price guide',
-				description: `Catalog products by name for Reverb's Price Guide, most sold first: product ID, slug, brand, finishes, Price Guide IDs and the estimated value range per condition. ${PG} ${BILL} Costs 1 credit.`,
+				description: "Catalog products by name for Reverb's Price Guide, most sold first",
 				routing: request('/api/v1/reverb/price-guide-search'),
 			},
 		],

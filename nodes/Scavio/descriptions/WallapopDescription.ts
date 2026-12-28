@@ -14,17 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = 'Wallapop, the second-hand marketplace of Spain, Italy and Portugal.';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	'Spain (default), Italy or Portugal: prices in EUR, titles, categories and labels in the language of that Wallapop site as Wallapop gives them.';
-const PRICES = 'The price is the asking price as shown by Wallapop. Savings are never computed.';
-const PRIVACY =
-	"Privacy: a seller comes back as a Wallapop user ID with the site's own top-profile and professional flags only; a professional seller keeps the shop name Wallapop shows. A seller's name, picture, profile link, join date and location are never returned, nor the map point of a listing or seller. Phone numbers and email addresses written into titles, descriptions and reviews are replaced with [phone removed] / [email removed].";
-const TIME = 'Usually 1 to 8 seconds; allow up to 60 seconds.';
-const ROW =
-	'ID, slug, URL, title, description, price, currency, category ID, categories (ID, name), images, reserved flag, shipping (shippable, seller ships), location (city, region, province, postal code, country code), promotion, refurbished and warranty flags, created and modified dates, and seller (user ID, top-profile flag)';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const COUNTRIES = [
@@ -56,35 +45,35 @@ export const wallapopOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get wallapop categories',
-				description: `Wallapop's own category tree for a market, in the language of its site: the site, country, language, currency, count and every category and subcategory (ID, name, category ID, subcategory ID, children) with the IDs to send to Search Listings, and notes. ${MARKET} ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: "Wallapop's own category tree for a market, in the language of its site",
 				routing: request('/api/v1/wallapop/categories'),
 			},
 			{
 				name: 'Get Item',
 				value: 'item',
 				action: 'Get a wallapop item',
-				description: `One listing by slug, ID or link: title, description, type, price as shown (and the instalment price where Wallapop shows one, e.g. on cars, and a new-item price where the listing shows one), condition, brand, model, colour, size, every attribute Wallapop lists (key, name, value, code; year, km, engine and gearbox on cars), categories, images, the reserved, sold, expired and on-hold flags, views and favourites as shown, city and postal code, Wallapop's delivery options (carrier, method, cost) with the delivery days, whether it can be bought on Wallapop and takes offers, the seller (user ID, professional and top-profile flags, a professional's shop name) and notes. ${MARKET} ${PRICES} ${PRIVACY} A listing that was removed is a charged 404. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'One listing by slug, ID or link',
 				routing: request('/api/v1/wallapop/item'),
 			},
 			{
 				name: 'Get Seller Items',
 				value: 'seller_items',
 				action: 'Get wallapop seller items',
-				description: `The listings a seller has, by the seller's user ID: 40 a page in Wallapop's own order with a next page value for the following page (null on the last), each with ID, slug, URL, title, description, price, currency, category ID, condition, attributes, images, shipping and flags, and notes. The seller is given by user ID only. Phone numbers and email addresses written into listings are replaced with [phone removed] / [email removed]. ${MARKET} ${PRICES} An unknown user ID is a charged 404. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: "One seller's listings by user ID",
 				routing: request('/api/v1/wallapop/seller_items'),
 			},
 			{
 				name: 'Get Seller Reviews',
 				value: 'seller_reviews',
 				action: 'Get wallapop seller reviews',
-				description: `The reviews a seller has, by the seller's user ID, 40 a page, newest first: rating from 1 to 5, Wallapop's 0 to 100 score, the comment where one was written, the date and Wallapop's own relative wording, the kind of deal (buy or sell), whether it was shipped, and the item reviewed where Wallapop names it, with page, has more and notes. Reviewers are never returned (no name, picture, profile link or ID). Phone numbers and email addresses written into comments are replaced with [phone removed] / [email removed]. ${MARKET} An unknown user ID is a charged 404. ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: "One seller's reviews by user ID, newest first",
 				routing: request('/api/v1/wallapop/seller_reviews'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search wallapop listings',
-				description: `Listings for the words typed and a category, around a main city or a point: 40 a page in Wallapop's own order or by newest, closest, or price, with the distance, price, condition, shippable-only and date filters, and a next page value for the following 40 (no total count). The site, country, language, currency, the search sent, page size, count, has more, next page, the listings (${ROW}) and notes. Without a place the search centres on the market's main city (Madrid, Roma, Lisboa), as the site does; without a distance Wallapop mixes in listings from its other markets (the country code of each listing tells, and the notes say so). ${MARKET} ${PRICES} ${PRIVACY} ${TIME} ${SITE} ${CHARGE} Costs 1 credit.`,
+				description: 'Listings for the words typed and a category, around a main city or a point',
 				routing: request('/api/v1/wallapop/search'),
 			},
 		],

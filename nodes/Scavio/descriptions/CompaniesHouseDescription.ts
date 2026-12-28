@@ -13,7 +13,7 @@ export const companiesHouseOperations: INodeProperties[] = [
 				value: 'company',
 				action: 'Get a UK company register entry',
 				description:
-					'Get the full register entry: status, type, incorporation and dissolution dates, registered office, SIC codes, previous names, accounts and confirmation-statement due dates with overdue flags, and whether it has charges, insolvency history, officers or UK establishments',
+					"One company's full register entry",
 				routing: { request: { method: 'POST', url: '/api/v1/companieshouse/company' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const companiesHouseOperations: INodeProperties[] = [
 				value: 'filingHistory',
 				action: 'Get UK company filing history',
 				description:
-					'Get filings most recent first: date, filing type code such as AA, CS01 or SH03, description, register annotations and child documents, and a link to the filed PDF with its page count. A filing the register has not finished processing carries a processing_note instead of a document.',
+					'Get filings most recent first',
 				routing: { request: { method: 'POST', url: '/api/v1/companieshouse/filing-history' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const companiesHouseOperations: INodeProperties[] = [
 				value: 'officers',
 				action: 'Get UK company officers',
 				description:
-					'Get officers current and resigned, 35 per page: name, role, appointment and resignation dates, correspondence address, nationality, country of residence, month-and-year date of birth and identity-verification status. The register has no server-side active or resigned filter, so filter on the status field in the response.',
+					'Get officers current and resigned, 35 per page',
 				routing: { request: { method: 'POST', url: '/api/v1/companieshouse/officers' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const companiesHouseOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search the UK companies register',
 				description:
-					'START HERE. Search the register by name and get the company number every other operation is keyed by, plus status, incorporation or dissolution date, registered office and matched former names.',
+					'Find UK companies and their company numbers by name',
 				routing: { request: { method: 'POST', url: '/api/v1/companieshouse/search' } },
 			},
 		],

@@ -16,20 +16,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Dyson's own shop (dyson.com and its country shops). Scavio is not affiliated with Dyson.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Shops: United States (default, USD), United Kingdom (GBP), Canada (CAD, English or French), Ireland, Germany, France, Italy, Spain, Netherlands, Austria, Finland, Portugal (EUR), Belgium (EUR, French or Dutch), Switzerland (CHF, German, French or Italian), Denmark (DKK), Sweden (SEK) or Norway (NOK), each in its own language and currency.';
-const PRICES =
-	"Prices are as shown by Dyson in the shop's currency: the price it asks now and the price it shows struck through next to it (empty when it shows only one), with the site's own price text and savings text. Where Dyson hides its was / now pricing for an item, only the price it asks is returned. Savings are never computed.";
-const STOCK =
-	"In stock is true when Dyson shows the item in stock (the site's own status inStock or lowStock); the stock band is the site's own stock code, returned as shown; there are no unit counts. The new, discontinued and notify-me flags are the site's own.";
-const RATING =
-	'The rating is the average, the number of ratings and the count per star (1 to 5) as Dyson shows them; a product family can share one rating.';
-const TIME = 'Usually 2 to 8 seconds; allow up to 60 seconds.';
-const ITEM =
-	"ID, type, name, URL, image, price, was price, price text, was price text, savings text, in stock, stock status, stock band, new, discontinued and notify-me flags, category, categories, highlights, rating, warranty, the site's offer text";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -59,14 +45,14 @@ export const dysonOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a dyson product',
-				description: `One product by Dyson's code or link (a machine, an accessory or a spare part): the store, country, language, currency, requested, and the product (${ITEM}, short name, main claim, what is in the box as text and as items, the other versions Dyson links to it, and the accessories and spare parts it lists for it, each with ID and name only: send any of their IDs to Get Product for its own price and stock), and notes. ${MARKETS} ${PRICES} ${STOCK} ${RATING} A product the shop does not have is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: "One product by Dyson's code or link",
 				routing: request('/api/v1/dyson/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search dyson products',
-				description: `What Dyson's shop finds for the words typed, or a whole category when only filters are sent (vacuums, hair care, air purifiers, fans, heaters, lighting, refurbished machines, accessories and spare parts), up to 48 rows a page: the store, country, language, currency, query, sort, filters sent, filters the site did not apply, page, page size, the site's total, page count, count, has more, the items (${ITEM}), the facets with counts (ID, name, options with value, name, count and selected), the eight sorts and notes. Send an item's ID to Get Product. ${MARKETS} ${PRICES} ${STOCK} ${RATING} ${TIME} ${SITE} ${CREDITS}`,
+				description: "What Dyson's shop finds for the words typed",
 				routing: request('/api/v1/dyson/search'),
 			},
 		],

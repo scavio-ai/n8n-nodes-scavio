@@ -1,0 +1,29 @@
+# Disney Store
+
+## Get Availability
+
+Price and stock flags of one product or variant as the product page itself loads them: price, was price, the dates the shown price starts and ends (such as a sale's end date, when the site gives one), available, online, ready to order, sold out, availability messages, low stock, pre-order, back-order, in-stock date, maximum quantity, quantity limit, promotions (the site's own text, never applied to a price), options with the selected value, drop ship, gift wrap, gated and restricted flags and shipping notes. Flags only: the site shows no unit counts. For a master ID (ending in M) set Variant Options (such as size M) or send a variant ID. Price is the price as shown by Disney Store, price max the high end when the site shows a price range and was price the struck original price shown next to it; Scavio computes no discount or saving. The site does not answer for a dead ID: that is an uncharged 502 after about 40 seconds (check the ID with Get Product). Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Categories
+
+The site menu: sections and their links (name, path, URL, menu column), each path an input of Get Listing. A link without a path carries the site's own filters (such as a price band): send its URL to Get Listing. Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Listing
+
+The items of one listing page (a category from Get Categories, a brand, character, franchise or movie page from Get Search Suggestions, or the sale page) by path or link, sorted, filtered and paged like Search Products, up to 48 per page (24 by default), with the total, has more, facets (name, label, options with value, count and selected; send a value back in Filters) and the price range; one row per item (product ID, name, URL, image, price, price max, was price, rating, review count, badges, callout, product brand, availability, category, characters and target ages). A guessed path the site moves elsewhere answers with the page it went to. Price is the price as shown by Disney Store, price max the high end when the site shows a price range and was price the struck original price shown next to it; Scavio computes no discount or saving. A path that is not a listing is a charged 404. A page of 48 can take about 30 seconds. Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Product
+
+One product by ID or link: name, URL, product brand, item number, price, price max, was price, availability (the page's own stock word), rating, review count, badges, breadcrumbs, every size or color with its variant ID, price, link and whether it can be chosen, variant count, maximum quantity, quantity limit, details, features, safety warnings and images. Price is the price as shown by Disney Store, price max the high end when the site shows a price range and was price the struck original price shown next to it; Scavio computes no discount or saving. IDs are case-sensitive (a master ID ends in M). A dead ID is a charged 404. Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Reviews
+
+The newest reviews of one product (up to 8: the first page the product page shows; older reviews are not offered) with its review statistics: total ratings, written reviews, average, rating distribution, recommend counts, sub-rating averages, question and answer counts; each review with rating, title, text, date, recommended, helpful votes, verified purchaser, incentivized and syndicated marks, sub-ratings, photo links and the brand's response. No reviewer names, nicknames or locations. Slow: answers take 15 to 60 seconds. A dead ID is a charged 404. Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Get Search Suggestions
+
+The search box's suggestions for what has been typed: terms (text, where it sits, kind listing or search, path and URL) and products (product ID, name, URL, image, price, price max, was price, rating, review count, badges, callout, product brand, availability, category, characters and target ages). A term of kind listing goes to Get Listing with its path. Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+
+## Search Products
+
+Keyword search with the site's four sorts (most popular, newest, price), its product type, character, franchise, movie or show, gender, age, size, brand, toys by age and department filters, an on-sale switch and a price range, up to 48 per page (24 by default), with the total, has more, facets (name, label, options with value, count and selected; send a value back in Filters) and the price range; one row per item (product ID, name, URL, image, price, price max, was price, rating, review count, badges, callout, product brand, availability, category, characters and target ages). The site sends some keywords to a character, brand or category page: the answer names it and the items are that page's, with the sort kept. Price is the price as shown by Disney Store, price max the high end when the site shows a price range and was price the struck original price shown next to it; Scavio computes no discount or saving. A page of 48 can take about 30 seconds. Disney Store (disneystore.com, the US store), US only, prices in USD. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.

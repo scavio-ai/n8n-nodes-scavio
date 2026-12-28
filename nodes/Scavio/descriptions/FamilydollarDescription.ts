@@ -16,18 +16,6 @@ const request = (url: string) => ({
 
 const ITEM_OPS = ['product', 'onlineStock', 'storeStock', 'reviews'];
 
-const SITE = 'Family Dollar (familydollar.com, the US variety store chain), US only, prices in USD.';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are Family Dollar's online prices as its site shows them, from one national online price list; in-store prices can differ (Get Store Stock returns the price the product page received for a chosen store). During a sale the list price and the sale price are both returned exactly as Family Dollar gives them. The case price is Family Dollar's own price of the case pack and the minimum quantity its order minimum (empty when the site gives 0, never computed).";
-const ONLINE =
-	"Most Family Dollar items show out of stock online: that is the online inventory only, and a store's own stock differs (Get Store Stock gives a store's units).";
-const ROW =
-	"position, item ID, name, brand, URL, image, price, list price, sale price, deals, unit price text, case price, case pack, minimum quantity, rating, review count, online availability, in-stock-online flag, in-store-only, clearance, new and SNAP flags, UPCs and categories";
-const LIST = `with the total, total pages, applied and resolved filters and facets (send a facet value ID back in Filters); one row per item (${ROW})`;
-const SLOW = 'Answers take about 15 to 30 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const SPLIT =
 	'={{ (() => { const out = String($value ?? "").split(",").map((s) => s.trim()).filter(Boolean); return out.length ? out : undefined; })() }}';
@@ -173,77 +161,77 @@ export const familydollarOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get family dollar categories',
-				description: `Family Dollar's category tree: without a category, the departments with every sub-category; with one, that category's sub-categories (ID, name, dimension ID, URL, route, children). A dimension ID goes to Get Category and to the Category option of Search Products. An unknown category is a charged 404. ${SITE} ${ONE}`,
+				description: "Family Dollar's category tree",
 				routing: request('/api/v1/familydollar/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get family dollar category items',
-				description: `One Family Dollar category's items by dimension ID, category ID or link, sorted, filtered and paged like Search Products (48 per page), ${LIST}. Clearance is a category. ${PRICES} ${ONLINE} An unknown category is a charged 404. ${SITE} ${ONE}`,
+				description: "One Family Dollar category's items",
 				routing: request('/api/v1/familydollar/category'),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get family dollar coupons',
-				description: `Family Dollar's digital coupons as its coupon page lists them to a visitor who is not signed in: ID, offer, brand, description, terms, categories, offer type, state, availability and redemption dates, expiry, retailer-exclusive flag, badges and image, with the total Family Dollar lists. Offer, description and terms are Family Dollar's own text; coupons are clipped in Family Dollar's own app or site. Department and Text narrow the list. ${SLOW} ${SITE} ${ONE}`,
+				description: "Family Dollar's digital coupons",
 				routing: request('/api/v1/familydollar/coupons'),
 			},
 			{
 				name: 'Get Online Stock',
 				value: 'onlineStock',
 				action: 'Get family dollar online stock',
-				description: `Family Dollar's online stock answer for one item: status (IN_STOCK, OUT_OF_STOCK and more), in-stock flag, units and orderable units, as given. ${ONLINE} An unknown item is a charged 404. ${SITE} ${ONE}`,
+				description: "Family Dollar's online stock answer for one item",
 				routing: request('/api/v1/familydollar/online-stock'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a family dollar product',
-				description: `One Family Dollar item by item number or link: name, brand, images, description, price, list price, sale price, on-sale flag, deals, unit price text, case price, case pack, minimum quantity, not-for-individual-sale flag, UPCs (zero-padded, as given), rating and review count, in-store-only, store pickup, shippable, online-only, order limit, clearance, new and SNAP flags, the online stock answer, specifications (dimensions, weight and more) and categories. ${PRICES} ${ONLINE} An unknown item is a charged 404. ${SITE} ${ONE}`,
+				description: 'One Family Dollar item by item number or link',
 				routing: request('/api/v1/familydollar/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get family dollar reviews',
-				description: `The newest reviews of one Family Dollar item as its product page shows them (up to 8, newest first; no other page, sort or star filter), with the rating, review count, rating breakdown and recommended counts; per review its rating, title, text, date, recommended flag, syndication source, badges, secondary ratings, helpful votes, photo flag and the brand's responses (text and date). The rating figures cover every rating, so the review count can exceed the total of reviews with text. No reviewer names, locations or photos. An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The newest reviews of one Family Dollar item',
 				routing: request('/api/v1/familydollar/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a family dollar store',
-				description: `Family Dollar's store directory by link or slug: a state (its cities with their store counts), a city (its stores) or one store (store ID, store number, address, business phone, latitude, longitude, closed flag, time zone, hours, holiday hours, amenities, services, pickup flags and nearby stores). The store ID goes to Get Store Stock, the store number and store ID to Get Weekly Ad. An unknown page is a charged 404. ${SITE} ${ONE}`,
+				description: "Family Dollar's directory: a state, a city or one store",
 				routing: request('/api/v1/familydollar/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get family dollar store stock',
-				description: `Units on hand of one Family Dollar item at one store, as Family Dollar's product page reports them for the store chosen: the store's units, status (AVAILABLE, LIMITED_STOCK, OUT_OF_STOCK, as given) and in-stock flag, the list and promo price the page received for the store (as given), and the ship-to-store and delivery lines from the distribution centre Family Dollar names (units, whole cases, case size, estimated date). The Store ID comes from Get Stores (a ZIP) or Get Store. An unknown item or store is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'Units on hand of one item at one Family Dollar store',
 				routing: request('/api/v1/familydollar/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get family dollar stores',
-				description: `The Family Dollar stores near a US ZIP code, as Family Dollar's store finder lists them (12 nearest): store ID, store number, address, business phone, latitude, longitude, distance in miles, closed flag, time zone, hours, holiday hours, amenities, the store's own service flags (EBT, WIC, ATM, propane, ice and more), pickup flags, slug and URL. The store ID goes to Get Store Stock, the store number and store ID to Get Weekly Ad, the slug to Get Store. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The Family Dollar stores near a US ZIP code',
 				routing: request('/api/v1/familydollar/stores'),
 			},
 			{
 				name: 'Get Weekly Ad',
 				value: 'weeklyAd',
 				action: 'Get a family dollar weekly ad',
-				description: `The weekly ad Family Dollar shows for one store (its store number and store ID, both from Get Stores or Get Store): the store, its current flyers with their validity dates, the flyer shown and its items (name, brand, pre-price, price and post-price text, sale story, description, disclaimer, validity dates, categories, in-store-only flag, page), text exactly as the ad prints it. Weekly ad prices are regional: the same item can be advertised differently for stores in other areas. An unknown store is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The weekly ad Family Dollar shows for one store',
 				routing: request('/api/v1/familydollar/weekly-ad'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search family dollar products',
-				description: `Family Dollar's product search by keywords, sorted (relevance, price, newest, rating), filtered (category, deals sale or clearance, brand, price point, rating, in-store only, price range, any facet value) and paged (48 per page), ${LIST}. Deals alone, without a query, lists every sale or clearance item. ${PRICES} ${ONLINE} ${SITE} ${ONE}`,
+				description: "Family Dollar's product search by keywords, sorted, filtered and paged",
 				routing: request('/api/v1/familydollar/search'),
 			},
 		],

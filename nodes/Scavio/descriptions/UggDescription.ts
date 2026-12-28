@@ -15,17 +15,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "UGG's own US shop (ugg.com). Scavio is not affiliated with UGG or Deckers.";
-const CREDITS = 'Costs 2 credits. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One shop: the United States, prices in US dollars.';
-const PRICES =
-	"Prices are as shown by UGG in US dollars: the price it shows now (the lowest when a tile shows a range, with the highest beside it) and the higher price it shows struck through during a sale, with the site's own discount label. Savings are never computed.";
-const BADGE =
-	"The badge is the site's own label as shown (e.g. best seller, new markdown); the member-exclusive flag marks an item flagged as a UGG Rewards member exclusive, and its price is the public price the shop shows.";
-const TIME = 'Usually 5 to 15 seconds; allow up to 60 seconds.';
-const LIST =
-	"sort, page, page size, page count, the site's total, count, redirect, the items (ID, variant ID, name, group such as Women's, Men's or Kids', URL, the color the tile shows, price, highest price, struck-through price, discount label, currency, badge, member-exclusive flag, color count, colors with code and name, image), the sorts and notes";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const listingOptions = (prefix: string): INodeProperties[] => [
@@ -66,21 +55,21 @@ export const uggOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an ugg listing',
-				description: `One listing of the UGG shop by its ID or link, such as women's slippers, men's sale or kids' boots: 36 tiles a page, one per color of a style (a style can show more than once), in the site's order or sorted by price or rating: the store, country, currency, ID, requested, name, URL, ${LIST}. Send an item's ID (and its color) to Get Product. A listing the shop does not have is a charged 404. ${MARKET} ${PRICES} ${BADGE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One listing of the UGG shop by its ID or link',
 				routing: request('/api/v1/ugg/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an ugg product',
-				description: `One UGG product by its ID or link, in one color: the store, country, currency, requested, requested color, ID, name, full name, gender, department, URL, price, struck-through price, discount label, availability, badge, member-exclusive flag, the color shown, the colors with their availability, size label, every size of that color with its status as UGG shows it (in stock, selling fast, backorder with the site's estimated shipping text, out of stock; no unit counts), the number of sizes available, width and widths, description, features, details, fit note, item number, images and notes. An old ID that UGG answers with its replacement product says so in the notes. Not offered: ratings, reviews, store stock, stores. A product the shop does not have is a charged 404. ${MARKET} ${PRICES} ${BADGE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One UGG product by its ID or link, in one color',
 				routing: request('/api/v1/ugg/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search ugg products',
-				description: `What the UGG shop's search finds for the words typed, 36 items a page in the site's order or sorted by price or rating: the store, country, currency, query, ${LIST}. Some keywords lead straight to one product: the redirect then names it and no items are returned (send its ID to Get Product); a keyword that leads to a listing returns that listing's items. Send an item's ID (and its color) to Get Product. ${MARKET} ${PRICES} ${BADGE} ${TIME} ${SITE} ${CREDITS}`,
+				description: "What the UGG shop's search finds for the words typed",
 				routing: request('/api/v1/ugg/search'),
 			},
 		],

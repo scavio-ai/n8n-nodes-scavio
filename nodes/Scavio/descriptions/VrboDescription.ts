@@ -12,11 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const NAME = 'Vrbo';
-const FIRST = "Vrbo (vrbo.com, Expedia Group's vacation rental site)";
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const HEAD = 'market, language and currency';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -87,21 +82,21 @@ export const vrboOperations: INodeProperties[] = [
 				name: 'Get Property',
 				value: 'property',
 				action: 'Get a vrbo property',
-				description: `One ${NAME} property in full by ID or link, read without dates: ${HEAD}, title, property type, location (locality, region, country, address lines, coordinates, region ID), rating (score, label, review count), highlights, space (bedrooms, bathrooms, sleeps), every amenity group, house rules (check-in and check-out, minimum age, children, pets, events, smoking), important information, description, damage and incidentals, host (Premier Host flag and languages only: no host name, biography or photo), photos with captions, what is nearby, default_price (the site's own default stay, not a quote) and breadcrumbs. Reviews, the availability calendar and prices for chosen dates are not offered: use Search Properties for dated prices. Captured 2026-11-26: property 1046285, a 1-bedroom beachfront condo in Destin, FL, rated 9.8 from 221 reviews with 85 photos. An unknown property is a charged not-found. ${CHARGE} Costs 2 credits (credits_used says what was charged).`,
+				description: 'One Vrbo property in full by ID or link, read without dates',
 				routing: request('/api/v1/vrbo/property'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get vrbo suggestions',
-				description: `${NAME}'s destination suggestions for a partial place name: ${HEAD}, query, count and places with type (CITY, NEIGHBORHOOD, POI, AIRPORT ...), region_id (what Search Properties takes), name, display name, full name, coordinates, country and country code. Captured 2026-11-26: destin gave 8 places, the first the city of Destin, Florida (region ID 6906). ${CHARGE} Costs 2 credits (credits_used says what was charged).`,
+				description: "Vrbo's destination suggestions for a partial place name",
 				routing: request('/api/v1/vrbo/suggestions'),
 			},
 			{
 				name: 'Search Properties',
 				value: 'search',
 				action: 'Search vrbo properties',
-				description: `Search vacation rentals on ${FIRST} by place name or region ID, dates and guests, with Vrbo's sorts and filters (property type, amenity, house rule incl. pets, location type, Premier Host, minimum bedrooms): ${HEAD}, destination name, nights, filters, applied (the selections Vrbo's page echoed), matched_total as Vrbo reports it, page label, count, partial, attempts and properties with property_id (what Get Property takes), URL, title, details, messages (incl. the refund deadline), rating, price (nightly, total for the stay, was price, fees line, currency), deal, badges, sponsored, coordinates and images. The first 50 results only: Vrbo's results pages carry no further page, so narrow with sort and filters. Prices are exactly as Vrbo shows them for the requested dates. Vrbo sometimes answers with a 3-result page; Scavio asks again (up to 4 attempts in all) and, if 3 is all Vrbo gives, returns those 3 with partial: true. Captured 2026-11-26: Destin, Florida for 2027-01-15 to 2027-01-18 with 2 adults gave 50 of 394 matched properties, the first at 264 USD a night (792 USD for 3 nights, all fees included). ${CHARGE} Costs 2 credits per attempt, 2 to 8 (credits_used says what was charged).`,
+				description: 'Search vacation rentals on Vrbo by place name or region ID, dates and guests',
 				routing: request('/api/v1/vrbo/search'),
 			},
 		],

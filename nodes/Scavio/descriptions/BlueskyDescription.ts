@@ -24,7 +24,7 @@ export const blueskyOperations: INodeProperties[] = [
 				value: 'postThread',
 				action: 'Get bluesky post thread',
 				description:
-					'A post and its replies. Each reply carries its depth and the post it answers. 1 credit; nothing found and failed calls are free.',
+					'A post and its replies',
 				routing: request('/api/v1/bluesky/post/thread'),
 			},
 			{
@@ -32,7 +32,7 @@ export const blueskyOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get bluesky profile',
 				description:
-					'A Bluesky account: name, bio, avatar, banner, follower, following and post counts, and when it joined. 1 credit; nothing found and failed calls are free.',
+					'A Bluesky account',
 				routing: request('/api/v1/bluesky/profile'),
 			},
 			{
@@ -40,7 +40,7 @@ export const blueskyOperations: INodeProperties[] = [
 				value: 'userFollowers',
 				action: 'Get bluesky user followers',
 				description:
-					'Accounts that follow an account, 30 a page. 1 credit; nothing found and failed calls are free.',
+					'Accounts that follow an account, 30 a page',
 				routing: request('/api/v1/bluesky/user/followers'),
 			},
 			{
@@ -48,7 +48,7 @@ export const blueskyOperations: INodeProperties[] = [
 				value: 'userFollowing',
 				action: 'Get bluesky user following',
 				description:
-					'Accounts an account follows, 30 a page. 1 credit; nothing found and failed calls are free.',
+					'Accounts an account follows, 30 a page',
 				routing: request('/api/v1/bluesky/user/following'),
 			},
 			{
@@ -56,7 +56,7 @@ export const blueskyOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get bluesky user posts',
 				description:
-					"An account's posts and reposts, newest first, 20 a page, with like, repost, reply, quote and bookmark counts. 1 credit; nothing found and failed calls are free.",
+					"An account's posts and reposts, newest first, 20 a page",
 				routing: request('/api/v1/bluesky/user/posts'),
 			},
 			{
@@ -64,7 +64,7 @@ export const blueskyOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search bluesky users',
 				description:
-					'Accounts that match a keyword, 20 a page. 1 credit; nothing found and failed calls are free.',
+					'Accounts that match a keyword, 20 a page',
 				routing: request('/api/v1/bluesky/search/users'),
 			},
 		],

@@ -16,21 +16,6 @@ const request = (url: string) => ({
 });
 
 const ALL = ['search', 'category', 'categories', 'product'];
-const SITE = 'Pokémon Center (pokemoncenter.com), the official Pokémon store.';
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const CATEGORY_CREDITS =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits on the United States store, 1 on the others.';
-const MARKETS =
-	'Stores: United States (USD), Canada (CAD), United Kingdom (GBP), Australia (AUD), New Zealand (NZD) and Germany (EUR, German or English); each is that store\'s own products, prices and text. Japan is a separate site and is not offered.';
-const PRICES =
-	"Prices are in the store's own currency as shown by Pokémon Center: the price it asks now and the higher list price shown next to it (null when none is shown); where sizes or versions differ in price, the price is null and the price range gives the lowest and highest. Scavio computes no saving.";
-const QUEUE = 'When the store holds visitors in a queue, the answer is an uncharged 503: try again later.';
-const ROW = 'ID, name, brand, URL, price, list price, price range, available flag, release date, made-on-demand flag and image';
-const GRID =
-	"the store, country, language, currency, the filters and price band sent, sort, page, page size, total (the store's own count), in-stock total, start, has more, count, did you mean (the store's own spelling hint, as it gives it), the facets (the store's own filters with its counts: category, Pokémon, type, region, gender, size, legendary, mythical, starter, fossil, in stock; send a facet's ID and an option value back in Filters) and notes";
-const LISTS =
-	'The in-stock total is how many items the store shows as in stock now; the available flag is false where the store marks an item out of stock. Past the last page the list is empty and the total null.';
-const TIME = 'Usually 5 to 20 seconds; allow up to 120 seconds.';
 
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_OBJECT =
@@ -103,28 +88,28 @@ export const pokemoncenterOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get pokemoncenter categories',
-				description: `The store's main menu, in its language: the store, country, language, currency, count, categories (name, URL, slug, and the filters and sort a link carries, with children for sections and groups) and notes. Send a slug to Get Category. Links that are not categories (single products, collection pages) are listed with their URL only. ${MARKETS} ${QUEUE} ${TIME} ${SITE} ${CREDITS}`,
+				description: "The store's main menu, in its language",
 				routing: request('/api/v1/pokemoncenter/categories'),
 			},
 			{
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a pokemoncenter category',
-				description: `One category by slug or link, such as trading-card-game, plush, new-releases or back-in-stock, 32 items a page: ${GRID}, with the slug, URL and the items (${ROW}). ${LISTS} ${MARKETS} ${PRICES} A category the store does not have is a charged 404. ${QUEUE} ${TIME} ${SITE} ${CATEGORY_CREDITS}`,
+				description: 'One category by slug or link',
 				routing: request('/api/v1/pokemoncenter/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a pokemoncenter product',
-				description: `One product by ID or link, with the current price and availability as shown by Pokémon Center: the store, country, language, currency, requested, ID, SKU, item number, name, brand, URL, price, list price, price range, availability (the store's own word: AVAILABLE, OUT_OF_STOCK or NOT_AVAILABLE), available flag (true only for AVAILABLE), offer type, made-on-demand and digital flags, pre-order, released, release date, the store's own new, back-in-stock, limited-edition, limited-quantity and final-sale flags, requires invitation and requires reCAPTCHA (the site's own flags: the site marks this item as invitation-only or as protected checkout; Scavio only reports them), quantity limit per order and its text as shown, variants (SKU, size, color, price, list price, availability, available flag), blanks (for made-on-demand items, each with its own variants), categories, features, dimensions, weight, height, length, width, materials, care instructions, country of origin, recommended age, images and notes. No unit counts and no reviews. ${MARKETS} ${PRICES} A product the store does not have is a charged 404. ${QUEUE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/pokemoncenter/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search pokemoncenter products',
-				description: `What the store finds for the words typed, 32 items a page: ${GRID}, with the query and the items (${ROW}). Send an item's ID to Get Product. ${LISTS} ${MARKETS} ${PRICES} ${QUEUE} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'What the store finds for the words typed, 32 items a page',
 				routing: request('/api/v1/pokemoncenter/search'),
 			},
 		],

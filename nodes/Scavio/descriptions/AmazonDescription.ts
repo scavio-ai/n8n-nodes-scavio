@@ -29,7 +29,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'bestsellers',
 				action: 'Get amazon best sellers',
 				description:
-					'Get Amazon\'s Best Sellers or New Releases top 100 for a category: 50 ranks a page, 2 pages, with ASIN, title, price, rating and review count. Ranks 31-50 of a page carry ASIN and rank only. Also returns the subcategories to drill into.',
+					"Get Amazon's Best Sellers or New Releases top 100 for a category",
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/bestsellers' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'categories',
 				action: 'Get amazon categories',
 				description:
-					'Get one level of Amazon\'s category tree: the departments, or the children of a category, with the node IDs Get Category Products and Get Best Sellers take',
+					"Get one level of Amazon's category tree",
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/categories' } },
 			},
 			{
@@ -45,7 +45,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get amazon category products',
 				description:
-					'Get the products in an Amazon category (browse node), a page at a time: ASIN, title, price, was price, rating, review count, badge',
+					'Get the products in an Amazon category, a page at a time',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/category' } },
 			},
 			{
@@ -53,7 +53,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'offers',
 				action: 'Get amazon offers',
 				description:
-					'Get every seller offer for an ASIN: price, seller name and ID, condition, shipping, discount and which offer holds the buy box. Page 1 only: the response reports has_more_pages, but there is no verified source-site param to request a later page.',
+					'Get every seller offer for an ASIN',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/offers' } },
 			},
 			{
@@ -61,7 +61,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get an amazon product',
 				description:
-					'Get full detail for an ASIN: title, brand, price, list price, rating, review count, availability, images, videos, specifications, variants, best sellers rank and structured shipping',
+					'Get full detail for an ASIN',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/product' } },
 			},
 			{
@@ -69,7 +69,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get amazon search suggestions',
 				description:
-					'Get the completions Amazon\'s search box offers for a partial term, in Amazon\'s order (about 10)',
+					"Get the completions Amazon's search box offers for a partial term, in Amazon's order",
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/suggestions' } },
 			},
 			{
@@ -77,7 +77,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'seller',
 				action: 'Get an amazon seller',
 				description:
-					'Get a marketplace seller\'s profile: ratings for 30 days, 90 days, 12 months and lifetime, the star breakdown, business details and the latest 5 feedback entries. amazon.com only.',
+					"Get a marketplace seller's profile",
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/seller' } },
 			},
 			{
@@ -85,7 +85,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'sellerProducts',
 				action: 'Get amazon seller products',
 				description:
-					'Get the products a marketplace seller lists (their storefront), a page at a time',
+					'Get the products a marketplace seller lists, a page at a time',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/seller-products' } },
 			},
 			{
@@ -93,7 +93,7 @@ export const amazonOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search amazon products',
 				description:
-					"Search Amazon by keyword and return product listings with ASIN, price, rating, review count, delivery and sponsored flag. Results always come back in the marketplace's default ranking: there is no sort param because every sort value the marketplace accepts returns the same unordered set.",
+					'Search Amazon by keyword',
 				routing: { request: { method: 'POST', url: '/api/v1/amazon/search' } },
 			},
 		],
@@ -214,7 +214,7 @@ export const amazonFields: INodeProperties[] = [
 		typeOptions: { minValue: 1, maxValue: 400 },
 		displayOptions: { show: { resource: ['amazon'], operation: ['category', 'sellerProducts'] } },
 		routing: { request: { body: { page: '={{ $value }}' } } },
-		description: 'Results page, 1-based. One page per call, 1 credit each.',
+		description: 'Results page, 1-based. One page per call.',
 	},
 
 	// ── Country (all operations) ──
@@ -269,7 +269,7 @@ export const amazonFields: INodeProperties[] = [
 				default: 0,
 				typeOptions: { minValue: 0 },
 				description:
-					'Keep only products priced at or below this, in the marketplace currency. Filters the page Amazon returned: same 1 credit, the page can come back shorter (removed_by_filters says by how many). Products with no price are dropped when a price filter is set.',
+					'Keep only products priced at or below this, in the marketplace currency. Filters the page Amazon returned; the page can come back shorter (removed_by_filters says by how many). Products with no price are dropped when a price filter is set.',
 				routing: { request: { body: { max_price: '={{ $value }}' } } },
 			},
 			{
@@ -289,7 +289,7 @@ export const amazonFields: INodeProperties[] = [
 				default: 1,
 				typeOptions: { minValue: 1 },
 				description:
-					'Results page, 1-based. One page per call, and each call costs 1 credit.',
+					'Results page, 1-based. One page per call.',
 				routing: { request: { body: { page: '={{ $value }}' } } },
 			},
 		],
@@ -311,7 +311,7 @@ export const amazonFields: INodeProperties[] = [
 				default: 0,
 				typeOptions: { minValue: 0 },
 				description:
-					'Keep only offers priced at or below this, in the marketplace currency. Filters the offers Amazon returned: same 1 credit, the list can come back shorter (removed_by_filters says by how many). Offers with no price are dropped when a price filter is set.',
+					'Keep only offers priced at or below this, in the marketplace currency. Filters the offers Amazon returned; the list can come back shorter (removed_by_filters says by how many). Offers with no price are dropped when a price filter is set.',
 				routing: { request: { body: { max_price: '={{ $value }}' } } },
 			},
 			{
@@ -331,7 +331,7 @@ export const amazonFields: INodeProperties[] = [
 				default: '',
 				placeholder: 'amazon',
 				description:
-					'Keep only one seller\'s offers. "amazon" keeps offers sold by Amazon itself (Amazon.com, Amazon.ca, Amazon.co.uk and so on), not Amazon Resale; any other value keeps the seller with that exact seller_name or seller_id, case ignored. Filters the offers Amazon returned: same 1 credit.',
+					'Keep only one seller\'s offers. "amazon" keeps offers sold by Amazon itself (Amazon.com, Amazon.ca, Amazon.co.uk and so on), not Amazon Resale; any other value keeps the seller with that exact seller_name or seller_id, case ignored. Filters the offers Amazon returned.',
 				routing: { request: { body: { seller: '={{ $value || undefined }}' } } },
 			},
 		],

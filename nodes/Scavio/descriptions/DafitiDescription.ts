@@ -13,14 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 300000;
 const FAST_MS = 180000;
 
-const SITE =
-	'Dafiti (dafiti.com.br, the Brazilian fashion marketplace), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const GRID = `48 results per page plus the site's sponsored slots, in the site's 5 sorts. Returns title, page, page_size, total, total_pages, has_more, count, sponsored_count, sort, items (sku for Get Sizes and Stock and Get Product, product_id, name, brand, color, URL, image, price as the Pix price where pix_price is set, list_price, discount_percent, pix_price (Pix is Brazil's instant payment), card_price, max_installments, categories, sponsored, marketplace when a partner store sells it) and notes.`;
-const SIZES =
-	"sizes (size, sku, in_stock, units exact from 0 to 10, more_than_10 when the site gives more than 10 rather than a count, stock_message, delivery_type as proprio for Dafiti's own stock, fulfillment for a partner store's stock delivered by Dafiti or drop_shipping for one sent by the partner store, sold_by_dafiti, delivered_by_dafiti, store_name)";
-
 const listingOptions = (prefix: string, operation: string): INodeProperties => ({
 	displayName: 'Additional Options',
 	name: `${prefix}Options`,
@@ -68,49 +60,49 @@ export const dafitiOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get dafiti brand products',
-				description: `One brand's listing of ${SITE}, by the brand as the site writes it in its link, sorted like search. ${GRID} Also brand, URL and breadcrumbs. An unknown brand is a charged not-found. Captured 2026-11-27: asics held 1575 products. ${ONE}`,
+				description: "One brand's listing of Dafiti",
 				routing: request('/api/v1/dafiti/brand', SLOW_MS),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get dafiti category products',
-				description: `One department or category listing of ${SITE}, by its path or link, sorted like search. ${GRID} Also category, URL and breadcrumbs. An unknown category is a charged not-found. Captured 2026-11-27: calcados-femininos/tenis held 13098 products. ${ONE}`,
+				description: 'One Dafiti department or category listing',
 				routing: request('/api/v1/dafiti/category', SLOW_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get dafiti outlet deals',
-				description: `The outlet of ${SITE}: the site's own selection of discounted products, sorted like search (Discount puts the deepest discounts at the top). The site publishes no start or end dates for it. ${GRID} Also deal and URL. Captured 2026-11-27: the outlet held 199 products, the first a children's sneaker at 30.99 BRL (list 99.90). ${ONE}`,
+				description: 'The outlet of Dafiti',
 				routing: request('/api/v1/dafiti/deals', SLOW_MS, true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a dafiti product',
-				description: `One product of ${SITE} by product ID, SKU or link: sku, product_id, name, brand, color, URL, availability (in_stock, limited, out_of_stock), price, list_price, discount_percent, pix_price, card_price, max_installments, installment, rating, review_count, seller (store_name, sold_by_dafiti, delivered_by_dafiti), store_names, size_count, sizes_in_stock, ${SIZES}, colors (the other colours), categories, campaigns, breadcrumbs, specs, details (composition, measures) and images. Marketplace sellers appear by store name only. The reviews come from Get Reviews. Not available: marketing description, shipping quotes, search suggestions, price history; Dafiti Colombia is not covered. An unknown product is a charged not-found. Captured 2026-11-27: an Asics Gel 1130 sneaker at 389.99 BRL by Pix (410.52 by card, list 699.99), 4 of 11 sizes in stock. ${ONE}`,
+				description: 'One product of Dafiti by product ID, SKU or link',
 				routing: request('/api/v1/dafiti/product', SLOW_MS),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get dafiti product reviews',
-				description: `The customer reviews of one product of ${SITE}, by SKU (or product ID or link, slower: the product page is read for the SKU), as the product page shows them: requested, sku, page, per_page, sort, filter, rating_filter, total (the reviews matching the request, from the rating summary), has_more, count, product_name, rating (average, count, histogram per star), review_counts (total, positive as ratings 3 to 5, negative as ratings 1 to 2, with_photos), reviews (ID, rating, title, text, date, purchase_date as the date of the order the review is linked to, recommends, helpful_votes, unhelpful_votes, photos, attributes as the store's follow-up questions such as size and comfort, store_reply, imported, influencer) and notes. Sorted newest (default) or most helpful; filtered positive (ratings 3 to 5), negative (ratings 1 to 2) or with photos, or one star rating (one or the other); up to 100 per page. Reviews can lag the product page by up to 4 hours. Review text is the customer's own; reviewer names are never returned. No questions and answers. An unknown SKU or product is a charged not-found, or an empty answer (count 0, charged). Captured 2026-11-28: a Santa Lolla sneaker rated 4.7 from 477 reviews, 397 of them five-star. ${ONE}`,
+				description: 'Customer reviews of one Dafiti product',
 				routing: request('/api/v1/dafiti/reviews', SLOW_MS),
 			},
 			{
 				name: 'Get Sizes and Stock',
 				value: 'sizes',
 				action: 'Get dafiti sizes and stock',
-				description: `Every size of one ${SITE} product by SKU, with its stock: sku, product_id, name, brand, color, URL, price, list_price, discount_percent, installment (the plan the size data quotes; the product page's card price can differ), store_names, size_count, sizes_in_stock, ${SIZES}, colors, categories and campaigns; a size SKU also returns requested_size. Faster than Get Product, for a stock check. An unknown SKU is a charged not-found. Captured 2026-11-27: 5 units each of sizes 41 and 42, 2 of size 43, 1 of size 44, the other 7 sizes sold out. ${ONE}`,
+				description: 'Every size of one Dafiti product by SKU, with its stock',
 				routing: request('/api/v1/dafiti/sizes', FAST_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search dafiti products',
-				description: `Search ${SITE} by keyword. ${GRID} Also query. The site matches loosely, so a search with no close match can still list related products. Captured 2026-11-27: vestido matched 19233 products. ${ONE}`,
+				description: 'Search Dafiti by keyword',
 				routing: request('/api/v1/dafiti/search', SLOW_MS),
 			},
 		],

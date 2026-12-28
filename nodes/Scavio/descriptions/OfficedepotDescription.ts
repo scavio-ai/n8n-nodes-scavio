@@ -16,17 +16,6 @@ const request = (url: string) => ({
 
 const ITEM_OPS = ['product', 'reviews'];
 
-const SITE =
-	'Office Depot and OfficeMax (officedepot.com, the US office supply retailer; officemax.com is the same online store), US only, prices in USD.';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are Office Depot's online prices as its site shows them to a visitor who is not signed in (business account contract prices are not covered); the regular price and the savings figures are Office Depot's own, as shown, and Scavio computes no discount. The online quantity is the quantity shown available online, not a store's stock (store stock and store prices are not offered).";
-const ROW =
-	'position, item number (SKU), name, brand, URL, image, price and price text, regular price and its text, savings text, unit, rating, review count, online quantity, clearance, new and sponsored flags, more-options flag, labels, department, category, sub-category and category ID';
-const LIST = `24 per page, with the total, total pages, applied filters, breadcrumbs, facets (send a value's filter token back in Filters) and category refinements; one row per item (${ROW})`;
-const SLOW = 'Answers take about 10 to 60 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const SPLIT =
 	'={{ (() => { const out = String($value ?? "").split(",").map((s) => s.trim()).filter(Boolean); return out.length ? out : undefined; })() }}';
@@ -95,42 +84,42 @@ export const officedepotOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get office depot category items',
-				description: `One Office Depot category's items by ID, path or link, sorted, refined and paged like Search Products, ${LIST}, plus the category's own tree (sub-categories and theirs). Brand pages and deals are refinements of a category (such as pens/Brand--Pilot/N-4520 or electronics/Featured_Items--On_Sale/N-9021); clearance is the Featured_Items--Clearance refinement. ${PRICES} An unknown category is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: "One Office Depot category's items by ID, path or link",
 				routing: request('/api/v1/officedepot/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an office depot product',
-				description: `One Office Depot item by item number or link: name, brand, manufacturer number, UPC, images, breadcrumbs, price and price text, regular price and its text, the savings block as shown (amount, text, expiry and its details with any coupon code), unit, minimum quantity, quantity increment, bulk prices, subscription (subscribable, percent-off text, price), online quantity, delivery message, delivery days and date, Office Depot's own flags (same-day delivery, store pickup, pickup only, delivery only, walk-in only, clearance, overstock, new), labels, rating, review count, rating distribution, recommended counts, question count, specifications, alternate items and variants (each with its own item number). ${PRICES} The delivery message is the promise the page shows to a visitor without a saved address. Review text comes from Get Reviews. An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One Office Depot item by item number or link',
 				routing: request('/api/v1/officedepot/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get office depot reviews',
-				description: `The reviews of one Office Depot item as its page shows them: the 4 newest written reviews, then the reviews with photos the page loads (no further pages), with the rating, review count, rating distribution, recommended counts, question and answer counts and the number of written reviews; per review its rating, title, text, date, recommended flag, syndicated flag, badges, secondary ratings, helpful votes, photos and responses (text and date). The review count also counts rating-only reviews. Question counts only, no question or answer text. No reviewer names, IDs or locations. An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The reviews of one Office Depot item',
 				routing: request('/api/v1/officedepot/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get office depot search suggestions',
-				description: `What Office Depot's search box suggests for a text, in its order: up to 20 search suggestions and the suggested categories (ID, name, URL). A category ID goes to Get Category. ${SLOW} ${SITE} ${ONE}`,
+				description: "What Office Depot's search box suggests for a text, in its order",
 				routing: request('/api/v1/officedepot/suggestions'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an office depot store',
-				description: `One Office Depot or OfficeMax store by store number: brand, address, business phone, latitude, longitude, time zone, new-store flag, weekly hours (the site's own text) and the store's service flags (USPS, shredding, printing, tech recycling and trade-in, ink refill, photo print, notary, curbside pickup and more). Not offered: a store's stock or prices, and stores near a ZIP code or city. An unknown store is a charged 404. ${SITE} ${ONE}`,
+				description: 'One Office Depot or OfficeMax store by store number',
 				routing: request('/api/v1/officedepot/store'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search office depot products',
-				description: `Office Depot's product search by keywords, item number or manufacturer number, sorted (relevance, newest, rating, price), refined (brand, color, availability, On Sale, Clearance, Pickup & Save, any facet) and paged (pages up to 100), ${LIST}. It also returns the corrected query, did-you-mean suggestions and the category a keyword redirects to. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: "Office Depot's product search by keywords, item number or manufacturer number",
 				routing: request('/api/v1/officedepot/search'),
 			},
 		],

@@ -12,15 +12,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 });
 const SLOW_MS = 300000;
 
-const SITE =
-	'Petz (petz.com.br, the Brazilian pet store of Grupo Petz Cobasi), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const GRID =
-	'20 products per page, pages 1 to 50; a search counts at most 1,000 products (total_capped). Returns page, page_size, sort, total, total_capped, total_pages, has_more, count and items (product_id for Get Product, sku, EAN, name, URL, image, brand, sub_brand, categories, price, list_price as the regular price when a deal price applies, discount_percent, subscription_price as the Assinatura Petz repeat-delivery price rounded to cents, subscription_discount_percent, clubz with the price Petz shows for Clubz loyalty members, available, availability, stock_units capped at 100, stock_capped when 100 or more, has_variations, variations with their own prices).';
-const NOT_BUILT =
-	'Per-store stock and prices, prices by CEP, the full review history, Pix prices, installments and shipping are not returned.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -70,49 +61,49 @@ export const petzOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get petz brand products',
-				description: `The products of one brand at ${SITE}, by brand slug, sorted by relevance, price or newest: brand (slug, name, URL, redirected_from). ${GRID} An unknown brand is a charged not-found. Captured 2026-11-27: royal-canin held 166 products. ${ONE}`,
+				description: 'The products of one brand at Petz',
 				routing: request('/api/v1/petz/brand', SLOW_MS),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get petz category products',
-				description: `One category of ${SITE} by category path (a pet, or a pet and a department), sorted by relevance, price or newest: category (path, name, URL, redirected_from; when Petz redirects a category link to another listing, path is the listing answered). ${GRID} An unknown category is a charged not-found. Captured 2026-11-27: cachorro/racao held 978 products. ${ONE}`,
+				description: 'One category of Petz by category path, sorted by relevance, price or newest',
 				routing: request('/api/v1/petz/category', SLOW_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get petz deals',
-				description: `The deals page (Promocoes) of ${SITE}, or one of its collections (themed deals lists): products with the deal price next to the regular price (list_price) and discount_percent, sorted by relevance, price or newest; deals (collection, name, URL). Petz publishes no validity dates for these deals. ${GRID} An unknown collection is a charged not-found. Captured 2026-11-27: the PF-racoes collection held 411 products. ${ONE}`,
+				description: 'The deals page of Petz, or one of its collections',
 				routing: request('/api/v1/petz/deals', SLOW_MS, true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a petz product',
-				description: `One product of ${SITE} by product ID or link: product_id, sku, EAN, name, URL, brand (name, slug), sub_brand, category, categories (name, path), images, price, list_price, discount_percent, subscription_price (Assinatura Petz, rounded to cents), available, availability, stock_units (capped at 100), stock_capped, published, specs, rating (average, count, stars), latest_reviews (the 3 latest reviews: date, rating, text; no reviewer names) and variations, each size or variant with its own prices and stock. ${NOT_BUILT} An unknown product is a charged not-found. Captured 2026-11-27: a Selections For Pet dog food, 3 kg, at 46.39 BRL (list 57.99) with 100 or more units, in 3 sizes, rated 4.9 from 32 reviews. ${ONE}`,
+				description: 'One product of Petz by product ID or link',
 				routing: request('/api/v1/petz/product', SLOW_MS),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a petz store',
-				description: `One store of ${SITE} by slug or link: store_id, slug, name, URL, image, google_place_id, address (street, neighborhood, city, state, CEP), phone (the store's business number), hours (days, opens, closes, closed, open_24h), service_codes and pet_codes (Petz's own codes). Store stock and store prices are not returned. An unknown store is a charged not-found. ${ONE}`,
+				description: 'One store of Petz by slug or link',
 				routing: request('/api/v1/petz/store', SLOW_MS),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get petz stores',
-				description: `The store directory of ${SITE}, narrowed by state and city: total (all stores), state, city, count and stores (store_id, slug for Get Store, name, URL, image, address, phone, hours, pickup when online orders can be picked up there, service_codes, pet_codes). Captured 2026-11-27: 269 stores, 128 in SP. ${ONE}`,
+				description: 'The store directory of Petz, narrowed by state and city',
 				routing: request('/api/v1/petz/stores', SLOW_MS, true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search petz products',
-				description: `Search ${SITE} by keyword, sorted by relevance, price or newest. ${GRID} Also query and note. A keyword with no products returns total 0. Search suggestions are not offered. Captured 2026-11-27: ração golden matched 72 products, the first at 159.99 BRL, 143.99 by Assinatura Petz. ${ONE}`,
+				description: 'Search Petz by keyword, sorted by relevance, price or newest',
 				routing: request('/api/v1/petz/search', SLOW_MS),
 			},
 		],

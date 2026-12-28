@@ -24,7 +24,7 @@ export const deviantartOperations: INodeProperties[] = [
 				value: 'popular',
 				action: 'Get deviantart popular',
 				description:
-					'Popular works on DeviantArt, up to 30 a page. With a category, the list also holds works from earlier years. 1 credit; nothing found and failed calls are free.',
+					'Popular works on DeviantArt, up to 30 a page',
 				routing: request('/api/v1/deviantart/popular'),
 			},
 			{
@@ -32,7 +32,7 @@ export const deviantartOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get deviantart post',
 				description:
-					'One work: image links, size, tags, content rating, and view, favorite, comment and download counts. 2 credits; nothing found and failed calls are free.',
+					'One DeviantArt work',
 				routing: request('/api/v1/deviantart/post'),
 			},
 			{
@@ -40,7 +40,7 @@ export const deviantartOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get deviantart profile',
 				description:
-					'An artist or group: tagline, avatar, watcher, watching and work counts, page views, favorites and when the account was created. 2 credits; nothing found and failed calls are free.',
+					'An artist or group',
 				routing: request('/api/v1/deviantart/profile'),
 			},
 			{
@@ -48,7 +48,7 @@ export const deviantartOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get deviantart user posts',
 				description:
-					"The works in an artist's gallery, 30 a page. 1 credit; nothing found and failed calls are free.",
+					"The works in an artist's gallery, 30 a page",
 				routing: request('/api/v1/deviantart/user/posts'),
 			},
 			{
@@ -56,7 +56,7 @@ export const deviantartOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search deviantart',
 				description:
-					'Works that match a keyword, 30 a page, with title, description, image links and the artist. 1 credit; nothing found and failed calls are free.',
+					'Works that match a keyword, 30 a page',
 				routing: request('/api/v1/deviantart/search'),
 			},
 		],

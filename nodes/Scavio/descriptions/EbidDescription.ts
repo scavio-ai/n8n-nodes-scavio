@@ -13,11 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	"Values as shown by eBid. Prices in the seller's currency, with eBid's own converted estimate in the site currency where the seller lists in another one.";
-const LISTING = `59 per page, with the site's own total. ${MARKET}`;
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const COUNTRIES = [
@@ -243,70 +238,70 @@ export const ebidOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find ebid stores',
-				description: `Stores whose name matches a query (20 per page, with sort), the stores of one username, or without a query the store directory with its categories and store counts. ${BILL} Costs 1 credit.`,
+				description: 'Stores whose name matches a query',
 				routing: request('/api/v1/ebid/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get ebid categories',
-				description: `The category tree with live listing counts, or one category by path with its subcategories and the stores featured there. An unknown path is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'The category tree with live listing counts',
 				routing: request('/api/v1/ebid/categories'),
 			},
 			{
 				name: 'Get Ended Listings',
 				value: 'completed',
 				action: 'Get ebid ended listings',
-				description: `Ended listings for a query or category, with the same filters as Search Listings. Ended is not sold: a listing that ended with 0 bids did not sell; open it with Get Listing for bids and the sale outcome. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Ended listings for a query or category, with the same filters as Search Listings',
 				routing: request('/api/v1/ebid/completed'),
 			},
 			{
 				name: 'Get Home Page Listings',
 				value: 'home',
 				action: 'Get ebid home page listings',
-				description: `The featured, closing soon and new listings and the featured stores on a site's home page; recently sold on the United Kingdom and United States sites only (the seller, never the buyer). ${BILL} Costs 1 credit.`,
+				description: "Featured, closing-soon and new listings on a site's home page",
 				routing: request('/api/v1/ebid/home'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get an ebid listing',
-				description: `One listing by ID or link, live, ended or sold: prices, bids, bid history (time and amount only, no bidder names), shipping, seller, questions (never the asker) and the sale outcome as shown (never the buyer). ${MARKET} An unknown ID is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One listing by ID or link, live, ended or sold',
 				routing: request('/api/v1/ebid/listing'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get an ebid seller',
-				description: `A member's public profile: feedback score and percentage, eBid's tier, member since, listings running, country (never the town or the profile text) and stores. An unknown username is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A member's public profile",
 				routing: request('/api/v1/ebid/seller'),
 			},
 			{
 				name: 'Get Seller Feedback',
 				value: 'sellerFeedback',
 				action: 'Get ebid seller feedback',
-				description: `A member's feedback, newest first, 50 per page: rating, role, comment, reply, date and item. The other party's username is never returned. An unknown username is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A member's feedback, newest first, 50 per page",
 				routing: request('/api/v1/ebid/seller-feedback'),
 			},
 			{
 				name: 'Get Seller Listings',
 				value: 'sellerListings',
 				action: 'Get ebid seller listings',
-				description: `A member's live listings offered to the site's market, with Search Listings' sorts. ${LISTING} No live listing (or an unknown username) is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A member's live listings offered to the site's market, with Search Listings' sorts",
 				routing: request('/api/v1/ebid/seller-listings'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an ebid store',
-				description: `One store by slug or link: owner, description, store categories and listings. ${LISTING} An unknown store is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One store by slug or link',
 				routing: request('/api/v1/ebid/store'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search ebid listings',
-				description: `Search live listings by keywords or category, with eBid's filters (condition, price, buy now, item location, postcode distance, seller feedback, descriptions) and nine sorts, plus the category counts for the search. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Search live listings by keywords or category',
 				routing: request('/api/v1/ebid/search'),
 			},
 		],

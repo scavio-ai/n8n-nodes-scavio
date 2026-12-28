@@ -14,15 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	'Overstock (overstock.com), the online furniture, rugs and home store. Scavio is not affiliated with Overstock.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One market: the United States, prices in USD.';
-const PRICES =
-	'Prices are as shown on Overstock: the price and, where the page prints one, the struck-through reference price with its type (e.g. MSRP) and the saving and percent exactly as printed. Savings are never computed.';
-const TIME = 'Usually 3 to 12 seconds; allow up to 60 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const overstockOperations: INodeProperties[] = [
@@ -37,14 +28,14 @@ export const overstockOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an overstock category',
-				description: `The first page of one Overstock category (rugs, lighting, sofas, outdoor furniture) by link or path: up to 69 items in the site's Best Selling order. Returns the store, country, currency, site, category name, link, page, items per page, the page count the site states, the order, count, the items (product ID, item ID, name, link (null on a tile without one), price as shown, rating, review count, image) and notes. Only the first page of a category is returned: later pages, sorting and keyword search are not offered. Send an item's link to Get Product for the reference price, options and specifications. A link without an item list is a charged not-found. ${MARKET} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'The first page of one Overstock category by link or path',
 				routing: request('/api/v1/overstock/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an overstock product',
-				description: `One Overstock item by link. Returns the store, country, currency, site, product ID, name, link, brand, SKU, the price as shown, the reference price (price, type such as MSRP, saving and percent as printed), the sale flag, availability (InStock, OutOfStock), whether it is in stock, rating and review count (null and 0 on an item not yet reviewed), every option (size, colour, set) with its own price, reference price, sale flag, status, units available and low-stock flag as the site gives them, the specifications, the category path with links, the images and notes. Review texts are not returned. An unknown item is a charged not-found. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Overstock item by link',
 				routing: request('/api/v1/overstock/product'),
 			},
 		],

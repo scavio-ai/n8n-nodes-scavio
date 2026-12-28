@@ -24,7 +24,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'article',
 				action: 'Get toutiao article',
 				description:
-					'One Toutiao article with its full text, author, region, and read, like, comment, share and impression counts. 1 credit; nothing found and failed calls are free.',
+					'One Toutiao article',
 				routing: request('/api/v1/toutiao/article'),
 			},
 			{
@@ -32,7 +32,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get toutiao post comments',
 				description:
-					'Comments on a Toutiao article or video, 20 a page, with like and reply counts, author and location. 1 credit; nothing found and failed calls are free.',
+					'Comments on a Toutiao article or video, 20 a page',
 				routing: request('/api/v1/toutiao/post/comments'),
 			},
 			{
@@ -40,7 +40,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get toutiao profile',
 				description:
-					'A Toutiao account: name, bio, avatar, verification, location, and follower, following and like counts. 1 credit; nothing found and failed calls are free.',
+					'A Toutiao account',
 				routing: request('/api/v1/toutiao/profile'),
 			},
 			{
@@ -48,7 +48,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get toutiao trending',
 				description:
-					'The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits; nothing found and failed calls are free.',
+					'The Toutiao hot list now, about 50 topics',
 				routing: request('/api/v1/toutiao/trending'),
 			},
 			{
@@ -56,7 +56,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get toutiao user posts',
 				description:
-					"An account's articles, videos and short posts, newest first, 20 a page, with read, play, like, comment and share counts. 1 credit; nothing found and failed calls are free.",
+					"An account's articles, videos and short posts, newest first, 20 a page",
 				routing: request('/api/v1/toutiao/user/posts'),
 			},
 			{
@@ -64,7 +64,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'video',
 				action: 'Get toutiao video',
 				description:
-					'One Toutiao video: title, duration, cover, a temporary video file link, author with follower count, and play, like, comment, share, save and impression counts. 1 credit; nothing found and failed calls are free.',
+					'One Toutiao video',
 				routing: request('/api/v1/toutiao/video'),
 			},
 			{
@@ -72,7 +72,7 @@ export const toutiaoOperations: INodeProperties[] = [
 				value: 'userSearch',
 				action: 'Search toutiao user posts',
 				description:
-					'Posts of one account that match a keyword, 20 a page. Toutiao content is in Chinese, so Chinese keywords find the most. 1 credit; nothing found and failed calls are free.',
+					'Posts of one account that match a keyword, 20 a page',
 				routing: request('/api/v1/toutiao/user/search'),
 			},
 		],

@@ -24,7 +24,7 @@ export const juejinOperations: INodeProperties[] = [
 				value: 'recommended',
 				action: 'Get juejin recommended',
 				description:
-					'Articles from the recommended feed of Juejin, a Chinese developer community, up to 18 at a time: title, excerpt, author, tags, cover, and view, like, comment and bookmark counts. The feed changes over time; there is no second page. 10 credits; nothing found and failed calls are free.',
+					'Articles from the recommended feed of Juejin, a Chinese developer community',
 				routing: request('/api/v1/juejin/recommended'),
 			},
 		],

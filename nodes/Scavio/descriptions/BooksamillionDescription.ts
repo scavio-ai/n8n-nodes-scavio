@@ -18,18 +18,6 @@ const request = (url: string) => ({
 const ITEM_OPS = ['product', 'storeStock', 'reviews'];
 const ZIP_OPS = ['storeStock', 'stores'];
 
-const SITE = 'Books-A-Million (booksamillion.com, the US bookstore chain), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are Books-A-Million's own as its site shows them; online and in-store prices can differ for the same item, and Scavio computes no discount or saving.";
-const ROW =
-	'position, ID, ISBN-13, title, format, authors, online availability as shown, online price, the struck-through retail price when shown, publish date, URL and image';
-const LIST = `20 per page, with the total (the site counts at most 10,000 results, flagged as capped), total pages, the sort applied, applied filters and facets with counts (product type, subject, author, format, series, price range, age range, language, new releases; send a value's filter back in Filters); one row per item (${ROW})`;
-const LOCATOR =
-	"Stores within 50 miles of the ZIP code, nearest first, as the site's store locator lists them: the total is the locator's own count, and it lists at most 5 stores even when it counts more.";
-const STORE = 'store number, name, address, coordinates, business phone, hours, time zone and distance in miles';
-const SLOW = 'Answers usually take 3 to 25 seconds, sometimes longer.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Filters: one {facet, value} pair per row of the fixed collection, sent as an array of objects. Each value is sent
 // whole (never split on commas: a value such as an author "Frost, Mark" contains one); rows with an empty facet or
@@ -137,49 +125,49 @@ export const booksamillionOperations: INodeProperties[] = [
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get books a million bargain books',
-				description: `Books-A-Million's bargain books: the same answer as Search Products with the filter product_type = Bargains, bestselling first unless Sort says otherwise, with the retail price struck through as shown. Sorted, filtered (subject, format, author) and paged like Search Products, ${LIST}; a product_type filter is refused here. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: "Books-A-Million's bargain books",
 				routing: request('/api/v1/booksamillion/deals'),
 			},
 			{
 				name: 'Get List',
 				value: 'lists',
 				action: 'Get a books a million list',
-				description: `One Books-A-Million curated list (bestsellers, coming soon, staff and seasonal picks) by name (such as bestfiction) or link, every item in the site's order: the list's name and heading, the count and per item its position, ID, title, authors, format, price and the list's saving badge as shown (such as Save 18%), URL and image. ${PRICES} An unknown list is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: "One Books-A-Million curated list by name or link, every item in the site's order",
 				routing: request('/api/v1/booksamillion/lists'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a books a million product',
-				description: `One Books-A-Million product by ISBN-13, ISBN-10, the site's ID or link: title, authors, format, image, URL, our price (the price shown), online price, store price, Millionaire's Club price, retail price and the site's own savings percent and amount (also for the club price) as shown, the price lines as shown, promotions, notices, online availability, ISBN-13, ISBN-10, UPC, publisher, publish and release dates, dimensions, shipping weight, page count, details, other formats with their price and the subject paths (a subject goes back into Filters as bisac_descriptions). A price is empty when the page gives none. ${PRICES} An unknown product is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: "One Books-A-Million product by ISBN-13, ISBN-10, the site's ID or link",
 				routing: request('/api/v1/booksamillion/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get books a million reviews',
-				description: `Customer reviews of one Books-A-Million product by ISBN-13, ISBN-10, the site's ID or link, 10 per page, newest first: the review summary (average rating, rating and review counts, star histogram, share who recommend it, review tags) and per review its ID, rating, title, text, date, would-recommend mark, the site's verified-buyer and staff badges, disclosure code, helpful and not-helpful votes and photo count. No reviewer names, nicknames, places or photos. An unknown product is a charged 404. Answers usually take 20 to 35 seconds. ${SITE} ${ONE}`,
+				description: 'Customer reviews of one Books-A-Million product by ISBN-13',
 				routing: request('/api/v1/booksamillion/reviews'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get books a million store stock',
-				description: `Copies on hand of one product (ISBN-13, ISBN-10, the site's ID or link) at the Books-A-Million stores within 50 miles of a US ZIP code, as the product page's In-Store Pickup check shows them: the product as the check reports it (with its retail price), the stores counted, listed and with copies, and per store its ${STORE}, status line as shown (such as IN STOCK, LIMITED STOCK or OUT OF STOCK) and exact units on hand (empty for some non-book items, where the site shows no count). A store's count is not a guarantee a copy is on the shelf. ${LOCATOR} Store prices can differ from online prices (Get Product gives the store price). An unknown product or ZIP code is a charged 404. Answers usually take 3 to 15 seconds, sometimes up to 50. ${SITE} ${ONE}`,
+				description: 'Copies on hand of one product at stores near a US ZIP code',
 				routing: request('/api/v1/booksamillion/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get books a million stores',
-				description: `Books-A-Million stores near a US ZIP code, per store its ${STORE}, as the store's published details show them. ${LOCATOR} A ZIP code with no store within 50 miles answers with none and is charged; an unknown ZIP code is a charged 404. Answers usually take 3 to 15 seconds, sometimes up to 50. ${SITE} ${ONE}`,
+				description: 'Books-A-Million stores near a US ZIP code',
 				routing: request('/api/v1/booksamillion/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search books a million products',
-				description: `Books-A-Million search by keywords, a title, an author or an ISBN, sorted (relevance, bestselling, release date, price), filtered and paged (pages up to 500), ${LIST}. A row's ID goes to Get Product, Get Store Stock or Get Reviews. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: 'Books-A-Million search by keywords, a title, an author or an ISBN',
 				routing: request('/api/v1/booksamillion/search'),
 			},
 		],

@@ -18,20 +18,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = "Canada Computers' own online store. Scavio is not affiliated with Canada Computers & Electronics.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	'Canada only, prices in CAD, in English (default) or French (French names, descriptions and filter values).';
-const PRICES =
-	'Prices are as shown by Canada Computers to a visitor who is not signed in: the price, the struck regular price and the saving it shows. Savings are never computed. A member deal shows its member price only after sign-in: the member deal is flagged and its member price is never returned.';
-const TIME = 'Usually 2 to 30 seconds; allow up to 180 seconds.';
-const ITEM =
-	"ID, item code, name, link, summary, image, price, regular price, saving and saving percentage as shown, starting-at flag, clearance, open box, member deal flag, member price badge, in-store-only flag, in-store saving, coupon, promotion text, rating and count, free shipping, the online and in-store availability flags and messages as shown, available-for-order, preorder, backorder and special order flags, per-customer limit";
-const LISTING =
-	"the sort, the filters and price range applied, page, page count, items a page, Canada Computers' total, count, the items (" +
-	ITEM +
-	'), every filter with its value counts, price-band counts and the sorts';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const listingOptions = (prefix: string): INodeProperties['options'] => [
@@ -102,21 +88,21 @@ export const canadacomputersOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a canada computers store category',
-				description: `One page of 12 items of a Canada Computers store category by its ID (e.g. 914 graphics cards, 1291 internal SSDs) or link, with the same sorts, filters and price range as Search Products. Returns the store, country, language, currency, category, ${LISTING}, the category path, its subcategories with counts and notes. An unknown category is a charged 404. Send an item's link or ID to Get Product for the units shown online and at each store. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of 12 items of a Canada Computers store category by its ID or link',
 				routing: request('/api/v1/canadacomputers/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a canada computers store product',
-				description: `One Canada Computers product page by its link or ID. Returns the store, country, language, currency, ID, item code, part number, GTIN, name, title, link, brand, category and category path, badge, member deal flag (its member price is never returned), price, the saving and sale end the page shows, open box status and the open box or new listing of the same item with its ID, link and price, condition, stock state, delivery status, free shipping, rating with its star distribution, protection plans with prices, return and warranty periods, specs, weight, images, the units shown online and at each of the 42 stores (store, code, province, address, today's and tomorrow's hours; the exact figure, empty when the page shows a capped figure, and the figure exactly as shown, e.g. 10+) and notes. Review texts are not returned. An unknown ID is a charged 404. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Canada Computers product page by its link or ID',
 				routing: request('/api/v1/canadacomputers/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search canada computers store products',
-				description: `One page of 12 items of Canada Computers' own store search for the words typed, in its best match order or by best selling, rating, price or review count, narrowed by its own filters (brand, current offers such as on sale, clearance or open box, in stock at a given store, rating, specs), a price range or a category. Returns the store, country, language, currency, query, category, no match (true when Canada Computers matches nothing for the words, with no items), ${LISTING}, the category path, the categories of the results with counts and notes. Send an item's link or ID to Get Product for the units shown online and at each store. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "One page of 12 items of Canada Computers' own store search for the words typed",
 				routing: request('/api/v1/canadacomputers/search'),
 			},
 		],

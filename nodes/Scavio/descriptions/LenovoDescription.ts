@@ -19,21 +19,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "Lenovo's own shop (lenovo.com and its country shops). Scavio is not affiliated with Lenovo.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Shops: United States (default, USD), Canada (CAD, English or French), United Kingdom (GBP), Ireland, Germany, Austria, France, Italy, Spain, Portugal, Netherlands, Finland (EUR), Belgium (EUR, French or Dutch), Switzerland (CHF, German, French or English), Denmark (DKK), Sweden (SEK), Norway (NOK), Australia (AUD), New Zealand (NZD), India (INR), Singapore (SGD), Malaysia (MYR), Philippines (PHP), Thailand (THB, Thai or English), Hong Kong (HKD, Chinese or English), Taiwan (TWD), Japan (JPY), South Korea (KRW), Brazil (BRL), Mexico (MXN), Argentina (ARS), Chile (CLP), Colombia (COP) or Peru (PEN), each in its own language and currency. China is a separate site and is not offered.';
-const PRICES =
-	"Prices are as shown by Lenovo in the shop's currency: the price it shows now and the list price it shows next to it, Lenovo's own savings, savings percent and instant savings, and where it names an eCoupon, the coupon code, coupon savings and price without the coupon as it shows them (the price already includes it). Savings are never computed; member, education and other sign-in prices are never returned.";
-const STOCK =
-	"The status is the one Lenovo shows (an item marked Available whose stock code is not 1 shows as Temporarily Unavailable, as on the site), available is true when it shows Available, and the inventory status is the site's own stock code; the delivery text is Lenovo's own, as shown without a ZIP code. There are no unit counts.";
-const TYPES =
-	'The type is model (a ready-made model), build_your_own (a configurable model at its starting configuration), accessory, third_party, subscription, bundle, series, service or machine_type. The rating is the average and the number of reviews as Lenovo shows them.';
-const TIME = 'Usually 2 to 6 seconds; allow up to 60 seconds.';
-const PRODUCT_TIME = 'Usually 5 to 12 seconds; allow up to 60 seconds.';
-const ITEM =
-	'ID, type, type code, name, URL, image, price, list price, savings, savings percent, instant savings, coupon code, price without coupon, coupon savings, order limit text, status, marketing status, available, inventory status, delivery text, ready to ship, pre-order, outlet, condition, rating, key specs, flags, special offers, series ID, category path, models count';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -60,21 +45,21 @@ export const lenovoOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a lenovo product',
-				description: `One Lenovo product by its code or link: the store, country, language, currency, shop, requested, and the product (${ITEM}, series name, serial number, breadcrumbs, the spec tables of its product page with what they describe, and the price, availability and condition the product page itself declares), and notes. Outlet items come with their serial number and condition. A series code (LEN...) answers the model Lenovo shows for that series. Some configurable models are not listed by Lenovo's search: by link they answer from their product page alone, by ID they are a charged not-found that asks for the link. ${MARKETS} ${PRICES} ${STOCK} ${TYPES} A product the shop does not have is a charged 404. ${PRODUCT_TIME} ${SITE} ${CREDITS}`,
+				description: 'One Lenovo product by its code or link',
 				routing: request('/api/v1/lenovo/product'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get lenovo suggestions',
-				description: `What Lenovo's search box suggests for the words typed so far: the store, country, language, currency, shop, query, count, the search words it completes, the products it suggests (ID, name, URL, image, the price text it shows, starting at when it is a starting price, rating) and notes. Main shop only (not the outlet). Send a product ID to Get Product. ${MARKETS} ${TIME} ${SITE} ${CREDITS}`,
+				description: "What Lenovo's search box suggests for the words typed so far",
 				routing: request('/api/v1/lenovo/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search lenovo products',
-				description: `What Lenovo's shop finds for the words typed (laptops, desktops, workstations, tablets, displays, accessories and software), up to 60 rows a page: the store, country, language, currency, shop, query, sort, filters sent, filters the site did not apply, page, page size, the site's total, page count, count, has more, the items (${ITEM}), the facets with counts (ID, name, type, options with value, name and count: memory, screen size, processor, storage, price, brand, graphics, product type, availability and more), the five sorts and notes. Shop Outlet lists Lenovo's US outlet, one row per unit with its condition. Send an item's ID to Get Product. ${MARKETS} ${PRICES} ${STOCK} ${TYPES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "What Lenovo's shop finds for the words typed, up to 60 rows a page",
 				routing: request('/api/v1/lenovo/search'),
 			},
 		],

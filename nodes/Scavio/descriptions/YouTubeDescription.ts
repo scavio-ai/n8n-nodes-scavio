@@ -27,14 +27,14 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'channel',
 				action: 'Get a you tube channel',
 				description:
-					'Channel profile and about info. 1 credit; a channel that does not exist is free.',
+					'Channel profile and about info',
 				routing: request('/api/v2/youtube/channel'),
 			},
 			{
 				name: 'Get Channel Community',
 				value: 'channelCommunity',
 				action: 'Get you tube channel community posts',
-				description: "A channel's community posts. 1 credit; nothing found is free.",
+				description: "A channel's community posts",
 				routing: request('/api/v2/youtube/channel/community'),
 			},
 			{
@@ -54,7 +54,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'channelVideos',
 				action: 'Get you tube channel videos',
 				description:
-					"A channel's uploaded videos, newest first, 100 a page. 1 credit; nothing found is free.",
+					"A channel's uploaded videos, newest first, 100 a page",
 				routing: request('/api/v2/youtube/channel/videos'),
 			},
 			{
@@ -62,7 +62,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'commentReplies',
 				action: 'Get you tube comment replies',
 				description:
-					'Replies to a specific comment, by its reply_cursor. 1 credit; nothing found is free.',
+					'Replies to one comment, by its reply_cursor',
 				routing: request('/api/v2/youtube/comments/replies'),
 			},
 			{
@@ -70,7 +70,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'comments',
 				action: 'Get you tube video comments',
 				description:
-					'Top-level comments for a video. Each comment with replies carries a reply_cursor. 1 credit; nothing found is free.',
+					'Top-level comments for a video',
 				routing: request('/api/v2/youtube/comments'),
 			},
 			{
@@ -78,7 +78,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'communityPost',
 				action: 'Get a you tube community post',
 				description:
-					'A single community post: text, author, likes, comment count, attached images, and a cursor for its comments. 1 credit; a post that does not exist is free.',
+					'A single community post',
 				routing: request('/api/v2/youtube/community/post'),
 			},
 			{
@@ -86,7 +86,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'communityPostComments',
 				action: 'Get you tube community post comments',
 				description:
-					'Comments on a community post, with likes, reply counts and pagination. 1 credit; nothing found is free.',
+					'Comments on a community post, with likes, reply counts and pagination',
 				routing: request('/api/v2/youtube/community/post/comments'),
 			},
 			{
@@ -94,14 +94,14 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'metadata',
 				action: 'Get you tube video metadata',
 				description:
-					'Full details for a single video. 1 credit; a video that does not exist is free.',
+					'Full details for a single video',
 				routing: request('/api/v2/youtube/video'),
 			},
 			{
 				name: 'Get Related',
 				value: 'related',
 				action: 'Get related you tube videos',
-				description: 'Videos related to a given video. 1 credit; nothing found is free.',
+				description: 'Videos related to a given video',
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.cursor ?? "")) ? "/api/v1/youtube/related" : "/api/v2/youtube/related" }}',
 				),
@@ -122,7 +122,7 @@ export const youtubeOperations: INodeProperties[] = [
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get you tube search suggestions',
-				description: 'Autocomplete suggestions for a query. 1 credit; nothing found is free.',
+				description: 'Autocomplete suggestions for a query',
 				routing: request('/api/v2/youtube/suggestions'),
 			},
 			{
@@ -130,7 +130,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'transcript',
 				action: 'Get a you tube video transcript',
 				description:
-					'Transcript/captions for a video (plain text or timed srt). 5 credits; no transcript is free.',
+					'Transcript/captions for a video',
 				routing: request('/api/v2/youtube/transcript'),
 			},
 			{
@@ -138,7 +138,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'video',
 				action: 'Get a you tube video',
 				description:
-					'Full details for a single video. 1 credit; a video that does not exist is free.',
+					'Full details for a single video',
 				routing: request('/api/v2/youtube/video'),
 			},
 			{
@@ -146,7 +146,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'channelResolve',
 				action: 'Resolve a you tube channel',
 				description:
-					'Resolve a channel @handle or URL to its ID. 1 credit; a channel that does not exist is free.',
+					'Resolve a channel @handle or URL to its ID',
 				routing: request('/api/v2/youtube/channel/resolve'),
 			},
 			{
@@ -154,7 +154,7 @@ export const youtubeOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search you tube',
 				description:
-					'Search YouTube videos, or channels with type channel. 2 credits; nothing found is free.',
+					'Search YouTube videos, or channels with type channel',
 				routing: request(
 					'={{ ![""].includes(String($parameter.additionalOptions?.duration ?? "")) || ![""].includes(String($parameter.additionalOptions?.features ?? "")) || ["movie","playlist"].includes(String($parameter.additionalOptions?.type ?? "")) ? "/api/v1/youtube/search" : "/api/v2/youtube/search" }}',
 				),
@@ -163,14 +163,14 @@ export const youtubeOperations: INodeProperties[] = [
 				name: 'Search Channels',
 				value: 'channelSearch',
 				action: 'Search you tube channels',
-				description: 'Search for channels by name. 1 credit; nothing found is free.',
+				description: 'Search for channels by name',
 				routing: request('/api/v2/youtube/channel/search'),
 			},
 			{
 				name: 'Search Shorts',
 				value: 'shorts',
 				action: 'Search you tube shorts',
-				description: 'Search YouTube Shorts. 2 credits; nothing found is free.',
+				description: 'Search YouTube Shorts',
 				routing: request('/api/v2/youtube/shorts'),
 			},
 		],

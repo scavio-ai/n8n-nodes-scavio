@@ -17,17 +17,6 @@ const request = (url: string) => ({
 
 const ALL_OPS = ['categories', 'department', 'product', 'stores', 'suggestions', 'weekly_ad'];
 
-const SITE =
-	"Albertsons Companies grocery banners (Safeway, Vons, Pavilions, Albertsons, Jewel-Osco, ACME Markets, Shaw's, Star Market, Tom Thumb, Randalls, Carrs, Haggen), one banner per call, US only, prices in USD.";
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are the store's prices as the banner's site shows them to a visitor who is not signed in: the price shown, the regular price, unit prices and the promotion exactly as shown (its label such as Club Card Price, Member Price or Sale Price, the amount its text shows, the text verbatim and its end date). Scavio computes no discount or saving. Where the store does not sell a product it comes back as not available with every price empty.";
-const ROW =
-	'product ID, UPC, name, store ID, availability, in-stock flag, price, regular price, unit price and regular unit price, unit, sold-by-weight flag and estimated weight, size, promotion (label, price, per, text, end date), new low price, badges, labels, aisle (location, department, aisle, shelf and their IDs), units shown for delivery, pickup and in store, channels (pickup, delivery, in store, shipping), SNAP eligibility, maximum purchase quantity, alcohol flag, rating (average, count) and image';
-const NO_SEARCH = 'Keyword search and the deals listings are not offered for these banners.';
-const FAST = 'Answers usually take 3 to 25 seconds.';
-const SLOW = 'Answers usually take 15 to 60 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const albertsonsOperations: INodeProperties[] = [
@@ -42,42 +31,42 @@ export const albertsonsOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get albertsons categories',
-				description: `The departments menu of one banner. Per department: its name, department (the value Get Department takes) and its aisles; with a store ID each department also carries its department ID. ${FAST} ${SITE} ${ONE}`,
+				description: 'The departments menu of one banner',
 				routing: request('/api/v1/albertsons/categories'),
 			},
 			{
 				name: 'Get Department',
 				value: 'department',
 				action: 'Get an albertsons department',
-				description: `One department for one store (a store ID from Get Stores): the department page's own product carousels at that store's prices and stock (title, the carousel's own total, up to 14 products each; no paging) and the department's aisles with their IDs. One row per product: ${ROW}. ${PRICES} An unknown department is a charged 404. ${NO_SEARCH} ${FAST} ${SITE} ${ONE}`,
+				description: 'One department for one store',
 				routing: request('/api/v1/albertsons/department'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an albertsons product',
-				description: `One product by product ID or link, for the banner's default store: the product page does not take a store, so prices, stock and aisle are those of the store it returns (use Get Department for another store's prices). Returns ${ROW}, plus the URL, images, claims and allergens, ingredients, directions, warnings, manufacturer, nutrition facts, the rating with its histogram, the review total and the first page of reviews (rating, title, text, date, verified-buyer flag, helpful votes, the sister banner it was written on; never reviewer names or places). ${PRICES} A product the banner's default store does not list is a charged 404. ${FAST} ${SITE} ${ONE}`,
+				description: "One product by product ID or link, for the banner's default store",
 				routing: request('/api/v1/albertsons/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get albertsons search suggestions',
-				description: `The suggestions the search box of one banner shows for what a shopper has typed, in its order. Department and brand are the box's own hints where it shows them. ${NO_SEARCH} ${SLOW} ${SITE} ${ONE}`,
+				description: 'The suggestions the search box of one banner shows for what a shopper has typed',
 				routing: request('/api/v1/albertsons/suggestions'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get albertsons stores',
-				description: `The grocery stores of one banner near a US ZIP code, as the banner's store locator lists them (nearest first; pharmacies, store departments and fuel partners are left out): store ID, name, location name, address, business phone, distance in miles, latitude, longitude, time zone, division, closed flag, weekly and holiday hours, services, pharmacy and URL. A ZIP code without stores is an empty list (charged), not an error. ${FAST} ${SITE} ${ONE}`,
+				description: 'The grocery stores of one banner near a US ZIP code',
 				routing: request('/api/v1/albertsons/stores'),
 			},
 			{
 				name: 'Get Weekly Ad',
 				value: 'weekly_ad',
 				action: 'Get an albertsons weekly ad',
-				description: `The current weekly ad of one banner for its default store and that store's division (the weekly ad page does not take a store): the store, the publication the page opens with its valid dates and items (name, brand, description, pre-price, price and post-price text as the ad prints them, the ad's own deal line, disclaimer, valid dates, categories, in-store-only flag, page, image) and the other ads it lists (names and dates). Items are as the ad shows them; promotion labels are the site's own text, and Scavio computes no discount or saving. ${SLOW} ${SITE} ${ONE}`,
+				description: "The current weekly ad of one banner for its default store and that store's division",
 				routing: request('/api/v1/albertsons/weekly-ad'),
 			},
 		],

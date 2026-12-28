@@ -14,20 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const NAME =
-	"Discount Tire (discounttire.com, the US tire and wheel retailer, America's Tire in parts of CA, PA, NJ and NY)";
-const PER_STORE =
-	"Prices, stock and promotions are per store: Price At sends a store code or a ZIP (the nearest store is used), and store names the store used (store_code, brand Discount Tire or America's Tire, name, address). Price can differ between stores and is not different at every store: measured 2026-11-25, Michelin Defender 2 225/65R17 (item 108547) was $206 a tire at 9 stores in 8 states and $205 at an America's Tire store in New Jersey.";
-const NO_SET =
-	"price is per tire or wheel: Discount Tire publishes no set-of-four price (4 x price is arithmetic, not a Discount Tire price). Promotions are Discount Tire's own title and text with its end date (ends, ISO 8601 UTC, and ends_text as given); no start date.";
-const ITEM =
-	'items with item_number (for Get Product, Get Store Stock and Get Reviews), model_id (for Get Model), brand, model, name, size, price (per tire or wheel), promotions, rating, review_count, stock (store_code, exact units, message), GTIN, manufacturer_part_number, mileage_warranty, tier (Good / Better / Best), original_equipment, image and URL';
-const LIST =
-	'plus market, store, total, page, page_size (20 by default), total_pages and facets (each values[].filter is what Filters takes).';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
-const NOT_AVAILABLE =
-	'Not available: the deals page text, road hazard and certificate prices, financing, installation and fee amounts, the Treadwell chat, fleet accounts, Tire Rack, price history, checkout and booking';
 const ITEM_HINT =
 	'A Discount Tire item number (item_number from a list, the number after /p/ in a discounttire.com product link, e.g. 108547)';
 const STORE_HINT = 'A Discount Tire / America\'s Tire store code (store_code from Find Stores, e.g. 1009)';
@@ -269,105 +255,105 @@ export const discounttireOperations: INodeProperties[] = [
 				name: 'Browse Tire Models',
 				value: 'browse',
 				action: 'Browse discount tire tire models',
-				description: `${NAME} tire models in one category (a slug from Get Categories), of one tire brand, or matching keywords, at one store: model_id, brand, model, price_range at the store, rating and promotions, plus total and facets. ${PER_STORE} An unknown category or brand is a charged not-found. ${ONE}.`,
+				description: 'Discount Tire tire models in one category',
 				routing: request('/api/v1/discounttire/browse'),
 			},
 			{
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find discount tire stores near a zip code',
-				description: `${NAME} stores near a US ZIP or city (10 per page, nearest first): store_code (the Price At store), brand (Discount Tire or America's Tire), name, location_name, address, phone, coordinates, distance_miles, rating, review_count and services, plus total. ${ONE}.`,
+				description: 'Discount Tire stores near a US ZIP or city',
 				routing: request('/api/v1/discounttire/stores'),
 			},
 			{
 				name: 'Get Appointment Availability',
 				value: 'appointments',
 				action: 'Get discount tire appointment availability',
-				description: `The service-appointment calendar of one ${NAME} store for a month as Discount Tire's appointment page shows it, read only (Scavio never books): per day date, day_of_week, bookable, message, holiday, opens, closes, slot_count and slots (start and end in the store's local time, YYYY-MM-DDTHH:MM, no time zone). ${ONE}.`,
+				description: 'The service-appointment calendar of one Discount Tire store for a month, read only',
 				routing: request('/api/v1/discounttire/appointments'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get discount tire categories',
-				description: `${NAME}'s tire or wheel types: code, name (the Tire Category filter), slug (the Browse Tire Models category), description, groups, URL and image. ${ONE}.`,
+				description: "Discount Tire's tire or wheel types",
 				routing: request('/api/v1/discounttire/categories', true),
 			},
 			{
 				name: 'Get Model',
 				value: 'model',
 				action: 'Get a discount tire tire or wheel model',
-				description: `Every size of one ${NAME} tire or wheel model (model_id, e.g. michelin-defender-2) at one store: brand, model, rating, review_count, price_range, promotions, item_count, items (item_number, price), size_options and spec_ranges. Captured 2026-11-25: michelin-defender-2 had 60 sizes at store 1009, $180 to $327 a tire. ${PER_STORE} ${NO_SET} An unknown model is a charged not-found. ${ONE}.`,
+				description: 'Every size of one Discount Tire tire or wheel model at one store',
 				routing: request('/api/v1/discounttire/model'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a discount tire product',
-				description: `One ${NAME} tire or wheel by item number at one store: price, promotions, exact units at the store, GTIN, manufacturer_part_number, tire specs (load index, speed rating, load range, UTQG, tread depth, max pressure, overall diameter, sidewall, run flat) or wheel specs (diameter, width, bolt pattern, offset, hub bore, finish, color), weight, FAQs, images and nearby_store_stock. Captured 2026-11-25: item 108547, Michelin Defender 2 225/65R17, $206.00 a tire at store 1009 with 25 units. ${PER_STORE} ${NO_SET} An unknown item is a charged not-found. ${ONE}.`,
+				description: 'One Discount Tire tire or wheel by item number at one store',
 				routing: request('/api/v1/discounttire/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get discount tire tire reviews',
-				description: `${NAME}'s own reviews of a tire, the whole model or this size, sorted (newest, highest, lowest, most helpful), one star rating, fully paged: rating, text, date, recommended, helpful votes, category ratings (tread life, wet and dry traction, cornering, ride noise, ride comfort, winter), pros, cons, state and vehicle, plus rating, review_count and rating_breakdown. No reviewer names or cities. ${ONE}.`,
+				description: "Discount Tire's own reviews of a tire, the whole model or this size",
 				routing: request('/api/v1/discounttire/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a discount tire store',
-				description: `One ${NAME} store by store code: brand, name, address, phone, coordinates, rating, cleanliness and knowledge ratings, recommended_percent, rating_breakdown, dated hours for the coming week, services, features, images and nearby stores. No staff names. An unknown store is a charged not-found. ${ONE}.`,
+				description: 'One Discount Tire store by store code',
 				routing: request('/api/v1/discounttire/store'),
 			},
 			{
 				name: 'Get Store Reviews',
 				value: 'storeReviews',
 				action: 'Get discount tire store reviews',
-				description: `${NAME}'s own reviews of one store (5 per page), sorted, one star rating: rating, text, date, recommended, helpful votes and category ratings (overall, cleanliness, knowledge), plus rating_breakdown and total. No reviewer names. An unknown store is a charged not-found. ${ONE}.`,
+				description: "Discount Tire's own reviews of one store, sorted, one star rating",
 				routing: request('/api/v1/discounttire/store-reviews'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get discount tire store stock',
-				description: `Exact units of 1-4 ${NAME} items at the stores near a US ZIP (radius 10-150 miles, sorted by distance or availability, 5 stores per page): per store store_code, brand, name, address, phone, coordinates, distance_miles and stock (item_number, units, message). message is Discount Tire's availability text for the quantity asked; a store with 0 units can still say "Available as soon as" with a date. ${ONE}.`,
+				description: 'Exact units of 1-4 Discount Tire items at the stores near a US ZIP',
 				routing: request('/api/v1/discounttire/store-stock'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get discount tire search suggestions',
-				description: `What ${NAME}'s search box suggests for a few letters: products (model_id, item_number, brand, model, description, type, URL, image) and categories (code, name, count). No prices. ${ONE}.`,
+				description: "What Discount Tire's search box suggests for a few letters",
 				routing: request('/api/v1/discounttire/suggestions'),
 			},
 			{
 				name: 'Get Tires for Vehicle',
 				value: 'vehicleTires',
 				action: 'Get discount tire tires for a vehicle',
-				description: `The tires ${NAME} lists for one vehicle fitment (vehicle, trim and assembly IDs from Get Vehicle Fitment) at one store, sorted, filtered and paged, with the vehicle maker's original-equipment tire flagged (original_equipment): ${ITEM}, ${LIST} Staggered vehicles (different front and rear sizes) come back as front / rear sets, each tire with its own per-tire price (a set is 2 front + 2 rear), or one axle with Position. Ranking Treadwell adds Discount Tire's Treadwell ranking fields (rank, mileage, miles per dollar, ride and stopping ratings): Discount Tire's own estimates, as given. ${PER_STORE} ${NO_SET} ${ONE}.`,
+				description: 'The tires Discount Tire lists for one vehicle fitment at one store',
 				routing: request('/api/v1/discounttire/vehicle-tires'),
 			},
 			{
 				name: 'Get Vehicle Fitment',
 				value: 'vehicle',
 				action: 'Get discount tire vehicle fitment',
-				description: `${NAME}'s vehicle selector, one step per call (step, count, options, next): nothing -> years; year -> makes; year + make -> models (vehicle_id); vehicle ID -> trims (trim_id); vehicle + trim ID -> tire size options (assembly_id, front_size, rear_size, staggered); all three IDs -> fitment (front and rear size, staggered, wheel diameters, ride height, drive, lug_torque as given, optional sizes with their fit). Captured 2026-11-25: 2022 Ford F-150 is vehicle_id 17361, XLT Crew Cab 2WD trim_id 52455, assembly 0000E28B is 245/70R17. ${ONE}.`,
+				description: "Discount Tire's vehicle selector, one step per call",
 				routing: request('/api/v1/discounttire/vehicle', true),
 			},
 			{
 				name: 'Get Wheels',
 				value: 'wheels',
 				action: 'Get discount tire wheels',
-				description: `${NAME} wheels by size (diameter, width and bolt pattern) or that fit a vehicle (vehicle, trim and assembly IDs from Get Vehicle Fitment), at one store, sorted, filtered (brand, category, color, special offers, instant savings, in stock, price, any facet) and paged: ${ITEM}, ${LIST} Items can be wheel models with a price_range at the store. ${PER_STORE} ${ONE}.`,
+				description: 'Discount Tire wheels by size or that fit a vehicle',
 				routing: request('/api/v1/discounttire/wheels'),
 			},
 			{
 				name: 'Search Tires by Size',
 				value: 'search',
 				action: 'Search discount tire tires by size',
-				description: `Tires in one size at one ${NAME} store (225/65R17, LT265/70R17, 35x12.50R20; optional rear size for staggered front / rear pairs), sorted (best seller, price, rating), filtered (brand, category, speed rating, load range, Three-Peak snowflake, run flat, rebates, instant savings, in stock, price, mileage warranty, any facet) and paged: ${ITEM}, ${LIST} ${PER_STORE} ${NO_SET} ${ONE}. ${NOT_AVAILABLE}.`,
+				description: 'Tires in one size at one Discount Tire store, sorted, filtered and paged',
 				routing: request('/api/v1/discounttire/search'),
 			},
 		],

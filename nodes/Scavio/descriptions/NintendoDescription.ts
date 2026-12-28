@@ -21,13 +21,6 @@ const CATALOG_OPS = ['search', 'product', 'deals', 'releases', 'dlc'];
 const PRODUCT_REF_OPS = ['product', 'dlc'];
 const ALL_OPS = [...CATALOG_OPS, 'prices'];
 
-const PRICES =
-	"Prices are numbers in the country's currency, always that country's eShop price: price, regular_price, sale_price, discount_percent, sale_start and sale_end (the eShop's own sale window), is_free and sales_status. Nintendo shows no price history or historical low: schedule Get Prices to build one.";
-const IDS =
-	'Item IDs (nsuid) are per eShop region: Americas, Europe (EU / EFTA, UK, Australia, New Zealand, South Africa, Israel), Japan, Korea, and Hong Kong + Taiwan. An ID from one region is not_found in another and there is no cross-region title mapping: look the game up in that region, then call Get Prices for any country of the region.';
-const ITEM =
-	'items with nsuid, slug (Americas), URL, title, platform (switch / switch_2), release_date, publisher, price, regular_price, sale_price, discount_percent, sale_start, sale_end, currency, sales_status, image, type and age_rating';
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const CATALOG_MARKETS: Array<{ name: string; value: string }> = [
@@ -142,42 +135,42 @@ export const nintendoOperations: INodeProperties[] = [
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get nintendo deals',
-				description: `Games on sale now in one country. Europe and Japan: every discounted game in the catalog with the sale price, discount and sale_end. Americas: Nintendo's featured sale pages, not every discounted game (check any ID with Get Prices), with each item's sale page and the list of sale pages (sales). Returns ${ITEM}, plus count, total, page and total_pages. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Games on sale now in one country',
 				routing: request('/api/v1/nintendo/deals'),
 			},
 			{
 				name: 'Get DLC',
 				value: 'dlc',
 				action: 'Get nintendo DLC',
-				description: `A game's DLC, bundles and upgrade packs by the game's item ID, link or (Americas) slug: game (nsuid, title, URL) and dlc (nsuid, title, URL, type dlc / bundle / upgrade, release_date, prices, sale_start, sale_end, sales_status, image). ${PRICES} ${IDS} ${CHARGE} Costs 1 credit.`,
+				description: "A game's DLC, bundles and upgrade packs by the game's item ID, link or slug",
 				routing: request('/api/v1/nintendo/dlc'),
 			},
 			{
 				name: 'Get Prices',
 				value: 'prices',
 				action: 'Get nintendo eshop prices',
-				description: `The eShop price of 1 to 50 item IDs in one country: prices (nsuid, sales_status, price, regular_price, sale_price, discount_percent, sale_start, sale_end, currency, is_free) and not_found. Every country including South Korea, Hong Kong, Taiwan and Israel. Use it to compare one game's price, sale price and sale end date across the countries of its eShop region. ${IDS} ${CHARGE} Costs 1 credit.`,
+				description: 'The eShop price of 1 to 50 item IDs in one country',
 				routing: request('/api/v1/nintendo/prices'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a nintendo product',
-				description: `One eShop or My Nintendo Store product by item ID, link or (Americas) slug, as product: nsuid, title, URL, platform, type, release_date, publisher, developer, genres, players, languages, file size, age_rating (system, rating, descriptors), description, prices with the sale window, has_demo, nintendo_switch_online and images; on the Americas store also editions, play modes, the game's DLC with prices and the stock signal for hardware, amiibo and merchandise. No user reviews (age ratings only). ${PRICES} ${IDS} ${CHARGE} Costs 1 credit.`,
+				description: 'One eShop or My Nintendo Store product by item ID, link or slug, as product',
 				routing: request('/api/v1/nintendo/product'),
 			},
 			{
 				name: 'Get Releases',
 				value: 'releases',
 				action: 'Get nintendo releases',
-				description: `New releases (newest first) or upcoming games (soonest first) in one country. Returns ${ITEM}. Europe and Japan are paged; the Americas lists are one page, and titles announced for a year or month only carry release_date null and release_date_text. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'New releases or upcoming games in one country',
 				routing: request('/api/v1/nintendo/releases'),
 			},
 			{
 				name: 'Search Games',
 				value: 'search',
 				action: 'Search nintendo eshop games',
-				description: `Search one country's eShop catalog by keyword. Europe and Japan: ${ITEM}, with total and total_pages, sorted and filtered (platform, on sale, publisher, type; Europe also price range, genre, players, demo). Americas: 40 tiles per page sorted by relevance or newest only, no filters; tiles carry a slug and no nsuid (read Get Product with the slug). An unsupported sort or filter answers 400. ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "Search one country's eShop catalog by keyword",
 				routing: request('/api/v1/nintendo/search'),
 			},
 		],

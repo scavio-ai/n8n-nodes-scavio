@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 // A comma-separated text field sent as a list (one value: sent as a string).
 const LIST =
 	'={{ String($value).includes(",") ? String($value).split(",").map((v) => v.trim()).filter((v) => v) : String($value).trim() || undefined }}';
@@ -70,14 +68,14 @@ export const goatOperations: INodeProperties[] = [
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get goat brands',
-				description: `GOAT: The brands GOAT lists, with product counts, for a query or category. ${BILL} Costs 1 credit.`,
+				description: 'The brands GOAT lists, with product counts, for a query or category',
 				routing: request('/api/v1/goat/brands', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get goat categories',
-				description: `GOAT: The category tree with product counts, plus the size, gender, condition, color and year filter values. ${BILL} Costs 1 credit.`,
+				description: 'The category tree with product counts',
 				routing: request('/api/v1/goat/categories', true),
 			},
 			{
@@ -85,42 +83,42 @@ export const goatOperations: INodeProperties[] = [
 				value: 'countries',
 				action: 'Get goat countries',
 				description:
-					'GOAT: The countries and currencies GOAT lists (the values of Country and Currency). Costs 0 credits.',
+					'The countries and currencies GOAT supports',
 				routing: request('/api/v1/goat/countries', true),
 			},
 			{
 				name: 'Get Prices',
 				value: 'prices',
 				action: 'Get goat prices',
-				description: `GOAT: The size prices of one product: lowest ask, instant-ship lowest, last sale and stock status per size, shoe condition and box condition, as shown by GOAT. ${BILL} Costs 1 credit.`,
+				description: 'The size prices of one product',
 				routing: request('/api/v1/goat/prices'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a goat product',
-				description: `GOAT: One product by ID, slug or link: catalogue details plus one price row per size, shoe condition and box condition, as shown by GOAT. ${BILL} Costs 2 credits.`,
+				description: 'One product by ID, slug or link',
 				routing: request('/api/v1/goat/product', true),
 			},
 			{
 				name: 'Get Recent Sales',
 				value: 'sales',
 				action: 'Get goat recent sales',
-				description: `GOAT: A product's recent sales, 20 a page: price, size and date, in US dollars in every market (no buyer data). ${BILL} Costs 1 credit.`,
+				description: "A product's recent sales, 20 a page",
 				routing: request('/api/v1/goat/sales'),
 			},
 			{
 				name: 'Get Related Products',
 				value: 'related',
 				action: 'Get goat related products',
-				description: `GOAT: The products GOAT recommends on a product's page (up to 8). ${BILL} Costs 1 credit.`,
+				description: "The products GOAT recommends on a product's page",
 				routing: request('/api/v1/goat/related'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search goat products',
-				description: `GOAT: Search products by keywords or style code: retail price, lowest price and instant-ship lowest as shown by GOAT, with condition, brand, category, gender, color, year, size and price filters. ${BILL} Costs 1 credit.`,
+				description: 'Search products by keywords or style code',
 				routing: request('/api/v1/goat/search', true),
 			},
 		],

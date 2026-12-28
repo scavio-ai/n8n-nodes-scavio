@@ -19,19 +19,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = "HP's own online store. Scavio is not affiliated with HP.";
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	'The HP Store in the United States (www.hp.com/us-en/shop), prices in USD; no other country.';
-const PRICES =
-	"Prices are as shown on the HP Store, before tax: the price shown, the struck price shown next to it and the store's own instant-savings line. Savings are never computed. These are the public prices shown to any visitor: member, employee and rewards prices are never returned.";
-const STOCK =
-	"The stock line (e.g. In Stock, Limited Stock, Hurry, last few remaining), the low-stock, coming-soon and back-order flags and the available date are the store's own; units left is the store's own figure where it gives one (some low-stock items), else empty.";
-const TIME = 'Usually 5 to 45 seconds; allow up to 180 seconds.';
-const ITEM =
-	"SKU, name, item ID, slug, link, brand, price, struck price, instant-savings line, stock line and flags, units left, available date, product type (ready to ship, customizable, bundle or another brand the store sells), badges, rating, review count, UPC, GTIN, category, series, form factor, operating system, key points, offer titles, ship date, delivery estimate and a new flag";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const FILTERS =
 	'={{ (() => { const a = String($value ?? "").split(/[&;]|,(?=\\s*[A-Za-z]{2,24}=)/).map((s) => s.trim()).filter(Boolean); return a.length ? a : undefined; })() }}';
@@ -48,14 +35,14 @@ export const hpstoreOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an hp store category',
-				description: `One page of 48 products of an HP Store category by its name (laptops, desktops, printers, monitors, accessories, ink, business-solutions, gaming, or a narrower one such as 17-inch-laptops) or link, in the category's own default order or by recommended, best selling, price, newest, rating, best deals or name, narrowed by the store's own filters (use, processor, memory, screen size, sale, availability and more). Returns the store, country, currency, site, category, name, link, the sort and filters applied, page, page count, products a page, the store's total, count, whether a further page exists, the products (${ITEM}), the filter panel with its values and counts, the sorts of this category's menu and notes. There is no keyword search: start from a category. A category with no products for these filters answers a total of 0 with no products. An unknown category, or a page past the last, is a charged 404. Send a product's slug to Get Product for its warranty, model, ship message, country of origin, offer texts and category path. ${MARKET} ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of 48 products of an HP Store category by its name or link',
 				routing: request('/api/v1/hpstore/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an hp store product',
-				description: `One HP Store product page by its link or slug. Returns the store, country, currency, site, SKU, name, item ID, slug, link, brand, price, the struck price, the store's instant-savings line, the stock line and flags, units left, the available date, product type, badges, rating, review count, UPC, GTIN, category, series, model, form factor, operating system, key points, the store's offers (title and text), ship date and message, delivery estimate, warranty line, country of origin, a new flag, the store's category path and notes. Full tech spec sheets, review texts and images are not returned. An unknown product is a charged 404. ${MARKET} ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One HP Store product page by its link or slug',
 				routing: request('/api/v1/hpstore/product'),
 			},
 		],

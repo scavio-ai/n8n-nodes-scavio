@@ -13,15 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = "Trulia (trulia.com, Zillow Group's home and neighborhood site)";
-const NAME = 'Trulia';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NO_PII =
-	'No listing-agent names, phones, emails or license numbers and no reviewer names are returned; brokerage company names are.';
-const LIST =
-	"homes with zpid (what Get Property takes), building_id for rental buildings, URL, status, listing type, price (USD; monthly rent on rentals; sold rows read from the sale price Trulia prints), price range and price note for rental buildings, address, community name, coordinates, beds, baths, living area, lot size, home type, tags, date listed, sold date, open houses, brokerage (company), 3D tour and video flags and images, plus total, total_pages, has_more, applied_filters (the filters Trulia says it applied) and the neighborhoods in the results with their counts";
-
 const thisYear = new Date().getUTCFullYear();
 
 const byName = (a: INodeProperties, b: INodeProperties) =>
@@ -70,35 +61,35 @@ export const truliaOperations: INodeProperties[] = [
 				name: 'Get Neighborhood',
 				value: 'neighborhood',
 				action: 'Get a trulia neighborhood',
-				description: `One ${FIRST} neighborhood page by location ID or link: Trulia's "What Locals Say" survey results and safety statements with their percentages and response counts, resident reviews (up to 40 shown; the total and category counts cover all) with reviewer type and date, facts (homes for sale and for rent, their price ranges, the commute), amenities, schools with GreatSchools ratings, the neighborhood outline, nearby neighborhoods, homes for sale and (by default) Trulia's market snapshot (average sale price, sale-to-list ratio, price per square foot, active listings, market temperature) and median sale price history, with the scope Trulia gives them. Crime data is no longer on Trulia. Captured 2026-11-26: Upper East Side, New York (location ID 85381): 1480 survey responses, 94% say it is walkable to grocery stores, 277 resident reviews, 1885 homes for sale, and an October 2026 average sale price of $1.47M with a 98.2% sale-to-list ratio. ${NO_PII} ${ONE}.`,
+				description: 'One Trulia neighborhood page by location ID or link',
 				routing: request('/api/v1/trulia/neighborhood'),
 			},
 			{
 				name: 'Get Property',
 				value: 'property',
 				action: 'Get a trulia property',
-				description: `One ${NAME} home (for sale, sold or for rent) by zpid or link, or one rental building by building ID or link: status, address, price, beds, baths, living area, lot size, home type, tags, description, Zestimate and Rent Zestimate as Trulia shows them, home value history, price history, last sale, taxes, features, open houses, brokerage (company), MLS, payment estimate and price versus the area median (from Trulia's FAQ answers), Trulia's market snapshot, the neighborhood (with its location ID for Get Neighborhood), schools summary and, for buildings, floor plans with units, fees, pet policy, special offers and units available, plus up to 50 images. Captured 2026-11-26: a 1-bed co-op at 345 E 93rd Street #8F, New York (zpid 119917817) for sale at 610000 USD; The Janis rental building in Austin at $1,524 - $2,310/mo total price, base rent plus 75 USD of required monthly fees. An ID Trulia does not have is a charged not-found. ${NO_PII} ${ONE}.`,
+				description: 'One Trulia home by zpid or link, or one rental building by building ID or link',
 				routing: request('/api/v1/trulia/property'),
 			},
 			{
 				name: 'Get School',
 				value: 'school',
 				action: 'Get a trulia school',
-				description: `One school on ${NAME} by link, or by school ID and state: type, levels, grades, students, district, address, coordinates, website, GreatSchools ratings (overall, test scores, equity, academic progress, college readiness, student growth), student-teacher and student-counselor ratios, certified teachers, parent rating, parent reviews (no names), nearby schools and the homes for sale and for rent assigned to it. Captured 2026-11-26: Dever Elementary School, Chicago (school ID 279445, IL), public, PK-8, 728 students, GreatSchools overall rating 4 of 10. An unknown school is a charged not-found. ${ONE}.`,
+				description: 'One school on Trulia by link, or by school ID and state',
 				routing: request('/api/v1/trulia/school'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get trulia suggestions',
-				description: `${NAME}'s place suggestions for the start of a city, neighborhood, ZIP code, address or school name: places (title, type, city, state, ZIP, location ID (a neighborhood's is what Get Neighborhood takes), zpid for addresses, search_location (what Search Homes takes), coordinates) and schools (school ID, city, state). Captured 2026-11-26: Austin gave 7 suggestions, the first Austin, TX. ${ONE}.`,
+				description: "Trulia's place suggestions for a partial name",
 				routing: request('/api/v1/trulia/suggestions'),
 			},
 			{
 				name: 'Search Homes',
 				value: 'search',
 				action: 'Search trulia homes',
-				description: `Search ${FIRST} for homes for sale, for rent or recently sold in a ZIP code, city or neighborhood, with bed, bath, price, square-foot, year-built and HOA filters, property types, a keyword and pets (rentals), 7 sorts, 40 homes a page up to page 50. Returns ${LIST}. Captured 2026-11-26: homes for sale in Austin, TX gave 2146 over 54 pages; rentals in Brooklyn, NY 2264; recently sold in Seattle, WA 7547. ${NO_PII} ${ONE}.`,
+				description: 'Search Trulia homes',
 				routing: request('/api/v1/trulia/search'),
 			},
 		],

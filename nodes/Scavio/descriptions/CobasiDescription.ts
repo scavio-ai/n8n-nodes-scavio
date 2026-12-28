@@ -13,14 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const SLOW_MS = 300000;
 const FAST_MS = 120000;
 
-const SITE =
-	'Cobasi (cobasi.com.br, the Brazilian pet store of Grupo Petz Cobasi), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const GRID =
-	'20 products per page; Cobasi stops paging at page 50 (1,000 products). Returns page, page_size, sort, total, total_pages, has_more, count, items (product_id for Get Product, name, URL, image, brand, price, list_price as the regular price when a lower price applies, discount_percent, available, rating, skus with the sku_id Get Pickup and Delivery takes) and note.';
-const NOT_BUILT = 'Pix prices, per-store prices or units and marketplace sellers are not returned.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -107,77 +99,77 @@ export const cobasiOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get cobasi brand products',
-				description: `The products of one brand at ${SITE}, by brand slug, sorted by best sellers or price: brand (slug, name, URL). ${GRID} An unknown brand is a charged not-found. Captured 2026-11-27: golden had 67 products. ${ONE}`,
+				description: 'The products of one brand at Cobasi',
 				routing: request('/api/v1/cobasi/brand', SLOW_MS),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get cobasi category products',
-				description: `One ${SITE} category by path, sorted by best sellers or price: category, URL, subcategories (category_id, name, path, has_children) and facets with counts. ${GRID} total is null when the category page does not count its products. An unknown category is a charged not-found. Captured 2026-11-27: cachorro/racao had 4 subcategories. ${ONE}`,
+				description: 'One Cobasi category by path',
 				routing: request('/api/v1/cobasi/category', SLOW_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get cobasi deals',
-				description: `The ${SITE} deals page (Promocoes): products on promotion with the deal price next to the regular price (list_price) and discount_percent, sorted by relevance, price or discount. ${GRID} Cobasi publishes no validity dates for these deals. Captured 2026-11-27: 1293 products on promotion. ${ONE}`,
+				description: 'The Cobasi deals page',
 				routing: request('/api/v1/cobasi/deals', SLOW_MS, true),
 			},
 			{
 				name: 'Get Pickup and Delivery',
 				value: 'availability',
 				action: 'Get cobasi pickup and delivery',
-				description: `Pickup and delivery for one ${SITE} SKU at a Brazilian CEP (postal code), for the quantity asked: pickup (available, ready_in, store_count, stores near the CEP that can hand the SKU over, usually in 45 minutes) and delivery options (option_id, name, price in BRL, free, estimate). Flags, not unit counts: Cobasi publishes no per-store stock or per-store prices. Captured 2026-11-27: SKU 934097 at CEP 01310-100 could be picked up at 11 stores or delivered for 7.90 BRL in 2 business days. ${ONE}`,
+				description: 'Pickup and delivery for one Cobasi SKU at a Brazilian CEP, for the quantity asked',
 				routing: request('/api/v1/cobasi/availability', FAST_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a cobasi product',
-				description: `One ${SITE} product by product ID or link: name, URL, brand, brand_id, categories, images, available, sold_by, main_sku_id, skus (sku_id, size name, EAN, available, price, list_price, discount_percent, subscription_price as the Compra Programada price, null unless can_subscribe, installments, price_per_measure such as the price per kg, best_value, is_kit, price_valid_until), subscription frequencies when the product can be bought on subscription, specs, dimensions, rating and 4 recent reviews without reviewer names. available is a flag, not a unit count. ${NOT_BUILT} An unknown product is a charged not-found. Captured 2026-11-27: a Formula Natural Fresh Meat dog food, 1 kg at 59.99 BRL (list 74.99), rated 4.9 from 669 reviews. ${ONE}`,
+				description: 'One Cobasi product by product ID or link',
 				routing: request('/api/v1/cobasi/product', SLOW_MS),
 			},
 			{
 				name: 'Get Questions',
 				value: 'questions',
 				action: 'Get cobasi questions',
-				description: `Shopper questions about one ${SITE} product with Cobasi's answers, 4 per page: total, total_pages, has_more and questions (question_id, question, answer, answered_at). The answer's opening greeting, which names the asker, is removed; no asker names. ${ONE}`,
+				description: "Shopper questions about one Cobasi product with Cobasi's answers, 4 per page",
 				routing: request('/api/v1/cobasi/questions', FAST_MS),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get cobasi reviews',
-				description: `Customer reviews of one ${SITE} product, in Cobasi's own recent-review order, 4 per page: total, total_pages, average_rating, stars, recommend_percent and reviews (date, purchase_date, rating, recommends, text). No reviewer names. ${ONE}`,
+				description: "Customer reviews of one Cobasi product, in Cobasi's own recent-review order",
 				routing: request('/api/v1/cobasi/reviews', FAST_MS),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get cobasi search suggestions',
-				description: `The ${SITE} search suggestions for the start of a search: query, misspelled (Cobasi corrected the spelling), count and up to 5 suggestions. Captured 2026-11-27: areia gato gave 5 suggestions. ${ONE}`,
+				description: 'The Cobasi search suggestions for the start of a search',
 				routing: request('/api/v1/cobasi/suggestions', FAST_MS),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a cobasi store',
-				description: `One ${SITE} store by slug or link: name, URL, address, latitude, longitude, phone, WhatsApp link, hours per weekday, holiday_hours, grooming_hours and vet_hours where offered, services, pet_services and online_scheduling. An unknown store is a charged not-found. ${ONE}`,
+				description: 'One Cobasi store by slug or link',
 				routing: request('/api/v1/cobasi/store', SLOW_MS),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get cobasi stores',
-				description: `The ${SITE} store directory, narrowed by state and city: total, count and stores (store_id, slug for Get Store, name, URL, address, latitude, longitude, services such as pickup in 45 minutes, vet pharmacy or grooming). Captured 2026-11-27: 253 stores, 149 in SP. ${ONE}`,
+				description: 'The Cobasi store directory, narrowed by state and city',
 				routing: request('/api/v1/cobasi/stores', SLOW_MS, true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search cobasi products',
-				description: `${SITE} keyword search, sorted by relevance, price or discount and narrowed by any facet (brand, department, pet size, age, flavour and more). ${GRID} Also query, facets (key, label, values with value, label, count, selected; send values in Filters) and filters_applied. Subscription prices are on Get Product. Captured 2026-11-27: racao golden matched 237 products, the first at 159.99 BRL. ${ONE}`,
+				description: 'Cobasi keyword search',
 				routing: request('/api/v1/cobasi/search', SLOW_MS),
 			},
 		],

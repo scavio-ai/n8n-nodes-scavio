@@ -19,11 +19,6 @@ const STORE_OPS = ['stores', 'store', 'availability'];
 const SELLER_OPS = ['seller'];
 const GRID_OPS = ['search', 'category', 'deals'];
 
-const PRICES =
-	"Prices are in the market's currency, never converted, and can differ by market: measured on 2026-11-14 on about 170 discounted sofas, Belgium differed from France on 19 while the other euro markets matched, and Switzerland is priced separately in CHF. Read each market you report. was_price is the crossed-out price shown next to a discount. Maisons du Monde shows no 30-day lowest price and no price history.";
-const GRID =
-	'40 items per page: count, sponsored_count, total (exact), page, total_pages, sort, facets and items with ID, name, collection, brand, URL, image, price, was_price, discount_percent, eco_participation (France), badges, rating, review_count, sold_by (mdm or marketplace), sponsored and condition.';
-const CHARGE = 'Failed calls are not charged; a not-found is charged.';
 const SPLIT = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const BELGIUM = { name: 'Belgium', value: 'be' };
@@ -100,63 +95,63 @@ export const maisonsDuMondeOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find maisons du monde stores',
-				description: `Up to 10 Maisons du Monde stores nearest a postcode: ID, name, address, postcode, city, lat, lng, distance_km, URL, open_now, hours and click_collect. Use Get Store for the phone and services and Get Store Stock for an item's stock. ${CHARGE} Not on the Netherlands or Luxembourg. Costs 1 credit.`,
+				description: 'Up to 10 Maisons du Monde stores nearest a postcode',
 				routing: request('/api/v1/maisonsdumonde/stores'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get maisons du monde category products',
-				description: `One category's products by category hash or URL (the hash is the same on every market), with the search sorts and filters. Returns category (ID, name, URL, breadcrumbs) and ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: "One category's products by category hash or URL, with the search sorts and filters",
 				routing: request('/api/v1/maisonsdumonde/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get maisons du monde deals',
-				description: `Black Friday (every market while it runs), Seconde Chance (France: used and returned items) or one category's discounted items, with the search sorts and filters. Returns event (type, name, URL, category_id) and ${GRID} ${PRICES} An event that is not running is a charged not-found. ${CHARGE} Costs 1 credit.`,
+				description: "Black Friday, Seconde Chance or one category's discounted items",
 				routing: request('/api/v1/maisonsdumonde/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a maisons du monde product',
-				description: `One product by reference or product URL: gtin13, price, was_price, discount_percent, eco_participation (France), badges, stock (status and online quantity), sold_by, seller (marketplace items), variants, dimensions, weight, materials, made_in, composition, assembly, care, documents, images, breadcrumbs, description, rating, review_count, review_summary, questions and markets (the same product's URL on every other market). ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'One product by reference or product URL',
 				routing: request('/api/v1/maisonsdumonde/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get maisons du monde reviews',
-				description: `A product's customer reviews, pooled across every Maisons du Monde market and shown translated into the request language: rating, review_count, rating_histogram, criteria and reviews (rating, text, date, author, country, source_market, criteria scores, brand_reply, images), plus next_cursor for the next page. No star filter. A product with no reviews is a charged not-found. ${CHARGE} Costs 1 credit.`,
+				description: "A product's customer reviews",
 				routing: request('/api/v1/maisonsdumonde/reviews'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a maisons du monde marketplace seller',
-				description: `A marketplace seller by ID or URL: seller (ID, name, code, rating, review_count, orders, member_since, order_approval, shipping, returns, description) plus the seller's catalog as a grid: ${GRID} ${PRICES} ${CHARGE} France, Germany, Spain and Italy only. Costs 1 credit.`,
+				description: 'A marketplace seller by ID or URL',
 				routing: request('/api/v1/maisonsdumonde/seller'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a maisons du monde store',
-				description: `One store by ID or store page URL: address, postcode, city, phone, lat, lng, URL, hours (every day of the week), services, click_collect and hours_today. ${CHARGE} Not on the Netherlands or Luxembourg. Costs 1 credit.`,
+				description: 'One store by ID or store page URL',
 				routing: request('/api/v1/maisonsdumonde/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'availability',
 				action: 'Get maisons du monde store stock',
-				description: `One item's stock at one store plus the delivery options: in_stock, quantity, stock_text, display_model, click_collect, on_shelf and delivery (home, store_pickup, in_store with from_price). Home delivery is a from-price per product and market (no postcode-exact cost). Maisons du Monde items only (marketplace items are not stocked in stores). ${CHARGE} Not on the Netherlands or Luxembourg. Costs 1 credit.`,
+				description: "One item's stock at one store plus the delivery options",
 				routing: request('/api/v1/maisonsdumonde/availability'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search maisons du monde products',
-				description: `Search Maisons du Monde by keyword, sorted by price or rating and filtered by price, discount, stock, rating, color, material, style, brand, seller or any facet. A keyword that names a category answers that category (redirected_to). Returns ${GRID} ${PRICES} ${CHARGE} Costs 1 credit.`,
+				description: 'Search Maisons du Monde by keyword',
 				routing: request('/api/v1/maisonsdumonde/search'),
 			},
 		],

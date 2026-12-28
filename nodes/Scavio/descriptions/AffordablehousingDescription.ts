@@ -12,15 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST =
-	'AffordableHousing.com (affordablehousing.com, the US affordable and Section 8 rental site run by Affordable Housing Network)';
-const NAME = 'AffordableHousing.com';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
-const NO_PII =
-	'Private landlords are never named and their contact details are never returned; phone numbers and email addresses are cut out of listing text.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -46,42 +37,42 @@ export const affordablehousingOperations: INodeProperties[] = [
 				name: 'Get Housing Authorities',
 				value: 'housingAuthorities',
 				action: 'Get affordablehousing com housing authorities',
-				description: `The housing authorities of a state as ${NAME}'s state page lists them: the site's count for the state and the agencies shown (its first 14, in the site's order) with ID, name, address, waiting list status (Open or Closed), programs, jurisdiction and URL (what Get Housing Authority takes). Captured 2026-11-26: Texas had 346 housing authorities (14 shown), California 103, New York 164. ${ONE}.`,
+				description: 'The housing authorities of a state',
 				routing: request('/api/v1/affordablehousing/housing-authorities'),
 			},
 			{
 				name: 'Get Housing Authority',
 				value: 'housingAuthority',
 				action: 'Get an affordablehousing com housing authority',
-				description: `One housing authority (public housing agency) on ${NAME} by link, or by ID and state: address, the agency's public office phone, fax and website, HCV page, coordinates, participant code, waiting list status with its open and close dates, voucher count, Section 8 inventory, programs, jurisdiction (counties served) and the agency's waiting lists with their program and how applicants are selected. No staff contact details are returned; payment standards and fair market rents are given in text only on the site, so no numbers. Captured 2026-11-26: Somerville Housing Authority, Somerville, MA (ID 674) had its waiting list open, 1193 vouchers and 12 waiting lists. An unknown ID is a charged not-found. ${ONE}.`,
+				description: 'One housing authority on AffordableHousing.com by link, or by ID and state',
 				routing: request('/api/v1/affordablehousing/housing-authority'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get an affordablehousing com listing',
-				description: `One ${NAME} listing in full by link or ID: status, date posted, address, coordinates, property type, rent range and rent text, beds, baths, size, Section 8 accepted, pets allowed, age restriction, description, models with their rent, deposit, availability, subsidized units and units, fees (move-in, move-out, estimated monthly and one-time totals, application fee, pet rent, pet deposit and fee), utilities (what the tenant pays and what the owner pays), amenities, accessibility, photos and listed_by (business owners such as property managers only). Captured 2026-11-26: listing 1091545 in Los Angeles, CA 90045 at 2300 to 3985 USD a month across 4 models and 12 units, Section 8 accepted, with a 60 USD application fee. An unknown ID is a charged not-found. ${NO_PII} ${ONE}.`,
+				description: 'One AffordableHousing.com listing in full by link or ID',
 				routing: request('/api/v1/affordablehousing/listing'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get affordablehousing com suggestions',
-				description: `${NAME}'s place suggestions for the start of a city, county or ZIP code: label, type (city, county or ZIP), state, county, city, ZIP, population and the search inputs (state with city or county) Search Listings takes. A ZIP code suggestion carries no city or state: search a ZIP code with its city and state. Captured 2026-11-26: Houston gave 18 places, the first Houston County, TX. ${TWO}.`,
+				description: "AffordableHousing.com's place suggestions for the start of a city, county or ZIP code",
 				routing: request('/api/v1/affordablehousing/suggestions'),
 			},
 			{
 				name: 'Get Waiting Lists',
 				value: 'waitingLists',
 				action: 'Get affordablehousing com waiting lists',
-				description: `Open Section 8 and public housing waiting lists on ${NAME}, nationwide or for one state: name, program, agency ID, agency name and agency URL (what Get Housing Authority takes), state, online application, status and the date it opened (as the site gives it, MM/DD/YYYY), plus the lists opening soon. Captured 2026-11-26: 753 open lists nationwide; 50 in Texas. ${ONE}.`,
+				description: 'Open Section 8 and public housing waiting lists on AffordableHousing.com',
 				routing: request('/api/v1/affordablehousing/waiting-lists'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search affordablehousing com listings',
-				description: `Search affordable and Section 8 rentals on ${FIRST} in a state, city, county or ZIP code (with its city), with beds, baths, property type, rent range, pet friendly, Section 8, utilities included, age restricted and accessibility filters, sorted 9 ways, 42 a page: total, pages, has_more and listings with ID (what Get Listing takes), title, address, coordinates, property type, rent range, beds, baths, size, year built, unit count, Section 8 accepted, income restricted, government listing, special offer, tier (premium, spotlight or standard), availability, URL and photo. Premium and spotlight listings are placed first by ${NAME}; the sort applies within each tier. Captured 2026-11-26: Section 8 listings in Houston, TX gave 1183 over 29 pages, the first a 1-bedroom apartment at 1000 USD a month. ${NO_PII} ${TWO}.`,
+				description: 'Search affordable and Section 8 rentals on AffordableHousing.com in a state',
 				routing: request('/api/v1/affordablehousing/search'),
 			},
 		],

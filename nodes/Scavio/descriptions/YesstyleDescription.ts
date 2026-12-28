@@ -16,23 +16,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST =
-	'YesStyle (yesstyle.com, the Hong Kong-based online store for Asian beauty and fashion, shipping to 150+ countries)';
-const NAME = 'YesStyle';
-const CHARGE =
-	'Failed calls, a page that came back for another country, and refused inputs are not charged; a not-found is charged.';
-const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const MARKET =
-	"Prices are YesStyle's own for the shipping country, in that country's currency (YesStyle keeps regional price lists, so the same product can cost a different amount in two countries that share a currency); which products ship differs by country. Every answer is checked for its country (market says which).";
-const TILE =
-	"items with product_id (what Get Product takes), name, brand, brand_id, URL, image, price, list_price, discount_percent, currency, price_text and list_price_text (as YesStyle shows them), rating, review_count, size, status (YesStyle's label, e.g. FLASH SALE), badges, brand_region, pack_label, child_product_ids and has_videos";
-const LIST =
-	"plus page, page_size (100), total, total_pages, has_more, heading, breadcrumbs, category, coupon (YesStyle's site code with its tiers and expiry) and, with Include Facets, facets, price_range and sorts.";
-const FILTERS =
-	'100 a page, seven sorts and the Featured, price and facet filters';
-const NOT_AVAILABLE =
-	"Not available: stores (YesStyle has none to look up), a currency other than the country's, cart or checkout, price history (schedule a workflow to track changes), EAN / UPC (YesStyle shows none).";
 const IS_URL = '/^https?:|^\\/|yesstyle\\.com/i.test(String($value).trim())';
 const PAGE_OPS = ['search', 'category', 'brand', 'deals', 'product'];
 const ANY_OPS = ['reviews', 'suggestions'];
@@ -374,7 +357,7 @@ const listOptions = (prefix: string, opts: { categoryFilters: boolean; departmen
 			name: `${prefix}IncludeFacets`,
 			type: 'boolean',
 			default: false,
-			description: "Whether to also return YesStyle's facets, price range and sorts (same credits)",
+			description: "Whether to also return YesStyle's facets, price range and sorts",
 			routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 		},
 		...(opts.department ? [departmentOption(`${prefix}Department`)] : []),
@@ -408,63 +391,63 @@ export const yesstyleOperations: INodeProperties[] = [
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get yesstyle brand products',
-				description: `One brand's products on ${FIRST} by brand ID or link, ${FILTERS}, plus department, Type, Region and Ingredients: ${TILE}, ${LIST} Also the brand's name, region and customer satisfaction (satisfaction_percent, total_reviews, star_counts). Captured 2026-11-26: COSRX (brand ID 317041) listed 271 products in the US, brand satisfaction 96.6% over 264,080 reviews. ${MARKET} ${TWO}.`,
+				description: "One brand's products on YesStyle by brand ID or link",
 				routing: request('/api/v1/yesstyle/brand'),
 			},
 			{
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get yesstyle brands',
-				description: `Every brand of ${FIRST} (about 4,300), filtered by text and paged: brands with brand_id (what Get Brand Products takes), slug (the brand's link name), URL and last_modified, plus total and matched. ${ONE}.`,
+				description: 'Every brand of YesStyle, filtered by text and paged',
 				routing: request('/api/v1/yesstyle/brands', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get yesstyle category products',
-				description: `Browse one category of ${FIRST} by category ID or link, ${FILTERS}, plus the Type, Region (brand country) and Ingredients filters: ${TILE}, ${LIST} The category is the department. ${MARKET} ${TWO}.`,
+				description: 'Browse one category of YesStyle by category ID or link',
 				routing: request('/api/v1/yesstyle/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get yesstyle deals',
-				description: `The deal lists of ${FIRST}: Black Friday, flash sales, clearance, rock-bottom prices, price drops, new items 24-hour sale, value and gift sets, twin packs, on a department (default Beauty), ${FILTERS}: ${TILE}, ${LIST} Get Product adds a deal's sale_end_date and claimed share. Captured 2026-11-26: Black Friday on Beauty listed 151 products in the US, the first Dr. Althea 345 Relief Cream at US$ 18.90 (list price 27, 30% off). ${MARKET} ${TWO}.`,
+				description: 'The deal lists of YesStyle',
 				routing: request('/api/v1/yesstyle/deals', true),
 			},
 			{
 				name: 'Get Markets',
 				value: 'markets',
 				action: 'Get yesstyle markets',
-				description: `The shipping countries, currencies and languages of ${FIRST}: 153 countries with ISO-2 code, name, country_id, default currency, language, page_endpoints (served by search, category, brand, deals and product: 39) and held_back, plus currencies and languages. Currency follows the country. ${ONE}.`,
+				description: 'The shipping countries, currencies and languages of YesStyle',
 				routing: request('/api/v1/yesstyle/markets', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a yesstyle product',
-				description: `One ${NAME} product by product ID or link: name, option, brand (name, brand_id, URL, region), description, about_brand, breadcrumbs, images, videos, price, list_price, discount_percent, currency, price_text, list_price_text, sale_end_date, deal_claimed_percent, deal_claimed_text, badges, availability, sellable, child_product_ids, rating, review_count, star_counts, brand_satisfaction, ingredients, ingredient_notes, bestseller_ranks, packs (minis, twin packs and bundles with price), product_information, shipping (to, free_shipping_offer, delivery_days), returns_days, no_refund_or_exchange, warning and coupon. Include Variants adds every shade and size with its own product_id, availability and price (variants_status unavailable: that part is not charged). Captured 2026-11-26: COSRX Advanced Snail 96 Mucin Power Essence 100ml (product ID 1052684694) at GBP 10.96 in the United Kingdom and JPY 2,497 in Japan. An unknown product is a charged not-found. ${MARKET} ${NOT_AVAILABLE} ${CHARGE} Costs 2 credits, 3 with Include Variants (credits_used says what was charged).`,
+				description: 'One YesStyle product by product ID or link',
 				routing: request('/api/v1/yesstyle/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get yesstyle reviews',
-				description: `Customer reviews of one product family on ${FIRST}, 15 reviewers a page (up to 67 pages per sort and filter), four sorts and star, positive, negative, photo and video filters: reviews with review_id, product_id, rating, title, text, date (as YesStyle shows it), helpful_count, helpful_text, images, skin_type, skin_tone, reviewer_country, translatable and reviewer_group, plus the summary (total_reviews, star_counts, satisfaction_percent) on page 1. Reviewer names, gender and age are left out. Any of the 153 countries YesStyle ships to. Captured 2026-11-26: the COSRX Advanced Snail 96 Mucin Power Essence family had 30,843 reviews, 96.8% satisfaction. ${ONE}.`,
+				description: 'Customer reviews of one product family on YesStyle',
 				routing: request('/api/v1/yesstyle/reviews'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get yesstyle search suggestions',
-				description: `The search terms and products ${FIRST} suggests for typed text, priced for the shipping country (any of the 153 countries YesStyle ships to): suggestions and products (product_id, name, brand, price, list_price, discount_percent, currency, rating, review_count ...). ${ONE}.`,
+				description: 'The search terms and products YesStyle suggests for typed text',
 				routing: request('/api/v1/yesstyle/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search yesstyle products',
-				description: `Search the catalog of ${FIRST} by keywords or a brand name, ${FILTERS}, on one department if given: ${TILE}, ${LIST} Captured 2026-11-26: "snail mucin" listed 422 products in the US; the first, COSRX Advanced Snail 96 Mucin Power Essence, at US$ 16.09 (list price 25, 36% off). Type, Region and Ingredients are not offered on search (YesStyle's search does not apply them). ${MARKET} ${NOT_AVAILABLE} ${TWO}.`,
+				description: 'Search the catalog of YesStyle by keywords or a brand name',
 				routing: request('/api/v1/yesstyle/search'),
 			},
 		],

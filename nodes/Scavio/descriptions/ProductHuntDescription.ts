@@ -24,7 +24,7 @@ export const producthuntOperations: INodeProperties[] = [
 				value: 'launch',
 				action: 'Get product hunt launch',
 				description:
-					"One Product Hunt launch by its number: name, tagline, current vote count, whether it was featured, and its rank of the day when it placed. A site's Product Hunt badge carries the number as post_id. 1 credit; nothing found and failed calls are free.",
+					'One Product Hunt launch by its number',
 				routing: request('/api/v1/producthunt/launch'),
 			},
 			{
@@ -32,7 +32,7 @@ export const producthuntOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get product hunt product',
 				description:
-					'A Product Hunt product: name, tagline, description, website, topics, rating, review and follower counts, and its latest launch. 2 credits; nothing found and failed calls are free.',
+					'A Product Hunt product',
 				routing: request('/api/v1/producthunt/product'),
 			},
 			{
@@ -40,7 +40,7 @@ export const producthuntOperations: INodeProperties[] = [
 				value: 'productReviews',
 				action: 'Get product hunt product reviews',
 				description:
-					'Up to 20 reviews of a product as shown on its page: star ratings out of 5, what the reviewer likes and dislikes, tagged pros and cons, votes and author. Not every review of a much-reviewed product is included. 1 credit; nothing found and failed calls are free.',
+					'Up to 20 reviews of a product as shown on its page',
 				routing: request('/api/v1/producthunt/product/reviews'),
 			},
 			{
@@ -48,7 +48,7 @@ export const producthuntOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get product hunt trending',
 				description:
-					"Products launching on Product Hunt today, 20 a page, in the site's order: name, tagline and link. Votes are not included. 1 credit; nothing found and failed calls are free.",
+					"Products launching on Product Hunt today, 20 a page, in the site's order",
 				routing: request('/api/v1/producthunt/trending'),
 			},
 		],

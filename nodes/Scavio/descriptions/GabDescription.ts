@@ -24,7 +24,7 @@ export const gabOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get gab post',
 				description:
-					'One Gab post: text, media, author, and like, repost and reply counts. 1 credit; nothing found and failed calls are free.',
+					'One Gab post',
 				routing: request('/api/v1/gab/post'),
 			},
 			{
@@ -32,7 +32,7 @@ export const gabOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get gab post comments',
 				description:
-					'Replies to a Gab post, up to 20, with their like, repost and reply counts. 1 credit; nothing found and failed calls are free.',
+					'Replies to a Gab post, up to 20, with their like, repost and reply counts',
 				routing: request('/api/v1/gab/post/comments'),
 			},
 			{
@@ -40,7 +40,7 @@ export const gabOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get gab profile',
 				description:
-					'A Gab account: name, bio, avatar, follower, following and post counts, and when it joined. For some accounts Gab shows only the name, bio and avatar; the other fields are then null. 1 credit; nothing found and failed calls are free.',
+					'A Gab account',
 				routing: request('/api/v1/gab/profile'),
 			},
 			{
@@ -48,7 +48,7 @@ export const gabOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get gab user posts',
 				description:
-					"An account's latest posts, usually 8, with like, repost and reply counts. Older posts are not available. 1 credit; nothing found and failed calls are free.",
+					"An account's latest posts, usually 8, with like, repost and reply counts",
 				routing: request('/api/v1/gab/user/posts'),
 			},
 		],

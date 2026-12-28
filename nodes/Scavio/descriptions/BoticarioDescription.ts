@@ -13,15 +13,6 @@ const request = (url: string, timeout: number, emptyBody = false) => ({
 const PAGE_MS = 300000;
 const FAST_MS = 120000;
 
-const SITE =
-	'O Boticario or Eudora (boticario.com.br, eudora.com.br, the beauty brands of Grupo Boticario; Brand picks the storefront), Brazil only, Portuguese text, prices in BRL as shown to a visitor who is not signed in';
-const PAGE =
-	"Costs 1 credit, 2 when the page needs a second route (credits_used says what was charged). Pages come from the site's own cache: prices can be up to about 15 minutes old. Failed calls and refused inputs are not charged; a not-found is charged.";
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const GRID =
-	"36 per page in 7 sorts, filtered by product brand, line, category, rating, price and any other facet: page, page_size, total, total_pages, has_more, count, sort, title, redirected_to, items (position, SKU for Get Product, Get Prices and Get Delivery and Pickup, name, product_brand, URL, slug, image, price (card price), pix_price (Pix is Brazil's instant payment), was_price, discount_percent, installments, badges, available, free_shipping, deal_ends_at, rating, review_count), facets (key, name, values; send back in Facets), price_ranges, filters_applied and notes.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -198,77 +189,77 @@ export const boticarioOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get boticario categories',
-				description: `The ${SITE} category menu: departments (name, path, groups with links); every path works in Get Category Products. Captured 2026-11-27: O Boticario listed 30 departments. ${PAGE}`,
+				description: 'The O Boticario or Eudora category menu',
 				routing: request('/api/v1/boticario/categories', PAGE_MS, true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get boticario category products',
-				description: `One ${SITE} listing: a department, category or product-brand page by path or link, sorted and filtered like Search Products. Also path and URL. ${GRID} An unknown path is a charged not-found. Captured 2026-11-27: /perfumaria/ held 911 products over 26 pages. ${PAGE}`,
+				description: 'One O Boticario or Eudora listing',
 				routing: request('/api/v1/boticario/category', PAGE_MS),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get boticario deals',
-				description: `The ${SITE} deal listings: Beauty Week (the site's Black Friday event) or the promotions hub, optionally one section, sorted and filtered like Search Products; each item carries its own countdown end (deal_ends_at) and its deal badges. Also type, section, path and URL. ${GRID} Captured 2026-11-27: Beauty Week held 1216 items, the first a lipstick at 7.50 BRL (was 37.90, 80% off) with a countdown to 2026-11-28. ${PAGE}`,
+				description: 'The O Boticario or Eudora deal listings',
 				routing: request('/api/v1/boticario/deals', PAGE_MS, true),
 			},
 			{
 				name: 'Get Delivery and Pickup',
 				value: 'pickup',
 				action: 'Get boticario delivery and pickup',
-				description: `Delivery and pickup for one ${SITE} product at a Brazilian CEP: available, seller_id, delivery (type, description, expected_days, shipping_cost) and click_and_collect (whether the site offers pickup at a store near the CEP). Which store and per-store stock are not published. Captured 2026-11-27: B2022081233 to CEP 01310-100 had free normal delivery in 1 business day and store pickup offered. ${ONE}`,
+				description: 'Delivery and pickup for one O Boticario or Eudora product at a Brazilian CEP',
 				routing: request('/api/v1/boticario/pickup', FAST_MS),
 			},
 			{
 				name: 'Get Prices',
 				value: 'prices',
 				action: 'Get boticario prices',
-				description: `Current prices of up to 10 SKUs on ${SITE}, one SKU lookup per SKU: requested, count, found and items (SKU, found, name, slug, URL, product_brand, department, price, was_price, discount_percent, pix_price, installments, shade, presentation, image, seller). Unknown SKUs come back found false; if none is found, a charged not-found. Costs 1 credit per 5 SKUs (credits_used says what was charged); failed calls and refused inputs are not charged. Captured 2026-11-27: 3 SKUs all found for 1 credit, B01863 at 59.90 BRL (was 99.90).`,
+				description: 'Current prices of up to 10 O Boticario or Eudora SKUs',
 				routing: request('/api/v1/boticario/prices', FAST_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a boticario product',
-				description: `One ${SITE} product by SKU, slug or link: SKU, name, product_brand, URL, slug, GTIN, image, price (card price), pix_price, pix_discount_percent, was_price, discount_percent, installments, price_text, availability, stock_units (the site's online stock count, as given), seller, categories, breadcrumbs, specs (the datasheet), product_group_id (for Get Reviews over every shade), varies_by, variants (every shade / size with price and availability), kit_components, kits_containing and review_summary (average_rating, count, histogram, recommend_percent and the site's own AI summary, as given). Per-store stock and loyalty prices are not published. An unknown product is a charged not-found. Captured 2026-11-27: B01863, the Base Liquida Cor 330 Make B. Mate Salicylic 30g, at 59.90 BRL (was 99.90) with 440 units in online stock, rated 4.88 from 3860 reviews. ${PAGE}`,
+				description: 'One O Boticario or Eudora product by SKU, slug or link',
 				routing: request('/api/v1/boticario/product', PAGE_MS),
 			},
 			{
 				name: 'Get Promotion Conditions',
 				value: 'promotions',
 				action: 'Get boticario promotion conditions',
-				description: `The promotions conditions page of ${SITE}: URL, valid_from, valid_to and campaigns (name, section, valid_from, valid_to, coupons), each campaign's validity dates and coupon codes as written on the page. Captured 2026-11-27: O Boticario listed 19 campaigns from 2026-11-03. ${PAGE}`,
+				description: 'The promotions conditions page of O Boticario or Eudora',
 				routing: request('/api/v1/boticario/promotions', PAGE_MS, true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get boticario reviews',
-				description: `Reviews of one ${SITE} product, by SKU (that shade) or by product_group_id (every shade together): product_id, sort, stars, page, page_size, total, total_pages, has_more, count and reviews (review_id, rating, text, created_at, modified_at, most_useful, upvotes, downvotes, reviewer_state, reviewer_type, SKU, product_name, variant, photo_count). Up to 50 per page. No reviewer names, cities or gender. Captured 2026-11-27: B2022081233 had 43 reviews. ${ONE}`,
+				description: 'Reviews of one O Boticario or Eudora product',
 				routing: request('/api/v1/boticario/reviews', FAST_MS),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get boticario search suggestions',
-				description: `The ${SITE} search suggestions: query, count, terms (term, departments) and up to 5 products (SKU, name, slug, URL, product_brand, department, price, was_price, discount_percent, pix_price, installments, shade, presentation, image, seller). A SKU works as the query too. Captured 2026-11-27: perfume suggested 5 terms and 5 products. ${ONE}`,
+				description: 'The O Boticario or Eudora search suggestions',
 				routing: request('/api/v1/boticario/suggestions', FAST_MS),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get boticario stores',
-				description: `The ${SITE} stores that offer pickup of online orders near a Brazilian CEP, nearest first: cep, radius_km, total, total_pages, has_more, count and stores (store_id, name, pickup_time, distance_m, distance_km, weekday and weekend hours, address). Store stock and prices are not published. Captured 2026-11-27: CEP 01310-100 had 348 pickup stores, the nearest 55 m away. ${ONE}`,
+				description: 'Pickup stores near a Brazilian CEP',
 				routing: request('/api/v1/boticario/stores', FAST_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search boticario products',
-				description: `${SITE} keyword search. ${GRID} A keyword the site sends to a category landing (Eudora does this for broad terms) is followed as the site does it (redirected_to). Captured 2026-11-27: perfume on O Boticario gave 1823 results, the first the Combo Lily Le Parfum at 434.80 BRL by card or 391.32 BRL by Pix, rated 4.98 from 43 reviews. ${PAGE}`,
+				description: 'O Boticario or Eudora keyword search',
 				routing: request('/api/v1/boticario/search', PAGE_MS),
 			},
 		],

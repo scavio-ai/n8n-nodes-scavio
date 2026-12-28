@@ -11,15 +11,6 @@ const request = (url: string, timeout = 180000) => ({
 	request: { method: 'POST' as const, url, timeout },
 });
 
-const SITE =
-	'Sally Beauty (sallybeauty.com, the US and Canadian beauty supply chain) or CosmoProf (its professional beauty distributor), chosen by Site';
-const PRICES =
-	'Sally Beauty prices in USD or CAD as shown to a visitor who is not signed in; CosmoProf sells to licensed professionals, so its prices and stock are null.';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const LIST =
-	"24 per page. Returns page, total, total_pages, has_more, count, items (product_id for Get Product, name, brand, category, URL, image, price, list_price, price_min, price_max, currency, on_sale, clearance, promotions, rating, review_count, variation_count), facets (attribute_id and values for Facet Filters) and price_ranges.";
-
 const ALL_OPS = ['search', 'category', 'clearance', 'product', 'stores', 'suggestions', 'brands'];
 const SALLY_OPS = ['storeStock', 'reviews'];
 
@@ -153,63 +144,63 @@ export const sallybeautyOperations: INodeProperties[] = [
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get sally beauty brands',
-				description: `The brand directory of ${SITE}: brands (name, slug, URL), about 370 on Sally Beauty and 140 on CosmoProf. List a brand's products with Facet Filters (ValueBrand on Sally Beauty, brandcustom on CosmoProf). Captured 2026-11-28: 371 brands on Sally Beauty US. ${ONE}`,
+				description: 'The brand directory of Sally Beauty or CosmoProf',
 				routing: request('/api/v1/sallybeauty/brands'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get sally beauty category products',
-				description: `One category of ${SITE} by category ID, sorted and filtered like search, with category_name. ${LIST} An unknown category ID is a charged not-found. ${PRICES} Captured 2026-11-28: hair-color held 2,126 products. ${ONE}`,
+				description: 'One category of Sally Beauty or CosmoProf by category ID',
 				routing: request('/api/v1/sallybeauty/category'),
 			},
 			{
 				name: 'Get Clearance',
 				value: 'clearance',
 				action: 'Get sally beauty clearance',
-				description: `Clearance products of ${SITE}: Sally Beauty by department, CosmoProf in one list; price is the clearance price and list_price the regular price. ${LIST} ${PRICES} Captured 2026-11-28: the nails clearance listed 219 products. ${ONE}`,
+				description: 'Clearance products of Sally Beauty or CosmoProf',
 				routing: request('/api/v1/sallybeauty/clearance'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a sally beauty product',
-				description: `One product of ${SITE} by product ID or link. Sally Beauty: name, brand, price, list_price, price_range, on_sale, clearance, availability (in_stock and online_units, the exact count the site can sell online), promotions, rating, review_count, variations (each size's SKU), specs, pickup and shipping flags. Send a size's SKU for that size's price and units. CosmoProf: the catalogue facts (name, UPC, manufacturer, rating, sizes, ingredients) with price and availability null. An unknown product is a charged not-found. Captured 2026-11-28: ion Color Defense Sulfate Free Shampoo 10.5 oz at 9.59 USD (regular 11.99), 77,098 units online. ${ONE}`,
+				description: 'One product of Sally Beauty or CosmoProf by product ID or link',
 				routing: request('/api/v1/sallybeauty/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get sally beauty reviews',
-				description: `Customer reviews and questions of one Sally Beauty product (CosmoProf is refused), as the product page shows them: average_rating, total_reviews, rating_distribution, recommended, the first 8 reviews (rating, title, text, submitted_at, verified_purchaser, helpful votes, photos, brand_response) and up to 10 questions with answers. No further pages; no reviewer names or personal details. Captured 2026-11-28: 3.97 from 113 reviews. ${ONE}`,
+				description: 'Customer reviews and questions of one Sally Beauty product',
 				routing: request('/api/v1/sallybeauty/reviews', 240000),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get sally beauty store stock',
-				description: `In-store stock of one product at the Sally Beauty stores near a ZIP or postal code (CosmoProf is refused): product (name, price, online_units), count, in_stock_count and stores (name, address, distance_miles, phone, hours, stock units: the store's exact count), ordered by distance. A product with sizes is stocked per size: send a size's SKU. Captured 2026-11-28: in stock at 29 of 30 stores near 90012. ${ONE}`,
+				description: 'In-store stock of one product at the Sally Beauty stores near a ZIP or postal code',
 				routing: request('/api/v1/sallybeauty/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get sally beauty stores',
-				description: `Stores of ${SITE} near a ZIP or postal code, within 15, 30, 50 or 100 miles, ordered by distance: store_id, name, address, latitude, longitude, distance_miles, phone, hours, pickup_eligible and URL. Captured 2026-11-28: 20 stores within 15 miles of 75201. ${ONE}`,
+				description: 'Stores of Sally Beauty or CosmoProf',
 				routing: request('/api/v1/sallybeauty/stores'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get sally beauty suggestions',
-				description: `The search box suggestions of ${SITE} for what a shopper has typed: phrases, products (with price and rating), brands and popular_searches. Captured 2026-11-28: wahl suggested Wahl Clippers, Wahl and Wahl Trimmer. ${ONE}`,
+				description: 'The search box suggestions of Sally Beauty or CosmoProf',
 				routing: request('/api/v1/sallybeauty/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search sally beauty products',
-				description: `Search ${SITE} by keyword, sorted and filtered by facet or price range. ${LIST} When the site sends a keyword to a category or straight to a product, redirected_to says so. ${PRICES} Captured 2026-11-28: purple shampoo matched 107 products. ${ONE}`,
+				description: 'Search Sally Beauty or CosmoProf by keyword',
 				routing: request('/api/v1/sallybeauty/search'),
 			},
 		],

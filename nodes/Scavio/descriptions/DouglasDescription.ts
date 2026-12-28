@@ -29,16 +29,6 @@ const ALL_OPS = [
 	'brands',
 ];
 
-const FIRST =
-	'Douglas (douglas.de, the Dusseldorf-based beauty retailer with about 1,960 stores in Europe), on 15 storefronts in 13 countries';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const CREDIT = 'Costs 1 credit (2 on Italy).';
-const SLOW = 'Slow: a listing page takes 5 to 210 seconds.';
-const TILE =
-	"products with code (the variant), base_code (what Get Product takes), name, brand, brand_line, product_family, URL, image, price, currency, was_price (Douglas' struck-through price), discount_percent, lowest_price_30d (the lowest price of the last 30 days Douglas shows beside a reduction), rrp (the RRP / UVP Douglas shows), unit_price, content, availability, in_stock, rating and flags, plus total, total_pages, has_more, facets, sorts and breadcrumbs. A price Douglas does not show is null; sponsored placements are left out";
-const NOT_AVAILABLE =
-	'Not available: review texts, review paging or star filters, per-store stock, store reservation, price history (poll and store the answers), cart or checkout. Douglas Portugal, Croatia, Slovenia, Latvia, Estonia and Bulgaria and France (Nocibe) are not offered.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -126,70 +116,70 @@ export const douglasOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find douglas stores',
-				description: `The Douglas stores near a city or postcode on one storefront of ${FIRST}: store_id (what Get Store takes), name, address, phone, coordinates, distance_km, opening hours, dated holiday hours, features and temporarily_closed, paged, with the place searched. Captured 2026-11-26: Berlin on Germany found 28 stores; the nearest, Berlin Mitte Alexa (00020475), at 0.76 km. No per-store stock. A place the store finder cannot place is a charged not-found. ${CHARGE} Costs 1 credit (also on Italy).`,
+				description: 'Douglas stores near a city or postcode on one storefront',
 				routing: request('/api/v1/douglas/stores'),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get douglas brand products',
-				description: `One brand's products on ${FIRST} by brand code, path or link (from Get Brands), with paging, sorts and filters: the brand and ${TILE}. An unknown brand is a charged not-found. ${SLOW} ${CHARGE} ${CREDIT}`,
+				description: "One brand's products on Douglas",
 				routing: request('/api/v1/douglas/brand'),
 			},
 			{
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get douglas brands',
-				description: `Every brand on one Douglas storefront of ${FIRST}: code (what Get Brand Products takes), name, URL, letter and logo, optionally by name or letter. Captured 2026-11-26: 1,890 brands on Germany, 1,580 on Poland. Very slow: the brand index page takes up to about 200 seconds. ${CHARGE} ${CREDIT}`,
+				description: 'Every brand on one Douglas storefront',
 				routing: request('/api/v1/douglas/brands', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get douglas category products',
-				description: `One category of ${FIRST} by path, code or link, with paging, sorts and filters: the category and ${TILE}. An unknown category is a charged not-found. ${SLOW} ${CHARGE} ${CREDIT}`,
+				description: 'One category of Douglas by path, code or link',
 				routing: request('/api/v1/douglas/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get douglas deals',
-				description: `The deal lists of ${FIRST}: the sale department, the Beauty / Black Friday list (while Douglas runs it) or any category's sale-badged products, with paging, sorts and filters: ${TILE}. With Include Promotions (default) also the storefront's offers page: promotions with headline, text, link, image and legal_text (validity dates and codes as Douglas words them) on Germany, Austria, Switzerland and Poland. Captured 2026-11-26: Beauty Friday on Germany listed 2,670 products; HUDA BEAUTY EASY BAKE LOOSE at 27.95 EUR, was 39.90, 30-day low 28.95. ${SLOW} ${CHARGE} ${CREDIT}`,
+				description: 'The deal lists of Douglas',
 				routing: request('/api/v1/douglas/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a douglas product',
-				description: `One product of ${FIRST} by base or variant code or link: name, brand, brand_line, product_family, EAN, description, ingredients, price, was_price, discount_percent, lowest_price_30d, rrp, unit_price, content, stock_level, availability, max_order_quantity, rating, review_count, images, attributes, scent_notes and every variant (size, colour or style) with its own price and stock (and EAN with Variant EANs). Captured 2026-11-26: Yves Saint Laurent Libre Eau de Parfum 30 ml (5000005003) on Germany at 52.99 EUR, was 59.99, 30-day low 52.99, RRP 87. An unknown code is a charged not-found. ${NOT_AVAILABLE} ${CHARGE} ${CREDIT} Variant EANs: +1 credit per variant looked up (2 on Italy), up to 10.`,
+				description: 'One product of Douglas',
 				routing: request('/api/v1/douglas/product'),
 			},
 			{
 				name: 'Get Review Summary',
 				value: 'review-summary',
 				action: 'Get a douglas review summary',
-				description: `Douglas' own AI-generated summary of a product's customer reviews, from ${FIRST}: summary (Douglas' text in the storefront's language, null when it shows none) and summary_type. Use the product's base code. Review texts and review paging are not offered. ${CHARGE} ${CREDIT}`,
+				description: "Douglas' own AI-generated summary of a product's customer reviews",
 				routing: request('/api/v1/douglas/review-summary'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a douglas store',
-				description: `One Douglas store by ID, from ${FIRST}: every Find Stores field plus parking, public transport, top brands, events and service booking. No per-store stock. An unknown store is a charged not-found. ${CHARGE} Costs 1 credit (also on Italy).`,
+				description: 'One Douglas store by ID',
 				routing: request('/api/v1/douglas/store'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get douglas suggestions',
-				description: `Douglas' search suggestions for what a shopper has typed, from ${FIRST}: products (base_code, code, name, brand, URL, image) and trending_terms (the storefront's trending searches, the same for every query, not matches). ${CHARGE} Costs 1 credit (2 on Italy).`,
+				description: "Douglas' search suggestions for what a shopper has typed",
 				routing: request('/api/v1/douglas/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search douglas products',
-				description: `Search the products of ${FIRST} by keywords, with paging (48 a page), sorts and the page's filters (brand, sale badge, product type, gender ... from facets): query, redirected_to (when Douglas sends the keyword to a category or brand page) and ${TILE}. Captured 2026-11-26: "dior" on Germany led to the DIOR brand page, 260 products. ${NOT_AVAILABLE} ${SLOW} ${CHARGE} ${CREDIT}`,
+				description: 'Search the products of Douglas by keywords',
 				routing: request('/api/v1/douglas/search'),
 			},
 		],

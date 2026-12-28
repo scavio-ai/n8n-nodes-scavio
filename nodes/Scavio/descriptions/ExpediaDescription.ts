@@ -14,15 +14,8 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const NAME = 'Expedia';
-const FIRST = "Expedia (expedia.com, Expedia Group's travel booking site)";
-const CHARGE =
-	"Failed calls, another market's page and refused inputs are not charged; a not-found is charged.";
-const COST = `${CHARGE} Costs 2 credits for most pages, 1 on some New Zealand, Korea and Indonesia pages (credits_used says what was charged).`;
-const HEAD = 'market, language and currency';
-const LANG = "Labels and texts are in the market's language, as Expedia writes them; field names are English.";
 const HELD_TEXT =
-	"Not available in the United Kingdom, Brazil, Hong Kong (all three languages), Malaysia and the Philippines: Expedia answers hotel pages there with another country's site, so those markets are refused (not charged).";
+	"Not available in the United Kingdom, Brazil, Hong Kong (all three languages), Malaysia and the Philippines: Expedia answers hotel pages there with another country's site, so those markets are refused.";
 
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
@@ -176,28 +169,28 @@ export const expediaOperations: INodeProperties[] = [
 				name: 'Get Price Calendar',
 				value: 'price-calendar',
 				action: 'Get an expedia price calendar',
-				description: `${NAME}'s price calendar for one property: the price Expedia shows for each day from today to about 10 months ahead (up to 302 days), labelled by Expedia "Lowest prices in the past 24 hours": ${HEAD}, property_id, name, label (in the market's language) and label_en, begin, end, count, days_with_price and days with date, price and price display (null on days Expedia shows none). Check-In and Check-Out open the page; the calendar spans Expedia's own window. Send the path from Search Properties where you can: some market sites answer a page opened from the ID alone without its calendar (retried, then an error that is not charged). Captured 2026-11-26: property 17117062 in New York on the United States market gave 241 days from 2026-11-26 to 2027-07-24, 232 with a price in USD. ${HELD_TEXT} An unknown property is a charged not-found. ${COST}`,
+				description: "Expedia's price calendar for one property",
 				routing: request('/api/v1/expedia/price-calendar'),
 			},
 			{
 				name: 'Get Property',
 				value: 'property',
 				action: 'Get an expedia property',
-				description: `One ${NAME} property page by ID or path, read without dates: ${HEAD}, name, stars, address, coordinates, region_id, rating (score, label, review count), description, about, every amenity group (incl. parking and breakfast fees as Expedia writes them), guest_liked (Expedia's own summary lines), every fee and deposit line, policies (check-in, check-out, minimum age, pets, children, payment types), important information, neighborhood, what is nearby, FAQs and photos with captions. Rooms and rates for dates and review texts are not offered: use Search Properties for dated prices. ${LANG} Captured 2026-11-26: property 1443, a Las Vegas resort, with 124 photos, 16 amenity groups and 6 FAQs. ${HELD_TEXT} An unknown property is a charged not-found. ${COST}`,
+				description: 'One Expedia property page by ID or path, read without dates',
 				routing: request('/api/v1/expedia/property'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get expedia suggestions',
-				description: `${NAME}'s destination suggestions for a partial place name: ${HEAD}, query, count and places with type (CITY, NEIGHBORHOOD, POI, AIRPORT, METROCODE ...), region_id (what Search Properties takes), name, display name, full name, coordinates, country, country code and airport code. Hotel names often return no place. Captured 2026-11-26: las veg gave 8 places, the first the Las Vegas Strip neighborhood (region ID 800045). ${COST}`,
+				description: "Expedia's destination suggestions for a partial place name",
 				routing: request('/api/v1/expedia/suggestions'),
 			},
 			{
 				name: 'Search Properties',
 				value: 'search',
 				action: 'Search expedia properties',
-				description: `Search hotels and stays on ${FIRST} by place name or region ID, dates and adults (one room), with Expedia's sorts and filters (star rating, amenity, guest rating): ${HEAD}, destination name, nights, filters, applied (the selections Expedia's page echoed), matched_total as Expedia reports it, results heading, count, partial and properties with property_id and path (what Get Property and Get Price Calendar take), name, neighborhood, messages, rating, price (the large price and whether it is nightly or the total, nightly, total, was price, fees line, stay line, currency), deal, scarcity, badges (VIP Access, Member Price, Ad), sponsored, coordinates and images. These are the top results on the first page of Expedia's results: 3 on most requests (partial: true), up to 10 on some; no further page can be fetched. Prices are exactly as Expedia shows them for the requested dates. ${LANG} Captured 2026-11-26: Las Vegas, NV for 2027-01-20 to 2027-01-23 with 2 adults gave 10 of 24 matched properties, the first at 1297 USD for 3 nights (326 USD nightly) rated 8.8 from 12182 reviews; London on the United Kingdom market gave 3 of 505 (partial: true), the first at 520 GBP for 3 nights. ${COST}`,
+				description: 'Search hotels and stays on Expedia by place name or region ID, dates and adults',
 				routing: request('/api/v1/expedia/search'),
 			},
 		],

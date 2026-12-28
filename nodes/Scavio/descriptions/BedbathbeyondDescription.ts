@@ -11,13 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = 'Bed Bath & Beyond (bedbathandbeyond.com, the US online home goods store), US only, prices in USD';
-const BILL =
-	'Credits_used says what was charged. Failed calls and refused inputs are not charged; a not-found is charged.';
-const NO_STORE = 'Bed Bath & Beyond publishes online stock only: no store stock and no store prices.';
-const LIST =
-	"total, page, total_pages, has_more, sort_applied, count, items (organic) and sponsored_items (the site's sponsored tiles, kept apart) with position, product_id for Get Product, name, URL, image, price, price_max (a range across options), price_text, price_type, base_price, compare_price, compare_type (msrp, was, compare_at), discount_percent, discount_amount, on_sale, sale_ends, promo (the promo badge the page shows, e.g. a code), label (e.g. Best Seller), rating, review_count, option_count, fast_delivery, club_o_rewards; plus facets (ID, name, values with ID, count and URL) and related_searches. Page size varies (about 48 to 81 products); the site serves at most 84 pages of any list.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -99,63 +92,63 @@ export const bedbathbeyondOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get bed bath and beyond categories',
-				description: `The ${SITE} department menu: count, link_count and departments (name, URL, category_id, slug, filtered, groups with their links). Slug and category_id go into Get Category Products; filtered marks a link with a filter on top of its category (e.g. Best Sellers). Captured 2026-11-27: 13 departments with 541 links. Costs 1 credit. ${BILL}`,
+				description: 'The Bed Bath & Beyond department menu',
 				routing: request('/api/v1/bedbathbeyond/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get bed bath and beyond category products',
-				description: `One ${SITE} category's product list by slug + category ID or a /c/ link, in the site's category sorts with attribute, price range, rating, brand, promotion, fast delivery, expedited shipping and out-of-stock filters: category, sort, requested_filters, selected_facets (what the site applied), breadcrumbs, child_categories (with product counts), ${LIST} Captured 2026-11-27: bedding/bedding-sets (276) sorted by price counted 4548 products over 76 pages, the first at 16.71 USD. An unknown category is a charged not-found. Costs 2 credits. ${BILL}`,
+				description: "One Bed Bath & Beyond category's products",
 				routing: request('/api/v1/bedbathbeyond/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get bed bath and beyond deals',
-				description: `The ${SITE} deals. The deals page (default, 1 credit): event (the sale countdown text and ends_at), count, sections (the page's product grids, e.g. DOORBUSTERS, with price, compare_price, savings, sale_end and qty_on_hand per item) and deal_lists. A deal list (Black Friday, On Sale, Doorbusters, Holiday Brand Deals; 2 credits) answers like Search: type, name, sort, ${LIST} Captured 2026-11-27: the deals page counted down to a Black Friday Sale ending 2026-11-30 with 12 doorbusters; the Doorbusters list held 1133 products over 19 pages. ${BILL}`,
+				description: 'The Bed Bath & Beyond deals',
 				routing: request('/api/v1/bedbathbeyond/deals', true),
 			},
 			{
 				name: 'Get Delivery Estimate',
 				value: 'deliveryEstimate',
 				action: 'Get a bed bath and beyond delivery estimate',
-				description: `The delivery date and shipping charge of one ${SITE} product option, for a quantity, to a US ZIP code: requested_option_id, requested_quantity, option_id, product_id, ZIP, quantity, in_stock, can_ship, ship_charge_total, ground_days, one_day, two_day, holiday, pre_release, options (level, name, charge, charge_text, estimated_date, estimate_type, estimate_text, freight) and errors (as the site gives them). Captured 2026-11-27: option 94445783 to ZIP 10001 shipped Standard, FREE, on 2026-11-30. Costs 1 credit. ${BILL}`,
+				description: 'The delivery date and shipping charge of one Bed Bath & Beyond product option',
 				routing: request('/api/v1/bedbathbeyond/delivery-estimate'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a bed bath and beyond product',
-				description: `One ${SITE} product by product ID or link: name, brand, MPN, SKU, URL, in_stock, online, discontinued, price and price_label (e.g. Sale Starts at), compare_price and compare_label (MSRP or Was), savings, price_min, price_max, on_sale, rating, review_count, rating_histogram, free_shipping, freight, country_of_origin, first_onsite_date, label, breadcrumbs, taxonomy, specs, images, option_count, original_option_count and options (option_id for Get Delivery Estimate, attributes, price, compare_price, sale_start, sale_end, qty_on_hand as exact online stock, max_quantity, in_stock, backorder). The site leaves out-of-stock options out. A product no longer sold answers in_stock false with no options. No UPC or GTIN. ${NO_STORE} Captured 2026-11-27: the Superior Egyptian Cotton 6 Piece Towel Set from 63.98 USD (MSRP 157.50), rated 4.5 from 5165 reviews, 26 of 49 options listed. Costs 1 credit, occasionally 2. ${BILL}`,
+				description: 'One Bed Bath & Beyond product by product ID or link',
 				routing: request('/api/v1/bedbathbeyond/product'),
 			},
 			{
 				name: 'Get Questions',
 				value: 'questions',
 				action: 'Get bed bath and beyond questions',
-				description: `Customer questions and answers of one ${SITE} product, 20 questions per page: page, page_size, total_pages, total_questions, total_answers, has_more, count and questions (question_id, text, asked_at, type, answer_count, answers with text and answered_at). No screen names. Captured 2026-11-27: a rug runner had 159 questions with 693 answers. Costs 1 credit. ${BILL}`,
+				description: 'Customer questions and answers of one Bed Bath & Beyond product',
 				routing: request('/api/v1/bedbathbeyond/questions'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get bed bath and beyond reviews',
-				description: `Customer reviews of one ${SITE} product, sorted newest, most helpful, highest or lowest, with a star filter and a text search: total, total_matching, average_rating, rating_count, media_count, rating_histogram, page, total_pages, has_more and reviews (review_id, rating, title, text, submitted_at, helpful_votes, unhelpful_votes, verified_purchase, rewards_received, recommended, media). No reviewer names or locations. Captured 2026-11-27: the Superior towel set had 5165 reviews averaging 4.5, 57 with media. Costs 1 credit. ${BILL}`,
+				description: 'Customer reviews of one Bed Bath & Beyond product',
 				routing: request('/api/v1/bedbathbeyond/reviews'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get bed bath and beyond stores',
-				description: `The stores of the Bed Bath & Beyond family (Bed Bath & Beyond / The Container Store co-branded stores, Kirkland's and The Container Store) near a US ZIP code or a point (nearest first, within a radius), in a state, or all of them, filtered by banner: total_stores, count and stores (name, banner, brands, address, phone, coordinates, time_zone, hours, services, distance_miles as straight-line miles). ${NO_STORE} Captured 2026-11-27: 333 stores in all; ZIP 75201 had 16 within 50 miles. Costs 1 credit. ${BILL}`,
+				description: 'The stores of the Bed Bath & Beyond family near a US ZIP code or a point',
 				routing: request('/api/v1/bedbathbeyond/stores', true),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search bed bath and beyond',
-				description: `${SITE} keyword search by query or a facet link from an earlier answer, in the site's sorts: query, sort, ${LIST} Also matching_categories and redirected_to (a keyword the site sends to a category answers that category's list; one it sends to a product page answers its product_id). The price filter is left out of keyword facets: use Get Category Products. Captured 2026-11-27: bath towels gave 7835 results, the first a towel set from 63.98 USD against an MSRP of 157.50. Costs 2 credits. ${BILL}`,
+				description: 'Bed Bath & Beyond keyword search by query or a facet link from an earlier answer',
 				routing: request('/api/v1/bedbathbeyond/search'),
 			},
 		],

@@ -13,7 +13,7 @@ export const zillowOperations: INodeProperties[] = [
 				value: 'agentReviews',
 				action: 'Get zillow agent reviews',
 				description:
-					'Get a Zillow agent profile and reviews: rating, review count, bodies with sub-ratings, specialties, languages, licenses, service areas, sales counts. This addresses an AGENT by screen name, not a property, and Zillow server-renders only the first five bodies: count is what came back, total_review_count is what the agent has. Costs 1 credit.',
+					'Get a Zillow agent profile and reviews',
 				routing: { request: { method: 'POST', url: '/api/v1/zillow/reviews' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const zillowOperations: INodeProperties[] = [
 				value: 'property',
 				action: 'Get a zillow property',
 				description:
-					'Get a full Zillow listing: price and price history, Zestimate, tax history, description, RESO facts, rooms, schools, open houses, photos, attribution. Rental buildings return floor plans, amenities and unit counts instead. Costs 1 credit.',
+					'Get a full Zillow listing',
 				routing: { request: { method: 'POST', url: '/api/v1/zillow/property' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const zillowOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search zillow listings',
 				description:
-					'Search Zillow listings in a region: price, beds, baths, living area, Zestimate, coordinates, images, days on market. A region Zillow cannot resolve comes back as a 404, not an empty result set. Costs 1 credit.',
+					'Search Zillow listings in a region',
 				routing: { request: { method: 'POST', url: '/api/v1/zillow/search' } },
 			},
 		],

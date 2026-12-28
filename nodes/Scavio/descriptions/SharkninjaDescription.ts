@@ -20,22 +20,6 @@ const request = (url: string, timeout: number) => ({
 const SLOW_TIMEOUT = 180000;
 const FAST_TIMEOUT = 60000;
 
-const SITE = 'SharkNinja (sharkninja.com and its country stores, where Shark and Ninja are sold on one site).';
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const MARKETS =
-	'United States (USD), Canada (CAD, English or French), United Kingdom (GBP), Germany (EUR, German), France (EUR, French), Poland (PLN, Polish) or Mexico (MXN, Spanish), chosen with Country (and Language for Canada); each store answers in its own currency and language.';
-const PRICES =
-	"Prices are as shown by SharkNinja in the store's currency (the price it sells at today and the struck price it shows next to it, with the site's own badges and promotion texts as written); Scavio computes no saving. Items sold to signed-in members only carry no price.";
-const ROW =
-	'product ID, name, brand, category, model, URL, price, highest price, struck price, badges, promotions, features, availability, members-only flag and its colors (value, name, variant ID, selectable flag)';
-const GRID =
-	"16 items a page: the store, country, language, currency, sort and the sort the site reports it used, page, page size, total (the site's own count), has more, count, the brand, filters and price range sent, the facets (the site's own filters such as brand, category, product type, price band, color, collection and features, each with options carrying value, label, selected flag and, for the price band, the lowest and highest price; SharkNinja shows no count per option; send a facet's ID and option values back in Filters exactly as given), the sorts and notes";
-const PAGE_TIME = 'Usually 2 to 15 seconds.';
-const CALL_TIME = 'Usually 1 to 8 seconds.';
-const REVIEWS_SLOW =
-	'Slow: usually 20 to 60 seconds, up to about 180 seconds with a retry, so allow up to 180 seconds; when the site does not answer, the call fails without a charge, and a later try usually works.';
-const NO_UNITS = 'SharkNinja shows no unit counts and no UPCs.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -123,42 +107,42 @@ export const sharkninjaOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a sharkninja category',
-				description: `One category page by path (such as /kitchen/small-kitchen-appliances or /vacuums-air-care/vacuum-cleaners, as breadcrumbs link it; a /fr prefix is the Canadian store in French) or link, ${GRID}, with the path and URL; one row per item (${ROW}). A grid shows no stock: use Get Variant. ${MARKETS} ${PRICES} A path the store does not have is a charged 404. ${PAGE_TIME} ${SITE} ${CREDITS}`,
+				description: 'One category page by path or link, 16 items a page',
 				routing: request('/api/v1/sharkninja/category', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a sharkninja product',
-				description: `One product by model number or link as its page gives it: the store, country, language, currency, requested, product ID, master ID, name, model, brand, URL, price, highest price, struck price, badges, price range (lowest and highest across its variants), variants (SKU, name, color, price, currency, URL, image), variant count, breadcrumbs (name, URL), what is in the box, rating (average and count), the 8 reviews the page lists (review ID, rating, title, text, created and published dates, incentivized flag, photo count; on the European and Mexican stores these can be in English, as the site shows them), review count, images and notes. No stock here, since the page's own product data can lag: use Get Variant with a variant SKU for availability. Reviewer names are never returned. ${NO_UNITS} ${MARKETS} ${PRICES} A product the store does not offer is a charged 404. ${PAGE_TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by model number or link',
 				routing: request('/api/v1/sharkninja/product', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get sharkninja product reviews',
-				description: `The reviews of a product by model number or link as its page loads them, with the site's own totals: the store, country, language, currency, requested, review product ID, total ratings, listed reviews, average rating, rating distribution, recommended and not-recommended counts, secondary rating averages, question and answer counts, count, the first 8 reviews in the site's order (review ID, rating, highest rating, title, text, submitted at, recommended, the item it was written for, language, helpful and unhelpful votes, the site's verified-buyer, incentivized and syndicated flags, secondary ratings, photo count, SharkNinja's own reply), the site's photo review total, the photo reviews it loads (up to 50) and notes. Later pages of reviews are not available. Reviewer names, nicknames, IDs and locations are never returned. US only. ${REVIEWS_SLOW} ${SITE} ${CREDITS}`,
+				description: 'The reviews of a product by model number or link as its page loads them',
 				routing: request('/api/v1/sharkninja/reviews', SLOW_TIMEOUT),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get sharkninja search suggestions',
-				description: `What the search box suggests for the words typed so far: the store, country, language, currency, query, count, product, category and term counts, its top products (product ID, name, URL, price, struck price and the price texts it shows), categories (name, URL), popular searches and notes. Send a product ID to Get Product or a category URL to Get Category. ${MARKETS} ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'What the search box suggests for the words typed so far',
 				routing: request('/api/v1/sharkninja/suggestions', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Variant',
 				value: 'variant',
 				action: 'Get a sharkninja variant',
-				description: `One variant (a color) of a product by its model number, as its page shows it when that color is picked: the store, country, language, currency, requested, variant ID, product type, master ID, name, brand, URL, price, highest price, struck price, members-only flag, the site's own available flag and messages (such as Out of Stock), the back-in-stock date exactly as shown, limited-stock, ready-to-order, online, discontinued, coming-soon and subscription flags, the lowest and highest order quantity, promotions, colors (value, name, selected and selectable flags, variant ID, hex), options, what is in the box, warranty, details (label, value), images and notes. ${NO_UNITS} Store stock is not available. ${MARKETS} ${PRICES} A variant the store does not offer is a charged 404. ${CALL_TIME} ${SITE} ${CREDITS}`,
+				description: 'One variant of a product by its model number when that color is picked',
 				routing: request('/api/v1/sharkninja/variant', FAST_TIMEOUT),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search sharkninja products',
-				description: `The results of the site's search box for the words typed, ${GRID}, with the query and, when the site answers with one of its category pages, the landing URL; one row per item (${ROW}). Page 2 and later carry items, total and sorts; the facets come with page 1. The site's own no-results answer is a charged empty list. A grid shows no stock: use Get Variant. ${MARKETS} ${PRICES} ${PAGE_TIME} ${SITE} ${CREDITS}`,
+				description: "The results of the site's search box for the words typed, 16 items a page",
 				routing: request('/api/v1/sharkninja/search', FAST_TIMEOUT),
 			},
 		],

@@ -26,14 +26,14 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get Comment Replies',
 				value: 'getCommentReplies',
 				action: 'Get douyin comment replies',
-				description: 'Replies under a comment, up to 20 a page. 1 credit; nothing found is free.',
+				description: 'Replies under a comment, up to 20 a page',
 				routing: request('/api/v2/douyin/video/comment-replies'),
 			},
 			{
 				name: 'Get Hashtag',
 				value: 'getHashtag',
 				action: 'Get a douyin hashtag',
-				description: 'Get details for a Douyin hashtag by ID. Costs 1 credit.',
+				description: 'Get details for a Douyin hashtag by ID',
 				routing: {
 					request: {
 						method: 'POST',
@@ -45,7 +45,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get Hashtag Videos',
 				value: 'getHashtagVideos',
 				action: 'Get douyin hashtag videos',
-				description: 'Get videos under a Douyin hashtag. Costs 1 credit.',
+				description: 'Get videos under a Douyin hashtag',
 				routing: {
 					request: {
 						method: 'POST',
@@ -57,7 +57,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get Home Feed',
 				value: 'getHomeFeed',
 				action: 'Get douyin home feed',
-				description: 'The recommended home feed. 1 credit; nothing found is free.',
+				description: 'The recommended home feed',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.refresh_index ?? "")) ? "/api/v1/douyin/home-feed" : "/api/v2/douyin/home-feed" }}',
 				),
@@ -67,7 +67,7 @@ export const douyinOperations: INodeProperties[] = [
 				value: 'getLiveRoom',
 				action: 'Get a douyin live room',
 				description:
-					'Get live room detail (title, status, viewers, stream URLs, anchor) by web_rid or live.douyin.com URL. Costs 1 credit.',
+					'Get live room detail by web_rid or live.douyin.com URL',
 				routing: {
 					request: {
 						method: 'POST',
@@ -79,21 +79,21 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get Music',
 				value: 'getMusic',
 				action: 'Get douyin music detail',
-				description: 'Details for a sound. 1 credit; nothing found is free.',
+				description: 'Details for a sound',
 				routing: request('/api/v2/douyin/music'),
 			},
 			{
 				name: 'Get Music Videos',
 				value: 'getMusicVideos',
 				action: 'Get douyin music videos',
-				description: 'Videos using a sound. 1 credit; nothing found is free.',
+				description: 'Videos using a sound',
 				routing: request('/api/v2/douyin/music/videos'),
 			},
 			{
 				name: 'Get Related Videos',
 				value: 'getRelated',
 				action: 'Get douyin related videos',
-				description: 'Videos recommended alongside a given video. 1 credit; nothing found is free.',
+				description: 'Videos recommended alongside a given video',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.refresh_index ?? "")) ? "/api/v1/douyin/related" : "/api/v2/douyin/related" }}',
 				),
@@ -102,14 +102,14 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get Trending',
 				value: 'getTrending',
 				action: 'Get douyin trending',
-				description: 'The current hot search board. 1 credit; nothing found is free.',
+				description: 'The current hot search board',
 				routing: request('/api/v2/douyin/trending'),
 			},
 			{
 				name: 'Get User Followers',
 				value: 'getUserFollowers',
 				action: 'Get douyin user followers',
-				description: "Get a Douyin user's followers. Costs 1 credit.",
+				description: "Get a Douyin user's followers",
 				routing: {
 					request: {
 						method: 'POST',
@@ -121,7 +121,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get User Following',
 				value: 'getUserFollowing',
 				action: 'Get douyin user following',
-				description: 'Get accounts a Douyin user follows. Costs 1 credit.',
+				description: 'Get accounts a Douyin user follows',
 				routing: {
 					request: {
 						method: 'POST',
@@ -133,7 +133,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get User Likes',
 				value: 'getUserLikes',
 				action: 'Get douyin user likes',
-				description: "Get a Douyin user's publicly liked videos. Costs 1 credit.",
+				description: "Get a Douyin user's publicly liked videos",
 				routing: {
 					request: {
 						method: 'POST',
@@ -145,7 +145,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get User Live',
 				value: 'getUserLive',
 				action: 'Get douyin user live status',
-				description: "Get a Douyin user's current live stream. Costs 1 credit.",
+				description: "Get a Douyin user's current live stream",
 				routing: {
 					request: {
 						method: 'POST',
@@ -157,28 +157,28 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Get User Posts',
 				value: 'getUserPosts',
 				action: 'Get douyin user posts',
-				description: "A user's published videos, about 20 a page. 1 credit; nothing found is free.",
+				description: "A user's published videos, about 20 a page",
 				routing: request('/api/v2/douyin/user/posts'),
 			},
 			{
 				name: 'Get User Profile',
 				value: 'getUserProfile',
 				action: 'Get a douyin user profile',
-				description: 'Profile details for a user. 1 credit; nothing found is free.',
+				description: 'Profile details for a user',
 				routing: request('/api/v2/douyin/user/profile'),
 			},
 			{
 				name: 'Get Video',
 				value: 'getVideo',
 				action: 'Get a douyin video',
-				description: 'Full detail for a single video by ID. 1 credit; nothing found is free.',
+				description: 'Full detail for a single video by ID',
 				routing: request('/api/v2/douyin/video'),
 			},
 			{
 				name: 'Get Video by Share URL',
 				value: 'getVideoByShareUrl',
 				action: 'Get a douyin video by share url',
-				description: 'Resolve a share link to its video detail. 1 credit; nothing found is free.',
+				description: 'Resolve a share link to its video detail',
 				routing: request('/api/v2/douyin/video/by-share-url'),
 			},
 			{
@@ -186,7 +186,7 @@ export const douyinOperations: INodeProperties[] = [
 				value: 'getVideoComments',
 				action: 'Get douyin video comments',
 				description:
-					'Top-level comments on a video, up to 20 a page. 1 credit; nothing found is free.',
+					'Top-level comments on a video, up to 20 a page',
 				routing: request('/api/v2/douyin/video/comments'),
 			},
 			{
@@ -194,7 +194,7 @@ export const douyinOperations: INodeProperties[] = [
 				value: 'getVideoStatistics',
 				action: 'Get douyin video statistics',
 				description:
-					'Get play, like, share and download counts for one or more videos. Costs 1 credit.',
+					'Get play, like, share and download counts for one or more videos',
 				routing: {
 					request: {
 						method: 'POST',
@@ -207,21 +207,21 @@ export const douyinOperations: INodeProperties[] = [
 				value: 'resolveUserId',
 				action: 'Resolve a douyin user id',
 				description:
-					'Extract a user sec_user_id from a Douyin URL. 1 credit; nothing found is free.',
+					'Extract a user sec_user_id from a Douyin URL',
 				routing: request('/api/v2/douyin/resolve/user-id'),
 			},
 			{
 				name: 'Resolve Video ID',
 				value: 'resolveVideoId',
 				action: 'Resolve a douyin video id',
-				description: 'Extract a video ID from a Douyin URL. 1 credit; nothing found is free.',
+				description: 'Extract a video ID from a Douyin URL',
 				routing: request('/api/v2/douyin/resolve/video-id'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search douyin',
-				description: 'Keyword search over videos. 10 credits; nothing found is free.',
+				description: 'Keyword search over videos',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.offset ?? "")) || !["","1"].includes(String($parameter.additionalOptions?.page ?? "")) || ![""].includes(String($parameter.additionalOptions?.search_id ?? "")) ? "/api/v1/douyin/search" : "/api/v2/douyin/search" }}',
 				),
@@ -230,7 +230,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Search Hashtags',
 				value: 'searchHashtags',
 				action: 'Search douyin hashtags',
-				description: 'Search Douyin hashtags by keyword. Costs 10 credits.',
+				description: 'Search Douyin hashtags by keyword',
 				routing: {
 					request: {
 						method: 'POST',
@@ -243,7 +243,7 @@ export const douyinOperations: INodeProperties[] = [
 				value: 'searchLive',
 				action: 'Search douyin live rooms by creator',
 				description:
-					'Find live rooms by creator nickname or Douyin ID, with live status, room ID and stream title. Costs 10 credits.',
+					'Find live rooms by creator nickname or Douyin ID',
 				routing: {
 					request: {
 						method: 'POST',
@@ -255,7 +255,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Search Music',
 				value: 'searchMusic',
 				action: 'Search douyin music',
-				description: 'Search sounds by keyword. 10 credits; nothing found is free.',
+				description: 'Search sounds by keyword',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.offset ?? "")) || !["","1"].includes(String($parameter.additionalOptions?.page ?? "")) || ![""].includes(String($parameter.additionalOptions?.search_id ?? "")) ? "/api/v1/douyin/search/music" : "/api/v2/douyin/search/music" }}',
 				),
@@ -264,7 +264,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Search Users',
 				value: 'searchUsers',
 				action: 'Search douyin users',
-				description: 'Search Douyin users by keyword. Costs 10 credits.',
+				description: 'Search Douyin users by keyword',
 				routing: {
 					request: {
 						method: 'POST',
@@ -276,7 +276,7 @@ export const douyinOperations: INodeProperties[] = [
 				name: 'Search Videos',
 				value: 'searchVideos',
 				action: 'Search douyin videos',
-				description: 'Search videos by keyword. 10 credits; nothing found is free.',
+				description: 'Search videos by keyword',
 				routing: request(
 					'={{ !["","0"].includes(String($parameter.additionalOptions?.offset ?? "")) || !["","1"].includes(String($parameter.additionalOptions?.page ?? "")) || ![""].includes(String($parameter.additionalOptions?.search_id ?? "")) ? "/api/v1/douyin/search/videos" : "/api/v2/douyin/search/videos" }}',
 				),

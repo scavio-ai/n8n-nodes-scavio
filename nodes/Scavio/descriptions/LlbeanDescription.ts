@@ -11,14 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = 'L.L.Bean (llbean.com, the US outdoor apparel and gear retailer)';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRICES =
-	'Prices are as L.L.Bean shows them to a visitor who is not signed in; member and card prices (L.L.Bean Rewards, L.L.Bean Mastercard) are never returned. Prices are national: the same in every store and online.';
-const GRID =
-	'market, country, currency, page, page_size (48), total, total_pages, has_more, count, items (us: position, product_id, name, URL, image, item_id for Get Store Stock and Get Delivery Estimate, price, full_price, sale_price, on_sale, rating, review_count, stock as in_stock or backorder, stock_text, new_arrival, features, colors; ca and intl: position, product_id, name, URL, image, price, price_max, list_price as the was price, currency, price_text, on_sale, promotion as given, rating, review_count, colors), facets (key, label, values with counts; send to Filters), filters_applied and notes.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -84,77 +76,77 @@ export const llbeanOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get l l bean categories',
-				description: `The department menu of ${SITE}, US storefront: category_id, count and categories (category_id, name, slug, URL, children; 11 departments, about 570 nodes), or one department or category with its children when Category ID is set. Captured 2026-11-27: category 474 (Footwear) held 50 nodes. ${ONE}`,
+				description: "L.L.Bean's department menu on the US storefront",
 				routing: request('/api/v1/llbean/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get l l bean category products',
-				description: `One ${SITE} category by ID on the US, Canadian or international storefront, sorted and filtered like Search: category_id, URL, sort, ${GRID} ${PRICES} An unknown category is a charged not-found. Captured 2026-11-27: category 474 (US Footwear) counted 439 products. ${ONE}`,
+				description: 'One L.L.Bean category by ID on the US, Canadian or international storefront',
 				routing: request('/api/v1/llbean/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get l l bean deals',
-				description: `The Sale category of ${SITE} on the US, Canadian or international storefront, sorted and filtered like Search; on us also by % Off (Min Discount): category_id (32), URL, min_discount, sort, ${GRID} ${PRICES} The site gives no end dates for sale items. Captured 2026-11-27: Sale at 40% and up on us counted 204 products, the first at 19.99 USD against a full price of 34.95. ${ONE}`,
+				description: 'The Sale category of L.L.Bean on the US, Canadian or international storefront',
 				routing: request('/api/v1/llbean/deals', true),
 			},
 			{
 				name: 'Get Delivery Estimate',
 				value: 'deliveryEstimate',
 				action: 'Get an l l bean delivery estimate',
-				description: `The standard delivery date of one ${SITE} item to a US ZIP code, US storefront: item_id, ZIP and standard_delivery_date (as given, no year in the text). An invalid ZIP is an unbilled refusal; an unknown item a charged not-found. Captured 2026-11-27: item 112644 to ZIP 10001 was Sat, November 28. ${ONE}`,
+				description: 'The standard delivery date of one L.L.Bean item to a US ZIP code, US storefront',
 				routing: request('/api/v1/llbean/delivery-estimate'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an l l bean product',
-				description: `One ${SITE} product by ID. On us: name, URL, rating, review_count, specs, materials, size_fit, items (item_id, name such as Regular, Tall or a size range, colors with price, full_price, sale_price, percent_saved, sold_out), in_stock_count, backorder_count, out_of_stock_count and skus (SKU, item, color, size, width, stock as in_stock, backorder or out_of_stock, status as given, backorder_date, price, full_price, sale_price, percent_saved). On ca and intl: name, brand, URL, image, currency, price, list_price, price_text, availability, promotions as given, colors, items and attributes for the variant shown; no unit counts, store stock, reviews or delivery dates there. ${PRICES} An unknown product is a charged not-found. Captured 2026-11-27: the Boat and Tote, Zip-Top was rated 4.8 from 9735 reviews, with 97 SKUs from 34.99 to 69.95 USD. ${ONE}`,
+				description: 'One L.L.Bean product by ID',
 				routing: request('/api/v1/llbean/product'),
 			},
 			{
 				name: 'Get Review Summary',
 				value: 'reviewSummary',
 				action: 'Get an l l bean review summary',
-				description: `L.L.Bean's own summary of the reviews of one ${SITE} product, US storefront, as the site gives it: product_id, summary, disclaimer and created_at. A product without one is a charged not-found. ${ONE}`,
+				description: "L.L.Bean's own summary of the reviews of one L.L.Bean product, US storefront",
 				routing: request('/api/v1/llbean/review-summary'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get l l bean reviews',
-				description: `Written reviews of one ${SITE} product, US storefront, in 4 sorts, up to 100 a page, filtered by stars, reviewer height or weight band, or words: total, total_pages, has_more, count, reviews (review_id, rating, title, text, submitted_at, recommended, verified_purchaser, syndicated, helpful votes, item_id, fit, size_purchased, size_range, height, weight, used_for, brand_responses), stats (average_rating, total_reviews, ratings_only_count, rating_distribution, fit averages, size purchased, height and weight histograms) and upcs per item. No reviewer names, nicknames, locations or IDs. Captured 2026-11-27: the Men's L.L.Bean Sweater Fleece Full-Zip Jacket had 1400 written reviews out of 4402 ratings, average 4.67. ${ONE}`,
+				description: 'Written reviews of one L.L.Bean product, US storefront, in 4 sorts',
 				routing: request('/api/v1/llbean/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get l l bean search suggestions',
-				description: `The search-box suggestions of ${SITE} for a partial query: count, suggestions, popular_searches, products (product_id, name) and categories (category_id, name, parent). On us: up to 10 keyword suggestions. On ca: the storefront's suggested terms, its popular searches, products and categories. Captured 2026-11-27: fle gave 10 suggestions on us. ${ONE}`,
+				description: 'The search-box suggestions of L.L.Bean for a partial query',
 				routing: request('/api/v1/llbean/suggestions'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get l l bean store stock',
-				description: `Exact store units of one ${SITE} item (one fit or size range of a product), US stores, for up to 20 stores or every store: item_id, product_id, store_ids, sku_count, store_count, stores (store_id, units, skus_in_stock), skus (SKU, status, units, stores with units and status) and unlisted_sku_count. Units is the site's exact available quantity per SKU per store. With Product ID each SKU also carries item, color, size, width and its national price. An unknown item is a charged not-found. Captured 2026-11-27: item 112644 (Boat and Tote Medium) held 506 units at store 0040. ${ONE}`,
+				description: 'Exact store units of one L.L.Bean item, US stores, for up to 20 stores or every store',
 				routing: request('/api/v1/llbean/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get l l bean stores',
-				description: `The ${SITE} stores, US: near a ZIP code, a point or a city and state, by store IDs, or all of them: count and stores (store_id, name, shopping_center, type as Retail or Outlet, address, phone, coordinates, distance_miles, time_zone, opened, open, inventory_online, store_pickup, curbside_pickup, URL, hours for 7 dated days). Ordered by distance when a place is given. Captured 2026-11-27: ZIP 04032 gave 5 stores, the nearest at 0.13 miles. ${ONE}`,
+				description: 'L.L.Bean stores in the US',
 				routing: request('/api/v1/llbean/stores'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search l l bean',
-				description: ', keyword search on the US, Canadian or international storefront, sorted, 48 a page, filtered by any facet: query, redirected_to (a keyword the site sends to a category comes back with the category ID and the sort, page and filters applied), , , Captured 2026-11-27: fleece jacket gave 24 results on us and 73 on ca (the first at 159 CAD) and on intl gb (110 GBP). ,.',
+				description: 'Search L.L.Bean by keyword',
 				routing: request('/api/v1/llbean/search'),
 			},
 		],
@@ -351,7 +343,7 @@ export const llbeanFields: INodeProperties[] = [
 		placeholder: '37037',
 		displayOptions: show(['storeStock']),
 		routing: { request: { body: { product_id: '={{ String($value).trim() || undefined }}' } } },
-		description: "Optional, the item's product ID: labels each SKU with its color, size and price (same 1 credit)",
+		description: "Optional, the item's product ID: labels each SKU with its color, size and price",
 	},
 
 	// -- Get Stores --

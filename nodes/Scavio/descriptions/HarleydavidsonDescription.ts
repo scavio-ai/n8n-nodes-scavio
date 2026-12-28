@@ -14,21 +14,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, body: {} },
 });
 
-const SITE =
-	"Harley-Davidson's online store (harley-davidson.com: parts, accessories, riding gear and clothing).";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const MARKETS =
-	"United States (USD), Canada (CAD, English or French) or Germany (EUR, German), chosen with Country; each is that storefront's own products, prices and text.";
-const PRICES =
-	"Prices are as shown by Harley-Davidson in the storefront's currency, with the higher price it shows next to a sale price and the site's own texts as written; Scavio computes no saving.";
-const PRICE = 'price, price text, list price and its text';
-const ROW = `product ID, name, URL, ${PRICE}, rating, review count, badges, product type, category, category code and the other colors with their product IDs`;
-const GRID =
-	"the store, country, language, currency, URL, sort, the filters sent, page, page size, total (the site's own count), has more, count, the facets (the site's own filters, each option with its value, count and selected flag; send a facet's ID and option values back in Filters exactly as given), up to 60 category codes with counts and notes";
-const LISTS =
-	'A row shows one price and no stock, and larger sizes can cost more: use Get Product for each variant. Motorcycles are not in the lists; factory service parts are, without a URL, and Get Product reads them by product ID.';
-const TIME = 'Usually 1 to 6 seconds; allow up to 120 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_OBJECT =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -40,7 +25,7 @@ const listOptions = (prefix: string): INodeProperties['options'] => [
 		type: 'json',
 		default: '{}',
 		description:
-			'The site\'s own filters from an earlier answer\'s facets on the same storefront, a facet ID to one option value or an array of them exactly as returned and at most 6, e.g. {"priceRange": "$50 - $100"}. One the storefront does not use gives a charged empty list.',
+			'The site\'s own filters from an earlier answer\'s facets on the same storefront, a facet ID to one option value or an array of them exactly as returned and at most 6, e.g. {"priceRange": "$50 - $100"}. One the storefront does not use gives an empty list.',
 		routing: { request: { body: { filters: JSON_OBJECT } } },
 	},
 	{
@@ -80,21 +65,21 @@ export const harleydavidsonOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a harley davidson category',
-				description: `One category by code (such as mens-motorcycle-gloves or passenger-seats) or link, 48 items a page: ${GRID}, with the category and the items (${ROW}). ${LISTS} ${MARKETS} ${PRICES} A category without products on the storefront is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One category by code or link, 48 items a page',
 				routing: request('/api/v1/harleydavidson/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a harley davidson product',
-				description: `One product by ID or link as its page gives it: the store, country, language, currency, requested, product ID, name, URL, ${PRICE}, rating, review count, badges, product type, promotion, out-of-stock, sold-in-store-only and inactive flags, not-available message, VIN-required flag, shipping and dealer pickup estimates as written, materials, specs, breadcrumbs (name, code, URL), variants and notes. Each variant carries its SKU, product ID, size, waist, inseam, fit, color, finish, its own ${PRICE} (larger sizes can cost more), online units (the site's own available quantity), low-stock figure, order limit, add-to-cart, backorder and preorder flags, next ship text, delivery methods and badges. Online units are null for a variant offered for dealer pickup only, and add to cart can be false while units are shown. Dealers, dealer stock, review text, which motorcycles a part fits and images are not included. ${MARKETS} ${PRICES} A product the storefront does not have is a charged 404. ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product by ID or link',
 				routing: request('/api/v1/harleydavidson/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search harley davidson products',
-				description: `The results of the site's search box for the words typed or a part number, 48 items a page: ${GRID}, with the query, corrected query, did-you-mean words and the items (${ROW}). The corrected query is set when the site searched for another spelling. ${LISTS} ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: "The results of the site's search box for the words typed or a part number",
 				routing: request('/api/v1/harleydavidson/search'),
 			},
 		],

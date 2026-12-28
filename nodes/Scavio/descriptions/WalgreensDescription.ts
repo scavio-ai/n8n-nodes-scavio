@@ -20,7 +20,7 @@ export const walgreensOperations: INodeProperties[] = [
 				value: 'stores',
 				action: 'Find walgreens stores',
 				description:
-					'Walgreens and Duane Reade stores near a US ZIP code or coordinates, nearest first: store number, name, brand, address, phone, coordinates, distance, opening and closing time, time zone and store page URL. Paged. Use store numbers with Search Products and Get Store Stock. Costs 2 credits.',
+					'Walgreens and Duane Reade stores near a US ZIP code or coordinates, nearest first',
 				routing: { request: { method: 'POST', url: '/api/v1/walgreens/stores' } },
 			},
 			{
@@ -28,7 +28,7 @@ export const walgreensOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a walgreens product',
 				description:
-					'One Walgreens retail product by ID or URL: SKU, UPC, GTIN, brand, size, regular and sale price, savings, unit price, rewards and rebate offers, description, ingredients, warnings, rating, review count, category path, images, ship and pickup availability and clearance flag. Prices are national. Costs 2 credits.',
+					'One Walgreens retail product by ID or URL',
 				routing: { request: { method: 'POST', url: '/api/v1/walgreens/product' } },
 			},
 			{
@@ -36,7 +36,7 @@ export const walgreensOperations: INodeProperties[] = [
 				value: 'stock',
 				action: 'Get walgreens store stock',
 				description:
-					'Live in-store stock of one product at up to 20 Walgreens stores: per store the status (In Stock, Out of Stock, or Not Available when the store does not carry it), the unit count and in_stock. Unrecognised store numbers are listed in unknown_store_ids. Costs 4 credits.',
+					'Live in-store stock of one product at up to 20 Walgreens stores',
 				routing: { request: { method: 'POST', url: '/api/v1/walgreens/stock' } },
 			},
 			{
@@ -44,7 +44,7 @@ export const walgreensOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search walgreens products',
 				description:
-					'Search Walgreens retail products (no pharmacy), up to 70 per page: product ID, SKU, UPC, brand, size, regular and sale price, unit price, promotion, coupon, loyalty and rebate messages, rating, review count, image, URL, ship, pickup and delivery availability, online stock and clearance flag. Prices are national. Costs 2 credits.',
+					'Search Walgreens retail products, up to 70 per page',
 				routing: { request: { method: 'POST', url: '/api/v1/walgreens/search' } },
 			},
 		],

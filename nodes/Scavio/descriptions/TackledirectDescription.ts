@@ -18,14 +18,6 @@ const request = (url: string, timeout = 60000) => ({
 	request: { method: 'POST' as const, url, timeout, body: {} },
 });
 
-const SITE = 'TackleDirect (tackledirect.com, one US store), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const ANON =
-	'Anonymous view only: items the site sells to its members only are not offered and no member price is returned. The site publishes no unit counts.';
-const ROW =
-	"SKU, product ID, name, brand, URL, image, Our Price, the struck-through MSRP, the price range for a page whose models differ in price, sale flag, the site's own sale percent figure, the site's own stock code and words (1 In-Stock, 2 Available, 3 Pre-Order), free shipping and new flags, rating, has options, its models' SKUs, offers, the site's own tags and the date added";
-const FAST = 'Usually answers in 1 to 5 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -55,35 +47,35 @@ export const tackledirectOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a tackledirect product',
-				description: `One product by link or SKU as its page shows it: name, brand, URL, product ID, SKU, UPC, MPN, GTIN, item type (product or group), the price with the site's own label (Now), the Was price, the site's own % Off text, MSRP and You save text (each only when the page shows it), price-hidden flag and call-for-price message, in-stock and purchasable flags, purchasing and stock messages, availability, rating, rating count, review family, Prop 65 text and breadcrumbs. Prices are as shown by TackleDirect and Scavio computes no saving. No image field: use the image of a Search Products row. A group page shows no price of its own: send its URL to Get Product Group. An unknown link or SKU is a charged 404. ${ANON} ${FAST} ${SITE} ${ONE}`,
+				description: 'One product by link or SKU',
 				routing: request('/api/v1/tackledirect/product'),
 			},
 			{
 				name: 'Get Product Group',
 				value: 'productGroup',
 				action: 'Get a tackledirect product group',
-				description: `Every model of a page for several models (rods in several lengths and powers, line in several tests): name, brand, URL, MPN, image, count and each model's SKU, name, link, price, currency, availability (the page's own code, such as InStock, OutOfStock or PreOrder), in-stock flag and image. Prices are as shown by TackleDirect; send a model's link to Get Product for its Was and MSRP prices. An unknown link is a charged 404. ${ANON} Can take 20 to 60 seconds, so it carries a 180-second timeout; an attempt that fails at the source is retried once, then answered as an unbilled 502. ${SITE} ${ONE}`,
+				description: 'Every model on a multi-model product page',
 				routing: request('/api/v1/tackledirect/product-group', 180000),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get tackledirect reviews',
-				description: `A product's review rollup (rating, review count, the 1 to 5 star breakdown with the site's own percent text, the share who recommend it as shown) and the first 10 reviews its page shows, in its own order, with no paging: rating, title, text, date, the site's Verified Buyer badge, pros and cons. Reviews are filed per product family, so models of one family share them. Reviewer names and locations are never returned. Usually answers in 10 to 20 seconds. An unknown link is a charged 404. ${SITE} ${ONE}`,
+				description: "A product's review rollup and the first 10 reviews its page shows, in its own order",
 				routing: request('/api/v1/tackledirect/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get tackledirect search suggestions',
-				description: `The searches the site's search box suggests for a few letters, in its own order (its completion first). Send one as the query of Search Products. ${FAST} ${SITE} ${ONE}`,
+				description: "The searches the site's search box suggests for a few letters, in its own order",
 				routing: request('/api/v1/tackledirect/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search tackledirect products',
-				description: `Keyword search, or a browse of the whole store by filters alone, 50 items per page up to page 200 (the first page shows 49: its 50th slot is the site's own banner), with the site's seven sorts and its own filters with counts: query, sort, page, total (the site's own count), total pages, has more, the page the search box sends the keywords to when it does, corrected query, did you mean, the filters sent and applied, the facets (param, label, type, options with value, label, count and selected; send a param and a value back in Filters exactly as given) and one row per item (${ROW}). Prices are as shown by TackleDirect and Scavio computes no saving. Items on sale and closeouts are filters, such as {"nt_item_availability": "On Sale"}; there is no category operation. A row with has options is a page for several models: send its URL to Get Product Group. ${ANON} ${FAST} ${SITE} ${ONE}`,
+				description: 'Keyword search, or a browse of the whole store by filters alone',
 				routing: request('/api/v1/tackledirect/search'),
 			},
 		],

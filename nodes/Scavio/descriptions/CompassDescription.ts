@@ -12,13 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST = 'Compass (compass.com, the US real estate brokerage)';
-const NAME = 'Compass';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const TWO = `${CHARGE} Costs 2 credits (credits_used says what was charged)`;
-const NO_PII =
-	"No agent names, emails, phones, license numbers or photos are returned; the listing brand (Compass, Corcoran, Coldwell Banker, Sotheby's International Realty) is.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -51,21 +44,21 @@ export const compassOperations: INodeProperties[] = [
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a compass listing',
-				description: `One ${NAME} listing in full (for sale, coming soon, sold or for rent) by link or ID: MLS number, listing type, status, address, coordinates, beds, baths, rooms, size, lot, stories, property types, description (phone numbers and emails taken out), pricing (price, listed and last asking price, sold price, price per square foot, monthly charges, financing), dates, days on market, history (listed, price changes, contract signed, sold, public-record sales), key and regional details, detail sections, amenities, schools, school districts, building, rental terms (lease term, broker fee), tax and assessment, parcel number, photos, brand, source MLS and the disclaimers Compass shows with the listing. Captured 2026-11-26: 77 Bleecker Street, Unit 121, Manhattan, NY 10012, a 2-bed, 2-bath home for sale at 1875000 USD, 24 days on market. ${NO_PII} An unknown listing is a charged not-found. ${TWO}.`,
+				description: 'One Compass listing in full by link or ID',
 				routing: request('/api/v1/compass/listing'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get compass suggestions',
-				description: `The ${NAME} search box suggestions for a place, ZIP code, school or address: areas with name, region, slug (the Area that Search Listings takes), kind (city, ZIP, neighborhood, school, school district or area) and location ID, and listings with their ID (what Get Listing takes). Agent suggestions are left out. Captured 2026-11-26: "Austin, TX" gave 10 suggestions, the first the city of Austin, TX (slug austin-tx). ${TWO}.`,
+				description: 'The Compass search box suggestions for a place, ZIP code, school or address',
 				routing: request('/api/v1/compass/suggestions'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search compass listings',
-				description: `Search homes for sale, rentals or homes sold in the last 90 days in a US area on ${FIRST}, with highest price, fewest bedrooms, bathrooms and square feet, property type, open house this weekend and coming soon, 3 sorts, 41 a page up to 9 pages. Returns total (Compass's count), reachable (at most 369: Compass pages through the first 369 results), pages, has_more, criteria (the filters as Compass applied them), nearby areas and listings with ID (what Get Listing takes), URL, address, neighborhood, coordinates, price (USD; rent per month on For Rent), beds, baths, size, lot size, property types, status, sold date, brand, badges, open houses and photo. Captured 2026-11-26: homes for sale in manhattan-ny up to 2000000 USD with 2 or more bedrooms gave 1219 (369 reachable); single-family homes sold in austin-tx in the last 90 days 1857. ${NO_PII} An unknown area is a charged not-found. ${TWO}.`,
+				description: 'Search Compass homes for sale or rent',
 				routing: request('/api/v1/compass/search'),
 			},
 		],

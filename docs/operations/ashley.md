@@ -1,0 +1,25 @@
+# Ashley Furniture
+
+## Find Stores
+
+Ashley stores near a latitude and longitude (no address or ZIP lookup): store_id, name and URL per store, listed alphabetically (not by distance). Use Get Store for the address, phone and hours. Failed calls are not charged; a not-found is charged. United States only. Costs 2 credits.
+
+## Get Category Products
+
+One ashleyfurniture.com category's products by path or URL, sorted and filtered. Returns category (path, name, URL, breadcrumbs) and 30 products per page: priced_for, count, total, page, total_pages, sort, facets and items with sku, name, brand, UPC, category, URL, image, price, regular_price, discount_percent, color, badges (sale, clearance, doorbuster, hot_buy ...), promotion, rating, review_count, stock_text and delivery_method. Prices are in the market's currency, never converted. regular_price is Ashley's own Regular Price, which Ashley's terms define as its highest advertised price in store and online, offered to customers using special long-term financing. Ashley prices vary by region and there is no ZIP input: every United States answer returns priced_for (zipcode, price_zone), the ZIP and price zone Ashley priced that answer for, so two calls can come back priced for different zones. Failed calls are not charged; a not-found is charged. United States only. Costs 2 credits.
+
+## Get Deal Event Products
+
+The products of one deal event: Black Friday, Clearance or Hot Buys, with the category sorts and filters. Returns event, event_name, event_url and 30 products per page: priced_for, count, total, page, total_pages, sort, facets and items with sku, name, brand, UPC, category, URL, image, price, regular_price, discount_percent, color, badges (sale, clearance, doorbuster, hot_buy ...), promotion, rating, review_count, stock_text and delivery_method. Prices are in the market's currency, never converted. regular_price is Ashley's own Regular Price, which Ashley's terms define as its highest advertised price in store and online, offered to customers using special long-term financing. Ashley prices vary by region and there is no ZIP input: every United States answer returns priced_for (zipcode, price_zone), the ZIP and price zone Ashley priced that answer for, so two calls can come back priced for different zones. Failed calls are not charged; a not-found is charged. United States only. Costs 2 credits.
+
+## Get Product
+
+One Ashley product. United States (by item number or URL): priced_for, price, regular_price, discount_percent, badges, options, variants, set components with their own prices and stock, dimensions, materials, assembly, images, stock and delivery, nearest_store, rating, review_count, rating_histogram, the first 10 reviews the page shows (no review paging), customer_photos and questions (Q&A). Licensed storefronts (by handle or URL, not item number): sku, handle, name, price, regular_price, available, description, options, variants and images. Prices are in the market's currency, never converted. regular_price is Ashley's own Regular Price, which Ashley's terms define as its highest advertised price in store and online, offered to customers using special long-term financing. Ashley prices vary by region and there is no ZIP input: every United States answer returns priced_for (zipcode, price_zone), the ZIP and price zone Ashley priced that answer for, so two calls can come back priced for different zones. Failed calls are not charged; a not-found is charged. Costs 2 credits in the United States and Mexico, 1 credit in Canada, the Philippines, Saudi Arabia and Turkey.
+
+## Get Store
+
+One Ashley store by store ID or URL: name, URL, phone, address, latitude, longitude, hours (day, opens, closes), payment_accepted, services, rating, image and map_url. Failed calls are not charged; a not-found is charged. United States only. Costs 2 credits.
+
+## Search Products
+
+Search Ashley Furniture by keyword. United States: 48 per page with the exact total, sorted by best sellers, price, newest, rating or name; items with sku, name, brand, URL, image, price, regular_price, discount_percent, color, size, badges, rating, review_count, variants and promotions, plus priced_for and facets (informational: use Get Category Products for filters). Licensed storefronts: up to 10 best matches (Turkey: its first results page) with handle (for Get Product), name, URL, image, price, regular_price and available; no paging or sort. Prices are in the market's currency, never converted. regular_price is Ashley's own Regular Price, which Ashley's terms define as its highest advertised price in store and online, offered to customers using special long-term financing. Ashley prices vary by region and there is no ZIP input: every United States answer returns priced_for (zipcode, price_zone), the ZIP and price zone Ashley priced that answer for, so two calls can come back priced for different zones. Failed calls are not charged; a not-found is charged. Costs 2 credits in the United States and Mexico, 1 credit in Canada, the Philippines, Saudi Arabia and Turkey.

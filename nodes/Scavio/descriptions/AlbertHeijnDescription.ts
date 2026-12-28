@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const albertheijnOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,56 +22,56 @@ export const albertheijnOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find albert heijn stores',
-				description: `Albert Heijn: Every store in a city or town: format, address, opening days. ${BILL} Costs 1 credit.`,
+				description: 'Every store in a city or town',
 				routing: request('/api/v1/albertheijn/stores'),
 			},
 			{
 				name: 'Get Bonus Group Products',
 				value: 'bonus-group',
 				action: 'Get albert heijn bonus group products',
-				description: `Albert Heijn: The products in one Bonus promotion. ${BILL} Costs 1 credit.`,
+				description: 'The products in one Bonus promotion',
 				routing: request('/api/v1/albertheijn/bonus-group', true),
 			},
 			{
 				name: 'Get Bonus Offers',
 				value: 'bonus',
 				action: 'Get albert heijn bonus offers',
-				description: `Albert Heijn: The weekly Bonus offers, this week or next, by Bonus category. ${BILL} Costs 1 credit.`,
+				description: "Albert Heijn's weekly Bonus offers, this week or next",
 				routing: request('/api/v1/albertheijn/bonus', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get albert heijn categories',
-				description: `Albert Heijn: The top-level categories with product counts. ${BILL} Costs 1 credit.`,
+				description: 'The top-level categories with product counts',
 				routing: request('/api/v1/albertheijn/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get albert heijn category products',
-				description: `Albert Heijn: One category's products, with sort and paging. ${BILL} Costs 1 credit.`,
+				description: "One category's products, with sort and paging",
 				routing: request('/api/v1/albertheijn/category', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a albert heijn product',
-				description: `Albert Heijn: One product: price, was price and member price as shown, nutrition, ingredients, allergens. ${BILL} Costs 1 credit.`,
+				description: 'One Albert Heijn product',
 				routing: request('/api/v1/albertheijn/product', true),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a albert heijn store',
-				description: `Albert Heijn: One store: address, phone, opening days, services. ${BILL} Costs 1 credit.`,
+				description: 'One Albert Heijn store',
 				routing: request('/api/v1/albertheijn/store', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search albert heijn products',
-				description: `Albert Heijn: Search products with brand, diet, allergy, Nutri-Score, price, category and Bonus filters. ${BILL} Costs 1 credit.`,
+				description: 'Search Albert Heijn by keyword',
 				routing: request('/api/v1/albertheijn/search'),
 			},
 		],
@@ -102,7 +100,7 @@ export const albertheijnFields: INodeProperties[] = [
 			'store',
 		]),
 		description:
-			'Nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion IDs differ per market. 1 credit a call.',
+			'Nl (default): Albert Heijn Netherlands, ah.nl. be: Albert Heijn Belgium, ah.be. Both in Dutch with prices in EUR; prices, Bonus offers and promotion IDs differ per market.',
 		routing: { request: { body: { country: '={{ $value === "nl" ? undefined : $value }}' } } },
 	},
 

@@ -11,17 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000 },
 });
 
-const SITE = "METRO / Makro (METRO AG's cash-and-carry wholesale online shops across Europe)";
-const MARKETS =
-	"Prices are shown to visitors in nl, es, bg, hu, kz, md, pl, ro, rs and ua, each in its own currency; fr shows non-food prices only; de, at, hr, cz, it, pt, sk and tr show prices to registered business customers only, so their answers carry the catalog with every price null (price_hidden_reason login_required).";
-const STORE =
-	'Prices and availability are per store (Makro Spain on 2026-11-30: 7.03 EUR gross at store 00001 Madrid, 6.79 at 00006 Tenerife with 0% VAT); store_id is the store the shop answered for. Without a store ID the shop uses its default store.';
-const ITEM =
-	'article_id, variant_number, name, brand, own_brand, food, image, URL, categories, availability and bundles (each pack with its EAN, stock status available / limited / unavailable and price: net, gross, VAT, list and strike-through price, unit price, deposit, price per unit, quantity tiers, promotions, labels)';
-const LIST = `total, total_pages, has_more, count, items (${ITEM}), facets (brands with counts, diet types, certificates, promotion and own-brand counts) and result_categories`;
-const NOT_COVERED = 'The shops have no reviews and no search suggestions; stock is a status, not units; leaflets and the METRO Markets marketplace are not covered.';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const ALL_OPS = ['search', 'product', 'category', 'categories', 'deals', 'stores', 'store', 'recommendations'];
 const STORE_OPTIONAL_OPS = ['search', 'product', 'category', 'categories', 'deals', 'recommendations'];
 const ARTICLE_OPS = ['product', 'recommendations'];
@@ -117,56 +106,56 @@ export const metroOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get metro makro categories',
-				description: `The category tree of one national shop of ${SITE} for one store: count, node_count and categories (ID, name, path for Get Category Products, children), 1 to 6 levels. ${BILL} Costs 1 credit.`,
+				description: 'The category tree of one national shop of METRO / Makro for one store',
 				routing: request('/api/v1/metro/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get metro makro category products',
-				description: `One category's products on ${SITE} by path or link, at one store, 24 a page, with brand, promotion and own-brand filters and a price sort: ${LIST}. ${MARKETS} ${STORE} ${BILL} Costs 1 credit.`,
+				description: "One category's products on METRO / Makro by path or link, at one store, 24 a page",
 				routing: request('/api/v1/metro/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get metro makro deals',
-				description: `The articles on promotion at one store of ${SITE}, 24 a page, with the promotion detail per pack (promotion names, dates, tiers, quantity tiers, labels, strike-through prices): ${LIST}. Where prices are login-only every price and promotion detail is null. ${MARKETS} ${BILL} Costs 1 credit.`,
+				description: 'The articles on promotion at one store of METRO / Makro, 24 a page',
 				routing: request('/api/v1/metro/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a metro makro product',
-				description: `One article of ${SITE} in full at one store, by article ID or link: name, brand, categories, details, features (ingredients, allergens, storage, manufacturer), characteristics, nutrition, images, documents and every variant and pack with EANs, weights, dimensions and the store price. ${MARKETS} ${STORE} An article the shop does not have at the store is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One METRO / Makro article at one store',
 				routing: request('/api/v1/metro/product'),
 			},
 			{
 				name: 'Get Recommendations',
 				value: 'recommendations',
 				action: 'Get metro makro recommendations',
-				description: `The shop's "frequently bought together" articles for one article of ${SITE} at one store (up to 6), each with its packs, stock status and price. ${MARKETS} ${BILL} Costs 1 credit.`,
+				description: 'Articles frequently bought together with one article',
 				routing: request('/api/v1/metro/recommendations'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a metro makro store',
-				description: `One store of ${SITE} by number: name, address, time zone, the store's business contact block (phone, email, website) and opening hours. A store number the market does not have is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One store of METRO / Makro by number',
 				routing: request('/api/v1/metro/store'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get metro makro stores',
-				description: `Every store of one national shop of ${SITE} (e.g. 37 in es, 102 in de): store_id (for every other operation), city, business phone and email, hours and store page. The street address is in Get Store. ${BILL} Costs 1 credit.`,
+				description: 'Every store of one national shop of METRO / Makro',
 				routing: request('/api/v1/metro/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search metro makro products',
-				description: `Search one national shop of ${SITE} at one store, 24 a page, with brand, promotion, own-brand and category filters and a price sort: ${LIST}. A search with no match returns total 0. ${MARKETS} ${STORE} ${NOT_COVERED} ${BILL} Costs 1 credit.`,
+				description: 'Search one national shop of METRO / Makro at one store, 24 a page',
 				routing: request('/api/v1/metro/search'),
 			},
 		],

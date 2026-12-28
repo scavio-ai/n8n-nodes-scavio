@@ -17,15 +17,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	"Blain's Farm & Fleet (farmandfleet.com, one US store; stores in Wisconsin, Illinois, Iowa and Michigan), US only, prices in USD.";
-const TWO = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits.';
-const PRICES =
-	"Prices are as shown by Blain's Farm & Fleet: the current price and price text the page shows today, its regular price, the was price it shows next to a sale price and its own price label (such as Today's Price, Sale or Clearance). Where the page hides a price (such as See Lower Price in Cart), the current price is empty, the price-hidden flag is true and the MAP-safe price is the price the page does show. Scavio computes no saving.";
-const ROW =
-	"Blain number, name, brand, maker's item number, UPC, URL, image, current price, regular price, price text, price label, was price, savings text, low and high price, price-hidden flag and text, MAP-safe price, clearance and sale flags, promo price with its start and end, promotion, flag text, BOGO text, shipping message, new, best seller, highest rated, sponsored and sold-out flags, rating, review count, options available, colors, Blain's own exact online units and the order limit";
-const GRID = `60 per page, with the total (the site's own count), total pages, has more, the filters sent, the facets (param, name, type, options with value, label, count and selected; send a param and a value back in Filters exactly as given) and the site's six sorts; one row per item (${ROW}). Online units are Blain's own exact figure, never derived by Scavio. A keyword the site sends to a category page answers that page's items with the requested sort, page and filters, and names the page`;
-const FAST = 'Usually answers in 2 to 6 seconds.';
 const PRODUCT_OPS = ['product', 'storeStock'];
 
 const TEXT = '={{ String($value).trim() || undefined }}';
@@ -104,42 +95,42 @@ export const farmandfleetOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get farm and fleet category products',
-				description: `The items of one category page by slug or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} A slug without a page is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: 'The items of one category page by slug or link',
 				routing: request('/api/v1/farmandfleet/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get farm and fleet deals',
-				description: `The site's Today's Deals page by its own Current Offers (clearance, on sale, rewards offer, special offer, free shipping; all five by default, items in any of them), sorted, filtered and paged like Search Products, ${GRID}. Rewards Offer prices and offers are for members of the site's rewards program. ${PRICES} ${FAST} ${SITE} ${TWO}`,
+				description: "The items on Blain's Today's Deals page",
 				routing: request('/api/v1/farmandfleet/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a farm and fleet product',
-				description: `One item by Blain number or link as its page shows it: Blain number, name, brand, maker's item number, GTIN-13, URL, group URL, department, images, features, key attributes, specifications, warranty, the prices and price label, promotions, Blain's own exact online units and online status, ship message, sold-out, coming-soon, online, pickup and local delivery flags, incoming stock (units on the way with their delay in days, as given; no date is computed), order limits, Prop 65 flag, rating, review count, up to the 10 newest reviews the page carries (date, rating, title, text; no paging, no reviewer names), the site's own popularity figures exactly as the page shows them (such as 5+ in carts now; display values, never sales figures, never derived or totalled by Scavio) and the variants, each size or color its own Blain number. ${PRICES} Units at a store and the aisle: Get Store Stock. An unknown Blain number is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: 'One item by Blain number or link',
 				routing: request('/api/v1/farmandfleet/product'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get farm and fleet store stock',
-				description: `Blain's own exact units of one item (by Blain number or link) or of a search's items (by query) at one store: units on hand, units offered for pickup and local delivery, the aisle, the not-carried flag, the nearest store the page names when this one has none, incoming stock, online units and the prices, with the store's address, published phone and auto center phone, and its hours and auto center hours. Units are Blain's own figures exactly as given, never derived or totalled by Scavio. A query answers like Search Products, ${GRID}, each row also carrying the store units, pickup units and aisle. ${PRICES} An unknown store number or Blain number is a charged 404. ${FAST} ${SITE} ${TWO}`,
+				description: "Blain's own exact units of one item or of a search's items at one store",
 				routing: request('/api/v1/farmandfleet/store-stock'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get farm and fleet stores',
-				description: `Every Blain's Farm & Fleet store as the site lists it, by state or nearest first from a US ZIP code (10 by default, up to 50): store number, name, address, city, state, postal code, latitude, longitude, published phone, URL and, with a ZIP code, the straight-line distance in miles computed by Scavio, plus the weekly hours the store list gives. Send a store number to Get Store Stock. ${FAST} ${SITE} ${TWO}`,
+				description: "Every Blain's Farm & Fleet store, by state or nearest a ZIP code",
 				routing: request('/api/v1/farmandfleet/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search farm and fleet products',
-				description: `Keyword search with the site's six sorts (best match, best sellers, highest rated, title A to Z, price low to high and high to low) and its own filters with counts, ${GRID}. Send a Blain number to Get Product or Get Store Stock. ${PRICES} ${FAST} ${SITE} ${TWO}`,
+				description: "Keyword search with the site's six sorts and its own filters with counts",
 				routing: request('/api/v1/farmandfleet/search'),
 			},
 		],

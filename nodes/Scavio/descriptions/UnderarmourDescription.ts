@@ -18,16 +18,6 @@ const request = (url: string, timeout: number) => ({
 const SLOW_TIMEOUT = 180000;
 const FAST_TIMEOUT = 60000;
 
-const SITE = "Under Armour (underarmour.com, the brand's own store).";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are as shown by Under Armour in the store's currency (the price it sells at today and the site's own list price, with its promotion callouts and their end dates as written); Scavio computes no saving. Items or colors the site sells to signed-in members only, and SKUs it marks exclusive, carry no price.";
-const ROW =
-	"style ID, name, sub header, product path, URL, image, price and list price ranges, members-only flag, exclusive type, orderable and preorderable flags, coming-soon message, badges, promotions (message, details, end date), color count and its colors (color code, name, hex, orderable and members-only flags, price and list price ranges, image)";
-const SLOW =
-	'Slow: usually 12 to 75 seconds, up to about 135 seconds, so allow up to 180 seconds; when the site does not answer, the call fails without a charge, and a later try usually works.';
-const FAST = 'Usually 2 to 13 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const JSON_FILTERS =
 	'={{ (() => { const f = typeof $value === "string" ? JSON.parse($value || "{}") : $value; return f && Object.keys(f).length ? f : undefined; })() }}';
@@ -44,35 +34,35 @@ export const underarmourOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an under armour product',
-				description: `One style by path or link as its page gives it, with every color and every SKU: the store, country, language, currency, style ID, name, sub header, gender, division, silhouette, fit type, URL, product path, price and list price ranges, members-only flag, exclusive type, orderable and preorderable flags, preorder and coming-soon messages, badges, promotions with their end dates as written, description, features, specs, care, icons, breadcrumbs, rating (average, count), image, sizes, lengths, every color (color code, name, colorway, hex, orderable, new-color and members-only flags, price and list price ranges, promotions, image), the SKU count and every SKU as a variant (SKU, UPC, color, size, length, price, list price, Under Armour's own exact online units, orderable and preorderable flags, per-order limit, exclusive type) and notes. Online units are Under Armour's own figures, never derived or totalled by Scavio; the per-order limit is not a unit count. Store stock is not available. United States or Germany (EUR, in German). ${PRICES} A style the site does not offer is a charged 404. ${FAST} ${SITE} ${CREDITS}`,
+				description: 'One style by path or link, with every color and every SKU',
 				routing: request('/api/v1/underarmour/product', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get under armour product reviews',
-				description: `The first 10 reviews of a product by path or link, in the site's own order, with the site's own totals: the store, country, language, currency, style ID, URL, average, total, rating distribution, recommendation counts (yes, no), secondary rating averages (such as size and comfort), question and answer counts, count and one row per review (review ID, rating, title, text, submitted at, recommended, ratings-only, syndicated and featured flags, badges, secondary ratings, helpful yes and no votes, photo count, brand responses) and notes. Later pages are not available. Reviewer names, nicknames, IDs and locations are never returned. US only. ${FAST} ${SITE} ${CREDITS}`,
+				description: "The first 10 reviews of a product by path or link, in the site's own order",
 				routing: request('/api/v1/underarmour/reviews', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get an under armour store',
-				description: `One Under Armour store by store ID or link as its page gives it: the store ID, store number, name, store type, in-store pickup flag, URL, address (street, street 2, city, state, postal code, country), the store's published phone, weekly hours, special hours as written (dates as MM/DD/YYYY), latitude, longitude and notes. Store stock is not available. US only. ${FAST} ${CREDITS}`,
+				description: 'One Under Armour store by store ID or link',
 				routing: request('/api/v1/underarmour/store', FAST_TIMEOUT),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get under armour stores',
-				description: `Under Armour's own store directory: without Region, every country with its regions (US states, Canadian provinces, or one whole-country entry such as AE/*) and the country and region counts; with Region (such as US/TX), that region's title, count and one row per store (store ID, name, store page URL); notes. Address, phone and hours come from Get Store. There is no ZIP search, and store stock is not available. US only. ${FAST} ${CREDITS}`,
+				description: "Under Armour's own store directory",
 				routing: request('/api/v1/underarmour/stores', FAST_TIMEOUT),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search under armour products',
-				description: `The results of the site's search box for the words typed, 24 items a page: the store, country, language, currency, query, URL, sort, page, page size, total and total pages (the site's own count of matching styles), has more, count, the filters sent, the facets (the site's own refinement boxes such as gender, product type, category, sport, color, size, fit, team, collection, age group and features, each with values and counts; send a facet's ID and one value back in Filters exactly as given), the reference facets (price and rating boxes, for reference only), the sorts and notes; one row per style (${ROW}). Category pages are not available: the refinements stand in for them. Sorts (now trending, price low to high) and filters are offered on the US store; the German store (EUR, in German) returns its own order only and takes no filters. Every SKU with exact online units: Get Product. ${PRICES} ${SLOW} ${SITE} ${CREDITS}`,
+				description: "The results of the site's search box for the words typed, 24 items a page",
 				routing: request('/api/v1/underarmour/search', SLOW_TIMEOUT),
 			},
 		],

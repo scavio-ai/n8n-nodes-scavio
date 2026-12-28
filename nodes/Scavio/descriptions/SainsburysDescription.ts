@@ -11,13 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = "Sainsbury's online groceries (sainsburys.co.uk, one of the UK's largest supermarket chains; prices in GBP)";
-const ITEM =
-	'product_uid, slug, name, URL, image, EANs, price, unit price, the Nectar Price with its dates, was price, promotions with their dates, availability, labels and rating';
-const NECTAR = "Nectar Prices need a Nectar card; they are listed as shown by Sainsbury's, with their dates.";
-const NATIONAL = "The online price is national (no store or postcode prices).";
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const pageOption = (name: string): INodeProperties => ({
 	displayName: 'Page',
 	name,
@@ -118,63 +111,63 @@ export const sainsburysOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find sainsburys stores',
-				description: `Sainsbury's supermarkets and Local stores within 15 miles of a latitude and longitude (there is no postcode input), nearest first, 25 a page: store code, name, type, address, the store's business phone line, coordinates, distance, open now, opening and holiday hours, facilities and the shops inside it. ${BILL} Costs 1 credit.`,
+				description: "Sainsbury's supermarkets and Local stores within 15 miles of a latitude and longitude",
 				routing: request('/api/v1/sainsburys/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get sainsburys categories',
-				description: `The whole grocery category tree of ${SITE}; category IDs feed Get Category Products. ${BILL} Costs 1 credit.`,
+				description: "The whole grocery category tree of Sainsbury's online groceries",
 				routing: request('/api/v1/sainsburys/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get sainsburys category products',
-				description: `One category's products on ${SITE} by category ID or link, with sort and paging: total, has_more, items (${ITEM}) and the site's filter counts. ${NECTAR} ${BILL} Costs 1 credit.`,
+				description: "One category's products on Sainsbury's online groceries by category ID or link",
 				routing: request('/api/v1/sainsburys/category'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get sainsburys offers',
-				description: `Offers on ${SITE}: one offer's product list by promotion ID (multibuys such as Buy any 2 for £9.00 with Nectar), or the products on offer for a query or a category, optionally Nectar rows only: items (${ITEM}). ${NECTAR} ${BILL} Costs 1 credit.`,
+				description: "Offers on Sainsbury's online groceries",
 				routing: request('/api/v1/sainsburys/offers'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a sainsburys product',
-				description: `One product on ${SITE} in full, by slug, product ID or link: price, unit price, the Nectar Price with the non-Nectar price and its dates as shown by Sainsbury's, was price, promotions, ingredients, allergy advice, dietary information, nutrition, origin, storage, packaging and the manufacturer's business address. ${NATIONAL} ${BILL} Costs 1 credit.`,
+				description: "One Sainsbury's product by slug, product ID or link",
 				routing: request('/api/v1/sainsburys/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get sainsburys reviews',
-				description: `A product's reviews on ${SITE}, 10 a page, newest first: title, text, rating, quality and value ratings, date, recommends and incentivised flags, with the rating summary. Reviewer names are not returned. ${BILL} Costs 1 credit.`,
+				description: "A product's reviews on Sainsbury's online groceries, 10 a page, newest first",
 				routing: request('/api/v1/sainsburys/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a sainsburys store',
-				description: `One Sainsbury's store in full by store code or link: address, the store's business phone line, coordinates, open now, opening and holiday hours, facilities and the shops inside it (an Argos, a cafe, a pharmacy) with their own hours. ${BILL} Costs 1 credit.`,
+				description: "One Sainsbury's store in full by store code or link",
 				routing: request('/api/v1/sainsburys/store'),
 			},
 			{
 				name: 'Get Trending Searches',
 				value: 'trending',
 				action: 'Get sainsburys trending searches',
-				description: `The searches ${SITE} lists as trending now; each term is a query for Search Products. ${BILL} Costs 1 credit.`,
+				description: "The searches Sainsbury's online groceries lists as trending now",
 				routing: request('/api/v1/sainsburys/trending', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search sainsburys products',
-				description: `Search ${SITE} (30, 60 or 90 a page) with sort, a brand and an offers-only filter: total, has_more, items (${ITEM}) and the site's filter counts. ${NECTAR} ${NATIONAL} Search suggestions are not available. ${BILL} Costs 1 credit.`,
+				description: "Search Sainsbury's online groceries with sort, a brand and an offers-only filter",
 				routing: request('/api/v1/sainsburys/search'),
 			},
 		],

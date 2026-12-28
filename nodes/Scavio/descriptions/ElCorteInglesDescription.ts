@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const elcorteinglesOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,35 +22,35 @@ export const elcorteinglesOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find el corte ingles stores',
-				description: `El Corte Ingles: The pickup centres by province: address, phone. ${BILL} Costs 1 credit.`,
+				description: 'The pickup centres by province',
 				routing: request('/api/v1/elcorteingles/stores', true),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get el corte ingles brand products',
-				description: `El Corte Ingles: A brand's products, optionally within a category. ${BILL} Costs 1 credit.`,
+				description: "A brand's products, optionally within a category",
 				routing: request('/api/v1/elcorteingles/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get el corte ingles categories',
-				description: `El Corte Ingles: The menu tree, to a chosen depth. ${BILL} Costs 1 credit.`,
+				description: 'The menu tree, to a chosen depth',
 				routing: request('/api/v1/elcorteingles/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get el corte ingles category products',
-				description: `El Corte Ingles: A category's products with facet filters, sort and paging. ${BILL} Costs 1 credit.`,
+				description: "A category's products with facet filters, sort and paging",
 				routing: request('/api/v1/elcorteingles/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get el corte ingles deals',
-				description: `El Corte Ingles: A category's discounts page: products shown with a struck-through PVPR. ${BILL} Costs 1 credit.`,
+				description: "A category's discounts page",
 				routing: request('/api/v1/elcorteingles/deals'),
 			},
 			{
@@ -60,35 +58,35 @@ export const elcorteinglesOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a el corte ingles product',
 				description:
-					'El Corte Ingles: One product by ID, link or EAN: price, PVPR as shown, variants and their availability. , Costs 1 credit.',
+					'One product by ID, link or EAN',
 				routing: request('/api/v1/elcorteingles/product', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get el corte ingles reviews',
-				description: `El Corte Ingles: A product's customer reviews on elcorteingles.es (no reviewer names). ${BILL} Costs 1 credit.`,
+				description: "A product's customer reviews on elcorteingles.es",
 				routing: request('/api/v1/elcorteingles/reviews', true),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get el corte ingles search suggestions',
-				description: `El Corte Ingles: The search box suggestions: keywords, brands, categories, products. ${BILL} Costs 1 credit.`,
+				description: 'The search box suggestions',
 				routing: request('/api/v1/elcorteingles/suggestions'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'store-stock',
 				action: 'Get el corte ingles store stock',
-				description: `El Corte Ingles: In stock and pickup flags per store for a province or store list (no unit counts). ${BILL} Costs 1 credit.`,
+				description: 'In stock and pickup flags per store for a province or store list',
 				routing: request('/api/v1/elcorteingles/store-stock', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search el corte ingles products',
-				description: `El Corte Ingles: Search products with sort and paging (no filters: use category or brand). ${BILL} Costs 1 credit.`,
+				description: 'Search products with sort and paging',
 				routing: request('/api/v1/elcorteingles/search'),
 			},
 		],

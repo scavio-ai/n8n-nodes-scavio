@@ -17,29 +17,17 @@ export interface CtcBannerConfig {
 	id: 'sportchek' | 'marks';
 	/** Display name: SportChek or Mark's. */
 	name: string;
-	/** First-mention sentence, e.g. "SportChek (sportchek.ca, ...)". */
-	first: string;
 	/** Mark's only: the Language option (en, fr = L'Equipeur). */
 	french: boolean;
 	/** reviews (SportChek) or questions (Mark's). */
 	feedback: 'reviews' | 'questions';
-	notAvailable: string;
 	exampleQuery: string;
 	exampleCode: string;
 	exampleList: string;
 	exampleStore: string;
 	exampleSuggest: string;
 	exampleBrand: string;
-	capturedSearch: string;
-	capturedProduct: string;
 }
-
-const SLOW = 'Answers take about 10-90 seconds: allow up to 2 minutes.';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const FOOTNOTE = 'Was price reflects the last national regular price this product was sold for.';
-const PAIR =
-	'For the same model at Amazon.ca and Walmart.ca use the Amazon and Walmart resources (Canadian marketplace); match on brand, model, colour and size.';
 
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
@@ -60,15 +48,6 @@ export function ctcBannerDescription(b: CtcBannerConfig): {
 } {
 	const show = (operation: string[]) => ({ show: { resource: [b.id], operation } });
 	const p = b.id;
-	const PRICES = `Prices are ${b.name}'s online prices in CAD for a visitor without an account. was_price is the site's was price as given, only where the site shows one; footnote is the site's own sentence on it: "${FOOTNOTE}" (English pages). A percent off is not returned: compute it from price and was_price and label it computed. sale_ends is the site's sale end date as given; price_message is the site's promotion text. In our checks prices were the same at every store sampled.`;
-	const STORE = `units_at_store are the units at the store the site assigns to the request's region (assigned_store); a caller cannot choose a store.`;
-	const LANG = b.french
-		? " Language fr reads L'Equipeur (lequipeur.com, Mark's in French): the same product codes and CAD prices, French titles."
-		: ` ${b.name} is English only.`;
-	const ITEMS =
-		'products with code (what Get Product takes), name, brand, URL, image, price, price_max, was_price, currency, on_sale, sale_ends, price_message (label, details), badges (SALE, CLEARANCE, TOPRATED, BESTSELLER, NEWARRIVAL), rating, review_count, colours (name, price, was_price, on_sale, sale_ends, units_online_max) and sponsored, plus total, total_pages, page, page_size, has_more, count, sort, filters_applied, facets (with Include Facets) and footnote';
-	const FILTERS =
-		"sorted (relevance, price high or low, rating) and filtered (brand, sale or clearance, and any of the site's filters from facets)";
 
 	const language = (name: string): INodeProperties[] =>
 		b.french
@@ -114,7 +93,7 @@ export function ctcBannerDescription(b: CtcBannerConfig): {
 				{ name: 'Sale and Clearance', value: 'both' },
 			],
 			description:
-				"The site's Deals filter. Not on a deals page (a 400, not charged): use it with search or a category page.",
+				"The site's Deals filter. Not on a deals page (a 400): use it with search or a category page.",
 			routing: { request: { body: { deals: '={{ $value || undefined }}' } } },
 		},
 		{
@@ -140,7 +119,7 @@ export function ctcBannerDescription(b: CtcBannerConfig): {
 			type: 'boolean',
 			default: false,
 			description:
-				"Whether to also return the site's filters with counts for these results (still 1 credit)",
+				"Whether to also return the site's filters with counts for these results",
 			routing: { request: { body: { include_facets: '={{ $value || undefined }}' } } },
 		},
 		{
@@ -189,14 +168,14 @@ export function ctcBannerDescription(b: CtcBannerConfig): {
 					name: 'Get Reviews',
 					value: 'reviews',
 					action: `Get ${p} reviews`,
-					description: `Customer reviews of one ${b.name} product by code or link, sorted (newest, relevance, helpful, rating high or low) and filtered by stars: summary (average, count, distribution, recommended), page, total, has_more and reviews with ID, rating, title, text, date, recommended, verified_purchaser, syndicated_from (the brand site a review was first posted on, as given), incentivized, helpful votes, locale and secondary ratings. Page 1 is the first 8 reviews, pages 2-4 the next 30 each (up to 98 per sort and star filter). No reviewer names. An unknown product is a charged not-found. ${SLOW} ${ONE}.`,
+					description: `Customer reviews of one ${b.name} product`,
 					routing: request(`/api/v1/${p}/reviews`),
 				}
 			: {
 					name: 'Get Questions',
 					value: 'questions',
 					action: `Get ${p} questions`,
-					description: `Customer questions and answers on one ${b.name} product by code or link (English): total, count and the newest 10 questions with ID, question, details, date, answer_count, locale and answers (text, date, brand_answer: an answer the site flags as the brand's, best_answer, helpful votes). No asker or answerer names. An unknown product is a charged not-found. ${SLOW} ${ONE}.`,
+					description: `Customer questions and answers on one ${b.name} product`,
 					routing: request(`/api/v1/${p}/questions`),
 				};
 
@@ -206,28 +185,28 @@ export function ctcBannerDescription(b: CtcBannerConfig): {
 			name: 'Get Brands',
 			value: 'brands',
 			action: `Get ${p} brands`,
-			description: `${b.name}'s brand pages as the site lists them: total_brands, count and brands (name, slug, URL). name is spelled from the brand page link; to filter by a brand use its Brand Name value from facets.${LANG} ${ONE}.`,
+			description: `${b.name}'s brand pages`,
 			routing: request(`/api/v1/${p}/brands`, true),
 		},
 		{
 			name: 'Get Categories',
 			value: 'categories',
 			action: `Get ${p} categories`,
-			description: `${b.name}'s category tree: total_categories, count and categories (ID, name, path, URL, level, children). path is what Get List Page takes.${LANG} ${ONE}.`,
+			description: `${b.name}'s category tree`,
 			routing: request(`/api/v1/${p}/categories`, true),
 		},
 		{
 			name: 'Get List Page',
 			value: 'list',
 			action: `Get ${p} list page`,
-			description: `The products of a ${b.name} category or deals page (sale, clearance, Black Friday) by path or link, ${FILTERS}: path, URL and ${ITEMS}. Category paths come from Get Categories.${LANG} ${PRICES} An unknown page is a charged not-found. ${SLOW} ${ONE}.`,
+			description: `Products of one ${b.name} category or deals page`,
 			routing: request(`/api/v1/${p}/list`),
 		},
 		{
 			name: 'Get Product',
 			value: 'product',
 			action: `Get a ${p} product`,
-			description: `One ${b.name} product by code or link: price, price_max, was_price, on_sale, sale_ends, price_message, badges, rating, review_count, description, features, specifications, images, breadcrumbs, options and variants (SKU, colour, size, width, own price, was_price, sale_ends, units_at_store, units_online, ship_to_home, store_pickup), assigned_store (ID, name, city, province) and footnote. ${STORE} ${PRICES} ${b.capturedProduct} The site shows no UPC or barcode. An unknown product is a charged not-found.${LANG} ${SLOW} ${ONE}.`,
+			description: `One ${b.name} product by code or link`,
 			routing: request(`/api/v1/${p}/product`),
 		},
 		feedbackOperation,
@@ -235,21 +214,21 @@ export function ctcBannerDescription(b: CtcBannerConfig): {
 			name: 'Get Search Suggestions',
 			value: 'suggestions',
 			action: `Get ${p} search suggestions`,
-			description: `${b.name}'s search-box suggestions for typed text: terms, top_hit, categories and brands. ${SLOW} ${ONE}.`,
+			description: `${b.name}'s search suggestions for a partial query`,
 			routing: request(`/api/v1/${p}/suggestions`),
 		},
 		{
 			name: 'Get Store',
 			value: 'store',
 			action: `Get a ${p} store`,
-			description: `One ${b.name} store by store number: name, address, phone, coordinates, timezone, weekly hours, special hours, curbside pickup and up to 49 nearby stores (ID, name, city, province, distance_km). Store numbers come from Get Product's assigned_store or a store's nearby stores; finding stores near a postal code is not supported. An unknown store number is a charged not-found. ${SLOW} ${ONE}.`,
+			description: `One ${b.name} store by store number`,
 			routing: request(`/api/v1/${p}/store`),
 		},
 		{
 			name: 'Search Products',
 			value: 'search',
 			action: `Search ${p} products`,
-			description: `Search ${b.first} by keywords or a product code, ${FILTERS}, 24 a page: query, corrected_query, redirected_to and ${ITEMS}.${LANG} ${PRICES} ${b.capturedSearch} ${PAIR} ${b.notAvailable} ${SLOW} ${ONE}`,
+			description: `Search ${b.name} by keywords or a product code`,
 			routing: request(`/api/v1/${p}/search`),
 		},
 	];

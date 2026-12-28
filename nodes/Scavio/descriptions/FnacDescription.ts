@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const fnacOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,14 +22,14 @@ export const fnacOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find fnac stores',
-				description: `Fnac: The Fnac stores nearest a point or postcode: address, phone, hours. ${BILL} Costs 1 credit.`,
+				description: 'The Fnac stores nearest a point or postcode',
 				routing: request('/api/v1/fnac/stores', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get fnac categories',
-				description: `Fnac: The site plan: sections, groups and deal pages. ${BILL} Costs 1 credit.`,
+				description: "Fnac's category tree",
 				routing: request('/api/v1/fnac/categories', true),
 			},
 			{
@@ -39,49 +37,49 @@ export const fnacOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get fnac category products',
 				description:
-					"Fnac: A category's products (family, listing or hub) by ID or link. , Costs 1 credit.",
+					"A category's products by ID or link",
 				routing: request('/api/v1/fnac/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get fnac deals',
-				description: `Fnac: A deal page: products with the crossed-out price as shown by Fnac. ${BILL} Costs 1 credit.`,
+				description: 'One Fnac deal page',
 				routing: request('/api/v1/fnac/deals'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get fnac offers',
-				description: `Fnac: A product's marketplace offers, 10 a page, by condition (used-offer seller names withheld). ${BILL} Costs 1 credit.`,
+				description: "A product's marketplace offers, 10 a page",
 				routing: request('/api/v1/fnac/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a fnac product',
-				description: `Fnac: One product by prid or link: price, availability, specs, rating. ${BILL} Costs 1 credit.`,
+				description: 'One product by prid or link',
 				routing: request('/api/v1/fnac/product', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get fnac reviews',
-				description: `Fnac: A product's customer reviews, 10 a page, with sort (no reviewer names). ${BILL} Costs 2 credits.`,
+				description: "A product's customer reviews, 10 a page, with sort",
 				routing: request('/api/v1/fnac/reviews', true),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'store-stock',
 				action: 'Get fnac store stock',
-				description: `Fnac: In-store availability of a product at the stores nearest a point or postcode. ${BILL} Costs 1 credit.`,
+				description: 'In-store availability of a product at the stores nearest a point or postcode',
 				routing: request('/api/v1/fnac/store-stock', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search fnac products',
-				description: `Fnac: Search products with the storefront's sorts, facet filters and paging. ${BILL} Costs 1 credit.`,
+				description: "Search products with the storefront's sorts, facet filters and paging",
 				routing: request('/api/v1/fnac/search'),
 			},
 		],

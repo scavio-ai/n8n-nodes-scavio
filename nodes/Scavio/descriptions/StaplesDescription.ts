@@ -14,15 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const NAME = 'Staples (staples.com, the US office supply retailer; Staples Canada at staples.ca)';
-const PRICES =
-	"Price and was_price as Staples shows them (was_price is Staples' Regular price, given only when above the price); discount_percent is computed by Scavio from the two. Prices are national (USD): ZIP and store change availability, not price.";
-const ITEM =
-	"items with item_id (for Get Product, Get Store Stock, Get Reviews and Get Questions), name, URL, image, brand, model, price, was_price, discount_percent, Staples' own price per unit (price_per_unit_text, e.g. $5.00/Ream or $0.10 Cost Per Page), pack_size, rating, review_count, category, delivery and pickup flags, badges and highlights";
-const LIST =
-	'plus market, total, page, page_size (40), total_pages and facets (each values[].filter is what Filters takes).';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged)';
 const ITEM_HINT = 'A Staples item number (item_id from a list, the number after product_ in a staples.com link, e.g. 122374)';
 const ARRAY = '={{ $value ? (typeof $value === "string" ? JSON.parse($value) : $value) : undefined }}';
 const SPLIT = '={{ $value ? String($value).split(",").map(s => s.trim()).filter(Boolean) : undefined }}';
@@ -137,84 +128,84 @@ export const staplesOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find staples stores near a zip code',
-				description: `The ${NAME} stores near a US ZIP or city: store_number, name, address, phone, fax, coordinates, distance_miles, utc_offset, hours (this week's, holiday closures included) and services (Print and Marketing Services, Shredding, Recycling, UPS, Amazon Lockers, ... as Staples lists them). ${ONE}.`,
+				description: 'The Staples stores near a US ZIP or city',
 				routing: request('/api/v1/staples/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get staples categories',
-				description: `${NAME}'s top-level departments, or one department's sub-departments and classes (United States): ID, type (SC, CG, DP, CL), name and URL, plus the parents. A class ID (CL) is the input of Get Category Products and Get Deals. An unknown department is a charged not-found. ${ONE}.`,
+				description: "Staples' top-level departments, or one department's sub-departments and classes",
 				routing: request('/api/v1/staples/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get staples category products',
-				description: `One ${NAME} class listing by CL ID or staples.com category link (United States), sorted, filtered and paged: ${ITEM}, ${LIST} ${PRICES} An unknown class is a charged not-found. ${ONE}.`,
+				description: 'One Staples class listing by CL ID or staples.com category link',
 				routing: request('/api/v1/staples/category'),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get staples coupons',
-				description: `The coupons on ${NAME}'s public coupons page (United States): code, headline, details, ends (ISO date) and ends_text (as given), channel (Online or omni), category, URL and image. Coupon text and end dates are Staples' own. ${ONE}.`,
+				description: "The coupons on Staples' public coupons page",
 				routing: request('/api/v1/staples/coupons', true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get staples deals',
-				description: `${NAME}'s On Promotion or Clearance products for keywords or a class (United States), sorted, filtered and paged. Each response has ${ITEM}, ${LIST} ${PRICES} ${ONE}.`,
+				description: "Staples' On Promotion or Clearance products for keywords or a class",
 				routing: request('/api/v1/staples/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a staples product',
-				description: `One ${NAME} product in full by item number or link: price, was_price, discount_percent, Staples' own price per unit (Ream, Cost Per Page, ... as given), pack_size, page_yield, sheets_per_ream, promotions and offer_expires (Staples' own promotion texts and expiry), coupon_codes, specifications, rating_breakdown, review_summary (Staples' own AI-generated summary), ream / carton variants, model (manufacturer part number; staples.com publishes no UPC), and with a ZIP or store, delivery dates and that store's pickup units. ${PRICES} Canada: CAD price, barcode and variants by item number, handle or staples.ca link. An unknown item is a charged not-found. ${ONE}.`,
+				description: 'One Staples product in full by item number or link',
 				routing: request('/api/v1/staples/product'),
 			},
 			{
 				name: 'Get Questions',
 				value: 'questions',
 				action: 'Get staples product questions',
-				description: `Customer questions on one ${NAME} item (United States), 10 a page, newest or most answered first, each with its answers (text, date, helpful_votes, staff, badge). No asker or answerer names. ${ONE}.`,
+				description: 'Customer questions on one Staples item',
 				routing: request('/api/v1/staples/questions'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get staples product reviews',
-				description: `Reviews of one ${NAME} item (United States), up to 100 a page, sorted and filtered by stars or photos: rating, title, text, date, verified_purchase, incentivized, helpful votes, photos, the variant reviewed and responses, plus rating, review_count, rating_breakdown and review_summary (Staples' own AI-generated summary). No reviewer names. An unknown item is a charged not-found. ${ONE}.`,
+				description: 'Reviews of one Staples item, up to 100 a page, sorted and filtered by stars or photos',
 				routing: request('/api/v1/staples/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a staples store',
-				description: `One ${NAME} store by store number: name, address, phone, fax, coordinates, utc_offset, hours and services. An unknown store number is a charged not-found. ${ONE}.`,
+				description: 'One Staples store by store number',
 				routing: request('/api/v1/staples/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get staples store stock near a zip code',
-				description: `Units of one item at the ${NAME} stores near a US ZIP that have it for pickup today, as Staples reports them: per store store_number, address, phone, distance_miles, units, threshold (the value Staples returns beside the units, as given), in_stock, pickup_text (e.g. Ready in 30 mins) and hours, plus count and total_units. Staples lists only stores that have the item; an empty list means no nearby store has it or it is not offered for store pickup. Price does not change by store. ${ONE}.`,
+				description: 'Units of one item at the Staples stores near a US ZIP that have it for pickup today',
 				routing: request('/api/v1/staples/store-stock'),
 			},
 			{
 				name: 'Get Trending Searches',
 				value: 'trending',
 				action: 'Get staples trending searches',
-				description: `The trending searches ${NAME} shows in its search box (United States). ${ONE}.`,
+				description: 'The trending searches Staples shows in its search box',
 				routing: request('/api/v1/staples/trending', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search staples products',
-				description: `Search ${NAME} by keywords, a model number or a Staples item number (an item number answers with that product), sorted, filtered (brand, any facet, price, On Promotion, Clearance) and paged (40 a page, to page 250): ${ITEM}, ${LIST} ${PRICES} Canada: Staples Canada's top matches (about 5, no paging, sort or filters) in English or French. Not available: the weekly ad, search suggestions, print and tech service prices, Rewards member prices, Staples Business Advantage contract prices, price history, checkout. ${ONE}.`,
+				description: 'Search Staples by keywords, a model number or a Staples item number',
 				routing: request('/api/v1/staples/search'),
 			},
 		],

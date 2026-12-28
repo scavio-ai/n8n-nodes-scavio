@@ -12,16 +12,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const FIRST =
-	"StreetEasy (streeteasy.com, Zillow Group's New York City real estate site, covering NYC's five boroughs and North New Jersey)";
-const NAME = 'StreetEasy';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const PEOPLE =
-	'No agent or private landlord names, emails, phones or photos are returned; the brokerage is.';
-const CARD =
-	"listings with ID (what Get Listing takes, with the listing type), URL, placement (organic, featured or sponsored: StreetEasy's paid placements come first), address, unit, area, ZIP, coordinates, price (USD; rent per month), sold price, net effective rent, months free, lease term, price change, beds, baths, size, building type, sale type, status, available and off-market dates, new development, furnished, by owner, the brokerage, the next open house and photos";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -277,35 +267,35 @@ export const streeteasyOperations: INodeProperties[] = [
 				name: 'Get Building',
 				value: 'building',
 				action: 'Get a streeteasy building',
-				description: `One NYC or North NJ building on ${NAME} by slug or link: name, address, area, neighborhood, type, status, year built, floors, units, coordinates, description, amenities, policies (pets, sublets, pied-a-terre), details (developer, architect, manager, the deed owner when a business, sales and leasing office, website), NYC building class and districts, inventory (per bedroom count the available and past listing counts with min and max price), the listed sales and rentals with price, status and brokerage, schools, transit, nearby places, similar buildings and photos. Captured 2026-11-26: Everton at 99 Provost Street, Jersey City, a rental building built in 2026 with 60 floors and 802 units. An unknown building is a charged not-found. ${ONE}.`,
+				description: 'One NYC or North NJ building on StreetEasy by slug or link',
 				routing: request('/api/v1/streeteasy/building'),
 			},
 			{
 				name: 'Get Buildings',
 				value: 'buildings',
 				action: 'Get streeteasy buildings',
-				description: `The building directory of ${NAME} for an area, about 11 buildings a page: ID, name, slug (what Get Building takes), URL, address, active sales, active rentals, units, floors, year built, status, type, neighborhood, coordinates and photo, plus total and pages. Captured 2026-11-26: Williamsburg listed 5775 buildings, among them One Domino Square - Condos (160 units, 45 floors, built 2024). ${ONE}.`,
+				description: 'The building directory of StreetEasy for an area, about 11 buildings a page',
 				routing: request('/api/v1/streeteasy/buildings'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a streeteasy listing',
-				description: `One ${NAME} listing in full (for sale, sold or for rent) by link, or by ID with the listing type: status, address, the building, sale type, description, days on market, listed, available, off-market and sold dates, status changes, rooms, beds, baths, size, amenities, features, views, pricing (price, sold and rented price, price changes, monthly maintenance, taxes and common charges, estimated monthly payment, net effective rent, months free, lease term, security deposit, move-in and monthly fees), the unit's past listings with their events, open houses, photos and floor plans, StreetEasy's recent-listing prices for that bedroom count in the area, MLS number and the brokerage. Captured 2026-11-26: a one-bedroom rental at 99 Provost Street, Jersey City, at 4730 USD a month, net effective rent 4336 USD with 2 months free on a 24-month lease. ${PEOPLE} An unknown listing is a charged not-found. ${ONE}.`,
+				description: 'One StreetEasy listing in full by link, or by ID with the listing type',
 				routing: request('/api/v1/streeteasy/listing'),
 			},
 			{
 				name: 'Get Market Data',
 				value: 'market',
 				action: 'Get streeteasy market data',
-				description: `The monthly market data ${NAME} publishes for New York City from 2010-01 (its neighborhoods, the five boroughs and NYC), as StreetEasy publishes it; New Jersey areas have no published series. Sales: price index, inventory, sale-to-list ratio, recorded sales, median sale price, median asking price, median days on market, share of price cuts, by home type. Rentals: rental index, inventory, median asking rent, share of rent cuts, by bedrooms. Returns months and, per area, the latest month and value and the monthly values. Captured 2026-11-26: the median sale price in Williamsburg was 1450000 USD in 2026-10. An area StreetEasy publishes no series for is a charged not-found. ${ONE}.`,
+				description: 'The monthly market data StreetEasy publishes for New York City from 2010-01',
 				routing: request('/api/v1/streeteasy/market'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search streeteasy listings',
-				description: `Search homes for sale, rentals or past sales in an NYC or North NJ area on ${FIRST}: price, bedrooms, bathrooms, size, home type, sale type, year built, amenities, pets, ZIP, by owner (rent) and in contract (sale), 7 sorts, up to 100 pages. Returns the area (with its ID), StreetEasy's criteria as it read them, total, pages, has_more and ${CARD}. Captured 2026-11-26: rentals in Jersey City gave 2927 listings. ${PEOPLE} ${ONE}.`,
+				description: 'Search homes for sale, rentals or past sales in an NYC or North NJ area on StreetEasy',
 				routing: request('/api/v1/streeteasy/search'),
 			},
 		],

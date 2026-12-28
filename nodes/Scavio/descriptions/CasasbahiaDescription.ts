@@ -11,15 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE =
-	'Casas Bahia (casasbahia.com.br, the Brazilian retailer of Grupo Casas Bahia, with its Extra and Ponto stores), Brazil only, Portuguese text, prices in BRL';
-const TWO =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 2 credits (credits_used says what was charged).';
-const NO_PRICES =
-	"List items carry no prices: run Get Product with an item's SKU for its price, Pix price, installments and sellers.";
-const GRID =
-	'20 items a page: total, total_is_capped (the storefront counts up to 10,000), total_pages, page, page_size, sort, count, items (position, product_id, SKU for Get Product, title, brand, brand_id, rating, review_count, image, URL, path, status, seller_type, category), sponsored_count and sponsored (the sponsored placements, kept apart from items), facets (ID, name, type, values with label, count and filter; send filter back in Filters) and notes.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -124,28 +115,28 @@ export const casasbahiaOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get casas bahia categories',
-				description: `The ${SITE} category menu of one storefront, as its header lists it: group_count, count, groups (name, categories with name, path for Get Category Products, URL, category_id, collection_id, seller_id), featured and menu (the top bar links, a deal collection included). Captured 2026-11-27: Casas Bahia listed 8 groups and 39 categories. ${TWO}`,
+				description: 'The Casas Bahia category menu of one storefront',
 				routing: request('/api/v1/casasbahia/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get casas bahia category products',
-				description: `One ${SITE} category, a deal collection (a /c?Filtro=D link, such as the coupon and campaign lists) or a seller's list (a /c?filtro=L link), by path or link, with the storefront's 5 sorts and any facet filter: category (path, category_ids, collection_id, collection_name, seller_id) and ${GRID} Collections carry no start or end dates. ${NO_PRICES} An unknown category is a charged not-found. Captured 2026-11-27: Eletroportáteis counted 10,000+ products. ${TWO}`,
+				description: 'One category, deal collection or seller list by path or link',
 				routing: request('/api/v1/casasbahia/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a casas bahia product',
-				description: `One product on Casas Bahia, Extra or Ponto by SKU or link, with every seller: SKU, product_id, name, brand, URL, EAN, categories, price (card in one payment), list_price, pix_price and pix_discount_percent (Pix is Brazil's instant payment), discount_percent, payment, installment_plans with every plan, best_installments, store_card, offer_count, offer_price_range, sellers (seller_id, business name, buy_box, price, list_price, is_store, pickup_available), availability flags (no unit counts), highlights, specs, dimensions, images, variants (each its own SKU), reviews (rating, count, recommend_percent, stars, the storefront's own summary as given, the 3 reviews on the page, no reviewer names) and questions (total and the 3 on the page with their answers, no names). An out-of-stock product answers no price or sellers. An unknown SKU can take about 80 s and answers an uncharged error. Captured 2026-11-27: the Smart TV 55" TCL 55P755 rated 4.9 from 759 reviews with 135 questions. ${TWO}`,
+				description: 'One product on Casas Bahia, Extra or Ponto by SKU or link, with every seller',
 				routing: request('/api/v1/casasbahia/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search casas bahia products',
-				description: `Keyword search of ${SITE}, on Casas Bahia, Extra or Ponto, with the storefront's 5 sorts and any facet filter (brand, price band, discount band, rating, seller, features), own store only and a price range: site, store, query, filters, page_type and ${GRID} ${NO_PRICES} Sponsored placements never mix with items. Captured 2026-11-27: geladeira frost free gave 1170 results plus 8 sponsored placements. ${TWO}`,
+				description: 'Search Casas Bahia, Extra or Ponto by keyword',
 				routing: request('/api/v1/casasbahia/search'),
 			},
 		],

@@ -11,14 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000 },
 });
 
-const SITE =
-	'Alibaba.com (the global B2B marketplace where buyers source from manufacturers and wholesale suppliers; prices are the suppliers\' wholesale quotes, set in USD and shown in the display currency)';
-const SUPPLIER_BRIEF =
-	'supplier (company name and ID, country, years, verified, verified by, certifications, store rating, review count, shop host, URL)';
-const NOT_COVERED = 'Review text, top-ranking and deals pages, and image search are not covered.';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRIVACY = "The buyer's name is never returned; phone numbers and email addresses typed into a request are removed.";
-
 const LANGUAGES: INodeProperties['options'] = [
 	{ name: 'Arabic', value: 'ar' },
 	{ name: 'Dutch', value: 'nl' },
@@ -103,77 +95,77 @@ export const alibabaOperations: INodeProperties[] = [
 				name: 'Get Buying Request',
 				value: 'buyingRequest',
 				action: 'Get an alibaba com buying request',
-				description: `One buying request (RFQ) in full on ${SITE} by buying request ID or link: RFQ number, title, category path, quantity, ship-to country, posted date, quotes left and received, the specifications as the buyer filled them, the full details and the attachment count. ${PRIVACY} A request that does not exist or is closed is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One buying request in full on Alibaba.com by buying request ID or link',
 				routing: request('/api/v1/alibaba/buying-request'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get alibaba com category products',
-				description: `One category's products on ${SITE}, 40 a page, with its subcategories and breadcrumb: unit price, MOQ, units sold and the supplier. Category pages are shown in USD only. ${BILL} Costs 1 credit.`,
+				description: "One category's products on Alibaba.com, 40 a page",
 				routing: request('/api/v1/alibaba/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an alibaba com product',
-				description: `One product of ${SITE} by product ID or link: quantity price tiers (with the supplier's USD price), MOQ, order multiple, lead time per quantity band, sample price, variants with stock and ships-from, specs, certifications, rating and the supplier's business metrics. ${BILL} Costs 1 credit.`,
+				description: 'One product of Alibaba.com by product ID or link',
 				routing: request('/api/v1/alibaba/product'),
 			},
 			{
 				name: 'Get Related Products',
 				value: 'related',
 				action: 'Get alibaba com related products',
-				description: `The products ${SITE} recommends on a product's page (about 100), by product ID or link: title, image, price, MOQ and badge. The site shows these cards without a product ID or link, so none is returned: search a title to open one. ${BILL} Costs 1 credit.`,
+				description: "Products Alibaba.com recommends on a product's page",
 				routing: request('/api/v1/alibaba/related'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get alibaba com search suggestions',
-				description: `Up to 10 search phrases ${SITE} suggests for the start of a query. ${BILL} Costs 1 credit.`,
+				description: 'Up to 10 search phrases Alibaba.com suggests for the start of a query',
 				routing: request('/api/v1/alibaba/suggestions'),
 			},
 			{
 				name: 'Get Shipping Estimate',
 				value: 'shipping',
 				action: 'Get an alibaba com shipping estimate',
-				description: `A product's shipping line as ${SITE} shows it to a buyer in the United States, by product ID or link: method, fee, free shipping, delivery (guaranteed date or transit time), delivery type, and freight_rate_only when the site shows its general sea-freight rate instead of a price for this product. United States only. ${BILL} Costs 1 credit.`,
+				description: "A product's shipping estimate to a buyer in the United States",
 				routing: request('/api/v1/alibaba/shipping'),
 			},
 			{
 				name: 'Get Supplier',
 				value: 'supplier',
 				action: 'Get an alibaba com supplier',
-				description: `One supplier's company profile on ${SITE} by shop name or link: business type, years, verification, 12-month performance against the industry average, main markets, trade and production capabilities, certifications. Business data; no contact person is returned. ${NOT_COVERED} ${BILL} Costs 1 credit.`,
+				description: "One supplier's company profile on Alibaba.com by shop name or link",
 				routing: request('/api/v1/alibaba/supplier'),
 			},
 			{
 				name: 'Get Supplier Products',
 				value: 'supplierProducts',
 				action: 'Get alibaba com supplier products',
-				description: `One supplier's product list on ${SITE}, most recently updated first, 16 a page, with the shop's own product groups. ${BILL} Costs 1 credit.`,
+				description: "One supplier's product list on Alibaba.com, most recently updated first, 16 a page",
 				routing: request('/api/v1/alibaba/supplier-products'),
 			},
 			{
 				name: 'Search Buying Requests',
 				value: 'buyingRequests',
 				action: 'Search alibaba com buying requests',
-				description: `Search the open buying requests (RFQs) buyers post on ${SITE}, 20 a page: buying_request_id, RFQ number, title, description snippet, image, quantity, delivery country, posted, quotes left, attachments flag, buyer badges and URL. Leave the query out for every open request. ${PRIVACY} ${BILL} Costs 1 credit.`,
+				description: 'Search the open buying requests buyers post on Alibaba.com, 20 a page',
 				routing: request('/api/v1/alibaba/buying-requests'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search alibaba com products',
-				description: `Search products on ${SITE}, 48 a page: total, total_pages, has_more, count, items (product_id, title, URL, image, unit price or range, promo price, MOQ, sponsored, units sold, delivery estimate, certifications, ${SUPPLIER_BRIEF}) and facets (categories, supplier countries, delivery dates). ${NOT_COVERED} ${BILL} Costs 1 credit.`,
+				description: 'Search products on Alibaba.com, 48 a page',
 				routing: request('/api/v1/alibaba/search'),
 			},
 			{
 				name: 'Search Suppliers',
 				value: 'suppliers',
 				action: 'Search alibaba com suppliers',
-				description: `Search manufacturers and trading companies on ${SITE}, 20 a page: company name, shop host, years, verification, rating, response time, online revenue, main products, floor area, staff and sample products. ${BILL} Costs 1 credit.`,
+				description: 'Search manufacturers and trading companies on Alibaba.com, 20 a page',
 				routing: request('/api/v1/alibaba/suppliers'),
 			},
 		],

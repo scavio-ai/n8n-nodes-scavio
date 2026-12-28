@@ -12,16 +12,6 @@ const request = (url: string, body?: Record<string, string>) => ({
 	request: { method: 'POST' as const, url, timeout: 270000, ...(body ? { body } : {}) },
 });
 
-const SITE = 'Leroy Merlin (the home improvement retailer of the ADEO group)';
-const BILL =
-	'Billed on what the request spent in its market (credits_used says what was charged): Brazil 1; Italy 1 (product and category pages 2); Romania 1; Spain, Portugal and Poland 2; France 5. Refused inputs and failed calls are not charged; a not-found is charged.';
-const BR_ONE =
-	'Brazil only. Refused inputs and failed calls are not charged. Costs 1 credit (credits_used says what was charged).';
-const EU_LIST =
-	"page, page_size (48), total, total_pages, products (ID for Get Product, name, brand, URL, image, price, price_excluding_vat, original_price, discount_percent, currency, unit_price and price_validity as given, promotion, rating, review_count, seller, offer_count, sponsored, delivery), other_products (Leroy Merlin's page carries full details for the first products of each page only: 18 of 48 in most markets, all 48 in Romania; the others come as IDs for Get Product), sorts, applied_filters and filters_available (send back in Filters)";
-const BR_LIST =
-	"region, sort, page, page_size (36), total, total_pages and products (ID, name, brand, URL, image, unit, price, original_price, discount_type, payment_discount, promotion_start, promotion_end, offer, black_friday, free_shipping, express_shipping, in_stock, sellers, EANs); every price is the region's";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -127,91 +117,91 @@ export const leroymerlinOperations: INodeProperties[] = [
 				name: 'Get Address for CEP',
 				value: 'cep',
 				action: 'Get a leroymerlin address for a CEP',
-				description: `The address Leroy Merlin Brasil holds for a CEP (postal code): street, district, city, state and IBGE code. Captured 2026-11-27: 01310-100 is Avenida Paulista, São Paulo. ${BR_ONE}`,
+				description: 'The address Leroy Merlin holds for a CEP (Brazil only)',
 				routing: request('/api/v1/leroymerlin/cep'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get leroymerlin categories',
-				description: `Leroy Merlin Brasil's department tree, or one category's subtree: root, depth, count and categories (name, URL, category for Get Category Products, child_count, children). Captured 2026-11-27: 26 departments. ${BR_ONE}`,
+				description: "Leroy Merlin's department tree, or one category's subtree (Brazil only)",
 				routing: request('/api/v1/leroymerlin/categories', {}),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get leroymerlin category products',
-				description: `One ${SITE} category's products by slug, path or link, sorted and paged, in any of the seven markets: category, URL and, in Brazil, ${BR_LIST}; in Europe, ${EU_LIST} and subcategories (a landing page without a product list answers its subcategories). A wrong path is a charged not-found. Captured 2026-11-27: an Italian impact drivers category held 358 products, full details for 10 of the first 48. ${BILL}`,
+				description: "One Leroy Merlin category's products by slug, path or link",
 				routing: request('/api/v1/leroymerlin/category'),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get leroymerlin offers',
-				description: `Leroy Merlin Italia's offers page (offerte) as a product list, sorted, filtered and paged: ${EU_LIST}. Captured 2026-11-27: 923 products over 20 pages. Refused inputs and failed calls are not charged. Costs 1 credit (credits_used says what was charged).`,
+				description: "Leroy Merlin Italia's offers page as a product list, sorted, filtered and paged",
 				routing: request('/api/v1/leroymerlin/offers', { country: 'it' }),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a leroymerlin product',
-				description: `One ${SITE} product by reference number or link. Brazil (Region required): price, original price, unit, package, discount, installments, tag, availability, seller, pickup, specifications, store stock per store of the region (units, aisle, pickup) and marketplace offers. Europe: GTIN, price, price excluding VAT, original price, unit price and promotion dates as given, availability, rating, seller, deliveries, marketplace offers, breadcrumbs, images and specifications. An unknown product is a charged not-found. Captured 2026-11-27: a Wap cordless drill at 129.90 BRL in grande_sao_paulo, in stock at 12 of 16 stores. ${BILL}`,
+				description: 'One Leroy Merlin product by reference number or link',
 				routing: request('/api/v1/leroymerlin/product'),
 			},
 			{
 				name: 'Get Regions',
 				value: 'regions',
 				action: 'Get leroymerlin regions',
-				description: `Leroy Merlin Brasil's 28 price regions: region, name and state. Each is the Region input of every priced Brazil operation. ${BR_ONE}`,
+				description: "Leroy Merlin's 28 price regions (Brazil only)",
 				routing: request('/api/v1/leroymerlin/regions', {}),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get leroymerlin reviews',
-				description: `One page of a ${SITE} product's reviews and its rating summary. Brazil: 6 a page, most helpful first. Italy, Portugal, Poland and Romania: 8 a page, 4 sorts and a star filter, with translated text, verified purchase, badge and source site (not available for Spain and France). Reviewer names are never returned. Captured 2026-11-27: an Italian product averaged 4.6 from 295 reviews. ${BILL}`,
+				description: "One page of a Leroy Merlin product's reviews and its rating summary",
 				routing: request('/api/v1/leroymerlin/reviews'),
 			},
 			{
 				name: 'Get Shipping Quote',
 				value: 'shipping',
 				action: 'Get a leroymerlin shipping quote',
-				description: `A delivery quote for one Leroy Merlin Brasil product to a CEP (postal code) in a price region: the address, standard, scheduled and express (cost, deadline_days) and pickup_in_store (cost, ready_in_hours, store_id). Captured 2026-11-27: standard 9.90 BRL in 1 day, express 39.90 BRL the same day, free pickup in 2 hours. ${BR_ONE}`,
+				description: 'A delivery quote for one product to a CEP (Brazil only)',
 				routing: request('/api/v1/leroymerlin/shipping'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a leroymerlin store',
-				description: `One ${SITE} store. Brazil by store ID: name, hours, address, state, CEP and coordinates. Europe by store page link: name, address, phone, coordinates, hours and special hours. An unknown store is a charged not-found. Captured 2026-11-27: the Italian store Rozzano (MI). ${BILL}`,
+				description: 'One Leroy Merlin store',
 				routing: request('/api/v1/leroymerlin/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get leroymerlin store stock',
-				description: `Units in store as Leroy Merlin Brasil reports them, for every store of a price region (or one store): unit, count, in_stock_count, total_units and stores (store_id, name, units, in_stock, message, aisle, pickup_in_store, address, pickup_hours). Prices are set per region, not per store. Captured 2026-11-27: a product in rio_de_janeiro held 469 units across 4 stores. ${BR_ONE}`,
+				description: 'Units of one product at every store of a price region (Brazil only)',
 				routing: request('/api/v1/leroymerlin/store-stock', { country: 'br' }),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get leroymerlin stores',
-				description: `${SITE} stores. Brazil: the store list, optionally the stores of a region's state or a state, or sorted by distance from a point. Italy, Portugal, Poland, Romania and France (not Spain): the stores nearest a place (city or postcode) or a point, up to 10, with distance, opening text and the store page URL for Get Store. Captured 2026-11-27: Milano listed 10 Italian stores, the nearest at 9.4 km. ${BILL}`,
+				description: 'Leroy Merlin stores',
 				routing: request('/api/v1/leroymerlin/stores'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get leroymerlin suggestions',
-				description: `Search suggestions as ${SITE}'s search box gives them, in Italy, Spain, Portugal and Poland: query, count and suggestions (type, type_label, label, URL). Captured 2026-11-27: trapano in Italy gave 14 suggestions. ${BILL}`,
+				description: 'Search suggestions, in Italy, Spain, Portugal and Poland',
 				routing: request('/api/v1/leroymerlin/suggestions'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search leroymerlin',
-				description: `${SITE} keyword search in Brazil (Region required, priced for the region, with promotion dates and Black Friday flags) and Italy, Spain, Portugal, Poland and Romania (sorted, filtered, paged); not available for France: query, redirected_to (Europe sends some queries to a category or product page) and, in Brazil, ${BR_LIST}; in Europe, ${EU_LIST}. Captured 2026-11-27: furadeira in grande_sao_paulo gave 401 results. ${BILL}`,
+				description: 'Search Leroy Merlin by keyword (not available for France)',
 				routing: request('/api/v1/leroymerlin/search'),
 			},
 		],

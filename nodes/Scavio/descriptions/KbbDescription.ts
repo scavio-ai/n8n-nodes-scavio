@@ -13,18 +13,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST = "Kelley Blue Book (kbb.com, Cox Automotive's car value and research site)";
-const NAME = 'Kelley Blue Book';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NO_VIN = 'No VIN or stock number is returned.';
-const PRIVATE =
-	'Private sellers carry their city, state and distance only (no name, phone or street address).';
-const DEAL =
-	"deal_label is Kelley Blue Book's deal rating (Great, Good ...) as KBB gives it, based on the Kelley Blue Book Fair Purchase Price range (kbb_fair_purchase_price with amount, low, high and delta).";
-const TILE =
-	'listing_id (what Get Listing takes), URL, title, year, make, model, trim and their codes, listing type, mileage, colours, body style, drivetrain, engine, fuel, transmission, MPG, days on site, newly listed and reduced price flags, price (USD; null when the dealer asks you to call: price_label), MSRP, deal_label, kbb_fair_purchase_price, dealer fees, price history, history flags as given, warranties, image, sponsored and the seller (a dealer with dealer_id, name, rating, city, state and distance, or a private seller)';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -54,7 +42,7 @@ const modelYearFields = (prefix: string, operation: string): INodeProperties[] =
 		displayOptions: show([operation]),
 		routing: { request: { body: { model: '={{ String($value).trim() }}' } } },
 		description:
-			"KBB's model slug as Get Makes and Models gives it (rav4, civic, f150-supercrew-cab, 3-series). A model KBB has no page for is a charged not-found.",
+			"KBB's model slug as Get Makes and Models gives it (rav4, civic, f150-supercrew-cab, 3-series). A model KBB has no page for is a not-found.",
 	},
 	{
 		displayName: 'Model Year',
@@ -165,56 +153,56 @@ export const kbbOperations: INodeProperties[] = [
 				name: 'Find Dealers',
 				value: 'dealers',
 				action: 'Find kbb dealers',
-				description: `Car dealers near a US ZIP code on ${FIRST}, optionally of one make and within a radius: location (ZIP, place, radius), count and dealers with dealer_id (what Get Dealer takes), name, franchise name, make, rating, rating count, distance, address, phone, website and URL. At most 50, nearest first as KBB orders them; the dealer finder does not page, so narrow with Radius or Make. Dealer details are the dealer's public business details. Captured 2026-11-26: ZIP 10001 (New York, NY, 25 miles) gave 50 dealers. ${ONE}.`,
+				description: 'Car dealers near a US ZIP code on Kelley Blue Book',
 				routing: request('/api/v1/kbb/dealers'),
 			},
 			{
 				name: 'Get Car Value',
 				value: 'car-value',
 				action: 'Get a kbb car value',
-				description: `A car's ${NAME} values by make, model, year and trim, intent (buy used, buy new, trade in or sell), condition and mileage, optionally for a US ZIP code (the values KBB's own ZIP form gives for it): vehicle (make, model, year, trim and their slugs, vehicle_id, body style), typical mileage, location (ZIP, whether it was the chosen ZIP, KBB's validity line), valuation date, headline (the values for the intent and condition) and prices: every KBB price type the page gives, 17 for a used car (lending value, typical listing price, trade-in, private party and auction values from Fair to Excellent, CPO listing price, Fair Purchase Price and CPO Fair Purchase Price), MSRP, Invoice and Fair Purchase Price for a new car, each with its base value, region, mileage and option adjustments and KBB's range. Values are exactly as KBB gives them; without a ZIP code they are for KBB's default location. Captured 2026-11-26: a 2021 Toyota RAV4 LE Sport Utility 4D at 40000 miles in good condition had a Fair Purchase Price of 25950 USD (range 23750 to 28150) at KBB's default ZIP 92620 and 25410 USD at ZIP 10001. ${CHARGE} Costs 1 credit; with a ZIP code 2 (up to 6 when KBB's ZIP form needs a second, costlier attempt; credits_used says what was charged).`,
+				description: "A car's Kelley Blue Book values by make",
 				routing: request('/api/v1/kbb/car-value'),
 			},
 			{
 				name: 'Get Dealer',
 				value: 'dealer',
 				action: 'Get a kbb dealer',
-				description: `One dealer on ${NAME} by dealer ID or link: name, rating, rating count, address, phone, website, hours, home services (buy online, test drive, vehicle delivery, virtual tour), is_open, inventory_count (the dealer's listings on KBB), price stats (min, avg, max), makes with counts and the first page of inventory as the dealer page shows it (${TILE}). Dealer reviews are not included (rating and rating count only). Captured 2026-11-26: dealer 87788 in Irving, TX had 496 listings on KBB, priced from 13054 to 216535 USD. An unknown ID is a charged not-found. ${NO_VIN} ${ONE}.`,
+				description: 'One dealer on Kelley Blue Book by dealer ID or link',
 				routing: request('/api/v1/kbb/dealer'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a kbb listing',
-				description: `One car for sale on ${NAME} by listing ID or link: ${TILE}, plus description, images, features, ranked features, specifications, warranties with remaining years and miles, open safety recalls as KBB shows them (recall_count, recall_note), KBB's consumer rating and review count for the model, price history, price_valid_until, deal_label with its basis, and the dealer (ID, name, rating, address, phone, website, hours, home services, is_open; null for a private seller). ${DEAL} ${PRIVATE} Phone numbers, emails, stock numbers and VIN-like codes inside descriptions read [removed]. A sold or removed listing is a charged not-found. ${NO_VIN} ${ONE}.`,
+				description: 'One car for sale on Kelley Blue Book by listing ID or link',
 				routing: request('/api/v1/kbb/listing'),
 			},
 			{
 				name: 'Get Makes and Models',
 				value: 'makes-models',
 				action: 'Get kbb makes and models',
-				description: `${NAME}'s make and model directory, used (every model year KBB values) or new: make_count, count, makes (make, make_slug, model_count) and models (make, make_slug, model, model_slug, years), the slugs Get Car Value, Get Model Year and Get Reviews take. Optionally one make. Captured 2026-11-26: used gave 68 makes and 1519 models. ${ONE}.`,
+				description: "Kelley Blue Book's make and model directory, used or new",
 				routing: request('/api/v1/kbb/makes-models', true),
 			},
 			{
 				name: 'Get Model Year',
 				value: 'model',
 				action: 'Get a kbb model year',
-				description: `One model year on ${FIRST} by make, model and year: categories, trims (vehicle_id, name, trim_slug that Get Car Value takes, body style, Fair Purchase Price, trade-in and private party values, MPG, horsepower, torque, engine, drivetrain, seating, weights, towing and cargo capacity, EV range), new-car pricing per trim (MSRP, Fair Purchase Price, fair market range) for a new model year, depreciation (three-year depreciation, current resale and trade-in values, history and forecast), specs, rankings, Best Cars list rank, years, other models and image. Prices are for KBB's default location (zip says which). Captured 2026-11-26: the 2021 Toyota RAV4 had 13 trims; the LE Sport Utility 4D showed a Fair Purchase Price of 22900 USD and a trade-in value of 16850 USD at ZIP 92620. ${ONE}.`,
+				description: 'One model year on Kelley Blue Book by make, model and year',
 				routing: request('/api/v1/kbb/model'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get kbb reviews',
-				description: `Owner reviews of a model year on ${NAME}, 8 a page (pages 1 to 10), sorted most recent, highest or lowest rated, optionally only one star rating: total, total_pages, has_more and reviews (review_id, title, text, rating, the value, reliability, performance, styling, comfort and quality ratings, recommend, date, ownership, pros, cons, helpful votes, photos, staff and incentivized flags), KBB's averages with the star distribution, and the most helpful positive and negative review (page 1). No reviewer name, nickname or location is returned. Captured 2026-11-26: the 2021 Toyota RAV4 had 398 reviews, average 3.6. ${CHARGE} Costs 1 credit; a page beyond 1, another sort or a star filter costs 1 or 5 (credits_used says what was charged).`,
+				description: 'Owner reviews of a model year on Kelley Blue Book',
 				routing: request('/api/v1/kbb/reviews'),
 			},
 			{
 				name: 'Search Cars for Sale',
 				value: 'search',
 				action: 'Search kbb cars for sale',
-				description: `Search the cars for sale on ${FIRST} around a US ZIP code with a radius: used, new or all, by make and model (validated: never widened to the whole make), sorted by relevance, price, mileage or model year, filtered by model year, price, mileage, drivetrain, exterior colour and dealer or private seller, 25 or 100 a page: location (ZIP, place, radius), filters applied and not applied, total, total_pages, has_more, listings (${TILE}), spotlights (paid placements, sponsored) and price, mileage and year stats. ${DEAL} ${PRIVATE} Captured 2026-11-26: used Toyota RAV4 around ZIP 10001 (New York, NY, 25 miles) gave 574 listings; the first, a 2020 RAV4 LE with 4709 miles at 27665 USD, was rated a Great deal against a Fair Purchase Price of 31443 USD. ${NO_VIN} ${ONE}.`,
+				description: 'Search the cars for sale on Kelley Blue Book around a US ZIP code with a radius',
 				routing: request('/api/v1/kbb/search'),
 			},
 		],
@@ -243,7 +231,7 @@ export const kbbFields: INodeProperties[] = [
 	...modelYearFields('kbbReviews', 'reviews'),
 
 	// -- Search Cars for Sale / Find Dealers --
-	zipField('kbbSearchZip', 'search', 'A 5-digit US ZIP code: cars for sale around it (an unknown ZIP code is refused, not charged)'),
+	zipField('kbbSearchZip', 'search', 'A 5-digit US ZIP code: cars for sale around it (an unknown ZIP code is refused)'),
 	zipField('kbbDealersZip', 'dealers', 'A 5-digit US ZIP code: dealers near it'),
 
 	// -- Get Listing / Get Dealer --
@@ -378,7 +366,7 @@ export const kbbFields: INodeProperties[] = [
 				default: '',
 				placeholder: 'RAV4',
 				description:
-					'With Make: a model as the listings name it (RAV4, Civic, F150; F-150 is matched to F150). A model KBB does not list for the make is a charged not-found that lists the make models.',
+					'With Make: a model as the listings name it (RAV4, Civic, F150; F-150 is matched to F150). A model KBB does not list for the make is a not-found that lists the make models.',
 				routing: { request: { body: { model: '={{ String($value).trim() || undefined }}' } } },
 			},
 			{

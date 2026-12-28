@@ -11,15 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE =
-	"Reclame Aqui (reclameaqui.com.br, Brazil's company complaint and reputation site), Portuguese text as published";
-const ONE =
-	'Refused inputs and failed calls are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PII =
-	"Consumer names, emails, IPs, user IDs, phones and cities are never returned (the consumer's state is); a consumer's name in a company's greeting is replaced with [nome].";
-const ITEM =
-	'complaints (position, ID for Get Complaint, title, excerpt, URL, status, solved, evaluated, score, would_deal_again, evaluation, created, first_answer_at, interaction_count, category, product, problem, special, state, company)';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -69,56 +60,56 @@ export const reclameaquiOperations: INodeProperties[] = [
 				name: 'Get Company',
 				value: 'company',
 				action: 'Get a reclameaqui company',
-				description: `One company's reputation on ${SITE} by shortname or link: ID, shortname, name, CNPJ, plan, verified, website, city, state, the company's published phones, social networks, time on the platform, page views, segments, reputation for each of 5 periods (complaints, answered, ratings, answered and solved percent, would do business again percent, consumer and final score, average answer time, status RA1000 to NOT_RECOMMENDED), main problems, segment ranking, 6 months of reputation history, the company's notice and related companies. An unknown shortname is a charged not-found. Captured 2026-11-27: Nubank over 6 months had 56825 complaints, 93.2% solved, final score 8.8, RA1000. ${ONE}`,
+				description: "One company's reputation on Reclame Aqui by shortname or link",
 				routing: request('/api/v1/reclameaqui/company'),
 			},
 			{
 				name: 'Get Company Complaints',
 				value: 'complaints',
 				action: 'Get reclameaqui company complaints',
-				description: `One company's complaints on ${SITE}, newest first, with the site's tabs (status), category, product and problem filters, Black Friday purchases and a keyword inside the company; 5 or 10 a page, up to 51 pages of 10 per filter combination, with the exact total: total, total_pages, reachable_pages, ${ITEM}, filters (categories, products, problems with IDs and counts) and note. ${PII} Captured 2026-11-27: Nubank had 164495 resolved complaints. Costs 1 credit by Company ID, 2 by Shortname (3 when the search misses it); credits_used says what was charged. Refused inputs and failed calls are not charged; a not-found is charged.`,
+				description: "One company's complaints on Reclame Aqui, newest first",
 				routing: request('/api/v1/reclameaqui/complaints'),
 			},
 			{
 				name: 'Get Complaint',
 				value: 'complaint',
 				action: 'Get a reclameaqui complaint',
-				description: `One complaint on ${SITE} with its whole thread, by link, or company with complaint ID: title, text, URL, status, solved, evaluated, score, would_deal_again, created, category, problem, product, special, state, company, segment_ranking, interactions (type company_answer, consumer_reply, company_reply or final_evaluation, author company or consumer, created, text), names_masked, similar complaints and note. ${PII} An unknown complaint is a charged not-found. Captured 2026-11-27: a resolved Nubank complaint scored 10 with 2 interactions. ${ONE}`,
+				description: 'One complaint on Reclame Aqui',
 				routing: request('/api/v1/reclameaqui/complaint'),
 			},
 			{
 				name: 'Get Rankings',
 				value: 'rankings',
 				action: 'Get reclameaqui rankings',
-				description: `The ${SITE} site-wide company rankings: 11 lists of 20 as the site shows them (best resolution rate, would do business again, best rating, most resolved, most complained over several periods, worst of the last 30 days, newly registered), each with name, period, URL and companies (position, name, shortname, URL, reputation_label, value, value_text). Captured 2026-11-27: most_complained_30_days listed 20 companies. ${ONE}`,
+				description: 'The Reclame Aqui site-wide company rankings',
 				routing: request('/api/v1/reclameaqui/rankings', true),
 			},
 			{
 				name: 'Get Segment Ranking',
 				value: 'segmentRanking',
 				action: 'Get a reclameaqui segment ranking',
-				description: `The best and worst companies of one ${SITE} segment, as the segment page ranks them (page 1: best and worst, 10 each; later pages: the next 10 best): segment_name, main_segment_name, best and worst (total, pages, companies with reputation, final_score, solved_percent, answered_percent, complaints, solved and unsolved complaints) and note. An unknown segment is a charged not-found. Captured 2026-11-27: Bancos Digitais ranked 40 companies best. ${ONE}`,
+				description: 'The best and worst companies of one segment',
 				routing: request('/api/v1/reclameaqui/segment-ranking'),
 			},
 			{
 				name: 'Get Segments',
 				value: 'segments',
 				action: 'Get reclameaqui segments',
-				description: `Every ranked segment of ${SITE}, for Get Segment Ranking: main_segments, count and segments (main_segment, main_segment_name, segment, name, URL). Captured 2026-11-27: 165 segments under 15 main segments. ${ONE}`,
+				description: 'Every ranked segment of Reclame Aqui, for Get Segment Ranking',
 				routing: request('/api/v1/reclameaqui/segments', true),
 			},
 			{
 				name: 'Search Companies',
 				value: 'companySearch',
 				action: 'Search reclameaqui companies',
-				description: `Find companies on ${SITE} with the site's own company search (about 7 matches, no paging): companies (ID for Get Company Complaints, shortname for Get Company, name, URL, reputation, final_score, solved_percent, complaints_6_months, CNPJ, city, state, website, main_segment, segment, verified, previous_names, sub_brands). Captured 2026-11-27: nubank matched 6 companies, the first Nubank, RA1000. ${ONE}`,
+				description: "Find companies on Reclame Aqui with the site's own company search",
 				routing: request('/api/v1/reclameaqui/company-search'),
 			},
 			{
 				name: 'Search Complaints',
 				value: 'complaintSearch',
 				action: 'Search reclameaqui complaints',
-				description: `Complaints across every company on ${SITE} that match some words, 5 or 10 a page, up to 51 pages of 10: total, total_pages, reachable_pages, ${ITEM}, companies (the companies the matches are about, with counts) and note. ${PII} Captured 2026-11-27: iphone quebrado matched 3774 complaints about 50 companies. ${ONE}`,
+				description: 'Complaints across every company on Reclame Aqui that match some words',
 				routing: request('/api/v1/reclameaqui/complaint-search'),
 			},
 		],

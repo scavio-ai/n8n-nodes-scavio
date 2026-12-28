@@ -24,7 +24,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'postCommentsReplies',
 				action: 'Get xiaohongshu comment replies',
 				description:
-					'Replies to one comment on a note, up to 10 a page. Xiaohongshu hides the user IDs here, so authors carry their red_id and name. 4 credits; nothing found and failed calls are free.',
+					'Replies to one comment on a note, up to 10 a page',
 				routing: request('/api/v1/xiaohongshu/post/comments/replies'),
 			},
 			{
@@ -32,7 +32,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'hashtag',
 				action: 'Get xiaohongshu hashtag',
 				description:
-					'A hashtag topic: name, description, view count and how many notes discuss it. 4 credits; nothing found and failed calls are free.',
+					'A hashtag topic',
 				routing: request('/api/v1/xiaohongshu/hashtag'),
 			},
 			{
@@ -40,7 +40,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'hashtagPosts',
 				action: 'Get xiaohongshu hashtag posts',
 				description:
-					'Notes under a hashtag topic, up to 20 a page, with title, images, date and like count. Other counts and the text are often missing here: post has them. 4 credits; nothing found and failed calls are free.',
+					'Notes under a hashtag topic, up to 20 a page, with title, images, date and like count',
 				routing: request('/api/v1/xiaohongshu/hashtag/posts'),
 			},
 			{
@@ -48,7 +48,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get xiaohongshu post',
 				description:
-					'One note in full: text, images, topics, like, collect, comment and share counts, and author. For the video file use post/video. 4 credits; nothing found and failed calls are free.',
+					'One note in full',
 				routing: request('/api/v1/xiaohongshu/post'),
 			},
 			{
@@ -56,7 +56,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get xiaohongshu post comments',
 				description:
-					'Top-level comments on a note, up to 15 a page, with like and reply counts, region, images and the first replies. The default order changes between calls, so pages can repeat or miss a comment: newest is stable. 4 credits; nothing found and failed calls are free.',
+					'Top-level comments on a note, up to 15 a page',
 				routing: request('/api/v1/xiaohongshu/post/comments'),
 			},
 			{
@@ -64,7 +64,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'postVideo',
 				action: 'Get xiaohongshu post video',
 				description:
-					'The video file of a video note, with its length and size. 4 credits; nothing found and failed calls are free.',
+					'The video file of a video note, with its length and size',
 				routing: request('/api/v1/xiaohongshu/post/video'),
 			},
 			{
@@ -72,7 +72,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get xiaohongshu product',
 				description:
-					'One product in the Xiaohongshu shop: price, stock, units sold, category, images, attributes, and the shop with its rating and sales. 4 credits; nothing found and failed calls are free.',
+					'One product in the Xiaohongshu shop',
 				routing: request('/api/v1/xiaohongshu/product'),
 			},
 			{
@@ -80,7 +80,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'productReviews',
 				action: 'Get xiaohongshu product reviews',
 				description:
-					'Buyer reviews of a product, 20 a page, with product, service and delivery ratings, text, images, tags and the variant bought. created_at is exact to the day. 4 credits; nothing found and failed calls are free.',
+					'Buyer reviews of a product, 20 a page',
 				routing: request('/api/v1/xiaohongshu/product/reviews'),
 			},
 			{
@@ -88,7 +88,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'profile',
 				action: 'Get xiaohongshu profile',
 				description:
-					'An account: name, bio, avatar, region, follower, following and post counts, and the likes and collects its notes received. 4 credits; nothing found and failed calls are free.',
+					'One Xiaohongshu account',
 				routing: request('/api/v1/xiaohongshu/profile'),
 			},
 			{
@@ -96,7 +96,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'searchSuggestions',
 				action: 'Get xiaohongshu search suggestions',
 				description:
-					'What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows. A row of type user is a suggested account and carries it in user. 4 credits; nothing found and failed calls are free.',
+					'What the Xiaohongshu search box suggests for a text, usually 12 to 15 rows',
 				routing: request('/api/v1/xiaohongshu/search/suggestions'),
 			},
 			{
@@ -104,7 +104,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'trending',
 				action: 'Get xiaohongshu trending',
 				description:
-					'Notes Xiaohongshu recommends on its explore page right now, about 20 a page, with title, cover and author name. Use post for the counts and the text. 4 credits; nothing found and failed calls are free.',
+					'Notes Xiaohongshu recommends on its explore page right now, about 20 a page',
 				routing: request('/api/v1/xiaohongshu/trending'),
 			},
 			{
@@ -112,7 +112,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'trendingSearches',
 				action: 'Get xiaohongshu trending searches',
 				description:
-					'The Xiaohongshu hot search list: usually 20 terms in rank order, with the heat figure the site shows. Refreshed about once an hour. 4 credits; nothing found and failed calls are free.',
+					'The Xiaohongshu hot search list',
 				routing: request('/api/v1/xiaohongshu/trending/searches'),
 			},
 			{
@@ -120,7 +120,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'userFollowers',
 				action: 'Get xiaohongshu user followers',
 				description:
-					'Accounts that follow an account, up to 20 a page. Many accounts hide this list, and the answer is then empty. 4 credits; nothing found and failed calls are free.',
+					'Accounts that follow an account, up to 20 a page',
 				routing: request('/api/v1/xiaohongshu/user/followers'),
 			},
 			{
@@ -128,7 +128,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'userFollowing',
 				action: 'Get xiaohongshu user following',
 				description:
-					'Accounts an account follows, up to 20 a page, with bio and verification. Many accounts hide this list, and the answer is then empty. 4 credits; nothing found and failed calls are free.',
+					'Accounts an account follows, up to 20 a page, with bio and verification',
 				routing: request('/api/v1/xiaohongshu/user/following'),
 			},
 			{
@@ -136,7 +136,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'userPosts',
 				action: 'Get xiaohongshu user posts',
 				description:
-					"An account's notes, pinned ones first, 20 or more a page, with title, cover, date and like count. Xiaohongshu leaves the other counts and the text out of this list: post has them. 4 credits; nothing found and failed calls are free.",
+					"An account's notes, pinned ones first, 20 or more a page",
 				routing: request('/api/v1/xiaohongshu/user/posts'),
 			},
 			{
@@ -144,7 +144,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search xiaohongshu',
 				description:
-					'Xiaohongshu (RedNote) notes that match a keyword, up to 20 a page, with like, collect, comment and share counts, images and author. The text can be cut short: post has it in full. 4 credits; nothing found and failed calls are free.',
+					'Xiaohongshu notes that match a keyword, up to 20 a page',
 				routing: request('/api/v1/xiaohongshu/search'),
 			},
 			{
@@ -152,7 +152,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'searchProducts',
 				action: 'Search xiaohongshu products',
 				description:
-					'Products in the Xiaohongshu shop that match a keyword, up to 20 a page, with price, stock, units sold and shop. 4 credits; nothing found and failed calls are free.',
+					'Products in the Xiaohongshu shop that match a keyword, up to 20 a page',
 				routing: request('/api/v1/xiaohongshu/search/products'),
 			},
 			{
@@ -160,7 +160,7 @@ export const xiaohongshuOperations: INodeProperties[] = [
 				value: 'searchUsers',
 				action: 'Search xiaohongshu users',
 				description:
-					'Accounts that match a keyword, up to 20 a page, with their verification. 4 credits; nothing found and failed calls are free.',
+					'Accounts that match a keyword, up to 20 a page, with their verification',
 				routing: request('/api/v1/xiaohongshu/search/users'),
 			},
 		],

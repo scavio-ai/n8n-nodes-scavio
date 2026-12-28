@@ -11,15 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = 'Sweetwater (sweetwater.com, the US online music instrument and pro audio retailer), US only, prices in USD';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const MARKET = 'Every answer carries store, host, country (us), currency (USD) and language (en).';
-const HIT =
-	'position, item_id for Get Product, name, brand, type, category, URL, image, condition, price (the price now), retail_price, base_price, has_price_drop, instant_rebate, mail_in_rebate, bundle_savings, special_offer, in_stock, on_hand (units on hand), available (units available to sell; can be negative when more are sold than on hand), on_order (units on order), pre_order, special_order, free_shipping, open_box (Demo units with item_id and price), rating, review_count';
-const CARD =
-	'position, item_id, name, URL, image, price, offer (the offer text as shown), rating, review_count, stock (the stock text as shown, e.g. In Stock or Only 6 Left), open_box, serial (number and weight of a serial-numbered instrument), bundle_savings_available';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -77,42 +68,42 @@ export const sweetwaterOperations: INodeProperties[] = [
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get sweetwater category products',
-				description: `One ${SITE} category listing, 42 products per page with the site's 7 sorts and facet filters: category (ID, name, URL), breadcrumbs, sort, page, total (as the site counts it, at most 5,000), total_pages, per_page, requested_facets, applied_facets, count, items (${CARD}) and facets (name, values with counts; send back in Facets). ${MARKET} Captured 2026-11-27: c590 (Solidbody Guitars) counted 5,000 products; sorted Price: Low to High the first was at 149 USD. An unknown category is a charged not-found. ${ONE}`,
+				description: 'One Sweetwater category listing, 42 products per page',
 				routing: request('/api/v1/sweetwater/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get sweetwater deals',
-				description: `The ${SITE} Deal Zone: the whole Deal Zone or one of its pages (guitar-deals, price-drops, demos, bundles, rebates-and-promos ...), 42 per page, with the Deal Zone's sort menu: deal, deal_name, sort, page, total, total_pages, per_page, sale_event (name, starts, ends as the page gives them; the page states no time zone), count, items (${HIT}) and deal_pages (slug for Deal Page, name). ${MARKET} Captured 2026-11-27: guitar-deals held 8,493 items under the Black Friday event to 2026-11-30, and the Deal Zone listed 145 deal pages. An unknown deal page is a charged not-found. ${ONE}`,
+				description: 'The Sweetwater Deal Zone',
 				routing: request('/api/v1/sweetwater/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a sweetwater product',
-				description: `One ${SITE} product by item ID or link: item_id, requested, name, full_name, brand, MPN, type, category, breadcrumbs, URL, condition (New, or Used for an open-box unit), open_box, serial_number, price, currency, was_price, price_drop, instant_savings, new_price (the new price, on an open-box unit), availability (InStock, BackOrder ... as given), stock_text (as shown), estimated_by (the backorder date text), warehouse_flags (the page's in-stock flags per warehouse, as given), ship_weight_lbs, free_shipping, return_days, rating, review_count, dimensions, images and specs (name, value). ${MARKET} Captured 2026-11-27: the Boss DD-8 Digital Delay Pedal at 168.88 USD (was 197.99), In Stock!, rated 5 from 39 reviews. An unknown ID is a charged not-found. ${ONE}`,
+				description: 'One Sweetwater product by item ID or link',
 				routing: request('/api/v1/sweetwater/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get sweetwater reviews',
-				description: `Customer reviews of one ${SITE} product: every review the product has, filtered by stars, sorted newest, oldest, highest or lowest and paged: item_id, requested, name, brand, average_rating, total_reviews, star_percent, stars, sort, page, limit, total (reviews matching stars), total_pages, count and reviews (rating, title, text, date). No reviewer names, locations or backgrounds. ${MARKET} Captured 2026-11-27: the Shure SM58 averaged 4.7 from 372 reviews. An unknown ID is a charged not-found. ${ONE}`,
+				description: 'Customer reviews of one Sweetwater product',
 				routing: request('/api/v1/sweetwater/reviews'),
 			},
 			{
 				name: 'Get Serial Units',
 				value: 'serialUnits',
 				action: 'Get sweetwater serial units',
-				description: `The serial-numbered units of one ${SITE} item (Sweetwater photographs and weighs many guitars and basses one by one): item_id, requested, name, brand, condition, price, parent_item_id, parent_price, URL, serial_sold, serial_reserved (the flags of the requested unit, as given), open_box, count, units (position, serial_number, item_id, weight_lbs as its shipping weight, URL, photos) and note. An item sold without serial numbers has an empty units list. ${MARKET} Captured 2026-11-27: the Fender American Ultra II Stratocaster HSS in Ultraburst at 2359.99 USD listed 6 units, the first 8.05 lbs. An unknown ID is a charged not-found. ${ONE}`,
+				description: 'The serial-numbered units of one Sweetwater item',
 				routing: request('/api/v1/sweetwater/serial-units'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search sweetwater products',
-				description: `${SITE} keyword search. Free-text keywords show 42 results in Sweetwater's relevance order (the site does not page or sort free-text results): items (${HIT}). A keyword that matches a category opens that category instead (landed_on category): items are then its listing cards with Sort and Page applied, plus facets. A keyword that opens one product page answers landed_on product and landed_url. Returns query, landed_on, category, sort, page, total, total_pages, per_page, count, items, facets and note. ${MARKET} Captured 2026-11-27: boss delay pedal gave 20 results, the first the Boss DD-8 Digital Delay Pedal at 168.88 USD with 204 units available. ${ONE}`,
+				description: 'Sweetwater keyword search',
 				routing: request('/api/v1/sweetwater/search'),
 			},
 		],

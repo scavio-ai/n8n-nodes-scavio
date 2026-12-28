@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const jumboOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,56 +22,56 @@ export const jumboOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find jumbo supermarkten stores',
-				description: `Jumbo Supermarkten: Stores within 10 km of a Dutch town or city centre. ${BILL} Costs 1 credit.`,
+				description: 'Stores within 10 km of a Dutch town or city centre',
 				routing: request('/api/v1/jumbo/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get jumbo supermarkten categories',
-				description: `Jumbo Supermarkten: The category tree, one level at a time. ${BILL} Costs 1 credit.`,
+				description: 'The category tree, one level at a time',
 				routing: request('/api/v1/jumbo/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get jumbo supermarkten category products',
-				description: `Jumbo Supermarkten: One category's products, with filters, sort and paging. ${BILL} Costs 1 credit.`,
+				description: "One category's products, with filters, sort and paging",
 				routing: request('/api/v1/jumbo/category'),
 			},
 			{
 				name: 'Get Offer Products',
 				value: 'offer',
 				action: 'Get jumbo supermarkten offer products',
-				description: `Jumbo Supermarkten: The products in one promotion, with its dates and conditions. ${BILL} Costs 1 credit.`,
+				description: 'The products in one promotion, with its dates and conditions',
 				routing: request('/api/v1/jumbo/offer', true),
 			},
 			{
 				name: 'Get Offers',
 				value: 'offers',
 				action: 'Get jumbo supermarkten offers',
-				description: `Jumbo Supermarkten: The current offers as the offers page shows them, by period and section. ${BILL} Costs 1 credit.`,
+				description: "Jumbo's current offers, by period and section",
 				routing: request('/api/v1/jumbo/offers', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a jumbo supermarkten product',
-				description: `Jumbo Supermarkten: One product by sku or link: price, promotions, nutrition, ingredients, allergens. ${BILL} Costs 1 credit.`,
+				description: 'One product by sku or link',
 				routing: request('/api/v1/jumbo/product', true),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a jumbo supermarkten store',
-				description: `Jumbo Supermarkten: One store: address, phone, facilities, opening hours. ${BILL} Costs 1 credit.`,
+				description: 'One Jumbo store',
 				routing: request('/api/v1/jumbo/store', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search jumbo supermarkten products',
-				description: `Jumbo Supermarkten: Search products: price, promo price, unit price, with filters and sort. ${BILL} Costs 1 credit.`,
+				description: 'Search Jumbo by keyword',
 				routing: request('/api/v1/jumbo/search'),
 			},
 		],

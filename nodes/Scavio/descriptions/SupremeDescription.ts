@@ -13,21 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, body: {} },
 });
 
-const SITE = "Supreme's online store (supreme.com).";
-const CREDITS = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const MARKETS =
-	"Markets, chosen with Market: United States (USD), Europe (EUR, prices and availability as shown in Germany), United Kingdom (GBP) and Japan (JPY, product names and most text in English); each is that store's own items, prices and availability.";
-const NO_SEARCH = 'The site has no search: start with Get Catalog, then Get Product.';
-const SNAPSHOT = 'The answer is a snapshot of the page at that moment.';
-const PRICES =
-	"Prices are as shown by Supreme in the store's currency. The was price is the store's own earlier price, null when the store gives none.";
-const STOCK = "Available and sold out are the store's own flags; there are no unit counts.";
-const ITEM =
-	'handle, name, color, style code, category, URL, price, was price, and on-sale, new and sold-out flags';
-const LATER =
-	'When Supreme has closed the online store or shows a waiting page, the answer is an uncharged 503: try again later.';
-const TIME = 'Usually 1 to 6 seconds, sometimes about 25 seconds; allow up to 120 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const supremeOperations: INodeProperties[] = [
@@ -42,21 +27,21 @@ export const supremeOperations: INodeProperties[] = [
 				name: 'Get Catalog',
 				value: 'catalog',
 				action: 'Get the supreme catalog',
-				description: `Start here to find items. What the online store lists at the moment, whole or one category: the store, market, language, currency, category, keyword, URL, catalog total (everything the store lists), total (the matches), count, items, the number of items per category and notes. Each item carries its ${ITEM}, image and sizes with their availability. Each color is its own item; colors of one design share the style code. The site has no search: Keyword only filters this one list. There are no pages. Some categories, such as sale, shorts or t-shirts, can be empty: that is a charged empty list. ${SNAPSHOT} ${MARKETS} ${PRICES} ${STOCK} ${LATER} ${TIME} ${SITE} ${CREDITS}`,
+				description: "The items in Supreme's current online shop",
 				routing: request('/api/v1/supreme/catalog'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a supreme product',
-				description: `One item in one color by its handle or link: the store, market, language, currency, ${ITEM}, description, sizes, images and notes. Each size carries its availability, price, was price, SKU and barcode. ${NO_SEARCH} Handles differ per market, and other colors are separate items of Get Catalog with the same style code. Unit counts, shop stock, reviews and price history are not included. ${SNAPSHOT} ${MARKETS} ${PRICES} ${STOCK} An item that is gone is a charged 404. ${LATER} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One item in one color by its handle or link',
 				routing: request('/api/v1/supreme/product'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get supreme stores',
-				description: `Supreme's own shops worldwide, as the site lists them: the city sent, total, count, stores (store ID, name, address, coordinates, phone and hours) and notes. Product stock in a shop is not available. ${TIME} ${CREDITS}`,
+				description: "Supreme's own shops worldwide",
 				routing: request('/api/v1/supreme/stores'),
 			},
 		],

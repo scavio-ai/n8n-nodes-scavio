@@ -24,7 +24,7 @@ export const pttOperations: INodeProperties[] = [
 				value: 'boardPosts',
 				action: 'Get ptt board posts',
 				description:
-					"Posts on one board of PTT, Taiwan's largest bulletin board, newest first, about 20 a page. The first page also carries the pinned posts. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits; nothing found and failed calls are free.",
+					"Posts on one board of PTT, Taiwan's largest bulletin board",
 				routing: request('/api/v1/ptt/board/posts'),
 			},
 			{
@@ -32,7 +32,7 @@ export const pttOperations: INodeProperties[] = [
 				value: 'boardsDirectory',
 				action: 'Get ptt boards directory',
 				description:
-					"One level of PTT's board directory. Without folder_id it is the top level. Send the ID of a folder as folder_id to open it; a row of type board is a board whose name the other endpoints take. 2 credits; nothing found and failed calls are free.",
+					"One level of PTT's board directory",
 				routing: request('/api/v1/ptt/boards/directory'),
 			},
 			{
@@ -40,7 +40,7 @@ export const pttOperations: INodeProperties[] = [
 				value: 'boardsTrending',
 				action: 'Get ptt boards trending',
 				description:
-					"PTT's busiest boards right now, up to 128 in one answer, by the number of people online. A board's name is what the other endpoints take as board. 2 credits; nothing found and failed calls are free.",
+					"PTT's busiest boards right now, by people online",
 				routing: request('/api/v1/ptt/boards/trending'),
 			},
 			{
@@ -48,7 +48,7 @@ export const pttOperations: INodeProperties[] = [
 				value: 'post',
 				action: 'Get ptt post',
 				description:
-					'One PTT post with its full text, links, images and every comment in one answer, plus its push, boo and neutral (arrow) counts. posted_at_local of a comment is month, day and time in Taiwan: PTT shows no year. 1 credit; nothing found and failed calls are free.',
+					'One PTT post with its full text',
 				routing: request('/api/v1/ptt/post'),
 			},
 			{
@@ -56,7 +56,7 @@ export const pttOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get ptt post comments',
 				description:
-					"Comments on a PTT post in floor order, 50 a page, optionally only pushes, boos or arrows, or only one user's. total_count is the number that match. The post endpoint returns all comments at once. 1 credit; nothing found and failed calls are free.",
+					'Comments on a PTT post in floor order',
 				routing: request('/api/v1/ptt/post/comments'),
 			},
 			{
@@ -64,7 +64,7 @@ export const pttOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search ptt',
 				description:
-					'Posts on one PTT board whose title matches a keyword, newest first, 20 a page. PTT has no search across boards. score is pushes minus boos as the board shows it, so it stops at 100. 9 credits; nothing found and failed calls are free.',
+					'Posts on one PTT board whose title matches a keyword, newest first, 20 a page',
 				routing: request('/api/v1/ptt/search'),
 			},
 		],

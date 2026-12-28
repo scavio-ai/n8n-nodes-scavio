@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const jbhifiOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,63 +22,63 @@ export const jbhifiOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find jb hi fi stores',
-				description: `JB Hi-Fi: Stores nearest a postcode or all, by state or type: address, phone, hours. ${BILL} Costs 1 credit.`,
+				description: 'JB Hi-Fi stores nearest a postcode, or all of them',
 				routing: request('/api/v1/jbhifi/stores', true),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get jb hi fi brand products',
-				description: `JB Hi-Fi: One brand's products, inside a collection or by name. ${BILL} Costs 1 credit.`,
+				description: "One brand's products, inside a collection or by name",
 				routing: request('/api/v1/jbhifi/brand'),
 			},
 			{
 				name: 'Get Catalogues',
 				value: 'catalogues',
 				action: 'Get jb hi fi catalogues',
-				description: `JB Hi-Fi: The current catalogues with their dates. ${BILL} Costs 1 credit.`,
+				description: 'The current catalogues with their dates',
 				routing: request('/api/v1/jbhifi/catalogues', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get jb hi fi categories',
-				description: `JB Hi-Fi: The site menu with its collection paths. ${BILL} Costs 1 credit.`,
+				description: 'The site menu with its collection paths',
 				routing: request('/api/v1/jbhifi/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get jb hi fi category products',
-				description: `JB Hi-Fi: One collection's products, with sort and filters. ${BILL} Costs 1 credit.`,
+				description: "One collection's products, with sort and filters",
 				routing: request('/api/v1/jbhifi/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get jb hi fi deals',
-				description: `JB Hi-Fi: On sale, hottest or clearance deals, or any deals collection. ${BILL} Costs 1 credit.`,
+				description: 'On sale, hottest or clearance deals, or any deals collection',
 				routing: request('/api/v1/jbhifi/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a jb hi fi product',
-				description: `JB Hi-Fi: One product by handle, SKU or link: price, was price when shown, cashback, availability. ${BILL} Costs 1 credit.`,
+				description: 'One product by handle, SKU or link',
 				routing: request('/api/v1/jbhifi/product', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get jb hi fi reviews',
-				description: `JB Hi-Fi: A product's customer reviews (no reviewer names). ${BILL} Costs 1 credit; 2 by SKU alone.`,
+				description: "A product's customer reviews",
 				routing: request('/api/v1/jbhifi/reviews', true),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get jb hi fi search suggestions',
-				description: `JB Hi-Fi: The search box suggestions: queries, products, collections. ${BILL} Costs 1 credit.`,
+				description: 'The search box suggestions',
 				routing: request('/api/v1/jbhifi/suggestions'),
 			},
 			{
@@ -88,14 +86,14 @@ export const jbhifiOperations: INodeProperties[] = [
 				value: 'store-stock',
 				action: 'Get jb hi fi store stock',
 				description:
-					'JB Hi-Fi: In stock and on display flags per store, by store IDs or nearest a postcode (no unit counts). , Costs 1 credit by store ID, 2 by postcode.',
+					'In-stock and on-display flags per store, by store ID or postcode',
 				routing: request('/api/v1/jbhifi/store-stock', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search jb hi fi products',
-				description: `JB Hi-Fi: Search products with eight sorts, brand and the listing's facet filters. ${BILL} Costs 1 credit.`,
+				description: "Search products with eight sorts, brand and the listing's facet filters",
 				routing: request('/api/v1/jbhifi/search'),
 			},
 		],

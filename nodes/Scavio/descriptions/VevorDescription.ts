@@ -15,18 +15,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 240000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const FIRST = 'VEVOR (vevor.com, the tools and equipment seller with storefronts in 13 countries)';
-const NAME = 'Vevor';
-const PRICES =
-	"Prices are VEVOR's prices on that storefront for a visitor without an account, in its own currency (no conversion). The same SKU has its own price on each storefront; price and stock do not change by ZIP or state (shipping fee and delivery date do: Get Shipping). was_price is given only while a VEVOR deal is active (or VEVOR's page shows its own strikethrough price); otherwise null, never computed from VEVOR's reference price.";
-const ITEM =
-	"items with sku (for Get Product, Get Shipping, Get Reviews, Get Questions and Get Prices Across Storefronts), name, URL, image, price, was_price, currency, stock_units, in_stock, deal_ends (ISO 8601 UTC, as VEVOR gives it), deal_progress (VEVOR's text), labels, rating and review_count";
-const LIST =
-	'plus market, page, page_size (60), total (exact up to 100, then "100+" as VEVOR gives it, with total_is_lower_bound) and has_more.';
-const CHARGE = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const ONE = `${CHARGE} Costs 1 credit (credits_used says what was charged)`;
-const NOT_AVAILABLE =
-	"Not available: coupon codes (VEVOR shows them only after a claim), the pickup store, Pro or bulk prices, financing, the ships-from warehouse, VEVOR's listings on other marketplaces, price history, checkout.";
 const IS_URL = '/^https?:/i.test(String($value).trim())';
 const MARKET_OPS = [
 	'search',
@@ -156,77 +144,77 @@ export const vevorOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get vevor categories',
-				description: `${NAME}'s category tree on the storefront asked (its own category menu: departments, categories, sub-categories) or one branch: categories with ID (what Get Category Products and the Category option of Search Products take), name, URL and children, plus parents and total_categories. A category not in the menu is a charged not-found. ${ONE}.`,
+				description: "Vevor's category tree on the storefront asked or one branch",
 				routing: request('/api/v1/vevor/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get vevor category products',
-				description: `One ${NAME} category listing by category ID or link, sorted, filtered (in stock, on sale, Black Friday while VEVOR runs it, bulk savings, pickup in the US, price range, rating) and paged like Search Products: category_id, title, ${ITEM}, ${LIST} ${PRICES} An unknown category is a charged not-found. ${ONE}.`,
+				description: 'One Vevor category listing by category ID or link',
 				routing: request('/api/v1/vevor/category'),
 			},
 			{
 				name: 'Get Collection',
 				value: 'collections',
 				action: 'Get a vevor collection',
-				description: `${NAME}'s Best Sellers (optionally one category), New Arrivals (items carry first_listed, when VEVOR first listed them) or one promotion page, as VEVOR lists them: ${ITEM}, ${LIST} ${PRICES} ${ONE}`,
+				description: "Vevor's Best Sellers, New Arrivals or one promotion page",
 				routing: request('/api/v1/vevor/collections', true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get vevor deals',
-				description: `${NAME}'s Daily Deals, Clearance or Deals page (optionally one category), sorted and paged: ${ITEM}, ${LIST} Deal end times are as VEVOR gives them; coupon codes are not included (VEVOR shows them only after a claim). ${PRICES} ${ONE}.`,
+				description: "Vevor's Daily Deals, Clearance or Deals page, sorted and paged",
 				routing: request('/api/v1/vevor/deals', true),
 			},
 			{
 				name: 'Get Prices Across Storefronts',
 				value: 'prices',
 				action: 'Get vevor prices across storefronts',
-				description: `The same ${NAME} SKU on all 13 storefronts in one call: per storefront country, host, currency, status (sold, not_sold or unavailable), price, was_price, deal_ends and stock_units, plus sold_in. Each storefront in its own currency (no conversion; vevor.co.no and eur.vevor.com sell in EUR); most European storefronts share one stock pool. Captured 2026-11-25: one SKU was 195.01 USD on the US storefront, 233.90 CAD in Canada, 175.90 GBP in the UK, 170.90 EUR in Germany, 261.99 EUR in Norway and 721.90 PLN in Poland. A SKU no storefront sells is a charged not-found. ${CHARGE} Costs 3 credits, billed on what the request spent (credits_used says what was charged).`,
+				description: 'The same Vevor SKU on all 13 storefronts',
 				routing: request('/api/v1/vevor/prices'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a vevor product',
-				description: `One ${NAME} product by SKU or link, on the storefront asked: price, was_price, currency, deal (starts, ends, quantity, claimed, percent_left; null without an active deal), stock_units, availability, labels, attributes, variants (each with its own sku, price, was_price, deal_ends and stock_units), specs, images, description, protection_plans, return_policy, rating, review_count, rating_breakdown, ai_review_summary and ai_questions (VEVOR's own AI-written summary and answers, labelled as VEVOR's) and categories. ${PRICES} An unknown SKU, or one this storefront does not sell, is a charged not-found. ${ONE}.`,
+				description: 'One Vevor product by SKU or link, on the storefront asked',
 				routing: request('/api/v1/vevor/product'),
 			},
 			{
 				name: 'Get Questions',
 				value: 'questions',
 				action: 'Get vevor questions',
-				description: `Customer questions on one ${NAME} product with their answers, 5 a page (VEVOR's page size): question, date, votes and answers (text, date, by_vevor for VEVOR's own answers, votes), plus total and total_pages. No asker or answerer names. ${ONE}.`,
+				description: 'Customer questions on one Vevor product with their answers, 5 a page',
 				routing: request('/api/v1/vevor/questions'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get vevor reviews',
-				description: `Reviews of one ${NAME} product, up to 100 a page, sorted (recommended, newest, helpful) and filtered (stars, with photos, this exact SKU): rating, review_count, rating_breakdown and reviews with rating, title, text, date, language, country, sku, variant_attributes, photos_count, videos_count, helpful_votes and VEVOR's replies. VEVOR shares one review pool across its storefronts and a product's variants, so reviews come in many languages. No reviewer names. ${ONE}.`,
+				description: 'Reviews of one Vevor product, up to 100 a page, sorted and filtered',
 				routing: request('/api/v1/vevor/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get vevor search suggestions',
-				description: `${NAME}'s search suggestions for typed text on the storefront asked: suggestions with term and URL (the matching VEVOR search page). Text is in the storefront language. ${ONE}.`,
+				description: "Vevor's search suggestions for typed text on the storefront asked",
 				routing: request('/api/v1/vevor/suggestions'),
 			},
 			{
 				name: 'Get Shipping',
 				value: 'shipping',
 				action: 'Get vevor shipping',
-				description: `${NAME}'s shipping answer for one SKU to a destination: fee, currency, free_shipping, delivery (earliest, latest; ISO 8601 UTC, as VEVOR gives them), can_order, price and stock_units. On the US storefront the state drives the fee and delivery date (captured 2026-11-25: a welder to Alaska, AK 99501, had a $130 fee; contiguous states were measured free with dates varying by state); on the Canadian storefront the province; other storefronts take a postcode only. VEVOR does not name a shipping method or the shipping warehouse. ${ONE}.`,
+				description: "Vevor's shipping answer for one SKU to a destination",
 				routing: request('/api/v1/vevor/shipping'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search vevor products',
-				description: `Search ${FIRST} by keywords in the storefront language or a SKU, on any of its storefronts, sorted (popular, price low or high, hot, new), filtered (in stock, on sale, Black Friday while VEVOR runs it, bulk savings, pickup in the US, price range, rating), by category and paged (60 a page): ${ITEM}, ${LIST} ${PRICES} Each storefront language has its own search index: send the search term in that language. ${NOT_AVAILABLE} ${ONE}.`,
+				description: 'Search VEVOR by keywords in the storefront language or a SKU',
 				routing: request('/api/v1/vevor/search'),
 			},
 		],

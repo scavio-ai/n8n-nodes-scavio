@@ -15,15 +15,6 @@ const request = (url: string, emptyBody = false) => ({
 
 const trimmed = '={{ String($value).trim() || undefined }}';
 
-const SITE =
-	"Bunnings (bunnings.com.au and bunnings.co.nz, Australia and New Zealand's largest home improvement and hardware chain)";
-const STORE =
-	"Prices follow the store's pricing region and stock the store: with a Store ID the answer is that store's, without it the store Bunnings picks for a new visitor (6400 Mentone in Australia, 9489 Lyall Bay in New Zealand).";
-const NO_WAS = "Bunnings shows no was price: offers are Bunnings' own promotion labels, returned verbatim.";
-const ROW =
-	'item number, title, brand, brand slug, price, unit price, offers (promotion labels), campaign dates, rating, rating count, sponsored, bestseller, new arrival, availability, category, URL and image';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const countryField = (operations: string[]): INodeProperties => ({
 	displayName: 'Country',
 	name: 'bunningsCountry',
@@ -148,77 +139,77 @@ export const bunningsOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find bunnings stores',
-				description: `Every store on the Bunnings store locator for one country, filtered by state, suburb, or nearest a postcode (one a store lists) or a latitude and longitude: store ID, name, format, pricing region, address, phone, coordinates, distance, hours and services. Takes about 15-50 seconds. ${BILL} Costs 1 credit.`,
+				description: 'Every store on the Bunnings store locator for one country',
 				routing: request('/api/v1/bunnings/stores', true),
 			},
 			{
 				name: 'Get Brand Products',
 				value: 'brand',
 				action: 'Get bunnings brand products',
-				description: `One brand's products on ${SITE} by brand slug or brand link, with paging and sorts: total, has_more and items (${ROW}). ${STORE} ${BILL} Costs 1 credit.`,
+				description: "One brand's products on Bunnings by brand slug or brand link, with paging and sorts",
 				routing: request('/api/v1/bunnings/brand'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get bunnings categories',
-				description: `The department menu of ${SITE} with its categories; paths feed Get Category Products. ${BILL} Costs 1 credit.`,
+				description: 'The department menu of Bunnings with its categories',
 				routing: request('/api/v1/bunnings/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get bunnings category products',
-				description: `One category of ${SITE} by path, with paging, sorts and the brand and offer filters: total, has_more, items (${ROW}) and its sub-categories. A department (a top-level path such as /tools) has no product list on Bunnings: the answer lists its children. ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'One category of Bunnings by path, with paging, sorts and the brand and offer filters',
 				routing: request('/api/v1/bunnings/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a bunnings product',
-				description: `One product of ${SITE} by item number or link: price at the store, exact in-store units, aisle and bay, click and collect and delivery availability, specs, manuals, warranty, rating and variants. ${STORE} ${NO_WAS} ${BILL} Costs 1 credit.`,
+				description: 'One product of Bunnings by item number or link',
 				routing: request('/api/v1/bunnings/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get bunnings reviews',
-				description: `Customer reviews of one product on ${SITE}, newest first (page 1 up to 36, later pages up to 30): rating, title, text, date, verified purchaser, recommended, pros, cons and helpful votes, with the rating distribution. No reviewer names or locations. Takes about 15-50 seconds. ${BILL} Costs 1 credit.`,
+				description: 'Customer reviews of one product on Bunnings, newest first',
 				routing: request('/api/v1/bunnings/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get bunnings search suggestions',
-				description: `The search terms the Bunnings search box suggests for text typed, on ${SITE}. Takes about 15-50 seconds. ${BILL} Costs 1 credit.`,
+				description: 'Bunnings search suggestions for typed text',
 				routing: request('/api/v1/bunnings/suggestions'),
 			},
 			{
 				name: 'Get Specials',
 				value: 'specials',
 				action: 'Get bunnings specials',
-				description: `Products Bunnings labels with one promotion (Redemption Offer, Bulk Pack, New Arrival...) inside a category or a search, on ${SITE}: items (${ROW}). ${NO_WAS} ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'Products Bunnings labels as specials',
 				routing: request('/api/v1/bunnings/specials'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a bunnings store',
-				description: `One Bunnings store by store code or link: name, format, pricing region, address, phone, coordinates, time zone, opening hours, services and click and collect, delivery and drive and collect flags. ${BILL} Costs 1 credit.`,
+				description: 'One Bunnings store by store code or link',
 				routing: request('/api/v1/bunnings/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'stock',
 				action: 'Get bunnings store stock',
-				description: `One product at up to 10 Bunnings stores of one market, from ${SITE}: per store, in the order sent, the price for its pricing region, exact in-store units, stock status, aisle and bay, and click and collect and delivery availability. ${BILL} Costs 1 credit per store answered.`,
+				description: 'Stock of one product at up to 10 Bunnings stores',
 				routing: request('/api/v1/bunnings/stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search bunnings products',
-				description: `Search the products of ${SITE} by keywords, with paging, nine sorts and the brand and offer filters: total, has_more and items (${ROW}). ${STORE} ${NO_WAS} ${BILL} Costs 1 credit.`,
+				description: 'Search the products of Bunnings by keywords',
 				routing: request('/api/v1/bunnings/search'),
 			},
 		],

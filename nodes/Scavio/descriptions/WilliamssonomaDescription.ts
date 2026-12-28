@@ -13,18 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000 },
 });
 
-const SITE =
-	'the Williams-Sonoma, Inc. brands (Williams Sonoma, Pottery Barn, Pottery Barn Kids, Pottery Barn Teen, West Elm, Rejuvenation, Mark and Graham)';
-const WHERE = 'Every answer carries brand, brand_name, market, currency, language and host, plus notes.';
-const NATIONAL =
-	"Prices are the brand's online prices in the market's currency, the same at every ZIP code and store.";
-const ONE =
-	'A not-found is charged; failed calls and refused inputs are not. Costs 1 credit (credits_used says what was charged).';
-const FIVE =
-	'A not-found is charged; failed calls and refused inputs are not. Costs 5 credits (credits_used says what was charged).';
-const LISTING =
-	"page (1), page_size, total, count, items (position, product_id for Get Product, name, URL, leader_sku, image, price_min, price_max, regular and sale price ranges, price_type: regular, limited_time_offer or set_savings, max_discount_percent, flags, more_swatches), facets, sort_options and related_searches. Page 1 (20 products) as the site lists it.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -134,13 +122,6 @@ const pointOptions = (prefix: string, defaultRadius: number): INodeProperties[] 
 	},
 ];
 
-const CATEGORIES_DESC =
-	`The category tree of one brand of ${SITE} (US), the Sale and Black Friday listings included: without Category the top-level categories (ID, name, type, path, child_count); with Category (an ID) its full subtree (ID, name, type, path for Get Category Products, children). ${WHERE} Captured 2026-11-27: Pottery Barn had 24 top-level categories. ${ONE}`;
-const FLOOR_DESC =
-	`The US stores showing one furniture piece on their floor, for ${SITE} (every brand with stores), by product, link or SKU near a ZIP code or a point, by distance as the brand lists them: radius_miles, radius_extended (the brand widened the radius to find one), count and stores (store_number, brand, name, address, phone, coordinates, distance_miles, hours). ${WHERE} Captured 2026-11-27: the Pottery Barn Gabrielle sofa near ZIP 94103 was on the floor at 9 stores within an extended 200 miles. ${ONE}`;
-const PICKUP_DESC =
-	`Store pickup per SKU per store, for ${SITE} (US; every brand with stores): up to 20 SKUs at up to 10 stores (store codes from Find Stores): skus (sku, ship_mode, stores: pickup_location_code, available_for_pickup true or false with no unit counts, and the dated ship_to_store window). ${NATIONAL} ${WHERE} Captured 2026-11-27: SKU 1468824 was not available for pickup at ST:0859 and ST:6016, ship to store 2026-12-01 to 2026-12-08. ${ONE}`;
-
 export const williamssonomaOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -153,84 +134,84 @@ export const williamssonomaOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find williams sonoma stores',
-				description: `The US stores of ${SITE}, near a ZIP code or a point, every brand with stores in one call (or the brands chosen), by distance: brands, zip, latitude, longitude, radius_miles, count and stores (store_number, pickup_location_code for Get Store Pickup, name, brand, store_type, address, coordinates, phone, distance_miles, pickup, ship_to_store and this week's hours; holiday closures show as Closed). A ZIP is placed at its US Census centroid. Mark and Graham has no stores. Captured 2026-11-27: ZIP 60611 gave 10 stores across 6 brands within 25 miles. ${ONE}`,
+				description: 'US stores of the Williams-Sonoma brands',
 				routing: request('/api/v1/williamssonoma/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get williams sonoma categories',
-				description: CATEGORIES_DESC,
+				description: 'The category tree of one Williams-Sonoma brand',
 				routing: request('/api/v1/williamssonoma/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get williams sonoma category products',
-				description: `One Pottery Barn category listing (US) by path or category link, in the site's sorts (featured, price low to high, price high to low, newest, best selling): path, sort, ${LISTING} Sale and Black Friday listings are category paths. ${NATIONAL} ${WHERE} An unknown category is a charged not-found (5 credits). ${FIVE}`,
+				description: 'One Pottery Barn category listing by path or link (US)',
 				routing: request('/api/v1/williamssonoma/category'),
 			},
 			{
 				name: 'Get Configurator',
 				value: 'configurator',
 				action: 'Get a williams sonoma furniture configurator',
-				description: `The fabric configurator of a made-to-order Pottery Barn piece (US), by base SKU (configurator_base_skus from Get Product), product ID or link: base_sku, name, price range across fabrics and options (min, max, regular, discount_percent_max, discount_type; the exact price per fabric is set in the cart), production_lead_time as given, dimensions_in, fabric_count and fabrics (ID, name, color, fabric, features, fiber content, rub_count, price_tier). ${NATIONAL} ${WHERE} Captured 2026-11-27: the Gabrielle Sofa (base SKU 4889446) offered 50 fabrics from 1999 to 2899 USD. A product with no configurator is a charged not-found. ${ONE}`,
+				description: 'The fabric configurator of a made-to-order Pottery Barn piece',
 				routing: request('/api/v1/williamssonoma/configurator'),
 			},
 			{
 				name: 'Get Delivery Estimate',
 				value: 'deliveryEstimate',
 				action: 'Get a williams sonoma delivery estimate',
-				description: `Standard-delivery dates to a US ZIP code for every SKU of one product, or for up to 20 SKUs, of ${SITE}: zip, count and skus (sku, ship_mode, availability such as in_stock_ready_to_ship, special_order or coming_soon, service_level, earliest_date, latest_date, min_days, max_days, message, and holiday with the order cutoff when the brand publishes one). Dates are the brand's own estimate, as given. ${WHERE} Captured 2026-11-27: the Pottery Barn Gabrielle sofa to ZIP 94103, a special order, 2027-02-26 to 2027-03-12. ${ONE}`,
+				description: 'Standard-delivery dates to a US ZIP code for every SKU of one product',
 				routing: request('/api/v1/williamssonoma/delivery-estimate'),
 			},
 			{
 				name: 'Get Floor Samples',
 				value: 'floorSamples',
 				action: 'Get williams sonoma floor samples',
-				description: FLOOR_DESC,
+				description: 'The US stores showing one furniture piece on their floor',
 				routing: request('/api/v1/williamssonoma/floor-samples'),
 			},
 			{
 				name: 'Get Online Stock',
 				value: 'stock',
 				action: 'Get williams sonoma online stock',
-				description: `Online stock ranges per SKU of one product of ${SITE} (US): product_id, zip, regions, count and skus (sku, available_now as a unit range as given such as 1-10 or 401+, available_now_min, available_now_max, null on an open range, within_2_weeks, and regional: in_stock, quick_ship or not_available for the ZIP's delivery region). The unit ranges are national. ${WHERE} Captured 2026-11-27: the W\u00dcSTHOF Classic Chef's Knife listed 18 SKUs, the first 1-10 available now. ${ONE}`,
+				description: 'Online stock ranges per SKU of one product',
 				routing: request('/api/v1/williamssonoma/stock'),
 			},
 			{
 				name: 'Get Popular Searches',
 				value: 'popularSearches',
 				action: 'Get williams sonoma popular searches',
-				description: `The day's most searched terms on one brand of ${SITE} (US), the list the brand's own search box shows: date (Pacific time), count and terms (rank, term, count as given). The newest published list is returned. ${WHERE} ${ONE}`,
+				description: "The day's most searched terms on one brand",
 				routing: request('/api/v1/williamssonoma/popular-searches'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a williams sonoma product',
-				description: `One product of ${SITE} by brand + product ID or a product link, US or Canada (Williams Sonoma, Pottery Barn and West Elm, CAD): product_id, name, URL, page_type, available, breadcrumbs, price range with regular prices and discount_type, on_sale, rating and review_count (Williams Sonoma; the other brands show no ratings, so both are null), flags, today's promotion messages as given, dimension lines, materials, configurator_base_skus, sku_count and skus (up to 500: sku, options such as size and color, price, regular_price, on_sale, personalization price, surcharge, stock: on_hand, back_ordered or not_available, back_ordered_date, ship_mode, delivery services, white_glove, pickup services, furniture, direct_ship, special_order, width, height and depth in inches). No UPC. ${NATIONAL} ${WHERE} Captured 2026-11-27: the Williams Sonoma W\u00dcSTHOF Classic Chef's Knife had 19 SKUs from 99 to 200 USD, rated 4.81 from 564 reviews; a West Elm rug on westelm.ca ran 524 to 1274 CAD. An unknown product is a charged not-found. ${ONE}`,
+				description: 'One product of a Williams-Sonoma brand',
 				routing: request('/api/v1/williamssonoma/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get williams sonoma product reviews',
-				description: `Customer reviews of one Williams Sonoma product (US; the other brands show no reviews), newest to oldest: page, offset, page_size, total, total_pages, has_more, statistics (average_rating, review_count, recommended and not recommended counts, rating_distribution) and reviews (review_id, rating, title, text, submitted_at, recommended, verified_purchaser, badges, syndicated and syndication_source, helpful and unhelpful votes, secondary_ratings, product_name). Page 1 holds 8 reviews, pages 2 to 5 hold 30 each; no sort or star filter. No reviewer names, locations or photos. ${WHERE} ${ONE}`,
+				description: 'Customer reviews of one Williams Sonoma product (US)',
 				routing: request('/api/v1/williamssonoma/reviews'),
 			},
 			{
 				name: 'Get Store Pickup',
 				value: 'storePickup',
 				action: 'Get williams sonoma store pickup',
-				description: PICKUP_DESC,
+				description: 'Store pickup per SKU and store',
 				routing: request('/api/v1/williamssonoma/store-pickup'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search williams sonoma products',
-				description: `Keyword search on Williams Sonoma or Pottery Barn (US): query, ${LISTING} Results come in the site's relevance order (no sort). West Elm search is not served. ${NATIONAL} ${WHERE} ${FIVE}`,
+				description: 'Search Williams Sonoma or Pottery Barn by keyword (US)',
 				routing: request('/api/v1/williamssonoma/search'),
 			},
 		],

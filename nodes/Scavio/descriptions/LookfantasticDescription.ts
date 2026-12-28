@@ -13,7 +13,6 @@ const LF_INTL = [
 const d = thgBeautyDescriptions({
 	id: 'lookfantastic',
 	name: 'Lookfantastic',
-	first: "Lookfantastic (lookfantastic.com, THG's beauty retailer with 10 country sites)",
 	markets: [
 		{ code: 'gb', label: 'UK and International (lookfantastic.com, 22 Currencies)', currencies: LF_INTL },
 		{ code: 'de', label: 'Germany (lookfantastic.de, EUR)', currencies: ['EUR'] },
@@ -36,20 +35,9 @@ const d = thgBeautyDescriptions({
 		{ field: 'key_ingredient', displayName: 'Key Ingredient', placeholder: 'Retinol', description: 'Key ingredient as the site lists it' },
 		{ field: 'formulation', displayName: 'Formulation', placeholder: 'Vegan', description: 'Formulation as the site lists it (e.g. Vegan, Fragrance Free, Alcohol Free)' },
 	],
-	filtersProse: 'brand, skin type, concern, SPF band, key ingredient, formulation',
 	listExamples: 'a category (/health-beauty/face/skincare-products/moisturisers), brand (/brands/cerave), sale or offer page (Black Friday: /black-friday)',
 	listPlaceholder: '/brands/cerave',
-	landingSuffix: 'view-all',
 	host: 'lookfantastic.com',
-	offersNote: '',
-	captured: {
-		search:
-			'Captured 2026-11-26: PIXI Glow Tonic 250ml (SKU 11200055) at 12.6 GBP against an RRP of 18 (30% off) on lookfantastic.com, and 14.49 EUR (RRP 20.7) on lookfantastic.fr.',
-		product:
-			'Captured 2026-11-26: PIXI Glow Tonic 250ml (SKU 11200055, barcode 885190821006) at 12.6 GBP with 2 size variants (100ml at 7 GBP) and the offer "Save 30% + Extra 5% off | Use Code: EXTRA".',
-		offers: 'Captured 2026-11-26: 7 offers on lookfantastic.com.',
-		brands: 'Captured 2026-11-26: 415 brands on lookfantastic.com.',
-	},
 	examples: { query: 'glow tonic', sku: '11200055', suggest: 'cerave', letter: 'C' },
 });
 

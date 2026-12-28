@@ -21,21 +21,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE =
-	'vidaXL, the online home, garden and furniture store. Scavio is not affiliated with vidaXL.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Storefronts: the United Kingdom in GBP (default), Ireland in EUR, Australia in AUD and the United Arab Emirates in AED, each with its own range and prices (never a conversion); an item one storefront sells can be missing on another. A link sets the storefront by itself.';
-const PRICES =
-	"Prices are as shown on vidaXL in the storefront's currency, with the figure the site prints struck through as the lowest price in the last 30 days where it shows one. Savings are never computed.";
-const TIME = 'Usually 3 to 15 seconds; allow up to 60 seconds.';
-const ITEM =
-	"EAN, SKU, product group, name, link, image, price and the 30-day lowest price as shown, the site's labels (e.g. New lower price), the unit price line, the variation chips, each colour swatch with its own EAN, link and price, and the category trail";
-const LISTING_RETURNS = `Returns the store, country, currency, site, the page type, the listing name, category ID, link, page, items per page, sort and its label, the filters sent, the site's total, page count, count, whether there is a next page, the items (${ITEM}), the site's filters with their counts (each with the request field its values go in and its key), the span of the site's price filter and notes.`;
-const LISTING_LIMITS =
-	"Up to 30 items a page and at most 400 pages; the total is the site's own count of matching items. Send an item's EAN to Get Product for the specifications, the You save line where shown, every variant's EAN and the stock status per variant.";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Filters: one {name, value} row per value of the fixed collection, sent as {name: value} or {name: [values]} when a
 // name repeats. Each value is sent whole (never split on commas); rows with an empty name or value are dropped.
@@ -170,21 +155,21 @@ export const vidaxlOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a vidaxl category',
-				description: `One vidaXL category (e.g. Sofas, Pots & Planters, Furniture) by its ID or link: the items it lists, sorted by the site's own order (default), best selling, newest, name or price, optionally narrowed by the site's own filters (colour, material, brand, type, quantity, style) and a price range. ${LISTING_RETURNS} Sub-categories are the Categories filter's values (send one as the category ID). ${LISTING_LIMITS} An unknown category, or a page past the last, is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One vidaXL category by its ID or link',
 				routing: request('/api/v1/vidaxl/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a vidaxl product',
-				description: `One vidaXL item by EAN or link. Returns the store, country, currency, site, EAN, SKU, product group, name, link, brand, colour, price, the 30-day lowest price and the site's You save line as shown, the tax line, the unit price line, the site's product status and in-stock flag, the site's labels (e.g. Less than 3 left), condition, the delivery time in days and return period the page states, the Specifications list, features, the category trail, categories, images, the item's options (colour, size, quantity in package), the site's variant count and every variant with its own EAN, options and the storefront's stock status, and notes. Each variant's price is its own call (send its EAN). Ratings and reviews are not returned (the site shows none). An EAN the storefront does not sell is a charged not-found. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One vidaXL item by EAN or link',
 				routing: request('/api/v1/vidaxl/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search vidaxl products',
-				description: `One page of vidaXL search results for keywords (a kind of item, a material, a colour, a size or an EAN), sorted by the site's own order (default), best selling, newest, name or price, optionally narrowed by category, price range or the site's own filters (colour, material, brand, type, quantity, shape). ${LISTING_RETURNS} ${LISTING_LIMITS} Where the site opens one of its categories for a keyword (e.g. sofa), the answer is that category's list with the page type category. A search that matches nothing is an empty answer (charged). ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of vidaXL search results for keywords',
 				routing: request('/api/v1/vidaxl/search'),
 			},
 		],

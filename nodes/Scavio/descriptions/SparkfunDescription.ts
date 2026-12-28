@@ -17,21 +17,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 60000, body: {} },
 });
 
-const SITE = "SparkFun's own online store (SparkFun Electronics). Scavio is not affiliated with SparkFun Electronics.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'One US store, prices in USD.';
-const PRICES =
-	'Prices are as shown by SparkFun: the price, the struck regular price next to a special price and the lowest quantity price it shows (As low as). Savings are never computed.';
-const STOCK =
-	"The stock label is SparkFun's own, exactly as shown (In stock, Backorder, Low Stock, Out of stock, Discontinued); SparkFun shows no stock count.";
-const TIME = 'Usually 2 to 10 seconds; allow up to 60 seconds.';
-const ITEM =
-	'product ID, SKU, name, slug, link, image, price, regular price, as-low-as quantity price, stock label and availability';
-const LISTING =
-	"the sort and filters applied, page, page count, items a page, SparkFun's total, count, the items (" +
-	ITEM +
-	'), every filter with its value counts and the sorts';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 const SORTS = [
@@ -112,21 +97,21 @@ export const sparkfunOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a sparkfun category',
-				description: `One page of a SparkFun store category by its path (e.g. gnss, development-boards/microcontrollers/arduino, sensors/environmental-sensors/temperature) or link, in SparkFun's own category order or by name, price or release date, with the same page sizes and filters as Search Products. Returns the store, country, currency, category, name, link, ${LISTING}, the category path, its subcategories with counts and notes. An unknown category is a charged 404. Send an item's slug to Get Product for its quantity price breaks, features, specs and documents. ${MARKET} ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of a SparkFun store category by its path or link',
 				routing: request('/api/v1/sparkfun/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a sparkfun product',
-				description: `One SparkFun product page by its link or slug. Returns the store, country, currency, product ID, SKU, name, slug, link, a short overview, price, the struck regular price next to a special price, the quantity price breaks of its Stock/Discounts box (e.g. 10+, 25+, 100+ unit prices as shown), the order step, the stock label and availability, the retired flag and the notices the page shows, the category path, the Features & Specs list, documentation links (schematics, datasheets, hookup guides, libraries), images, videos and notes. A retired product shows no price and every price field is empty. Review texts are not returned. An unknown product is a charged 404. ${MARKET} ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One SparkFun product page by its link or slug',
 				routing: request('/api/v1/sparkfun/product'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search sparkfun products',
-				description: `One page of SparkFun's own store search for the words typed (development boards, sensors, GNSS / RTK, kits, parts; a name, part or SKU such as DEV-11021), in its relevance order or by name, price or release date, narrowed by its own filters (form factor, Qwiic connector, brand, SparkFun original and more). Returns the store, country, currency, query, no match (true when SparkFun matches nothing for the words, with no items; charged), ${LISTING} and notes. Send an item's slug to Get Product for its quantity price breaks, features, specs and documents. ${MARKET} ${PRICES} ${STOCK} ${TIME} ${SITE} ${CREDITS}`,
+				description: "One page of SparkFun's own store search for the words typed",
 				routing: request('/api/v1/sparkfun/search'),
 			},
 		],

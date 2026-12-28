@@ -13,11 +13,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-const PRICES =
-	"Prices as shown by Vestiaire Collective in the market currency; original_price is the seller's own earlier price, never a retail price.";
-const LISTING = `Up to 60 per page. ${PRICES} Vestiaire Collective counts at most 10,000 results (total_capped) and serves results up to offset 1,000 (about 1,050 per query).`;
-
 // A comma-separated text field sent as a list (one value: sent as a string).
 const LIST =
 	'={{ String($value).includes(",") ? String($value).split(",").map((v) => v.trim()).filter((v) => v) : String($value).trim() || undefined }}';
@@ -397,70 +392,70 @@ export const vestiaireOperations: INodeProperties[] = [
 				name: 'Get Brand Listings',
 				value: 'brand',
 				action: 'Get vestiaire collective brand listings',
-				description: `Vestiaire Collective: One designer's listings by designer ID, with the same sort, availability and filters as Search Listings. ${LISTING} No listings is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "One designer's listings by designer ID",
 				routing: request('/api/v1/vestiaire/brand'),
 			},
 			{
 				name: 'Get Brands',
 				value: 'brands',
 				action: 'Get vestiaire collective brands',
-				description: `Vestiaire Collective: The designer directory (about 13,700 designers, the same in every language), optionally filtered by name. A large answer (several seconds). ${BILL} Costs 1 credit.`,
+				description: 'The designer directory, optionally filtered by name',
 				routing: request('/api/v1/vestiaire/brands'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get vestiaire collective categories',
-				description: `Vestiaire Collective: The category tree in the market language, with the listing count the site shows for each, optionally for one universe. ${BILL} Costs 1 credit.`,
+				description: 'The category tree in the market language',
 				routing: request('/api/v1/vestiaire/categories'),
 			},
 			{
 				name: 'Get Category Listings',
 				value: 'category',
 				action: 'Get vestiaire collective category listings',
-				description: `Vestiaire Collective: One category's listings by category IDs (1 credit), or by a catalog page path such as /women-bags/chanel/ (2 credits: the page is read for the IDs it stands for, returned as resolved_filters). ${LISTING} An unknown path or no listings is a charged 404. ${BILL}`,
+				description: "One category's listings by category IDs",
 				routing: request('/api/v1/vestiaire/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a vestiaire collective product',
-				description: `Vestiaire Collective: One item by ID or link, priced for the buyer country: price, the seller's original price, condition, measurements, the site's own authentication line as the page shows it, and the seller's public stats. ${PRICES} Private sellers come without name, username or picture. An unknown ID is a charged 404. ${BILL} Costs 1 credit.`,
+				description: 'One item by ID or link, priced for the buyer country',
 				routing: request('/api/v1/vestiaire/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get vestiaire collective search suggestions',
-				description: `Vestiaire Collective: The search suggestions the site shows for the start of a search. ${BILL} Costs 1 credit.`,
+				description: 'The search suggestions the site shows for the start of a search',
 				routing: request('/api/v1/vestiaire/suggestions'),
 			},
 			{
 				name: 'Get Seller',
 				value: 'seller',
 				action: 'Get a vestiaire collective seller',
-				description: `Vestiaire Collective: A seller's public profile as shown: segment (C2C / B2C), badges, items sold and listed, followers, shipping time. Private sellers come without name, username or picture; business sellers with their shop name and username. No public seller reviews exist. An unknown ID is a charged 404. ${BILL} Costs 1 credit.`,
+				description: "A seller's public profile as shown",
 				routing: request('/api/v1/vestiaire/seller'),
 			},
 			{
 				name: 'Get Seller Listings',
 				value: 'sellerListings',
 				action: 'Get vestiaire collective seller listings',
-				description: `Vestiaire Collective: A seller's listings, for sale (default) or sold (the sold listings the site still shows), newest first by default, with the same filters as Search Listings. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: "A seller's listings, for sale or sold, newest first by default",
 				routing: request('/api/v1/vestiaire/seller-listings'),
 			},
 			{
 				name: 'Get Sold Listings',
 				value: 'sold',
 				action: 'Get vestiaire collective sold listings',
-				description: `Vestiaire Collective: Sold listings the site still shows for a query and / or filters, a partial record (a seller can count more sales than are listed); the price is the listing's last price as shown, the sale date is on Get Product. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: 'Sold listings the site still shows for a query and / or filters, a partial record',
 				routing: request('/api/v1/vestiaire/sold'),
 			},
 			{
 				name: 'Search Listings',
 				value: 'search',
 				action: 'Search vestiaire collective listings',
-				description: `Vestiaire Collective: Search by keywords and / or the site's filters (designer, model, category, condition, color, material, size, item location, seller badge, vintage, direct shipping, price buckets, price drop, feed), for sale, sold or both. ${LISTING} ${BILL} Costs 1 credit.`,
+				description: "Search by keywords and / or the site's filters, for sale, sold or both",
 				routing: request('/api/v1/vestiaire/search'),
 			},
 		],

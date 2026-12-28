@@ -13,13 +13,6 @@ const request = (url: string, timeout: number) => ({
 const PAGE_MS = 180000;
 const SEARCH_MS = 300000;
 
-const SITE =
-	'McMaster-Carr (mcmaster.com, the US industrial-supply catalog), United States, prices in USD as the site shows them to a visitor who is not signed in';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const CATALOG =
-	'McMaster-Carr sells under its own part numbers: no manufacturer part numbers, UPCs, reviews, stores or deals.';
-
 export const mcmasterOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -32,21 +25,21 @@ export const mcmasterOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get mc master carr categories',
-				description: `The top level of the catalogue of ${SITE}, as the home page lists it: count and categories (name, slug, URL). slug is the Category Slug input of Search Products, which returns the deeper levels. Captured 2026-11-28: 27 categories. ${ONE}`,
+				description: 'The top level of the catalogue of McMaster-Carr',
 				routing: request('/api/v1/mcmaster/categories', PAGE_MS),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a mc master carr product',
-				description: `One part of ${SITE} by part number or part link: title, product_family, unit_of_measure (Each or Pack of N), package_quantity, price and price_text (one order unit), package_price, unit_price (the price of one piece), price_levels (quantity breaks when listed), delivery_message (the delivery promise shown; no stock counts are published), discontinued, replacement_part_number, specifications, compliance (country of origin, DFARS, ECCN, Schedule B, RoHS, REACH, USMCA), images, breadcrumbs and compatible_products. ${CATALOG} A part number the site does not know is not answered (an unbilled error after about 2 minutes). Captured 2026-11-28: a socket head screw at 12.42 USD per pack of 50 (0.25 USD per piece). ${ONE}`,
+				description: 'One part of McMaster-Carr by part number or part link',
 				routing: request('/api/v1/mcmaster/product', PAGE_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search mc master carr products',
-				description: `A keyword page or a category page of ${SITE}: heading, total (the products the site counts), rows_on_page, offset, per_page, count, has_more, items (part_number for Get Product, presentation, groups, price, price_basis Pkg. or Each, package_quantity, package_price, unit_price, specs), breadcrumbs, product_families (name, product_count, slug for the next call), related_categories and facets. Search-box suggestions are not returned. Large families can take up to about 4 minutes: narrow them with a family or facet slug. ${CATALOG} Captured 2026-11-28: hose clamps counted 6,125 products in 39 families. ${ONE}`,
+				description: 'A keyword page or a category page of McMaster-Carr',
 				routing: request('/api/v1/mcmaster/search', SEARCH_MS),
 			},
 		],

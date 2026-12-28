@@ -18,17 +18,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, body: {} },
 });
 
-const SITE = 'Entertainment Earth (entertainmentearth.com, the US store), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	'Price is the price as shown by Entertainment Earth and was price a struck price shown next to it; Scavio computes no discount or saving.';
-const STOCK =
-	"Availability is the site's own stock words (such as In Stock, Sold Out or Estimated to Arrive in February 2027), arrival month the pre-order arrival month and year exactly as shown (the site gives no day and none is added), and stock note the site's own low-stock words.";
-const ROW =
-	'item number, name, URL, image, price, was price, price label, availability, arrival month, pre-order flag, stock note, ribbons, sizes, free USA shipping, company, theme, product type, collection, character, studio and special feature';
-const GRID = `60, 99 or 198 per page (60 by default), with the total, has more, the site's own echo of the filters it applied and facets (attribute, label, options with value, label, count and selected; send an attribute and a value back in Filters exactly as given); one row per item (${ROW})`;
-const SLOW = 'Answers can take up to about 60 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Filters: one {name, value} row per value of the fixed collection, sent as {name: value} or {name: [values]} when a
 // name repeats. Each value is sent whole and as typed (never split on commas); rows with an empty name or value are
@@ -159,49 +148,49 @@ export const entertainmentearthOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get entertainment earth categories',
-				description: `The site's A-Z lists of companies, themes, product types or characters (its Top 100, the full list or one letter): each category's name, item count as shown (the full list shows names without counts or images), path, URL and image, with the site's own A-Z links. Send a path to Get Listing. ${SITE} ${ONE}`,
+				description: "The site's lists of companies, themes, product types or characters",
 				routing: request('/api/v1/entertainmentearth/categories'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get entertainment earth deals',
-				description: `The site's deals page (its current offers, each with its title, path, URL, its own details text and the items it shows) or the Not Mint section (the site's discounted listing of items whose packaging is not guaranteed mint, with the struck price next to the price), sorted, filtered and paged like Search Products, ${GRID}. Sort, page, page size, filters and availability apply to the Not Mint section only. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: "The site's deals page or the Not Mint section",
 				routing: request('/api/v1/entertainmentearth/deals'),
 			},
 			{
 				name: 'Get Drop Zone',
 				value: 'dropZone',
 				action: 'Get the entertainment earth drop zone',
-				description: `The site's Drop Zone calendar of upcoming product launches: status, date and time (Pacific Time) exactly as shown (the site shows no year), label (the site's own company and product type line), titles, product (item number and URL) and image. A launch that has happened carries the site's own status, such as Just Dropped, and the product it links to (send its item number to Get Product). Launch times are set and changed by the site. ${SITE} ${ONE}`,
+				description: "The site's Drop Zone calendar of upcoming product launches",
 				routing: request('/api/v1/entertainmentearth/drop-zone'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get an entertainment earth listing',
-				description: `The items of one listing page (a theme, product type, company, character, collection or shop page, or a combination) by path or link, sorted, filtered and paged like Search Products, ${GRID}. ${PRICES} ${STOCK} A path that is not a listing is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one listing page by path or link',
 				routing: request('/api/v1/entertainmentearth/listing'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an entertainment earth product',
-				description: `One product by item number or link as its product page shows it: item number, name, URL, brand, price, was price, savings text (the site's own words, as shown), availability, arrival month, pre-order, in-stock and sold-out flags, sizes for apparel (each with its own item number), stock note, free USA shipping, mint-condition guarantee and Not Mint notice, shipping notes, UPC, company, theme, product type, character, collection, studio, age, country of origin, package size and weight, specs, breadcrumbs, see-all links, images, complete-your-collection and also-bought items. ${PRICES} ${STOCK} The site shows no reviews. A dead item number is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One product by item number or link',
 				routing: request('/api/v1/entertainmentearth/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get entertainment earth search suggestions',
-				description: `The search box's suggestions for what has been typed: term, type (the site's own kind: shop, theme, collection, character, company or item), count, path, URL and query. Send a path to Get Listing and an item suggestion's query to Search Products. A suggestion's count is the site's own figure and is not always the listing's total. ${SITE} ${ONE}`,
+				description: "The search box's suggestions for what has been typed",
 				routing: request('/api/v1/entertainmentearth/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search entertainment earth products',
-				description: `Keyword or item number search with the site's seven sorts (best sellers, price, newly added, hot off the truck, name), filters as facet names from an earlier answer and an in-stock or pre-order switch, ${GRID}. A keyword the site answers with one of its landing pages returns that page's items, named in the answer; an item number the site sends to its product returns that product's item number and URL. ${PRICES} ${STOCK} ${SLOW} ${SITE} ${ONE}`,
+				description: 'Search Entertainment Earth by keyword or item number',
 				routing: request('/api/v1/entertainmentearth/search'),
 			},
 		],

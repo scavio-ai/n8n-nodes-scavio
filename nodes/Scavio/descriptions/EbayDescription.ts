@@ -13,7 +13,7 @@ export const ebayOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get an ebay listing',
 				description:
-					'Get one eBay listing in full: price, condition, images, item specifics, shipping, returns, auction state, seller. Costs 1 credit.',
+					'Get one eBay listing in full',
 				routing: { request: { method: 'POST', url: '/api/v1/ebay/product' } },
 			},
 			{
@@ -21,7 +21,7 @@ export const ebayOperations: INodeProperties[] = [
 				value: 'sellerFeedback',
 				action: 'Get ebay seller feedback',
 				description:
-					"Get a member's feedback, a page at a time: feedback score, 12-month positive percentage, positive / neutral / negative counts for 1, 6 and 12 months, detailed seller ratings, and each feedback with rating, comment, item, price and masked buyer. Costs 1 credit per page.",
+					"Get a member's feedback, a page at a time",
 				routing: { request: { method: 'POST', url: '/api/v1/ebay/seller-feedback' } },
 			},
 			{
@@ -29,7 +29,7 @@ export const ebayOperations: INodeProperties[] = [
 				value: 'seller',
 				action: 'Get an ebay seller profile',
 				description:
-					"Get a seller profile card: store name, feedback score and percentage, items sold, followers, location, categories. This is a profile lookup only and cannot enumerate a catalogue, so page a seller's inventory with Search Listings instead. Costs 1 credit.",
+					'Get a seller profile card',
 				routing: { request: { method: 'POST', url: '/api/v1/ebay/seller' } },
 			},
 			{
@@ -37,7 +37,7 @@ export const ebayOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search ebay listings',
 				description:
-					'Search live eBay listings: price, condition, bids, shipping, seller, feedback. Costs 1 credit.',
+					'Search live eBay listings',
 				routing: { request: { method: 'POST', url: '/api/v1/ebay/search' } },
 			},
 			{
@@ -45,7 +45,7 @@ export const ebayOperations: INodeProperties[] = [
 				value: 'searchSold',
 				action: 'Search sold ebay listings',
 				description:
-					'Search completed eBay sales on 8 eBay sites: sold price, sale date, shipping, condition, seller. Costs 3 credits per 20 results, free when nothing is found.',
+					'Search completed eBay sales on 8 eBay sites',
 				routing: {
 					request: { method: 'POST', url: '/api/v1/ebay/search', body: { sold: true } },
 				},

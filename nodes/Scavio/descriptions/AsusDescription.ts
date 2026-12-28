@@ -18,16 +18,6 @@ const request = (url: string, timeout: number) => ({
 	request: { method: 'POST' as const, url, timeout, body: {} },
 });
 
-const SITE = "ASUS's own online store. Scavio is not affiliated with ASUS or ROG.";
-const CREDITS = 'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKETS =
-	'Markets: United States (default, USD), Canada (CAD), United Kingdom (GBP), Australia (AUD) and Germany (EUR, German store), each in its own currency.';
-const PRICES =
-	"Prices are as shown by ASUS: the price asked now and, when ASUS shows one, the higher regular price with the site's own discount wording. Savings are never computed.";
-const NO_SEARCH = 'Keyword search is not offered: browse with Get Category.';
-const TIME = 'Usually 3 to 12 seconds; allow up to 60 seconds.';
-const TIME_LISTING = 'Usually 12 to 40 seconds; allow up to 180 seconds.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const asusOperations: INodeProperties[] = [
@@ -42,14 +32,14 @@ export const asusOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get an asus store category',
-				description: `One page of an ASUS store category or subcategory (laptops, displays and desktops, handhelds, motherboards and components, networking, accessories): the store, country, currency, category, category name, subcategory, subcategory name, sort, sorts, page, page size, page count, the store's total, count, 12 items a page (ID, part number, name, model link, store link (null for an item without a single store page), price, regular price, the site's discount text, starting-at flag, availability as the store's own button state (in stock, out of stock, pre-order, choose options), button text, New and Deal flags, size, colors, spec bullets, image), the category's subcategories with counts, the store's categories and notes. Pages 1 to 5, in the store's default order or by price. Some items appear twice, once per configuration (the part number differs). Send an item's store link to Get Product. A category or subcategory the store does not list is a charged 404. ${NO_SEARCH} ${MARKETS} ${PRICES} ${TIME_LISTING} ${SITE} ${CREDITS}`,
+				description: 'One page of an ASUS store category or subcategory',
 				routing: request('/api/v1/asus/category', 180000),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an asus store product',
-				description: `One product page of the ASUS store by its link (an item's store link from Get Category) or slug: the store, country, currency, URL, the configuration SKU the link names (requested SKU), ID, SKU, name, brand, price, regular price, starting-at flag, availability (the store's own stock state), whether the product is configurable, its options (such as processor, memory, storage and color), every configuration (ID, SKU, options, price, regular price, whether the store offers it now), images, the configuration the link names and notes. A page the store does not have is a charged 404. ${MARKETS} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One product page of the ASUS store by its link or slug',
 				routing: request('/api/v1/asus/product', 60000),
 			},
 		],

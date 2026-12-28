@@ -26,7 +26,7 @@ export const threadsOperations: INodeProperties[] = [
 				name: 'Get Post',
 				value: 'post',
 				action: 'Get a threads post',
-				description: 'A single post by ID or threads.net link. 2 credits. Nothing found is free.',
+				description: 'A single post by ID or threads.net link',
 				routing: request('/api/v2/threads/post'),
 			},
 			{
@@ -34,14 +34,14 @@ export const threadsOperations: INodeProperties[] = [
 				value: 'postComments',
 				action: 'Get threads post comments',
 				description:
-					'Replies to a post, including replies to replies, 10 per page. 2 credits. Nothing found is free.',
+					'Replies to a post, including replies to replies, 10 per page',
 				routing: request('/api/v2/threads/post/comments'),
 			},
 			{
 				name: 'Get Profile',
 				value: 'profile',
 				action: 'Get a threads profile',
-				description: 'Profile details for a Threads user. 4 credits. Nothing found is free.',
+				description: 'Profile details for a Threads user',
 				routing: request(
 					'={{ (!$parameter.username && !!$parameter.user_id) ? "/api/v1/threads/profile" : "/api/v2/threads/profile" }}',
 				),
@@ -50,7 +50,7 @@ export const threadsOperations: INodeProperties[] = [
 				name: 'Get User Posts',
 				value: 'userPosts',
 				action: 'Get threads user posts',
-				description: "A user's Threads posts, 10 per page. 4 credits. Nothing found is free.",
+				description: "A user's Threads posts, 10 per page",
 				routing: request(
 					'={{ (!$parameter.username && !!$parameter.user_id) ? "/api/v1/threads/user/posts" : "/api/v2/threads/user/posts" }}',
 				),
@@ -60,7 +60,7 @@ export const threadsOperations: INodeProperties[] = [
 				value: 'userReplies',
 				action: 'Get threads user replies',
 				description:
-					"A user's replies, each after the post it answers. 4 credits. Nothing found is free.",
+					"A user's replies, each after the post it answers",
 				routing: request(
 					'={{ (!$parameter.username && !!$parameter.user_id) ? "/api/v1/threads/user/replies" : "/api/v2/threads/user/replies" }}',
 				),
@@ -69,7 +69,7 @@ export const threadsOperations: INodeProperties[] = [
 				name: 'Search Users',
 				value: 'searchUsers',
 				action: 'Search threads users',
-				description: 'Search Threads profiles by name or handle. 2 credits. Nothing found is free.',
+				description: 'Search Threads profiles by name or handle',
 				routing: request('/api/v2/threads/search/users'),
 			},
 		],

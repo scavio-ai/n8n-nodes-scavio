@@ -24,7 +24,7 @@ export const discourseOperations: INodeProperties[] = [
 				value: 'latest',
 				action: 'Get discourse latest',
 				description:
-					'The topics with the latest activity on the Hugging Face, PyTorch, OpenAI or Cursor forum, 30 a page, with view, reply and like counts. 7 credits; nothing found and failed calls are free.',
+					'Topics with the latest activity on a supported Discourse forum',
 				routing: request('/api/v1/discourse/latest'),
 			},
 			{
@@ -32,7 +32,7 @@ export const discourseOperations: INodeProperties[] = [
 				value: 'topic',
 				action: 'Get discourse topic',
 				description:
-					'A topic with its view, reply and like counts and its first posts in full text, up to 20. Post 1 is the opening post. 3 credits; nothing found and failed calls are free.',
+					'A topic with its view, reply and like counts and its first posts in full text',
 				routing: request('/api/v1/discourse/topic'),
 			},
 			{
@@ -40,7 +40,7 @@ export const discourseOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search discourse',
 				description:
-					'Posts and replies that match a keyword on one of the four forums, 50 a page, with the matching excerpt and the topic each belongs to. 6 credits; nothing found and failed calls are free.',
+					'Posts and replies that match a keyword on one supported forum',
 				routing: request('/api/v1/discourse/search'),
 			},
 		],

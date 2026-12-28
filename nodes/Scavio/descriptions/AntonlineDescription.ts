@@ -20,17 +20,6 @@ const request = (url: string, timeout: number) => ({
 const SEARCH_MS = 180000;
 const PRODUCT_MS = 60000;
 
-const SITE = 'ANTOnline, a US online electronics store. Scavio is not affiliated with ANTOnline.';
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET = 'ANTOnline (www.antonline.com), prices in USD; no other country.';
-const PRICES =
-	'Prices are in USD as shown on ANTOnline, before tax and shipping: the price shown, the struck MSRP and the "Save" amount where the store prints them. Savings are never computed. An item the store shows without a price has every price field empty.';
-const SEARCH_TIME = 'Usually 3 to 35 seconds; allow up to 180 seconds.';
-const PRODUCT_TIME = 'Usually 3 to 10 seconds; allow up to 60 seconds.';
-const ITEM =
-	'product ID, name, brand, link, image, price, MSRP and "Save" amount as shown, whether it is available and the store\'s label otherwise, bullet points and badges';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 const LINES =
 	'={{ (() => { const a = String($value ?? "").split(/\\r?\\n/).map((s) => s.trim()).filter(Boolean); return a.length ? a : undefined; })() }}';
@@ -47,14 +36,14 @@ export const antonlineOperations: INodeProperties[] = [
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get an antonline product',
-				description: `One ANTOnline product by its link, or by its inventory ID with its brand. Returns the store, country, currency, site, product ID, name, full name, brand, MPN, GTIN, UPC, link, condition, availability, whether it is available and the store's label otherwise (e.g. Not Available), the stock and shipping labels shown, price, MSRP and "Save" amount as shown, the date the page gives its price, the most one order can hold, the store's purchase limit line as shown, badges, bullet highlights (they can include the store's own offer lines), the spec table by group, images, the category path and notes. An item the store shows as not available has no price fields. Ratings and reviews are not shown on ANTOnline product pages. An unknown product is a charged 404. ${MARKET} ${PRICES} ${PRODUCT_TIME} ${SITE} ${CREDITS}`,
+				description: 'One ANTOnline product by its link, or by its inventory ID with its brand',
 				routing: request('/api/v1/antonline/product', PRODUCT_MS),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search antonline products',
-				description: `One page of ANTOnline products for keywords, a category path or a listing link, in the store's own order or sorted by price, optionally narrowed by brand and the store's own filters (product type, processor, operating system, category and more). Returns the store, country, currency, site, the query, category, brand and filters sent, what came back (page type: results; landing page, a curated store page the keywords lead to, with its products but no total, sort or further pages; product, when the keywords open one product page; or no results), the name and link of the page the listing landed on and whether the store sent it on, page, page count, products a page, sort, the store's total, count, whether a further page exists, the products (${ITEM}), the filter panel with its values and links, subcategories, the breadcrumb and notes. A page past the last, or an unknown category or link, is a charged 404. Send a product's link, or its ID with its brand, to Get Product for MPN, GTIN, UPC, the spec table, stock and shipping labels and the order limit. ${MARKET} ${PRICES} ${SEARCH_TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of ANTOnline products for keywords, a category path or a listing link',
 				routing: request('/api/v1/antonline/search', SEARCH_MS),
 			},
 		],

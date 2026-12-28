@@ -10,15 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 120000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = 'Belk (belk.com, the US Southern department store), US only, prices in USD';
-const TAIL =
-	'credits_used says what was charged. Failed calls and refused inputs are not charged; a not-found is charged what it spent.';
-const TWO = `Costs 2 credits (${TAIL})`;
-const PRICES =
-	"Prices are as belk.com shows them to visitors who are not signed in: original_price and sale_price (min, max), on_sale, belk_rewards_tier_prices (Belk's Belk Rewards+ insider, premier and elite prices as shown there, when Belk lists them), coupons (code, discount_percent, promo_price: Belk's own price with the code as given, ends as Belk writes it, requirement) and promotions.";
-const GRID =
-	'60 items a page: title, page, page_size, total (null past Belk\'s count), total_is_lower_bound (Belk shows "10,000+"), total_pages, count, sort, applied_filters, items (position, ID for Get Product and Get Reviews, title, brand, URL, image, rating, review_count, prices, coupons, promotions, badge, is_doorbuster, is_belk_market, colors), facets (name, ID, values with counts; any value works in Filters) and categories.';
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -184,70 +175,70 @@ export const belkOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get belk categories',
-				description: `The ${SITE} department menu: count, node_count and categories (name, path for Get Category Products, URL, cgid, children). Captured 2026-11-27: 15 departments and 728 nodes. ${TWO}`,
+				description: 'The Belk department menu',
 				routing: request('/api/v1/belk/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get belk category products',
-				description: `One ${SITE} category's products by path or link, with the same sorts and filters as Search: category (path, cgid, name) and ${GRID} ${PRICES} Captured 2026-11-27: Women's Sweaters held 2334 items over 39 pages. An unknown category is a charged not-found. ${TWO}`,
+				description: "One Belk category's products by path or link",
 				routing: request('/api/v1/belk/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get belk deals',
-				description: `${SITE} deal listings: Doorbusters, Super Buys, Clearance, Sale Items or Today's Offers, across Belk or inside one category, with the same sorts and filters as Search: type, belk_filter, category and ${GRID} ${PRICES} A variant's sale end date is on Get Variant (sale_ends), a coupon's in coupons[].ends. Belk's weekly ad and coupon pages are not available. Captured 2026-11-27: Doorbusters across Belk showed 10,000+ items. ${TWO}`,
+				description: 'Belk deal listings',
 				routing: request('/api/v1/belk/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a belk product',
-				description: `One ${SITE} product by link or product ID: ID, name, brand, URL, style_number, availability, prices, price_label (e.g. Doorbuster), coupons, promotions, rating, review_count, breadcrumbs, details (details, specifications, material and care), images, size_chart_url, is_belk_market, dropship, colors, sizes and variants (variant_id, color, size, online_units: Belk's online stock, out_of_stock). Per-variant UPC, orin and sale end date: Get Variant. ${PRICES} Captured 2026-11-27: the Vince Camuto Women's Dolman Sleeve Crew Neck Sweater at 29.99 USD (original 69, Doorbuster), 29 colours, 7 sizes, 147 variants. An unknown ID is a charged not-found. Costs 2 credits for Belk's canonical product link, 4 when Belk redirects to it, as an older link and a product ID alone do (${TAIL})`,
+				description: 'One Belk product by link or product ID',
 				routing: request('/api/v1/belk/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get belk reviews',
-				description: `The 8 newest reviews of one ${SITE} product as Belk shows them (no further pages, sort or star filter): product_id, total (the count in Belk's review block), count and reviews (review_id, rating, title, text, date, incentivized). No reviewer names. A product without reviews answers an empty list. Captured 2026-11-27: a product with 2267 reviews gave its 8 newest. ${TWO}`,
+				description: 'The 8 newest reviews of one Belk product',
 				routing: request('/api/v1/belk/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a belk store',
-				description: `One Belk store by ID: store_id, name, address, phone, latitude, longitude, this_week_hours (day, hours, differs_from_regular), pickup_location (where in the store orders are picked up) and events. Captured 2026-11-27: store 452, Charlotte NC - Southpark, pickup at the Mens Shoe Department. An unknown store is a charged not-found. ${TWO}`,
+				description: 'One Belk store by ID',
 				routing: request('/api/v1/belk/store'),
 			},
 			{
 				name: 'Get Store Availability',
 				value: 'storeAvailability',
 				action: 'Get belk store availability',
-				description: `Exact store stock for 1 to 5 ${SITE} variants at 1 to 10 Belk stores, as Belk's store pickup check reports it: store_ids, count and variants (variant_id, orin, orin_source, in_stock_store_count, stores with store_id, units and status: in_stock, limited = Belk's "Only N left!" at 1 to 5, out_of_stock), plus UPC and the national price fields when the variant was looked up. Belk prices are the same in every store. Captured 2026-11-27: one variant at 3 stores showed 2, 3 and 4 units. A wrong orin answers 0 at every store. Costs 1 credit when every orin is given (from Get Variant), plus 2 per variant whose orin is looked up (${TAIL})`,
+				description: 'Exact store stock for 1 to 5 Belk variants at 1 to 10 Belk stores',
 				routing: request('/api/v1/belk/store-availability'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get belk stores',
-				description: `The Belk stores near a US ZIP code: every store within about 150 miles, nearest first (Belk takes no radius; a ZIP far from any Belk answers an empty list): zip, count and stores (store_id for Get Store and Get Store Availability, name, address, distance_miles, phone, regular_hours, this_week_hours with the holiday hours Belk flags, pickup, closed_today). Captured 2026-11-27: ZIP 28202 listed 79 stores, the nearest at 5.2 miles. ${TWO}`,
+				description: 'The Belk stores near a US ZIP code',
 				routing: request('/api/v1/belk/stores'),
 			},
 			{
 				name: 'Get Variant',
 				value: 'variant',
 				action: 'Get a belk variant',
-				description: `One ${SITE} variant (a colour + size of a product): variant_id, product_id, UPC, orin (what Get Store Availability takes), availability, pickup_eligible, ship_eligible, online_only, dropship, max_buy_quantity, price_type (Doorbuster, Sale ...), original_price, sale_price, sale_ends (Belk's sale end date), badge, coupons, coupon_excluded, promotions and images; with Include Color Prices also color_prices for every colour at this size. Captured 2026-11-27: size M of the Dolman sweater at 29.99 USD, original 69, a Doorbuster until 2026-11-28. An unknown variant is a charged not-found. Costs 2 credits, 4 with Include Color Prices (${TAIL})`,
+				description: 'One Belk variant',
 				routing: request('/api/v1/belk/variant'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search belk',
-				description: `${SITE} keyword search, sorted with Belk's 7 sorts and filtered by brand, colour, size, sales promotion, coupon code, discount band, price range, free-pickup store and any other facet: query, ${GRID} ${PRICES} Belk answers a query it cannot match with its closest matches. Captured 2026-11-27: sweater gave 7193 results, the first at 29.99 USD (original 69). ${TWO}`,
+				description: 'Search Belk by keyword',
 				routing: request('/api/v1/belk/search'),
 			},
 		],

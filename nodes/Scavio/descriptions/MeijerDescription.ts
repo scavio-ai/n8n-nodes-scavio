@@ -11,15 +11,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 240000 },
 });
 
-const SITE =
-	'Meijer (meijer.com, the Midwest grocery and general-merchandise chain: Michigan, Ohio, Indiana, Illinois, Kentucky, Wisconsin; US only, USD)';
-const STORE =
-	'Prices, stock and aisles are those of the store you pick and differ by store (Meijer Whole Milk, Gallon was $2.88 at Franklin IN and $2.99 at Jeffersonville IN on 2026-11-28); store_used names the store the page used. Without a store ID Meijer picks a store by location.';
-const ITEM =
-	'meijer_id, upc, ean13, name, URL, image, price, regular_price, clearance_price, pricing_unit, price_per_sold_by_unit, price_text, multi_buy, on_sale, on_clearance, savings_text, stock_status, promotions, mperks, wic_eligible, pickup and delivery flags and sponsored';
-const LIST = `total, page, max_page, count, has_more, items (${ITEM}) and facets with counts (brand, price, promotions, ways to save, EBT-SNAP and WIC, fulfillment, sold by)`;
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const STORE_ID_DESCRIPTION = 'A Meijer store number from Find Stores (stores[].store_id), e.g. 295 (Franklin, IN)';
 const STORE_PRICED_OPS = ['search', 'product', 'category', 'deals'];
 const STORE_REQUIRED_OPS = ['store', 'weeklyAd', 'coupons'];
@@ -70,70 +61,70 @@ export const meijerOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find meijer stores',
-				description: `The stores of ${SITE} within 50 miles of a US ZIP code (up to 50), in the store finder's order: store_id (for every other operation), name, address, latitude, longitude, time_zone, store_type, format, pickup, delivery and URL. Meijer Express gas stations are not listed. ${BILL} Costs 1 credit.`,
+				description: "The stores of Meijer within 50 miles of a US ZIP code, in the store finder's order",
 				routing: request('/api/v1/meijer/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get meijer categories',
-				description: `The departments and collections of ${SITE} as the site navigation lists them, each with name, type (department, collection), path (for Get Category Products, or for Get Deals), group_id, collection_id, parent and URL; or one department's subcategories with item counts. ${BILL} Costs 1 credit.`,
+				description: 'The departments and collections of Meijer',
 				routing: request('/api/v1/meijer/categories'),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get meijer category products',
-				description: `One department of ${SITE} by path: the first 52 items priced at the store you pick (total counts them all; narrow with a subcategory path), with group, subcategories, subcategory_links and ${LIST}. ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'One department of Meijer by path',
 				routing: request('/api/v1/meijer/category'),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get meijer mperks coupons',
-				description: `The mPerks coupons of one store of ${SITE} as the coupons page lists them to a visitor without an account (listed, never clipped): the first 48 with the total and each department's count, or every coupon of the store (slower, up to about 2 minutes). Each coupon: offer_id, title, description, discount, discount_type, minimum_quantity, starts, ends, manufacturer_coupon, departments, terms, new_this_week, expiring_soon. ${BILL} Costs 1 credit.`,
+				description: 'The mPerks coupons of one store of Meijer without an account',
 				routing: request('/api/v1/meijer/coupons'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get meijer deals',
-				description: `One deals collection of ${SITE} (default grocery/grocery-sale, the grocery sale; Get Categories lists the collections): the first 52 items priced at the store you pick (total counts them all), with collection_name, departments and ${LIST}. Meijer has no clearance collection: clearance shows per item as clearance_price. ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'One deals collection of Meijer',
 				routing: request('/api/v1/meijer/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a meijer product',
-				description: `One item of ${SITE} by Meijer ID or UPC / EAN, priced at the store you pick: price, regular and clearance price, multi-buy, stock_status, aisle and aisle_locations at that store, promotions, mPerks, SNAP and WIC flags, ingredients, breadcrumbs and variations (each size with its own store price and stock). Nutrition and allergens are not on the page (null). ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'One item of Meijer by Meijer ID or UPC / EAN, priced at the store you pick',
 				routing: request('/api/v1/meijer/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get meijer reviews',
-				description: `The first page of written reviews (8) of one item of ${SITE} as its product page shows it, with the rating summary (average, ratings_count, review_count, distribution, recommended), questions and answers counts, and each review's rating, title, text, date, helpful votes, photos and store responses. Reviewer nicknames, locations and IDs are not returned. ${BILL} Costs 1 credit.`,
+				description: 'The first page of written reviews of one item of Meijer',
 				routing: request('/api/v1/meijer/reviews'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a meijer store',
-				description: `One store of ${SITE} by store number: name, store_type, address, phone, coordinates, features, the store, pharmacy, delivery, pickup, deli, bakery and gas station hours as the store's page shows them, services and nearby_stores. Store pages show no fuel prices. ${BILL} Costs 1 credit.`,
+				description: 'One store of Meijer by store number',
 				routing: request('/api/v1/meijer/store'),
 			},
 			{
 				name: 'Get Weekly Ad',
 				value: 'weeklyAd',
 				action: 'Get meijer weekly ad',
-				description: `The current weekly ad of one store of ${SITE}, as its page shows it: region (the regional edition, e.g. GRR, CIN), ad dates, every ad running (weekly and seasonal) and each page with its blocks (item, label, price_text as written such as 2/$6 or $3.99, multi_buy, has_coupons). ${BILL} Costs 1 credit.`,
+				description: 'The current weekly ad of one store of Meijer',
 				routing: request('/api/v1/meijer/weekly-ad'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search meijer products',
-				description: `Search ${SITE} by keywords or a Meijer item ID, priced at the store you pick: query, departments with counts and ${LIST}. Page 1 lists 52 items, page 2 the next 48 (slower). ${STORE} ${BILL} Costs 1 credit.`,
+				description: 'Search Meijer by keywords or a Meijer item ID, priced at the store you pick',
 				routing: request('/api/v1/meijer/search'),
 			},
 		],

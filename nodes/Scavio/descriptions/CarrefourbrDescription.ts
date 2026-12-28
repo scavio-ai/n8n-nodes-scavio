@@ -11,17 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE =
-	'Carrefour Brasil (carrefour.com.br: the Mercado grocery site and the www marketplace), Brazil only, Portuguese text, prices in BRL';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const REGION =
-	"On Mercado, CEP or Store (a store_id from Get Stores) gives that region's prices and assortment (region, price_scope regional); without them the site's default prices (price_scope national). www prices are national.";
-const GRID =
-	"15 items a page: total, page, page_size, total_pages (up to 50), sort, count, items (position, product_id, item_id for Get Product, name, brand, product_reference, URL, categories, measurement_unit (kg: priced per kg), price, list_price, spot_price (the single-payment price), discount_percent, available (a flag, no unit counts), seller, seller_count, variant_count, stamps, image, sponsored, international), sponsored_count and sponsored (the site's sponsored placements, kept apart from items), facets (key, name, type, values with filter for Filters (JSON), or price ranges), region, price_scope and notes.";
-const FILTERS =
-	"Sorted by the site's 8 sorts and filtered by any facet value (department, category, brand, seller and the product attributes the site lists) and a price range.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -127,63 +116,63 @@ export const carrefourbrOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get carrefour brasil categories',
-				description: `The ${SITE} department menu as the site's header lists it, 3 levels: count, node_count and departments (name, URL, site, path for Get Category Products, filters, collection_id for Get Collection Products, children). Captured 2026-11-27: Mercado listed 15 departments and 673 nodes. ${ONE}`,
+				description: 'The Carrefour Brasil department menu, 3 levels',
 				routing: request('/api/v1/carrefourbr/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get carrefour brasil category products',
-				description: `One ${SITE} category by path or link. ${FILTERS} ${REGION} Returns category (path, category_id, name, title, page_type, breadcrumbs) and ${GRID} An unknown category is a charged not-found. Captured 2026-11-27: the Mercado rice category held 100 items, the first the Arroz Branco Camil Tipo 1 5kg at 23.99 BRL. ${ONE}`,
+				description: 'One Carrefour Brasil category by path or link',
 				routing: request('/api/v1/carrefourbr/category'),
 			},
 			{
 				name: 'Get Collection Products',
 				value: 'collection',
 				action: 'Get carrefour brasil collection products',
-				description: `One ${SITE} collection (a themed or deal list: the lists the site's banners, coupons and menu link to) by ID or link. ${FILTERS} ${REGION} Returns collection (collection_id, name as the site gives it) and ${GRID} An unknown or empty collection is a charged not-found. Captured 2026-11-27: collection 29861 on Mercado held 94 items. ${ONE}`,
+				description: 'One Carrefour Brasil collection by ID or link',
 				routing: request('/api/v1/carrefourbr/collection'),
 			},
 			{
 				name: 'Get Coupons',
 				value: 'coupons',
 				action: 'Get carrefour brasil coupons',
-				description: `The ${SITE} coupon page as published: title, count, coupons (code, value, name, category, active, expires, expiration_date, link, collection_id for Get Collection Products, rules), categories and terms. Captured 2026-11-27: Mercado listed 4 coupons. ${ONE}`,
+				description: 'The Carrefour Brasil coupon page',
 				routing: request('/api/v1/carrefourbr/coupons', true),
 			},
 			{
 				name: 'Get Delivery Options',
 				value: 'delivery',
 				action: 'Get carrefour brasil delivery options',
-				description: `Delivery and pickup options for one ${SITE} item from one seller to a CEP, on either site: cep, address, can_deliver, message (the site's own text), out_of_stock_for_region, minimum_order_value, option_count, options (group, name, channel delivery or pickup-in-point, price, list_price, estimate, estimate_date, earliest_date, scheduled, pickup_store) and pickup_stores near the CEP with their opening hours. The answer is the site's quote for one unit; it does not reserve stock. Captured 2026-11-27: item 1972 to CEP 01310-100 had normal delivery at 10.90 BRL in 2h and free store pickup 1.15 km away. ${ONE}`,
+				description: 'Delivery and pickup options for one Carrefour Brasil item from one seller to a CEP',
 				routing: request('/api/v1/carrefourbr/delivery'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a carrefour brasil product',
-				description: `One ${SITE} product by item ID or link. ${REGION} Returns item_id, product_id, name, brand, EAN, product_reference, URL, categories, breadcrumbs, measurement_unit, unit_multiplier, price, list_price, spot_price, discount_percent, price_valid_until, seller, sellers (seller_id, the seller's business name, price, availability, payment_offers, promotions), payment_offers (the site's prices for one payment method, such as the Carrefour card or Pix, Brazil's instant payment), promotions as given, stamps, dual_price, weight (items sold by weight), availability (a flag: no unit counts), description, specs, variants (each variant is its own item ID) and images. No reviews or questions (the site has none). An unknown item, or one the chosen region does not sell, is a charged not-found. Captured 2026-11-27: item 1972, the Arroz Branco Longo-fino Tipo 1 Tio Joao 1 Kg, at 6.59 BRL with a Carrefour card offer of 30% off. ${ONE}`,
+				description: 'One Carrefour Brasil product by item ID or link',
 				routing: request('/api/v1/carrefourbr/product'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get carrefour brasil search suggestions',
-				description: `The ${SITE} search suggestions for what a shopper has typed: terms (term, attributes), products (the suggested products, with the list item fields) and top_searches (the site's most searched terms with their counts; alone when Query is empty). Captured 2026-11-27: arroz gave 5 terms and 24 products. ${ONE}`,
+				description: 'The Carrefour Brasil search suggestions for what a shopper has typed',
 				routing: request('/api/v1/carrefourbr/suggestions', true),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get carrefour brasil stores',
-				description: `The Carrefour Brasil pickup stores (Retire na Loja), filtered by state and city: total (every pickup store), count (the ones that match) and stores (store_id for the Store option, name, street, neighborhood, city, state, CEP). No opening hours here: Get Delivery Options lists the pickup stores near a CEP with their hours. Captured 2026-11-27: SP listed 68 of the 135 stores. ${ONE}`,
+				description: 'The Carrefour Brasil pickup stores, filtered by state and city',
 				routing: request('/api/v1/carrefourbr/stores', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search carrefour brasil products',
-				description: `${SITE} search by keywords or an EAN barcode. ${FILTERS} ${REGION} Returns query, suggestions (the site's related terms) and ${GRID} No results is an empty, charged answer. Captured 2026-11-27: arroz on Mercado at CEP 01310-100 matched 43 items. ${ONE}`,
+				description: 'Carrefour Brasil search by keywords or an EAN barcode',
 				routing: request('/api/v1/carrefourbr/search'),
 			},
 		],

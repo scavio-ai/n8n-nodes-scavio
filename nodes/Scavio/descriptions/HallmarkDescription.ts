@@ -20,21 +20,6 @@ const request = (url: string) => ({
 const ITEM_OPS = ['product', 'storeAvailability', 'reviews'];
 const PLACE_OPS = ['stores', 'storeAvailability'];
 
-const SITE = 'Hallmark (hallmark.com, the US store), US only, prices in USD.';
-const ONE = 'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	'Price is the price as shown by Hallmark and was price a struck price shown next to it; Scavio computes no discount or saving. Member prices are not offered.';
-const UNITS =
-	"Units available online is the site's own figure, as given by Hallmark (never derived or totalled by Scavio), and availability the site's own stock words.";
-const ROW =
-	'item number, name, URL, image, price, was price, availability, units available online, rating, review count, badges, highlight, product line, personalization, category, subcategory and promo message';
-const GRID = `up to 99 per page (99 by default), with the total, has more, facets (attribute, label, options with value, label, count and selected; send an attribute and a value back in Filters exactly as given) and the site's price bands with counts; one row per item (${ROW})`;
-const STORE =
-	'store ID, name, address, city, state, postal code, country, latitude, longitude, distance, business phone, hours, store pickup and ship-to-store flags';
-const STORES_NOTE =
-	"Stores come nearest first, 8 per page, within the radius the site itself uses for the point (returned as radius miles; there is no radius field). Most are independently owned Hallmark Gold Crown stores: name and phone are each store's published business details. Hours are the site's weekly list, as given. A ZIP code is placed at its center point.";
-const SLOW = 'A page of 99 can take 10 seconds or more.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Filters: one {name, value} row per value of the fixed collection, sent as {name: value} or {name: [values]} when a
 // name repeats. Each value is sent whole and as typed (never split on commas); rows with an empty name
@@ -229,56 +214,56 @@ export const hallmarkOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get hallmark categories',
-				description: `The site menu: top sections with their headed groups and links (name, path, URL and the link's own filters). Each path or URL is an input of Get Listing. The answer carries the section and link counts. ${SITE} ${ONE}`,
+				description: 'The site menu',
 				routing: request('/api/v1/hallmark/categories'),
 			},
 			{
 				name: 'Get Listing',
 				value: 'listing',
 				action: 'Get a hallmark listing',
-				description: `The items of one listing page (a category, collection or theme page from Get Categories, the sale page or a pre-order listing) by path or link, sorted, filtered and paged like Search Products, ${GRID}. A path the site moves elsewhere answers with the page it went to. ${PRICES} ${UNITS} A path that is not a listing is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The items of one listing page by path or link',
 				routing: request('/api/v1/hallmark/listing'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a hallmark product',
-				description: `One product by item number or link as its product page loads it: name, URL, brand, category, subcategory, price, was price, discount percent (the site's own, as shown), availability messages, low-stock message (the site's own words, such as Only 475 left), availability statement, in-stock date, units available online, max quantity allowed, availability levels (in stock, pre-order, back order, not available), available, ready to order, online, pre-order, coming soon, out of stock, in-store only, final sale, Keepsake, club members only and Hallmark+ exclusive flags, minimum and maximum order quantity, delivery options with their estimate as shown, store pickup offered, badges, highlight, product line, personalization, rating, review count, specs, package size, related item numbers and images. ${PRICES} ${UNITS} A dead item number is a charged 404. ${SITE} ${ONE}`,
+				description: 'One product by item number or link as its product page loads it',
 				routing: request('/api/v1/hallmark/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get hallmark reviews',
-				description: `One product's reviews as its review list shows them, 4 per page (the site's own page size), newest first or sorted by rating or helpfulness: review ID, rating, title, text, date, bought for (who the reviewer said it was for), helpful and unhelpful votes, photo count and the site's sweepstakes entry flag, with has more. Reviewer names are never returned; the total and average are on Get Product. A dead item number is a charged 404. ${SITE} ${ONE}`,
+				description: "One product's reviews, 4 per page, newest first or sorted by rating or helpfulness",
 				routing: request('/api/v1/hallmark/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get hallmark search suggestions',
-				description: `The search box's suggestions for what has been typed: phrases, products (item number, name, URL, image, price and was price as shown by Hallmark), categories (name, path and URL), brands and the box's own popular searches. Send an item number to Get Product and a path to Get Listing. ${SITE} ${ONE}`,
+				description: "The search box's suggestions for what has been typed",
 				routing: request('/api/v1/hallmark/suggestions'),
 			},
 			{
 				name: 'Get Store Availability',
 				value: 'storeAvailability',
 				action: 'Get hallmark store availability',
-				description: `One product's status at the stores near a US ZIP code or a point, as the site's store picker shows it: each store (${STORE}) with the product's status code, label and in-stock flag, such as In stock, Out of stock, Ships to store with its dates, Call for availability or the site's own low-stock words. Status only: no unit counts per store beyond those words. An item number the store picker does not know gets no answer from it (an uncharged error). ${STORES_NOTE} ${SITE} ${ONE}`,
+				description: "One product's status at the stores near a US ZIP code or a point",
 				routing: request('/api/v1/hallmark/store-availability'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get hallmark stores',
-				description: `Hallmark stores near a US ZIP code or a point, as the site's store picker lists them: ${STORE}. Has more says whether the site offers another page. ${STORES_NOTE} ${SITE} ${ONE}`,
+				description: 'Hallmark stores near a US ZIP code or a point',
 				routing: request('/api/v1/hallmark/stores'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search hallmark products',
-				description: `Keyword or item number search with the site's eight sorts (featured, best sellers, newest, top rated, price, our picks, trending), filters as refinement IDs from an earlier answer and a price range, ${GRID}. The site sends some keywords to a listing page: the answer names it and the items are that page's, with your sort, filters and page re-applied. An item number can go straight to its product, named in the answer. ${PRICES} ${UNITS} ${SLOW} ${SITE} ${ONE}`,
+				description: 'Search Hallmark by keyword or item number',
 				routing: request('/api/v1/hallmark/search'),
 			},
 		],

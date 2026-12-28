@@ -16,17 +16,6 @@ const request = (url: string) => ({
 	request: { method: 'POST' as const, url, timeout: 90000, body: {} },
 });
 
-const SITE = "Verizon's own online device shop. Scavio is not affiliated with Verizon.";
-const CREDITS =
-	'Costs 1 credit. Failed calls and refused inputs are not charged; a not-found is charged.';
-const MARKET =
-	"Verizon's online shop in the United States (www.verizon.com), prices in USD; no other country.";
-const PRICES =
-	"Prices are as shown by Verizon, before tax: the full retail price, and the monthly device-payment price for the term shown with its down payment. A monthly price or an offer monthly price is a payment for the term, not the device's price. Promotions are Verizon's own offer lines as written, with the buying paths they apply to (new customer, add a line, upgrade); their line, plan and trade-in conditions are Verizon's. Savings are never computed and no plan price is included in a device price.";
-const TIME = 'Usually 3 to 25 seconds; allow up to 90 seconds.';
-const ITEM =
-	"name, brand, product ID, slug, link, product type, default SKU and model, storage, colors with the shop's out-of-stock flag, certified pre-owned and all-out-of-stock flags, rating, review count, full retail price (original and discounted where shown), monthly device-payment price with its term and down payment (devices; accessories show none), Verizon's promotion lines with their type and buying paths, and release date";
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 
 export const verizonOperations: INodeProperties[] = [
@@ -41,14 +30,14 @@ export const verizonOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get a verizon category',
-				description: `One page of 24 products of a Verizon shop category by its name (smartphones, basic-phones, connected-smartwatches, tablets, internet-devices, certified-pre-owned, accessories, or an accessory category such as phone-cases, audio or chargers) or link, in the shop's own featured order, optionally for one brand. Returns the store, country, currency, site, category, brand, name, link, page, page count, products a page, Verizon's total, count, whether a further page exists, the products (${ITEM}), the brands with their counts and notes. There is no keyword search, no sort and no filter other than brand: start from a category. A category with no products answers a total of 0 with no products. An unknown category or brand, or a page past the last, is a charged 404. Send a product's slug to Get Product for every SKU with its UPC, stock, units available, each payment term with Verizon's own disclosure, the promotions' line and plan conditions, specs and box contents. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One page of 24 products of a Verizon shop category by its name or link',
 				routing: request('/api/v1/verizon/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a verizon product',
-				description: `One Verizon device or accessory by its link or slug. Returns the store, country, currency, site, product ID, name, display name, brand, category, slug, link, operating system, certified pre-owned, coming-soon and out-of-stock flags, rating, review count, release date, default SKU, conditions, Verizon's promotions (text, type: trade in, bill credit, deal, buy more save more or featured; the buying paths they apply to: new customer, add a line, upgrade; the line and plan requirement as written), every SKU (color, capacity, condition, UPC, full retail price, monthly device-payment price per term with the down payment, the offer monthly price with the offer it needs and its buying paths, Verizon's own payment disclosure as written, in-stock flag, units available where the SKU shows in stock, back-order and pre-order flags, ship date, coming-soon and store-pickup flags, default term), box contents, specs, the category path and notes. Promotions are the offers shown for the default SKU; each SKU's own term offer is in its device payment terms. Review texts and images are not returned. An unknown product is a charged 404. ${MARKET} ${PRICES} ${TIME} ${SITE} ${CREDITS}`,
+				description: 'One Verizon device or accessory by its link or slug',
 				routing: request('/api/v1/verizon/product'),
 			},
 		],

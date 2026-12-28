@@ -11,14 +11,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const SITE = 'Barnes & Noble (barnesandnoble.com, the US bookseller), US only, prices in USD';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (credits_used says what was charged).';
-const PRICE =
-	'Price is what Barnes & Noble charges a visitor now, original_price the struck-through price when the page shows one. Member prices are not shown to visitors and are not returned.';
-const GRID =
-	"total (the site's count for the whole list), count, page_size (24), has_more, sort, sort_label, filters, items (position, EAN for Get Product and Get Store Availability, work_id, title, contributors with role, format, format_detail, edition, series, publication_date, sales_rank, price, original_price, on_sale, availability as given, badges such as $3 OFF or Best Seller, image, URL; rating and rating_count are empty in lists), facets (filter, title, values with counts) and notes. Barnes & Noble shows 24 results per page and the answer holds that first page: narrow with Sort and Filters.";
-
 const byName = (a: INodeProperties, b: INodeProperties) =>
 	a.displayName.localeCompare(b.displayName);
 const sorted = (options: INodeProperties[]) => options.sort(byName);
@@ -87,70 +79,70 @@ export const barnesandnobleOperations: INodeProperties[] = [
 				name: 'Get Bestsellers',
 				value: 'bestsellers',
 				action: 'Get barnes and noble bestsellers',
-				description: `A ${SITE} bestseller list: the Bestsellers page (default), Bestselling Books, The New York Times Best Sellers or B&N Stores Bestsellers: list, title, URL, total, count, items (rank plus the search item fields; the first page of 20 to 24 titles) and lists (heading, link, count, items) for a list page that shows its titles as separate lists, such as Hardcover Fiction and Paperback Nonfiction (items is then empty). Rank is the position on the list; sales_rank is the site's own sales rank. ${PRICE} Captured 2026-11-27: the Bestsellers page counted 180416 titles, 24 listed. ${ONE}`,
+				description: 'A Barnes & Noble bestseller list',
 				routing: request('/api/v1/barnesandnoble/bestsellers', true),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get barnes and noble categories',
-				description: `The ${SITE} header navigation as the site shows it: count, group_count, link_count and departments (name, URL, path, groups with their links). Path is what Get Category Products takes (null for a page that is not a collection). Captured 2026-11-27: 9 departments, 52 groups and 238 links. ${ONE}`,
+				description: 'The Barnes & Noble navigation menu',
 				routing: request('/api/v1/barnesandnoble/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get barnes and noble category products',
-				description: `One ${SITE} collection by path or link (Mystery & Thriller, New Releases, Kids ages 3-5 ...), sorted and filtered like Search: path, URL, title, breadcrumbs, ${GRID} A collection page that shows shelves instead of a product list answers items [] and shelves (heading, link, count, items) as the page shows them. ${PRICE} Captured 2026-11-27: books/mystery-thrillers counted 188000 titles. An unknown collection is a charged not-found. ${ONE}`,
+				description: 'One Barnes & Noble collection by path or link, sorted and filtered like Search',
 				routing: request('/api/v1/barnesandnoble/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get barnes and noble deals',
-				description: `A ${SITE} deals page: the Black Friday and Cyber Monday deals (default, while the site runs it), Coupons & Deals, Book Deals for Kids, eBook or audiobook deals: type, title, URL, count, item_count and sections (the page's deal shelves: heading, link, count, items with EAN, title, format, contributors, price, original_price, on_sale, available_for_sale, image). The page gives no end date per deal. Captured 2026-11-27: the Black Friday and Cyber Monday page held 21 shelves with 165 titles. A deals page the site does not run is a charged not-found. ${ONE}`,
+				description: 'A Barnes & Noble deals page',
 				routing: request('/api/v1/barnesandnoble/deals', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a barnes and noble product',
-				description: `One ${SITE} title by EAN / ISBN-13 or ISBN-10: requested_ean, EAN, work_id, title, contributors, format, parent_format, edition, publisher, imprint, publication_date, pages, dimensions, language, series, audience_age, run_time, sales_rank, price, original_price, on_sale, available_for_sale, inventory (the page's online stock flags: in_stock, preorder, backorder), rating, rating_count, member_offers (the member offer text the page shows, as given; never a member price), badges, collections, categories, images, URL, overview (a short excerpt of the publisher's overview, at most 300 characters; overview_truncated says when it was cut) and formats (one EAN per format the page links, with price). Review text is not available. ${PRICE} Captured 2026-11-27: Project Hail Mary in hardcover at 32 USD, rated 4.6 from 287 ratings, with 6 formats. An unknown EAN is a charged not-found. ${ONE}`,
+				description: 'One Barnes & Noble title by EAN / ISBN-13 or ISBN-10',
 				routing: request('/api/v1/barnesandnoble/product'),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a barnes and noble store',
-				description: `One Barnes & Noble store by ID: name, address, phone, coordinates, time_zone, hours, hours_by_day, holiday_hours, services (cafe, toys and games, vinyl, used books, electronics), open_date, events_count, URL, corp_name and holiday_hours_text. Hours are as the store page writes them. Captured 2026-11-27: store 2234, Fifth Avenue, New York, NY, open 9-9 every day, closed on Thanksgiving. An unknown store is a charged not-found. ${ONE}`,
+				description: 'One Barnes & Noble store by ID',
 				routing: request('/api/v1/barnesandnoble/store'),
 			},
 			{
 				name: 'Get Store Availability',
 				value: 'storeAvailability',
 				action: 'Get barnes and noble store availability',
-				description: `Store pickup availability of one ${SITE} title at the Barnes & Noble stores near a ZIP code, a city or a store number (usually 16 to 32 stores, nearest first): EAN, near, near_type, count, available_count and stores (store_id, name, address, phone, hours, distance_miles, eligible, available). Eligible and available are Barnes & Noble's own pickup flags, not unit counts: the site publishes none. Prices are national. Captured 2026-11-27: EAN 9780439023528 near ZIP 60611 was available for pickup at 28 of 28 stores. ${ONE}`,
+				description: 'Pickup availability of one title at stores near a ZIP code',
 				routing: request('/api/v1/barnesandnoble/store-availability'),
 			},
 			{
 				name: 'Get Stores',
 				value: 'stores',
 				action: 'Get barnes and noble stores',
-				description: `The Barnes & Noble stores near a US ZIP code, a city and state or a point, nearest first, each store's public listing: count and stores (store_id for Get Store, name, address, phone, coordinates, distance_miles, time_zone, hours, hours_by_day, holiday_hours, services, open_date, events_count, URL). Captured 2026-11-27: ZIP 10001 listed 44 stores. ${ONE}`,
+				description: 'The Barnes & Noble stores near a US ZIP code, a city and state or a point',
 				routing: request('/api/v1/barnesandnoble/stores'),
 			},
 			{
 				name: 'Get Suggestions',
 				value: 'suggestions',
 				action: 'Get barnes and noble search suggestions',
-				description: `The search-box suggestions of ${SITE} for a partial query: total, count, products (up to 10, with the search item fields) and topics (label, path for Get Category Products, URL). The answer carries no keyword completions. Captured 2026-11-27: hunger gave 10 title suggestions out of 5710 matches. ${ONE}`,
+				description: 'The search-box suggestions of Barnes & Noble for a partial query',
 				routing: request('/api/v1/barnesandnoble/suggestions'),
 			},
 			{
 				name: 'Search',
 				value: 'search',
 				action: 'Search barnes and noble',
-				description: `${SITE} keyword search (title, author, series, ISBN or subject), sorted with the site's sort menu and filtered by format, availability, price band, subject, age and language: query, ${GRID} ${PRICE} ${ONE} Captured 2026-11-27: project hail mary gave 3101 results. The first 24 were listed.`,
+				description: 'Search Barnes & Noble by keyword',
 				routing: request('/api/v1/barnesandnoble/search'),
 			},
 		],

@@ -15,16 +15,6 @@ const request = (url: string) => ({
 
 const ITEM_OPS = ['product', 'reviews'];
 
-const SITE = 'Quill (quill.com, the US online office supply retailer), US only, prices in USD, online only (no stores).';
-const ONE =
-	'Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.';
-const PRICES =
-	"Prices are Quill's online prices as its site shows them to a visitor who is not signed in (Rewards+ member prices and business account prices are not covered); the was price is the struck-through price and the percent-off text the site's own flag, both as shown by Quill, and Scavio computes no discount.";
-const ROW =
-	'position, SKU, item number, name, URL, image, price and price text, was price and its text, percent-off text, unit and per-unit price text, quantity price tiers, minimum quantity, quantity multiple, price-in-cart flag, promo labels, subscribe + save text, delivery text, availability, rating and review count';
-const LIST = `24 per page, with the total, total pages, the sort applied (as Quill shows it), applied filters and facets (send a value's filter token back in Filters); one row per item (${ROW})`;
-const SLOW = 'Answers usually take 3 to 10 seconds, sometimes up to 60.';
-
 const TEXT = '={{ String($value).trim() || undefined }}';
 // Refinement tokens, one per line: a token can itself contain a comma or a space (e.g. "Number of Reams_8,400-Ream",
 // "Delivery_Next day"), so the list is split on line breaks only and each token is sent unchanged.
@@ -103,42 +93,42 @@ export const quillOperations: INodeProperties[] = [
 				name: 'Get Category',
 				value: 'category',
 				action: 'Get quill category items',
-				description: `One Quill category listing (cbc, cbk, cbl, cbd) or department page (cbu) by path or link, sorted, refined and paged like Search Products, ${LIST}, plus the category (type, ID, name, path, URL), breadcrumbs and the category links the page shows (sub-categories and shop-by links, with counts where shown). A brand within a category is a filter (such as Brand_Hammermill). ${PRICES} An unknown category is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One Quill category listing or department page by path or link',
 				routing: request('/api/v1/quill/category'),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get quill hot deals',
-				description: `Quill's Hot Deals page: the deals it shows first (up to 48), in the page's own order, with the total that answer lists; one row per item (${ROW}). The price is the deal price as shown on Quill's Hot Deals page and can differ from the price on the item's own page (Get Product); Quill changes the selection and the total from one request to the next. Further pages are not offered. Takes no input. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: "Quill's Hot Deals page",
 				routing: request('/api/v1/quill/deals'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a quill product',
-				description: `One Quill item by SKU or link: item number, model number, brand, name, images, color, price and price text, was price and its text, percent-off text, unit, per-unit price text, unit conversion, quantity price tiers, minimum quantity, quantity multiple, price-in-cart flag, the subscribe + save offer (label and price as shown), availability, delivery estimate (for a visitor without a ZIP code), free shipping, shipping transit days, returns (days, free), rating, review count, key specs, description bullets, specifications, compatible printers (ink and toner) and breadcrumbs. ${PRICES} Delivery dates by ZIP code and question and answer text are not offered. Review text comes from Get Reviews. An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'One Quill item by SKU or link',
 				routing: request('/api/v1/quill/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get quill reviews',
-				description: `The reviews of one Quill item, 10 per page, sorted newest (default), helpful or by rating, with the rating, review count, rating distribution (stars, percent, count), total pages and the sort Quill applied; per review its ID, rating, title, text, date, the site's verified-buyer flag, helpful votes (yes and no) and photos. Reviews with a rating only have no title or text. No reviewer names. An unknown item is a charged 404. ${SLOW} ${SITE} ${ONE}`,
+				description: 'The reviews of one Quill item, 10 per page, sorted newest, helpful or by rating',
 				routing: request('/api/v1/quill/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get quill search suggestions',
-				description: `What Quill's search box suggests for a text: keyword matches (send one to Search Products) and top products with SKU, name, URL, image, price and price text, was price and its text and quantity price tiers, as shown by Quill. Either list can be empty. ${SLOW} ${SITE} ${ONE}`,
+				description: "What Quill's search box suggests for a text",
 				routing: request('/api/v1/quill/suggestions'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search quill products',
-				description: `Quill's product search by keywords, item number or model number, sorted (best match, price, rating, on sale), refined (brand, category, delivery speed, price range, rating, product attributes) and paged (pages up to 100), ${LIST}. When Quill answers a search with one product page it returns that product's SKU and link instead of rows; when it answers with a category page it says so and returns that page's items. A search with no results is an empty answer, not an error. ${PRICES} ${SLOW} ${SITE} ${ONE}`,
+				description: "Quill's product search by keywords, item number or model number",
 				routing: request('/api/v1/quill/search'),
 			},
 		],

@@ -17,12 +17,6 @@ const request = (url: string, timeout = 120000) => ({
 // Comma-separated values sent as a list (one value or several, any of them matches).
 const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
-const GRID =
-	"48 items per page by default (up to 144), each with ID, SKU (the variant the tile shows; null on style-level tiles), title, brand, URL, image, price and price_max (current), list_price and list_price_max, percent_off, map_price_applies (the lowest price only shows in the cart), rating, review_count, badge, sku_count, options, is_pinned (a merchandised placement) and scheduled_prices (the offer-price windows Dick's has planned: price, starts_at, ends_at; set by the retailer and can change, not a forecast or price history). Also returns total, page, page_size, total_pages, the sort applied, applied_filters, every facet (ID, label, values with value, label, count and selected; any of them works in Other Filters) and categories (ID, name, path, count). Pinned items come first on page 1 under the featured sort, so that page can hold a few more than Page Size. Prices in USD.";
-
-const SLOW =
-	'Usually 20-75 s, up to about 2.5 minutes when a call is retried; failed calls and unknown products are not charged.';
-
 // Grid options shared by Search Products, Get Category Products, Get Brand Products and Get
 // Deals (Get Brand Products has no Brands filter: the page is one brand).
 const gridOptions = (withBrand: boolean, defaultSort: string): INodeProperties[] => {
@@ -126,9 +120,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'brand',
 				action: 'Get dicks brand products',
 				description:
-					"Every Dick's Sporting Goods product of one brand by name (Nike, YETI, Callaway, Under Armour...), optionally narrowed by a keyword, with the same filters and sorts as Search Products. " +
-					GRID +
-					" brand echoes the brand as Dick's writes it. An unknown brand is an error. Costs 1 credit.",
+					"Every Dick's Sporting Goods product of one brand by name",
 				routing: request('/api/v1/dicks/brand'),
 			},
 			{
@@ -136,9 +128,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'category',
 				action: 'Get dicks category products',
 				description:
-					"Browse one Dick's Sporting Goods category by its page path, URL or ID (Men's Running Shoes, Golf Drivers, Kayaks...), in the site's featured order by default, with the same filters and sorts as Search Products. " +
-					GRID +
-					" Also returns the category's ID, name, path and URL. An unknown category is an error. Costs 1 credit.",
+					"Browse one Dick's Sporting Goods category by its page path, URL or ID",
 				routing: request('/api/v1/dicks/category'),
 			},
 			{
@@ -146,9 +136,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'deals',
 				action: 'Get dicks clearance and deals',
 				description:
-					"Dick's Sporting Goods deal listings: Clearance (default), Sale or This Week's Deals, in the site's featured order by default (sort Savings for the biggest discounts first), with the same filters and sorts as Search Products. " +
-					GRID +
-					' To track clearance prices over time, poll and store your own: there is no price history. Costs 1 credit.',
+					"Dick's Sporting Goods deal listings",
 				routing: request('/api/v1/dicks/deals'),
 			},
 			{
@@ -156,9 +144,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'product',
 				action: 'Get a dicks product',
 				description:
-					"One Dick's Sporting Goods product by ID or URL with every SKU: title, brand, description, features, specs, attributes, product type, category, images, rating, review_count, question and answer counts, the price block (min, max, list_min, list_max, percent_off, map_price_applies), clearance flag, the option axes (color, size, width...) and every variant: SKU, UPC, options, color, size, price, list_price, percent_off, map_price_applies (the price only shows in the cart), is_clearance, online_units (units available to ship), buyable, ship_class and lead_time. Prices differ per SKU (one color on clearance, the rest at full price), so read the variant you need. A variant's SKU is what Get Store Availability takes. An unknown ID is an error. " +
-					SLOW +
-					' Costs 2 credits.',
+					"One Dick's Sporting Goods product by ID or URL with every SKU",
 				routing: request('/api/v1/dicks/product', 240000),
 			},
 			{
@@ -166,7 +152,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'products',
 				action: 'Get a dicks products summary',
 				description:
-					"Up to 5 Dick's Sporting Goods products in one call: the fast style-level check of title, brand, URL, image, price and list-price ranges, percent_off, map_price_applies, clearance, buyable, option axes, attributes, specs, product type, rating, review_count and description. No per-SKU prices or units: those come from Get Product. Unknown IDs are listed in not_found. Costs 1 credit.",
+					"Short details for up to 5 Dick's Sporting Goods products",
 				routing: request('/api/v1/dicks/products'),
 			},
 			{
@@ -174,9 +160,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'reviews',
 				action: 'Get dicks product reviews',
 				description:
-					"The 15 newest customer reviews of one Dick's Sporting Goods product by ID or URL, with its review statistics: total, average, distribution (1-5 stars), recommended and not-recommended counts, photo count, first and last review dates, question and answer counts, and the average of each secondary rating (fit, comfort, quality, value...). Each review has ID, rating, title, text, pros, cons, author nickname, submitted_at, recommended, helpful and unhelpful votes, verified_purchaser and incentivized badges, syndicated_from (the brand site a review came from), secondary ratings, customer photos and the brand's public response. The newest 15 only: no paging, no sort, no star filter; questions and answers are counts only. An unknown ID is an error. " +
-					SLOW +
-					' Costs 2 credits.',
+					"The 15 newest customer reviews of one Dick's Sporting Goods product by ID or URL",
 				routing: request('/api/v1/dicks/reviews', 240000),
 			},
 			{
@@ -184,7 +168,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'suggestions',
 				action: 'Get dicks search suggestions',
 				description:
-					'The dickssportinggoods.com search-box suggestions for a partial query: keyword completions, brands, categories (ID, name, path, URL, product_count) and products (ID, title, brand, URL, image, color, price and list-price ranges, percent_off). Costs 1 credit.',
+					'The dickssportinggoods.com search-box suggestions for a partial query',
 				routing: request('/api/v1/dicks/suggestions'),
 			},
 			{
@@ -192,7 +176,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'storeAvailability',
 				action: 'Get dicks store stock',
 				description:
-					"Store unit counts for 1-20 Dick's Sporting Goods SKUs at up to 100 stores near a US ZIP code or a point (latitude and longitude), nearest first, within 25 miles by default (up to 250). Chain picks DICK'S stores (default, incl. House of Sport and Going, Going, Gone!), Golf Galaxy or Public Lands. Each store has store_id, chain, name, address, shopping_center, city, state, ZIP, phone, latitude and longitude, distance_miles, status, weekly hours and per SKU: units (the units the store can sell) and in_store_units (the units on hand). Also returns sku_totals and how many stores have stock. There is no standalone store locator: store details come with a SKU lookup. An unknown SKU reads 0 at every store, so take SKUs from Get Product (variants[].sku). Costs 1 credit.",
+					'Unit counts for 1-20 SKUs at stores near a ZIP code or point',
 				routing: request('/api/v1/dicks/store-availability'),
 			},
 			{
@@ -200,9 +184,7 @@ export const dicksOperations: INodeProperties[] = [
 				value: 'search',
 				action: 'Search dicks products',
 				description:
-					"Search dickssportinggoods.com (Dick's Sporting Goods, US) by keyword, filtered by brand, an approximate price range and any facet (gender, size, color, rating, sale...), sorted by relevance, top sellers, savings, price, featured, new arrivals or brand A-Z. " +
-					GRID +
-					" did_you_mean carries Dick's spelling suggestion for a misspelled query. Keywords Dick's sends to a landing page (golf balls, clearance) are followed to that page: redirected_to and category say which. Use a result ID with Get Product. Costs 1 credit.",
+					'Search dickssportinggoods.com by keyword',
 				routing: request('/api/v1/dicks/search'),
 			},
 		],
@@ -373,7 +355,7 @@ export const dicksFields: INodeProperties[] = [
 		displayOptions: show(['products']),
 		routing: { send: { type: 'body', property: 'product_ids', value: splitList } },
 		description:
-			'1 to 5 product IDs, separated by commas, in one call (1 credit). Unknown IDs are listed in not_found.',
+			'1 to 5 product IDs, separated by commas, in one call. Unknown IDs are listed in not_found.',
 	},
 
 	// -- Get Store Availability --

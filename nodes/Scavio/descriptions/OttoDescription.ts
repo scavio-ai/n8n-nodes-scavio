@@ -10,8 +10,6 @@ const request = (url: string, emptyBody = false) => ({
 	request: { method: 'POST' as const, url, timeout: 180000, ...(emptyBody ? { body: {} } : {}) },
 });
 
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 export const ottoOperations: INodeProperties[] = [
 	{
 		displayName: 'Operation',
@@ -24,49 +22,49 @@ export const ottoOperations: INodeProperties[] = [
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get otto categories',
-				description: `OTTO: The category menu, one level at a time. ${BILL} Costs 1 credit.`,
+				description: 'The category menu, one level at a time',
 				routing: request('/api/v1/otto/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get otto category products',
-				description: `OTTO: One category's products by rule or path, with the same filters as search. ${BILL} Costs 1 credit.`,
+				description: "One category's products by rule or path, with the same filters as search",
 				routing: request('/api/v1/otto/category', true),
 			},
 			{
 				name: 'Get Deals',
 				value: 'deals',
 				action: 'Get otto deals',
-				description: `OTTO: Products in an OTTO campaign or marked as reduced. ${BILL} Costs 1 credit.`,
+				description: 'Products in an OTTO campaign or marked as reduced',
 				routing: request('/api/v1/otto/deals', true),
 			},
 			{
 				name: 'Get Filters',
 				value: 'filters',
 				action: 'Get otto filters',
-				description: `OTTO: The filter panel of a search or category listing, with counts per value. ${BILL} Costs 1 credit.`,
+				description: 'The filter panel of a search or category listing, with counts per value',
 				routing: request('/api/v1/otto/filters', true),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a otto product',
-				description: `OTTO: One product: price and UVP as shown by OTTO, variations, specs, delivery, seller. ${BILL} Costs 2 credits.`,
+				description: 'One OTTO product',
 				routing: request('/api/v1/otto/product', true),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get otto reviews',
-				description: `OTTO: A product's customer reviews, 30 a page, with sort and a star filter (no reviewer names). ${BILL} Costs 1 credit.`,
+				description: "A product's customer reviews, 30 a page, with sort and a star filter",
 				routing: request('/api/v1/otto/reviews', true),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get otto search suggestions',
-				description: `OTTO: The search box suggestions for typed text. ${BILL} Costs 1 credit.`,
+				description: 'The search box suggestions for typed text',
 				routing: request('/api/v1/otto/suggestions'),
 			},
 			{
@@ -74,14 +72,14 @@ export const ottoOperations: INodeProperties[] = [
 				value: 'seller',
 				action: 'Get a otto seller',
 				description:
-					'OTTO: One marketplace seller by seller ID or a variation it sells: legal name, country, VAT ID, registry. , Costs 1 credit.',
+					'One marketplace seller by seller ID or a variation it sells',
 				routing: request('/api/v1/otto/seller', true),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search otto products',
-				description: `OTTO: Search products with OTTO's sorts, brand, category, seller, campaign, reduced and price filters. ${BILL} Costs 1 credit.`,
+				description: 'Search OTTO by keyword',
 				routing: request('/api/v1/otto/search'),
 			},
 		],

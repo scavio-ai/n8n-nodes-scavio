@@ -14,14 +14,6 @@ const request = (url: string, emptyBody = false) => ({
 
 const trimmed = '={{ String($value).trim() || undefined }}';
 
-const SITE =
-	"Woolworths Australia (woolworths.com.au, Australia's largest supermarket chain; Australia only, prices in AUD)";
-const PRICE =
-	'The national online price (per-store prices and Everyday Rewards member prices are not returned); was price, savings and promotion tags are as shown by Woolworths.';
-const ITEM =
-	'stockcode, barcode, name, brand, size, URL, image, price, was price, savings amount, unit price, on special, half price, promotion tags (verbatim), multi buy, in stock, delivery and pickup flags, Health Star Rating and departments';
-const BILL = 'Failed calls and refused inputs are not charged; a not-found is charged.';
-
 const pageOption = (name: string): INodeProperties => ({
 	displayName: 'Page',
 	name,
@@ -72,70 +64,70 @@ export const woolworthsOperations: INodeProperties[] = [
 				name: 'Find Stores',
 				value: 'stores',
 				action: 'Find woolworths australia stores',
-				description: `The Woolworths Australia supermarkets nearest an Australian postcode or suburb (up to 20), nearest first, optionally Click & Collect stores only: store number, name, address, coordinates, distance, the store's own phone number, open now and the next 7 days' trading hours. ${BILL} Costs 1 credit.`,
+				description: 'The Woolworths Australia supermarkets nearest an Australian postcode or suburb',
 				routing: request('/api/v1/woolworths/stores'),
 			},
 			{
 				name: 'Get Categories',
 				value: 'categories',
 				action: 'Get woolworths australia categories',
-				description: `The category tree of ${SITE} as the site's navigation lists it, specials groups included. With a category ID: that category and its subcategories. Category IDs feed Get Category Products. ${BILL} Costs 1 credit.`,
+				description: 'The category tree of Woolworths Australia, specials groups included',
 				routing: request('/api/v1/woolworths/categories', true),
 			},
 			{
 				name: 'Get Category Products',
 				value: 'category',
 				action: 'Get woolworths australia category products',
-				description: `One category's products on ${SITE} by category ID, 36 a page, with sort: total, has_more and items (${ITEM}). ${PRICE} ${BILL} Costs 2 credits.`,
+				description: "One category's products on Woolworths Australia by category ID, 36 a page, with sort",
 				routing: request('/api/v1/woolworths/category'),
 			},
 			{
 				name: 'Get Product',
 				value: 'product',
 				action: 'Get a woolworths australia product',
-				description: `One product on ${SITE} by stockcode or product link: price, was price and promotion tags as shown by Woolworths, unit price, description, ingredients, allergens, nutrition, the Australian country-of-origin label, Health Star Rating, storage, images and variants. ${PRICE} ${BILL} Costs 1 credit.`,
+				description: 'One product on Woolworths Australia by stockcode or product link',
 				routing: request('/api/v1/woolworths/product'),
 			},
 			{
 				name: 'Get Reviews',
 				value: 'reviews',
 				action: 'Get woolworths australia reviews',
-				description: `The reviews of one product on ${SITE}, newest first, 10 a page, with the rating summary: rating, text, date and whether a brand collected the review. Reviewer names are not returned; most products have no reviews. ${BILL} Costs 1 credit.`,
+				description: 'The reviews of one product on Woolworths Australia, newest first, 10 a page',
 				routing: request('/api/v1/woolworths/reviews'),
 			},
 			{
 				name: 'Get Search Suggestions',
 				value: 'suggestions',
 				action: 'Get woolworths australia search suggestions',
-				description: `The search suggestions ${SITE} shows for the start of a search, with the spelling Woolworths switched to if any. ${BILL} Costs 1 credit.`,
+				description: 'The search suggestions Woolworths Australia shows for the start of a search',
 				routing: request('/api/v1/woolworths/suggestions'),
 			},
 			{
 				name: 'Get Specials',
 				value: 'specials',
 				action: 'Get woolworths australia specials',
-				description: `One specials group on ${SITE}, 36 a page: Half Price, Lower Shelf Price, Buy More Save More, Everyday Low Price or Seasonal Price; items (${ITEM}). ${PRICE} ${BILL} Costs 2 credits.`,
+				description: 'One specials group on Woolworths Australia, 36 a page',
 				routing: request('/api/v1/woolworths/specials', true),
 			},
 			{
 				name: 'Get Store',
 				value: 'store',
 				action: 'Get a woolworths australia store',
-				description: `One Woolworths Australia supermarket by store number: name, address, coordinates, the store's own phone number, open now, the next 7 days' trading hours and facilities. ${BILL} Costs 1 credit.`,
+				description: 'One Woolworths Australia supermarket by store number',
 				routing: request('/api/v1/woolworths/store'),
 			},
 			{
 				name: 'Get Store Stock',
 				value: 'storeStock',
 				action: 'Get woolworths australia store stock',
-				description: `Whether one product on ${SITE} shows as available (yes or no) at the up to 5 stores nearest a postcode or a point, as the product page's check-other-stores list shows it. Woolworths shows no unit counts and no store prices here. ${BILL} Costs 2 credits with a latitude and longitude, 3 with a postcode.`,
+				description: 'Availability of one product at up to 5 stores near a postcode or point',
 				routing: request('/api/v1/woolworths/store-stock'),
 			},
 			{
 				name: 'Search Products',
 				value: 'search',
 				action: 'Search woolworths australia products',
-				description: `Search ${SITE} by keywords, with sort and Woolworths' category counts: total, has_more and items (${ITEM}). ${PRICE} ${BILL} Costs 1 credit.`,
+				description: "Search Woolworths Australia by keywords, with sort and Woolworths' category counts",
 				routing: request('/api/v1/woolworths/search'),
 			},
 		],
