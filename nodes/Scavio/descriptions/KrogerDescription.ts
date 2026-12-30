@@ -5,8 +5,9 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 });
 
 // Kroger (kroger.com) plus the QFC (qfc.com), Fred Meyer (fredmeyer.com), Jay C Food Stores
-// (jaycfoods.com) and Smith's (smithsfoodanddrug.com) banners, 8 operations (no coupons for
-// Smith's). Search Products and Get Product 2 credits, Get Store Prices 3, the rest 1. Smith's:
+// (jaycfoods.com), Smith's (smithsfoodanddrug.com), Ralphs (ralphs.com) and King Soopers
+// (kingsoopers.com) banners, 8 operations (no coupons for Smith's and King Soopers). Search
+// Products and Get Product 2 credits, Get Store Prices 3, the rest 1. Smith's and King Soopers:
 // Get Store Prices, Get Weekly Digital Deals and Get Search Suggestions 4, the rest 2. Prices
 // are integer cents. A call can take up to about a minute, so every route carries a 120s timeout.
 const request = (url: string) => ({
@@ -17,7 +18,7 @@ const request = (url: string) => ({
 const splitList = '={{ String($value).split(",").map(s => s.trim()).filter(Boolean) }}';
 
 const STORE_ID_DESCRIPTION =
-	"A store's 8-digit location_id from Find Stores, e.g. 70500847. QFC IDs start with 705, Fred Meyer IDs with 701, Smith's IDs with 706; 024 IDs are Jay C Food Stores or Kroger stores, told apart by the store's own record.";
+	"A store's 8-digit location_id from Find Stores, e.g. 70500847. QFC IDs start with 705, Fred Meyer IDs with 701, Smith's IDs with 706, Ralphs IDs with 703, King Soopers IDs with 620; 024 IDs are Jay C Food Stores or Kroger stores, told apart by the store's own record.";
 
 const COUPON_BANNERS = [
 	{ name: 'Auto (Kroger, or From the URL / Store ID)', value: 'auto' },
@@ -25,7 +26,12 @@ const COUPON_BANNERS = [
 	{ name: 'Jay C Food Stores (Jaycfoods.com: Southern Indiana)', value: 'jaycfoods' },
 	{ name: 'Kroger (Kroger.com)', value: 'kroger' },
 	{ name: 'QFC (Qfc.com: Washington and Oregon)', value: 'qfc' },
+	{ name: 'Ralphs (Ralphs.com: Southern California)', value: 'ralphs' },
 ];
+const KING_SOOPERS = {
+	name: 'King Soopers (Kingsoopers.com: Colorado and Cheyenne, Wyoming)',
+	value: 'king_soopers',
+};
 const SMITHS = {
 	name: "Smith's (Smithsfoodanddrug.com: Utah, Nevada, New Mexico and Nearby States)",
 	value: 'smiths',
@@ -104,13 +110,13 @@ export const krogerOperations: INodeProperties[] = [
 ];
 
 export const krogerFields: INodeProperties[] = [
-	// -- Banner: every operation, Get Coupons without Smith's --
+	// -- Banner: every operation, Get Coupons without Smith's and King Soopers --
 	{
 		displayName: 'Banner',
 		name: 'banner',
 		type: 'options',
 		default: 'auto',
-		options: [...COUPON_BANNERS, SMITHS],
+		options: [...COUPON_BANNERS, KING_SOOPERS, SMITHS],
 		displayOptions: show([
 			'search',
 			'product',
@@ -122,7 +128,7 @@ export const krogerFields: INodeProperties[] = [
 		]),
 		routing: BANNER_ROUTING,
 		description:
-			"The store banner. Auto sends none: kroger, unless a product or category URL or a store ID sets it. Prices differ by banner and by store. Smith's costs more credits on some operations. Other Kroger banners are not supported yet.",
+			"The store banner. Auto sends none: kroger, unless a product or category URL or a store ID sets it. Prices differ by banner and by store. Smith's and King Soopers cost more credits on some operations. Other Kroger banners are not supported yet.",
 	},
 	{
 		displayName: 'Banner',
@@ -133,7 +139,7 @@ export const krogerFields: INodeProperties[] = [
 		displayOptions: show(['coupons']),
 		routing: BANNER_ROUTING,
 		description:
-			"The store banner. Auto sends none: kroger, unless a store ID sets it. Smith's coupons are not available.",
+			"The store banner. Auto sends none: kroger, unless a store ID sets it. Smith's and King Soopers coupons are not available.",
 	},
 
 	// -- Search Products --
@@ -160,7 +166,7 @@ export const krogerFields: INodeProperties[] = [
 		displayOptions: show(['product']),
 		routing: { request: { body: { product_url: '={{ $value || undefined }}' } } },
 		description:
-			'Full or relative product URL on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com or smithsfoodanddrug.com (the product URL from Search Products). Pass this or UPC. An absolute URL sets the banner.',
+			'Full or relative product URL on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com, smithsfoodanddrug.com, ralphs.com or kingsoopers.com (the product URL from Search Products). Pass this or UPC. An absolute URL sets the banner.',
 	},
 	{
 		displayName: 'UPC',
@@ -279,7 +285,7 @@ export const krogerFields: INodeProperties[] = [
 		displayOptions: show(['category'], { categoryBy: ['url'] }),
 		routing: { request: { body: { url: '={{ $value }}' } } },
 		description:
-			"A category listing URL (/pl/&lt;name&gt;/&lt;ID&gt;) on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com or smithsfoodanddrug.com. The URL's host sets the banner.",
+			"A category listing URL (/pl/&lt;name&gt;/&lt;ID&gt;) on kroger.com, qfc.com, fredmeyer.com, jaycfoods.com, smithsfoodanddrug.com, ralphs.com or kingsoopers.com. The URL's host sets the banner.",
 	},
 	{
 		displayName: 'Taxonomy ID',
@@ -460,7 +466,7 @@ export const krogerFields: INodeProperties[] = [
 				default: '',
 				placeholder: '70500847',
 				description:
-					"A store's 8-digit location_id. Without it the banner's store nearest a representative ZIP is used (Kroger 45202, QFC 98101, Fred Meyer 97201, Jay C Food Stores 47274, Smith's 84101).",
+					"A store's 8-digit location_id. Without it the banner's store nearest a representative ZIP is used (Kroger 45202, QFC 98101, Fred Meyer 97201, Jay C Food Stores 47274, Smith's 84101, Ralphs 90012, King Soopers 80203).",
 				routing: { request: { body: { store_id: '={{ $value || undefined }}' } } },
 			},
 		],
