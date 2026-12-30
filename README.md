@@ -30,7 +30,7 @@ What each operation returns, costs and needs: [operation details](https://github
 | [Home Depot (US; Canada via Country)](https://scavio.dev/docs/home-depot-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2, Get Delivery Quote 4; 1 for Home Depot Canada | Search Products, Get Product, Get Reviews, Find Stores, Get Availability, Get Delivery Quote and Get Clearance (US only); Canada only: Get Category Products, Get Categories, Get Store Stock, Get Store, Get Search Suggestions |
 | [Costco](https://scavio.dev/docs/costco-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products, Get Category Products, Get Deals and Find Clearance Items 2 in the United States; Get Warehouse Prices, Get Availability and Get Gas Prices scale with the number of warehouses; Get Products with Include Online Stock costs 1 per 5 lookups, Include Storefront Status adds 2 per item | Search Products, Get Category Products, Get Categories, Get Products, Get Warehouse Prices, Get Availability, Get Reviews, Get Warehouses, Get Gas Prices, Get Coupon Book, Get Deals, Find Clearance Items, Get Search Suggestions |
 | [HEB](https://scavio.dev/docs/heb-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Product, Get Stores |
-| [Kroger, QFC, Fred Meyer and Jay C Food Stores](https://scavio.dev/docs/kroger-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products and Get Product 2, Get Store Prices 3 | Search Products, Get Product, Get Store Prices, Find Stores, Get Category Products, Get Weekly Digital Deals, Get Coupons, Get Search Suggestions |
+| [Kroger, QFC, Fred Meyer, Jay C Food Stores and Smith's](https://scavio.dev/docs/kroger-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1; Search Products and Get Product 2, Get Store Prices 3. Smith's: 2; Get Store Prices, Get Weekly Digital Deals and Get Search Suggestions 4 | Search Products, Get Product, Get Store Prices, Find Stores, Get Category Products, Get Weekly Digital Deals, Get Coupons (not Smith's), Get Search Suggestions |
 | [Publix](https://scavio.dev/docs/publix-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Weekly Ad, Get Extra Savings, Get Coupons, Search Savings, Get Order Ahead Menu, Find Stores, Get Search Suggestions |
 | [Meijer (US)](https://scavio.dev/docs/meijer-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Categories, Get Deals, Find Stores, Get Store, Get Weekly Ad, Get Coupons, Get Reviews |
 | [AliExpress](https://scavio.dev/aliexpress-api?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product, Get Reviews, Get Seller, Get Seller Products |
@@ -417,6 +417,14 @@ What each operation returns, costs and needs: [operation details](https://github
 | [Extract (Any URL)](https://scavio.dev/docs/extract?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 normal, 1 advanced, 2 ultra; crawl and batch bill that per successful page; Map Website 1; status and cancel free | Extract Page, Map Website, Start Crawl, Get Crawl Status, Cancel Crawl, Start Batch, Get Batch Status, Cancel Batch, Screenshot |
 | [Batch API (Any Endpoint)](https://scavio.dev/docs/batch?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | Each item at its endpoint's own price; failed and skipped items, status, list and cancel free | Create, Get Status, Cancel, List |
 | Account | Free | Get Usage |
+
+## What changed in 0.139.0
+
+**Kroger: Smith's banner.** Nothing else changed, existing workflows keep working as they are.
+
+- The Kroger **Banner** option adds **Smith's** (smithsfoodanddrug.com: Utah, Nevada, New Mexico and nearby states), value `smiths`, on every Kroger operation except **Get Coupons**: Smith's coupons are not available.
+- Smith's credits: 2 for Search Products, Get Product, Find Stores and Get Category Products; 4 for Get Store Prices, Get Weekly Digital Deals and Get Search Suggestions. The other banners cost the same as before.
+- Smith's store IDs start with 706, so one works with **Banner** left on Auto. Without a store ID, Get Search Suggestions uses the Smith's store nearest ZIP 84101 (Salt Lake City).
 
 ## What changed in 0.138.1
 
