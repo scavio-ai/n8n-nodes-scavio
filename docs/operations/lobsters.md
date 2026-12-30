@@ -22,7 +22,7 @@ Stories under one Lobsters tag, 25 a page. The tags endpoint lists every tag. 1 
 
 ## Get Tags
 
-Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits; nothing found and failed calls are free.
+Every tag on Lobsters in one answer: name, description, category, and whether it is active, for media, or limited to privileged users. 2 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
 ## Get Trending
 

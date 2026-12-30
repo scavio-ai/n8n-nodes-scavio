@@ -6,8 +6,8 @@ One public server by invite code or invite link: member and online counts, descr
 
 ## Get Server Widget
 
-The public widget of a server by its ID: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. 3 credits; nothing found and failed calls are free.
+The public widget of a server by its ID: how many members are online, the public voice channels and an instant invite link. Works only for servers that have turned the widget on. 3 credits (5 from January 31, 2027); nothing found and failed calls are free.
 
 ## Get Servers
 
-Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. 1 credit; nothing found and failed calls are free.
+Servers in Discord's public directory, 20 a page, with member and online counts. Filter by one category. 1 credit (2 from January 31, 2027); nothing found and failed calls are free.

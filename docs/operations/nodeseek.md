@@ -18,4 +18,4 @@ Replies to a NodeSeek post in floor order, up to 10 a page, with the text, like 
 
 ## Get Profile
 
-A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits; nothing found and failed calls are free.
+A NodeSeek user by number: name, bio, level, coin and stardust balances, post, comment, follower and following counts, roles and join date. 4 credits (9 from January 31, 2027); nothing found and failed calls are free.

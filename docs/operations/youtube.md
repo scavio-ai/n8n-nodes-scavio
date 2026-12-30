@@ -14,7 +14,7 @@ List shorts published by a YouTube channel.
 
 ## Get Channel Videos
 
-A channel's uploaded videos, newest first, 100 a page. 1 credit; nothing found is free.
+A channel's uploaded videos, newest first, 100 a page. 1 credit (2 from January 31, 2027); nothing found is free.
 
 ## Get Comment Replies
 
@@ -42,7 +42,7 @@ Videos related to a given video. 1 credit; nothing found is free.
 
 ## Get Streams
 
-Get playable and downloadable stream URLs for a YouTube video.
+Get playable and downloadable stream URLs for a YouTube video. Costs 3 credits (6 from January 31, 2027).
 
 ## Get Suggestions
 

@@ -38,7 +38,7 @@ HEMA (hema.com, the Dutch variety store)'s search suggestions for a partial quer
 
 ## Get Store
 
-One HEMA (hema.com, the Dutch variety store) store by ID, in any HEMA country: address, coordinates, phone, hours, special hours, services and status, plus one article's stock (sellable units, stock level, shelf locations) when an article number is given. An unknown store ID is a charged not-found. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit.
+One HEMA (hema.com, the Dutch variety store) store by ID, in any HEMA country: address, coordinates, phone, hours, special hours, services and status, plus one article's stock (sellable units, stock level, shelf locations) when an article number is given. An unknown store ID is a charged not-found. Failed calls and refused inputs are not charged; a not-found is charged. Costs 1 credit (3 from January 31, 2027).
 
 ## Get Store Stock
 

@@ -30,4 +30,4 @@ Resolve a TikTok Shop URL or short link to a product_id or shop_id, ready to pas
 
 ## Search Products
 
-Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1 credit. Nothing found, an empty page, refused inputs and failed calls are free.
+Search TikTok Shop products by keyword (US catalog). Up to 20 products per page with price, rating, units sold and shop. Paginate with next_cursor; dedupe by product_id across pages. degraded is true when part of a page could not be read: the page is short and next_cursor resumes where it stopped. 1 credit (2 from January 31, 2027). Nothing found, an empty page, refused inputs and failed calls are free.

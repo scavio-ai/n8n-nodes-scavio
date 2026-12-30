@@ -22,7 +22,7 @@ Whether a Kuaishou account is live right now, with its live stream ID, whether i
 
 ## Get User Posts
 
-An account's videos, newest first, 20 per page. Each video has its ID, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit per page. Nothing found, refused inputs and failed calls are free.
+An account's videos, newest first, 20 per page. Each video has its ID, link, description, time, duration, view and like counts, cover, play link and author; comment and share counts come from the video endpoint only. The author carries follower and video counts. 1 credit (2 from January 31, 2027) per page. Nothing found, refused inputs and failed calls are free.
 
 ## Get Video
 

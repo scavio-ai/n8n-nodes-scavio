@@ -14,7 +14,7 @@ A Toutiao account: name, bio, avatar, verification, location, and follower, foll
 
 ## Get Trending
 
-The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits; nothing found and failed calls are free.
+The Toutiao hot list now, about 50 topics in one call: title, link, rank, heat score, label and categories. A pinned topic comes first and has no rank or score. 5 credits (10 from January 31, 2027); nothing found and failed calls are free.
 
 ## Get User Posts
 

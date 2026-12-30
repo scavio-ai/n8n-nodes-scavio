@@ -4,7 +4,7 @@ const show = (operation: string[], extra: Record<string, string[]> = {}) => ({
 	show: { resource: ['hema'], operation, ...extra },
 });
 
-// HEMA (hema.com, the Dutch variety store), 13 operations, 1 credit each.
+// HEMA (hema.com, the Dutch variety store), 13 operations, 1 credit each (Get Store 3 from January 31, 2027).
 // Webshops: Netherlands (default), Belgium (Dutch or French), France and Germany. HEMA also has
 // stores in Luxembourg and Austria: only Get Store Stock, Find Stores and Get Store serve them.
 // Get Sale serves the Netherlands, Belgium and Germany; Get Weekly Offers the Netherlands and

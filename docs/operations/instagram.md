@@ -50,7 +50,7 @@ An account's posts, newest first, about 30 per page: caption, counts, media URLs
 
 ## Get User Reels
 
-An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit per page. Nothing found and failed calls are free.
+An account's Reels, 12 per page: caption, plays, likes, comments, duration, video URL and music. Page with next_cursor. 1 credit (2 from January 31, 2027) per page. Nothing found and failed calls are free.
 
 ## Get User Stories
 

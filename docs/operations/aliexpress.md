@@ -18,7 +18,7 @@ A storefront profile: name, store ID and follower count, plus rating, opening da
 
 ## Get Seller Products
 
-A seller catalogue, 30 items per page: per item the ID, title, price, list price, currency, rating, order count and image. Typically responds in 20-60 seconds.
+A seller catalogue, 30 items per page: per item the ID, title, price, list price, currency, rating, order count and image. Typically responds in 20-60 seconds. Costs 1 credit (2 from January 31, 2027).
 
 ## Search Products
 
