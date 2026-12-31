@@ -365,7 +365,7 @@ What each operation returns, costs and needs: [operation details](https://github
 | Resource | Credits | Operations |
 | --- | --- | --- |
 | [Zillow](https://scavio.dev/docs/zillow-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Property, Get Agent Reviews |
-| [Redfin](https://scavio.dev/docs/redfin-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Property, Get Market Stats |
+| [Redfin](https://scavio.dev/docs/redfin-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (2 from January 31, 2027) | Search Listings, Get Property, Get Market Stats |
 | [Realtor.com](https://scavio.dev/docs/realtor-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Listings, Get Property, Get Location Suggestions, Get Market Stats, Search Agents, Get Agent Profile |
 | [Rightmove (UK)](https://scavio.dev/docs/rightmove-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Look Up Locations, Search Listings, Get Property, Get Sold Prices, Get Sold Property, Search Agents, Get Agent Branch |
 | [Rent.com (US; Apartment Guide via Site)](https://scavio.dev/docs/rentcom-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Rentals, Get Listing, Get Building, Get Rent Trends, Get Suggestions, Get Cities |
