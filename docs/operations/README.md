@@ -53,6 +53,7 @@ What each operation returns, what it costs and what to know before using it. The
 | [Bonanza](bonanza.md) | 10 |
 | [Booking.com](booking.md) | 3 |
 | [Books-A-Million](booksamillion.md) | 7 |
+| [Boot Barn](bootbarn.md) | 6 |
 | [Boots](boots.md) | 4 |
 | [Bose](bose.md) | 3 |
 | [Bring a Trailer](bringatrailer.md) | 8 |

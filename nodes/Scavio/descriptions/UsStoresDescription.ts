@@ -1,6 +1,7 @@
-import type { INodeProperties } from 'n8n-workflow';
+import type { INodeProperties, INodePropertyOptions } from 'n8n-workflow';
 
-// Eight US stores on one API shape, backend routes/us-stores.ts: search, category, product. Prices in USD.
+// US stores on one API shape, backend routes/us-stores.ts: search, category, product, and at some also clearance,
+// stores and store-stock. Prices in USD.
 // A product is read by its link or its ID, from one field: no store's ID holds a slash.
 // An input a store cannot use (a second page, a sort it does not have) is not shown for it.
 
@@ -18,11 +19,19 @@ interface UsStore {
 	search: Listing;
 	category: Listing;
 	product: { example: string };
+	/** The store's online clearance list; left out when it has none. */
+	clearance?: Omit<Listing, 'example'>;
+	/** Stores near a ZIP code. */
+	stores?: { zip: string; radius: number; maxRadius: number };
+	/** One size's quantity in the stores, by ZIP code or store ID. */
+	storeStock?: { sku: string; zip: string; storeId: string };
 }
 
 const SORTS = [
 	{ name: 'Best Sellers', value: 'best_sellers' },
 	{ name: 'Biggest Discount', value: 'biggest_discount' },
+	{ name: 'Customer Favorites', value: 'customer_favorites' },
+	{ name: 'Featured', value: 'featured' },
 	{ name: 'Name: A to Z', value: 'name_asc' },
 	{ name: 'Name: Z to A', value: 'name_desc' },
 	{ name: 'Newest', value: 'newest' },
@@ -35,7 +44,7 @@ const SORTS = [
 ];
 
 function usStoreOperations(store: UsStore): INodeProperties[] {
-	const { resource, name } = store;
+	const { resource, name, clearance, stores, storeStock } = store;
 	const request = (endpoint: string) => ({
 		request: {
 			method: 'POST' as const,
@@ -44,6 +53,63 @@ function usStoreOperations(store: UsStore): INodeProperties[] {
 			body: {},
 		},
 	});
+	// A list of its own: the operation lint rules cannot read a spread inside the property.
+	const options: INodePropertyOptions[] = [
+		...(stores
+			? [
+					{
+						name: 'Find Stores',
+						value: 'stores',
+						action: `Find ${name} stores`,
+						description: `${name} stores near a US ZIP code, with address, phone and hours`,
+						routing: request('stores'),
+					},
+				]
+			: []),
+		{
+			name: 'Get Category Products',
+			value: 'category',
+			action: `Get ${name} category products`,
+			description: `Products of one ${name} category by link or path`,
+			routing: request('category'),
+		},
+		...(clearance
+			? [
+					{
+						name: 'Get Clearance',
+						value: 'clearance',
+						action: `Get ${name} clearance products`,
+						description: `The ${name} online clearance list`,
+						routing: request('clearance'),
+					},
+				]
+			: []),
+		{
+			name: 'Get Product',
+			value: 'product',
+			action: `Get a ${name} product`,
+			description: `One ${name} product by link or ID`,
+			routing: request('product'),
+		},
+		...(storeStock
+			? [
+					{
+						name: 'Get Store Stock',
+						value: 'store-stock',
+						action: `Get ${name} store stock`,
+						description: `How many of one size ${name} stores have, by ZIP code or store ID`,
+						routing: request('store-stock'),
+					},
+				]
+			: []),
+		{
+			name: 'Search Products',
+			value: 'search',
+			action: `Search ${name} products`,
+			description: `Search the ${name} US store by keyword`,
+			routing: request('search'),
+		},
+	];
 	return [
 		{
 			displayName: 'Operation',
@@ -51,38 +117,22 @@ function usStoreOperations(store: UsStore): INodeProperties[] {
 			type: 'options',
 			noDataExpression: true,
 			displayOptions: { show: { resource: [resource] } },
-			options: [
-				{
-					name: 'Get Category Products',
-					value: 'category',
-					action: `Get ${name} category products`,
-					description: `Products of one ${name} category by link or path`,
-					routing: request('category'),
-				},
-				{
-					name: 'Get Product',
-					value: 'product',
-					action: `Get a ${name} product`,
-					description: `One ${name} product by link or ID`,
-					routing: request('product'),
-				},
-				{
-					name: 'Search Products',
-					value: 'search',
-					action: `Search ${name} products`,
-					description: `Search the ${name} US store by keyword`,
-					routing: request('search'),
-				},
-			],
+			options,
 			default: 'search',
 		},
 	];
 }
 
 function usStoreFields(store: UsStore): INodeProperties[] {
-	const { resource, name, search, category, product } = store;
+	const { resource, name, search, category, product, clearance, stores, storeStock } = store;
 	const show = (operation: string) => ({ show: { resource: [resource], operation: [operation] } });
-	const listFields = (operation: string, { sorts, maxPage }: Listing): INodeProperties[] => [
+	const showBy = (lookUpBy: string) => ({
+		show: { resource: [resource], operation: ['store-stock'], lookUpBy: [lookUpBy] },
+	});
+	const listFields = (
+		operation: string,
+		{ sorts, maxPage }: Omit<Listing, 'example'>,
+	): INodeProperties[] => [
 		...(sorts
 			? [
 					{
@@ -112,6 +162,7 @@ function usStoreFields(store: UsStore): INodeProperties[] {
 				]
 			: []),
 	];
+	const zipHint = `5-digit US ZIP code. Check it first: ${name} answers a ZIP code that does not exist with stores from somewhere else.`;
 	return [
 		{
 			displayName: 'Query',
@@ -155,6 +206,81 @@ function usStoreFields(store: UsStore): INodeProperties[] {
 				},
 			},
 		},
+		...(clearance ? listFields('clearance', clearance) : []),
+		...(stores
+			? [
+					{
+						displayName: 'ZIP Code',
+						name: 'zip',
+						type: 'string' as const,
+						default: '',
+						required: true,
+						placeholder: stores.zip,
+						displayOptions: show('stores'),
+						description: zipHint,
+						routing: { request: { body: { zip: '={{ String($value).trim() }}' } } },
+					},
+					{
+						displayName: 'Radius (Miles)',
+						name: 'radius_miles',
+						type: 'number' as const,
+						default: stores.radius,
+						typeOptions: { minValue: 1, maxValue: stores.maxRadius },
+						displayOptions: show('stores'),
+						description: `How far to look, 1 to ${stores.maxRadius} miles`,
+						routing: { request: { body: { radius_miles: '={{ $value }}' } } },
+					},
+				]
+			: []),
+		...(storeStock
+			? [
+					{
+						displayName: 'SKU',
+						name: 'sku',
+						type: 'string' as const,
+						default: '',
+						required: true,
+						placeholder: storeStock.sku,
+						displayOptions: show('store-stock'),
+						description: 'One size of a product: the sku of a variant from Get Product',
+						routing: { request: { body: { sku: '={{ String($value).trim() }}' } } },
+					},
+					{
+						displayName: 'Look Up By',
+						name: 'lookUpBy',
+						type: 'options' as const,
+						options: [
+							{ name: 'Store ID', value: 'store_id' },
+							{ name: 'ZIP Code', value: 'zip' },
+						],
+						default: 'zip',
+						displayOptions: show('store-stock'),
+						description: 'Whether to look near a ZIP code or in one store',
+					},
+					{
+						displayName: 'ZIP Code',
+						name: 'zip',
+						type: 'string' as const,
+						default: '',
+						required: true,
+						placeholder: storeStock.zip,
+						displayOptions: showBy('zip'),
+						description: zipHint,
+						routing: { request: { body: { zip: '={{ String($value).trim() }}' } } },
+					},
+					{
+						displayName: 'Store ID',
+						name: 'store_id',
+						type: 'string' as const,
+						default: '',
+						required: true,
+						placeholder: storeStock.storeId,
+						displayOptions: showBy('store_id'),
+						description: 'The store_id of a store from Find Stores',
+						routing: { request: { body: { store_id: '={{ String($value).trim() }}' } } },
+					},
+				]
+			: []),
 	];
 }
 
@@ -297,6 +423,30 @@ const STORES: UsStore[] = [
 		product: {
 			example: 'https://www.columbia.com/p/womens-powder-lite-ii-hooded-jacket-2089391.html',
 		},
+	},
+	{
+		resource: 'bootbarn',
+		name: 'Boot Barn',
+		search: {
+			sorts: ['best_sellers', 'newest', ...PRICES],
+			maxPage: 250,
+			example: 'ariat boots',
+		},
+		category: {
+			sorts: ['best_sellers', 'newest', 'featured', 'customer_favorites', ...PRICES],
+			maxPage: 250,
+			example: 'mens/boots-shoes',
+		},
+		product: {
+			example:
+				'https://www.bootbarn.com/ariat-mens-booker-chelsea-boots---square-toe/2000293990.html',
+		},
+		clearance: {
+			sorts: ['best_sellers', 'newest', 'featured', 'customer_favorites', ...PRICES],
+			maxPage: 250,
+		},
+		stores: { zip: '84045', radius: 100, maxRadius: 500 },
+		storeStock: { sku: '36459600037', zip: '84045', storeId: '0287' },
 	},
 ];
 
