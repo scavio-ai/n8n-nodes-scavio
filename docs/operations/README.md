@@ -306,6 +306,7 @@ What each operation returns, what it costs and what to know before using it. The
 | [Spec's](specs.md) | 3 |
 | [Spencer's](spencers.md) | 8 |
 | [SportChek](sportchek.md) | 8 |
+| [Sportsman's Warehouse](sportsmans.md) | 5 |
 | [SSENSE](ssense.md) | 7 |
 | [SSPAI](sspai.md) | 1 |
 | [Stack Overflow](stackoverflow.md) | 5 |

@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 383 resources and 2,655 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 384 resources and 2,660 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -168,6 +168,7 @@ What each operation returns, costs and needs: [operation details](https://github
 | [Ralph Lauren (US)](https://scavio.dev/docs/ralphlauren-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
 | [Columbia Sportswear (US)](https://scavio.dev/docs/columbia-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product |
 | [Boot Barn (US)](https://scavio.dev/docs/bootbarn-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Products, Get Category Products, Get Product, Get Clearance, Find Stores, Get Store Stock |
+| [Sportsman's Warehouse (US)](https://scavio.dev/docs/sportsmans-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Category Products, Get Product, Get Clearance, Find Stores |
 | [Similarweb](https://scavio.dev/docs/similarweb-website?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Get Website Traffic |
 | [IKEA](https://scavio.dev/docs/ikea-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 (Compare Prices by Country: 1 per market) | Search Products, Get Product, Get Reviews, Get Category Products, Get Categories, Get Deals, Get Search Suggestions, Find Stores, Get Store Stock, Get Items, Compare Prices by Country, Get As-Is Offers |
 | [Wayfair](https://scavio.dev/docs/wayfair-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Search Products, Get Product, Get Category Products, Get Sale Events |
@@ -421,7 +422,9 @@ What each operation returns, costs and needs: [operation details](https://github
 
 ## What changed in 0.141.0
 
-**One new resource: Boot Barn (6 operations).** The US store: western and work boots, clothing and hats, prices in USD. No existing operation changed.
+**Two new resources: Boot Barn (6 operations) and Sportsman's Warehouse (5 operations).** US stores, prices in USD. No existing operation changed.
+
+**Boot Barn**: western and work boots, clothing and hats.
 
 - **Search Products** returns 24 products a page, **Get Category Products** and **Get Clearance** 48, with the total, up to page 250. `price` is what the store charges now, `regular_price` the original price when there is a markdown. Words that match nothing are answered with loose matches.
 - **Get Clearance** reads the clearance list of the website. Markdowns made only inside one store are not returned. For one kind of clearance send the `path` of one of its `subcategories` to **Get Category Products**.
@@ -430,7 +433,15 @@ What each operation returns, costs and needs: [operation details](https://github
 - Check a ZIP code first: Boot Barn answers one that does not exist with stores from somewhere else.
 - **Credits**: 2 per call. Failed calls and refused inputs are free; an empty list, `in_stock` false and a page the store no longer has are charged.
 
-Every operation carries a 100-second request timeout. Not offered: review texts, coupons, other countries. Scavio is not affiliated with Boot Barn.
+**Sportsman's Warehouse**: camping, fishing, hunting and shooting gear, clothing and footwear.
+
+- **Search Products**, **Get Category Products** and **Get Clearance** return 46 products a page, with the total, up to page 200. `price` is what the store charges now, `price_max` the top when sizes differ. Words that match nothing are answered with loose matches. A top category such as `camping-gear-supplies/c/cat100829` lists its subcategories and no products.
+- **Get Clearance** reads one **Department** of the website's clearance, from Camping and Fishing to Footwear. Markdowns made only inside one store are not returned.
+- **Get Product** reads one product by link, product number or the `sku` of one size, with every variant's `sku`, price, availability, `upc` and `clearance`. `regular_price` is known only for a product with one variant. Stock is the website's: no quantities and no stock per store.
+- **Find Stores** has a **Look Up By** choice. **State** lists the city and link of each store; **Store Link** gives one store's address, phone, coordinates and hours. There is no search by ZIP code.
+- **Credits**: 1 per call. Failed calls and refused inputs are free; an empty list and a page the store no longer has are charged. A call usually takes 4 to 20 seconds, at times 40 or more.
+
+Every operation carries a 100-second request timeout. Not offered: review texts, coupons, other countries. Scavio is not affiliated with Boot Barn or Sportsman's Warehouse.
 
 ## What changed in 0.140.1
 

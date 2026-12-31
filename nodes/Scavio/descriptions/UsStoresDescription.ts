@@ -19,10 +19,12 @@ interface UsStore {
 	search: Listing;
 	category: Listing;
 	product: { example: string };
-	/** The store's online clearance list; left out when it has none. */
-	clearance?: Omit<Listing, 'example'>;
+	/** The store's online clearance list; left out when it has none. With departments, one of them is required. */
+	clearance?: Omit<Listing, 'example'> & { departments?: INodePropertyOptions[] };
 	/** Stores near a ZIP code. */
 	stores?: { zip: string; radius: number; maxRadius: number };
+	/** Stores by state or by a store's link, at a store without a search by ZIP code. */
+	storesByState?: { state: string; url: string };
 	/** One size's quantity in the stores, by ZIP code or store ID. */
 	storeStock?: { sku: string; zip: string; storeId: string };
 }
@@ -39,12 +41,13 @@ const SORTS = [
 	{ name: 'Price: Low to High', value: 'price_asc' },
 	{ name: 'Rating', value: 'rating' },
 	{ name: 'Relevance', value: 'relevance' },
+	{ name: 'Sale', value: 'sale' },
 	{ name: 'Top Rated', value: 'top_rated' },
 	{ name: 'Top Sellers', value: 'top_sellers' },
 ];
 
 function usStoreOperations(store: UsStore): INodeProperties[] {
-	const { resource, name, clearance, stores, storeStock } = store;
+	const { resource, name, clearance, stores, storesByState, storeStock } = store;
 	const request = (endpoint: string) => ({
 		request: {
 			method: 'POST' as const,
@@ -55,13 +58,15 @@ function usStoreOperations(store: UsStore): INodeProperties[] {
 	});
 	// A list of its own: the operation lint rules cannot read a spread inside the property.
 	const options: INodePropertyOptions[] = [
-		...(stores
+		...(stores || storesByState
 			? [
 					{
 						name: 'Find Stores',
 						value: 'stores',
 						action: `Find ${name} stores`,
-						description: `${name} stores near a US ZIP code, with address, phone and hours`,
+						description: stores
+							? `${name} stores near a US ZIP code, with address, phone and hours`
+							: `${name} stores of a US state, or one store's address, phone and hours`,
 						routing: request('stores'),
 					},
 				]
@@ -79,7 +84,9 @@ function usStoreOperations(store: UsStore): INodeProperties[] {
 						name: 'Get Clearance',
 						value: 'clearance',
 						action: `Get ${name} clearance products`,
-						description: `The ${name} online clearance list`,
+						description: clearance.departments
+							? `One department of the ${name} online clearance list`
+							: `The ${name} online clearance list`,
 						routing: request('clearance'),
 					},
 				]
@@ -124,10 +131,20 @@ function usStoreOperations(store: UsStore): INodeProperties[] {
 }
 
 function usStoreFields(store: UsStore): INodeProperties[] {
-	const { resource, name, search, category, product, clearance, stores, storeStock } = store;
+	const {
+		resource,
+		name,
+		search,
+		category,
+		product,
+		clearance,
+		stores,
+		storesByState,
+		storeStock,
+	} = store;
 	const show = (operation: string) => ({ show: { resource: [resource], operation: [operation] } });
-	const showBy = (lookUpBy: string) => ({
-		show: { resource: [resource], operation: ['store-stock'], lookUpBy: [lookUpBy] },
+	const showBy = (operation: string, lookUpBy: string) => ({
+		show: { resource: [resource], operation: [operation], lookUpBy: [lookUpBy] },
 	});
 	const listFields = (
 		operation: string,
@@ -206,6 +223,21 @@ function usStoreFields(store: UsStore): INodeProperties[] {
 				},
 			},
 		},
+		...(clearance?.departments
+			? [
+					{
+						displayName: 'Department',
+						name: 'department',
+						type: 'options' as const,
+						options: clearance.departments,
+						default: 'camping',
+						required: true,
+						displayOptions: show('clearance'),
+						description: 'Clearance department',
+						routing: { request: { body: { department: '={{ $value }}' } } },
+					},
+				]
+			: []),
 		...(clearance ? listFields('clearance', clearance) : []),
 		...(stores
 			? [
@@ -229,6 +261,45 @@ function usStoreFields(store: UsStore): INodeProperties[] {
 						displayOptions: show('stores'),
 						description: `How far to look, 1 to ${stores.maxRadius} miles`,
 						routing: { request: { body: { radius_miles: '={{ $value }}' } } },
+					},
+				]
+			: []),
+		...(storesByState
+			? [
+					{
+						displayName: 'Look Up By',
+						name: 'lookUpBy',
+						type: 'options' as const,
+						options: [
+							{ name: 'State', value: 'state' },
+							{ name: 'Store Link', value: 'url' },
+						],
+						default: 'state',
+						displayOptions: show('stores'),
+						description: 'Whether to list the stores of a state or read one store',
+					},
+					{
+						displayName: 'State',
+						name: 'state',
+						type: 'string' as const,
+						default: '',
+						required: true,
+						placeholder: storesByState.state,
+						displayOptions: showBy('stores', 'state'),
+						description: 'Two-letter US state code. Gives the city and link of each store only.',
+						routing: { request: { body: { state: '={{ String($value).trim() }}' } } },
+					},
+					{
+						displayName: 'Store Link',
+						name: 'url',
+						type: 'string' as const,
+						default: '',
+						required: true,
+						placeholder: storesByState.url,
+						displayOptions: showBy('stores', 'url'),
+						description:
+							'The URL of a store from a look-up by state. Gives its address, phone, coordinates and hours.',
+						routing: { request: { body: { url: '={{ String($value).trim() }}' } } },
 					},
 				]
 			: []),
@@ -264,7 +335,7 @@ function usStoreFields(store: UsStore): INodeProperties[] {
 						default: '',
 						required: true,
 						placeholder: storeStock.zip,
-						displayOptions: showBy('zip'),
+						displayOptions: showBy('store-stock', 'zip'),
 						description: zipHint,
 						routing: { request: { body: { zip: '={{ String($value).trim() }}' } } },
 					},
@@ -275,7 +346,7 @@ function usStoreFields(store: UsStore): INodeProperties[] {
 						default: '',
 						required: true,
 						placeholder: storeStock.storeId,
-						displayOptions: showBy('store_id'),
+						displayOptions: showBy('store-stock', 'store_id'),
 						description: 'The store_id of a store from Find Stores',
 						routing: { request: { body: { store_id: '={{ String($value).trim() }}' } } },
 					},
@@ -447,6 +518,50 @@ const STORES: UsStore[] = [
 		},
 		stores: { zip: '84045', radius: 100, maxRadius: 500 },
 		storeStock: { sku: '36459600037', zip: '84045', storeId: '0287' },
+	},
+	{
+		resource: 'sportsmans',
+		name: "Sportsman's Warehouse",
+		search: {
+			sorts: ['top_rated', 'sale', 'newest', ...PRICES],
+			maxPage: 200,
+			example: 'tent',
+		},
+		category: {
+			sorts: ['top_rated', 'sale', 'newest', ...PRICES],
+			maxPage: 200,
+			example: 'camping-gear-supplies/tents-shelters/tents/c/cat100834',
+		},
+		product: {
+			example:
+				'https://www.sportsmans.com/footwear-outdoor-casual-men-women-youth/mens-winter-boots/tamarack-mens-tundra-ii-waterproof-winter-boots/p/p201543',
+		},
+		clearance: {
+			sorts: ['top_rated', 'sale', 'newest', ...PRICES],
+			maxPage: 200,
+			departments: [
+				{ name: 'Ammo', value: 'ammo' },
+				{ name: 'Archery', value: 'archery' },
+				{ name: 'Boating', value: 'boating' },
+				{ name: 'Camo', value: 'camo' },
+				{ name: 'Camping', value: 'camping' },
+				{ name: 'Clothing', value: 'clothing' },
+				{ name: 'Cooking', value: 'cooking' },
+				{ name: 'Electronics', value: 'electronics' },
+				{ name: 'Fishing', value: 'fishing' },
+				{ name: 'Footwear', value: 'footwear' },
+				{ name: 'Gun Safes', value: 'gun_safes' },
+				{ name: 'Guns', value: 'guns' },
+				{ name: 'Hunting', value: 'hunting' },
+				{ name: 'Knives and Tools', value: 'knives_tools' },
+				{ name: 'Optics', value: 'optics' },
+				{ name: 'Shooting', value: 'shooting' },
+			],
+		},
+		storesByState: {
+			state: 'UT',
+			url: 'https://stores.sportsmans.com/sportsmans-warehouse/us/ut/saratoga-springs/851-n.-redwood-rd',
+		},
 	},
 ];
 
