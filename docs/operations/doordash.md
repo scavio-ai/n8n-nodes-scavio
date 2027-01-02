@@ -1,0 +1,9 @@
+# DoorDash
+
+## Find Restaurants
+
+Restaurants DoorDash lists for a US city, all cuisines or one: store_id (for Get Restaurant Menu), name, link, cuisine, rating, review count, price range, address and image, with cuisines, the cuisine values this city's page links to. Up to 50 restaurants and no second page: send a cuisine to get others. DoorDash can answer the same city with a different list on the next call. The list can include nearby cities and a few grocery or convenience shops, which have no menu to read. There is no search by street address. Usually takes 2 to 25 seconds. Costs 2 credits. Failed calls and refused inputs are free; a city or cuisine DoorDash does not have is charged.
+
+## Get Restaurant Menu
+
+One US restaurant on DoorDash by link or ID, with its whole current menu: sections, each with its items (item_id, name, description, price, price_from, regular_price, offer, badge, image). Also cuisines, rating, review count, price range, address, coordinates, phone, website, open_now, hours, offers_delivery, offers_pickup and dashpass. Prices are DoorDash's menu prices in USD, before fees, and can differ from the restaurant's own. price_from true means a starting price such as $18.29+. regular_price is the struck price. offer is an offer on several at once, such as 2 for $19.95, and price is then what one costs. price is null for the few items DoorDash shows without one. An item can be in two sections, such as Most Ordered and its own; item_count at the top counts it once. other_menus names the menus shown at other hours, without their items. Not returned: delivery and service fees, delivery time, item options and extras, review texts, promo codes. Usually takes 2 to 25 seconds. Costs 2 credits. Failed calls, incomplete menus and refused inputs are free; a restaurant DoorDash does not have and a shop without a menu are charged. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free.

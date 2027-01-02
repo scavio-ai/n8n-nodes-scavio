@@ -110,6 +110,7 @@ What each operation returns, what it costs and what to know before using it. The
 | [Disney Store](disneystore.md) | 7 |
 | [Dollar General](dollarGeneral.md) | 5 |
 | [Dollar Tree](dollartree.md) | 10 |
+| [DoorDash](doordash.md) | 2 |
 | [Douban](douban.md) | 8 |
 | [Douglas](douglas.md) | 10 |
 | [Douyin (China)](douyin.md) | 27 |
