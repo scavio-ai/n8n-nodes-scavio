@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 385 resources and 2,662 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 386 resources and 2,664 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -393,6 +393,7 @@ What each operation returns, costs and needs: [operation details](https://github
 | --- | --- | --- |
 | [Yelp](https://scavio.dev/docs/yelp-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Businesses, Get Business, Get Reviews |
 | [DoorDash (US restaurants)](https://scavio.dev/docs/doordash-stores?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Find Restaurants, Get Restaurant Menu |
+| [Uber Eats (US restaurants)](https://scavio.dev/docs/ubereats-stores?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Find Restaurants, Get Restaurant Menu |
 | [Indeed](https://scavio.dev/docs/indeed-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Jobs, Get Job, Get Company, Get Company Reviews |
 | [Glassdoor](https://scavio.dev/docs/glassdoor-companies?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) || 2 | Search Companies, Get Company Profile, Get Reviews, Get Salaries |
 | [Company (Enrich)](https://scavio.dev/docs/company-enrich?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 10 from a website, 20 from a place ID; 1 when the listing has no readable website; unreachable sites free | Enrich |
@@ -423,14 +424,23 @@ What each operation returns, costs and needs: [operation details](https://github
 
 ## What changed in 0.142.0
 
-**One new resource: DoorDash (2 operations).** US restaurants on DoorDash and their menus, prices in USD. No existing operation changed.
+**Two new resources: DoorDash and Uber Eats (2 operations each).** US restaurants and their menus, prices in USD. No existing operation changed.
+
+**DoorDash**: the restaurants of a city, and the menu a restaurant serves now.
 
 - **Find Restaurants** lists the restaurants of a US **City**, all cuisines or one **Cuisine**: rating, review count, price range, address and the `store_id` for Get Restaurant Menu. Up to 50 and no second page: a cuisine gives others. DoorDash can answer the same city with a different list on the next call. The list can include nearby cities and a few grocery or convenience shops, which have no menu to read.
 - **Get Restaurant Menu** reads one restaurant by link or ID with its whole current menu, by section, plus rating, address, phone, hours, `open_now`, `offers_delivery`, `offers_pickup` and `dashpass`. An item can be in two sections, such as Most Ordered and its own; `item_count` at the top counts it once. `other_menus` names the menus shown at other hours, without their items.
 - **Prices** are DoorDash's menu prices before fees and can differ from the restaurant's own. `price_from` true is a starting price such as $18.29+, `regular_price` the struck price, `offer` an offer on several at once such as 2 for $19.95, and `price` is then what one costs. `price` is null for the few items shown without one.
 - **Credits**: 2 per call. Failed calls, incomplete menus and refused inputs are free; a city, cuisine or restaurant DoorDash does not have, and a shop without a menu, is charged. A few listed restaurants have no menu on DoorDash's website: those answer 502 and are free.
 
-Both operations carry a 100-second request timeout. Not offered: delivery and service fees, delivery time, item options and extras, review texts, promo codes, a search by street address, other countries. Scavio is not affiliated with DoorDash.
+**Uber Eats**: the restaurants of a city, and every menu of a restaurant.
+
+- **Find Restaurants** returns 20 restaurants a page for a **City**, **Page** 1 to 5, or one page of about 20 for a **Cuisine**. Cuisines and address come with the first page of a city only, and no page has ratings: those come with the menu. Results can change between calls and take in nearby cities and shops whose menus cannot be read.
+- **Get Restaurant Menu** returns the menus of all hours in one answer, such as Breakfast next to Lunch/Dinner, with the hours of each. Items carry price, calories, offer, badge, `sold_out` and `has_options`, which says that an item has options, not which.
+- `price` is the Uber Eats menu price before fees and may not match the restaurant's own. It is 0 for free extras such as sauces, and null with `priced_by_options` true when the chosen options set the price.
+- **Credits**: 1 per call. You are not charged for failed calls, incomplete menus and refused inputs; you are for a city, cuisine or restaurant Uber Eats does not have and for a shop without a menu.
+
+All four operations carry a 100-second request timeout. Not offered: delivery and service fees, delivery time, item options and extras, review texts, promo codes, a search by street address, other countries. Scavio is not affiliated with DoorDash or Uber Eats.
 
 ## What changed in 0.141.0
 

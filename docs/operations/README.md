@@ -349,6 +349,7 @@ What each operation returns, what it costs and what to know before using it. The
 | [Tumblr](tumblr.md) | 3 |
 | [Twitch](twitch.md) | 4 |
 | [U-Haul](uhaul.md) | 8 |
+| [Uber Eats](ubereats.md) | 2 |
 | [Ubiquiti Store](ubiquiti.md) | 3 |
 | [UGG](ugg.md) | 3 |
 | [Ulta Beauty](ulta.md) | 4 |
