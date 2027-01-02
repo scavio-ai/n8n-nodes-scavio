@@ -2,7 +2,7 @@ import type { INodeProperties } from 'n8n-workflow';
 
 // Food delivery sites on one API shape, backend routes/doordash.ts and routes/ubereats.ts: the restaurants of a US
 // city, and one restaurant's menu. Prices in USD. DoorDash 2 credits a call, Uber Eats 1.
-// A restaurant is read by its link or its ID, from one field: no ID holds a slash.
+// A restaurant is read by its link or its ID, from one field: no ID holds a slash. TalabatDescription.ts shares the helpers.
 
 interface DeliverySite {
 	resource: string;
@@ -38,15 +38,57 @@ const SITES: DeliverySite[] = [
 	},
 ];
 
-function deliveryOperations({ resource, name, stores, store }: DeliverySite): INodeProperties[] {
-	const request = (endpoint: string) => ({
-		request: {
-			method: 'POST' as const,
-			url: `/api/v1/${resource}/${endpoint}`,
-			timeout: 100000,
-			body: {},
+export const deliveryRequest = (resource: string) => (endpoint: string) => ({
+	request: {
+		method: 'POST' as const,
+		url: `/api/v1/${resource}/${endpoint}`,
+		timeout: 100000,
+		body: {},
+	},
+});
+
+/** One field for a link or an ID, sent as url or as the named ID. */
+export const linkOrId = (idKey: string): INodeProperties['routing'] => ({
+	request: {
+		body: {
+			url: '={{ String($value).includes("/") ? String($value).trim() : undefined }}',
+			[idKey]: '={{ String($value).includes("/") ? undefined : String($value).trim() }}',
 		},
-	});
+	},
+});
+
+export const cuisineField = (
+	displayOptions: INodeProperties['displayOptions'],
+	placeholder: string,
+	description: string,
+): INodeProperties => ({
+	displayName: 'Cuisine',
+	name: 'cuisine',
+	type: 'string',
+	default: '',
+	placeholder,
+	displayOptions,
+	description,
+	routing: { request: { body: { cuisine: '={{ String($value).trim() || undefined }}' } } },
+});
+
+export const pageField = (
+	displayOptions: INodeProperties['displayOptions'],
+	maxValue: number,
+	description: string,
+): INodeProperties => ({
+	displayName: 'Page',
+	name: 'page',
+	type: 'number',
+	default: 1,
+	typeOptions: { minValue: 1, maxValue },
+	displayOptions,
+	description,
+	routing: { request: { body: { page: '={{ $value === 1 ? undefined : $value }}' } } },
+});
+
+function deliveryOperations({ resource, name, stores, store }: DeliverySite): INodeProperties[] {
+	const request = deliveryRequest(resource);
 	return [
 		{
 			displayName: 'Operation',
@@ -90,28 +132,14 @@ function deliveryFields(site: DeliverySite): INodeProperties[] {
 			description: `US city with its two-letter state, or the ${name} link of a US city`,
 			routing: { request: { body: { city: '={{ String($value).trim() }}' } } },
 		},
-		{
-			displayName: 'Cuisine',
-			name: 'cuisine',
-			type: 'string',
-			default: '',
-			placeholder: 'mexican',
-			displayOptions: show('stores'),
-			description: cuisine,
-			routing: { request: { body: { cuisine: '={{ String($value).trim() || undefined }}' } } },
-		},
+		cuisineField(show('stores'), 'mexican', cuisine),
 		...(maxPage
 			? [
-					{
-						displayName: 'Page',
-						name: 'page',
-						type: 'number' as const,
-						default: 1,
-						typeOptions: { minValue: 1, maxValue: maxPage },
-						displayOptions: show('stores'),
-						description: `Page of the city's main list, 1 to ${maxPage}. A cuisine has one page: keep 1.`,
-						routing: { request: { body: { page: '={{ $value === 1 ? undefined : $value }}' } } },
-					},
+					pageField(
+						show('stores'),
+						maxPage,
+						`Page of the city's main list, 1 to ${maxPage}. A cuisine has one page: keep 1.`,
+					),
 				]
 			: []),
 		{
@@ -123,14 +151,7 @@ function deliveryFields(site: DeliverySite): INodeProperties[] {
 			placeholder: restaurant,
 			displayOptions: show('store'),
 			description: `Link of a US restaurant on ${name}, or the store_id from Find Restaurants`,
-			routing: {
-				request: {
-					body: {
-						url: '={{ String($value).includes("/") ? String($value).trim() : undefined }}',
-						store_id: '={{ String($value).includes("/") ? undefined : String($value).trim() }}',
-					},
-				},
-			},
+			routing: linkOrId('store_id'),
 		},
 	];
 }

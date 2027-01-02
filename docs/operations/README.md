@@ -322,6 +322,7 @@ What each operation returns, what it costs and what to know before using it. The
 | [Sweetwater](sweetwater.md) | 6 |
 | [T.J. Maxx](tjmaxx.md) | 7 |
 | [TackleDirect](tackledirect.md) | 5 |
+| [Talabat](talabat.md) | 3 |
 | [Target](target.md) | 5 |
 | [TaylorMade](taylormade.md) | 5 |
 | [TCGplayer](tcgplayer.md) | 13 |

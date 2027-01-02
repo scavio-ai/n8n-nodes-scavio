@@ -2,7 +2,7 @@
 
 This is an n8n community node. It lets you use [Scavio](https://scavio.dev?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) — a real-time structured-data API for search, AI assistant answers, retail, social, travel, real estate, jobs, app stores, software reviews, ad libraries, public company filings, and any URL — in your n8n workflows.
 
-Scavio returns clean, structured JSON from 386 resources and 2,664 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
+Scavio returns clean, structured JSON from 387 resources and 2,667 operations. Use it to power product research, price and review monitoring, AI agent retrieval, lead enrichment, competitive and ad intelligence, and content workflows.
 
 [Installation](#installation) - [Operations](#operations) - [What changed in 0.13.0](#what-changed-in-0130) - [Per-resource notes](#per-resource-notes) - [Templates](#templates) - [Credentials](#credentials) - [Compatibility](#compatibility) - [Resources](#resources)
 
@@ -394,6 +394,7 @@ What each operation returns, costs and needs: [operation details](https://github
 | [Yelp](https://scavio.dev/docs/yelp-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Businesses, Get Business, Get Reviews |
 | [DoorDash (US restaurants)](https://scavio.dev/docs/doordash-stores?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Find Restaurants, Get Restaurant Menu |
 | [Uber Eats (US restaurants)](https://scavio.dev/docs/ubereats-stores?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Find Restaurants, Get Restaurant Menu |
+| [Talabat (UAE, English or Arabic)](https://scavio.dev/docs/talabat-areas?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 1 | Get Areas, Find Restaurants, Get Restaurant Menu |
 | [Indeed](https://scavio.dev/docs/indeed-search?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 2 | Search Jobs, Get Job, Get Company, Get Company Reviews |
 | [Glassdoor](https://scavio.dev/docs/glassdoor-companies?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) || 2 | Search Companies, Get Company Profile, Get Reviews, Get Salaries |
 | [Company (Enrich)](https://scavio.dev/docs/company-enrich?utm_source=n8n-node&utm_medium=package&utm_campaign=readme) | 10 from a website, 20 from a place ID; 1 when the listing has no readable website; unreachable sites free | Enrich |
@@ -424,7 +425,7 @@ What each operation returns, costs and needs: [operation details](https://github
 
 ## What changed in 0.142.0
 
-**Two new resources: DoorDash and Uber Eats (2 operations each).** US restaurants and their menus, prices in USD. No existing operation changed.
+**Three new resources: DoorDash and Uber Eats (2 operations each) and Talabat (3 operations).** Restaurants and their menus: DoorDash and Uber Eats in the US, prices in USD, Talabat in the United Arab Emirates, prices in AED. No existing operation changed.
 
 **DoorDash**: the restaurants of a city, and the menu a restaurant serves now.
 
@@ -440,7 +441,15 @@ What each operation returns, costs and needs: [operation details](https://github
 - `price` is the Uber Eats menu price before fees and may not match the restaurant's own. It is 0 for free extras such as sauces, and null with `priced_by_options` true when the chosen options set the price.
 - **Credits**: 1 per call. You are not charged for failed calls, incomplete menus and refused inputs; you are for a city, cuisine or restaurant Uber Eats does not have and for a shop without a menu.
 
-All four operations carry a 100-second request timeout. Not offered: delivery and service fees, delivery time, item options and extras, review texts, promo codes, a search by street address, other countries. Scavio is not affiliated with DoorDash or Uber Eats.
+**Talabat**: the areas of the UAE, who delivers to each, and the menu of a branch.
+
+- **Get Areas** lists about 700 areas with their `area_id`, or those of one **City**.
+- **Find Restaurants** takes an area ID or link, with an optional **Cuisine**, and pages through every restaurant and shop, 15 at a time up to `max_page`. `delivery_fee`, `minimum_order` and `delivery_minutes` are what the website shows for the area without an address: an order can cost more. `kind` tells a restaurant from a shop.
+- **Get Restaurant Menu** takes the `store_id` of a branch or its link. `regular_price` is the price before a discount.
+- **Language** is English or Arabic on all three.
+- **Credits**: 1 per call. An area, cuisine or store Talabat does not have, a supermarket (no menu) and a page after the last are charged; failed calls, incomplete menus and refused inputs are not.
+
+All seven operations carry a 100-second request timeout. Not offered on any of the three: item options and extras, service fees, review texts, promo or voucher codes, a search by street address, other countries. Delivery fee and time are on Talabat only. Scavio is not affiliated with DoorDash, Uber Eats or Talabat.
 
 ## What changed in 0.141.0
 
